@@ -1,6 +1,6 @@
 # Categorías del panel iptvgo.cc (player_api)
 
-Fecha: 2026-11-26T01:08:14.175Z
+Fecha: 2026-11-28T22:18:06.339Z
 
 | Categoría | Canales | ¿Entra al filtro? |
 |---|---|---|
@@ -300,6 +300,7 @@ Fecha: 2026-11-26T01:08:14.175Z
 | USA | Flo Football | 60 | no |
 | USA | Flo Hockey | 300 | no |
 | USA | Flo Hoops | 50 | no |
+| USA | Flo Lacrosse | 50 | no |
 | USA | Flo Racing | 50 | no |
 | USA | Flo Wrestling | 200 | no |
 | USA | Fox One Sports | 50 | no |

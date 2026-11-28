@@ -3224,22 +3224,6 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/829505.m3u8"
  },
  {
-  "name": "CBC News Manitoba",
-  "slug": "cbc-news-manitoba",
-  "topic": "entretenimiento",
-  "country": "Plataformas",
-  "logo": "https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/CA4600012O1_20250401T004715SQUARE.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/829504.m3u8"
- },
- {
-  "name": "CBC News New Brunswick",
-  "slug": "cbc-news-new-brunswick",
-  "topic": "entretenimiento",
-  "country": "Plataformas",
-  "logo": "https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/CA4600006DO_20250401T004718SQUARE.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/829503.m3u8"
- },
- {
   "name": "CBC News Newfoundland & Labrador",
   "slug": "cbc-news-newfoundland-labrador",
   "topic": "entretenimiento",
@@ -3264,22 +3248,6 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/829500.m3u8"
  },
  {
-  "name": "CBC News Ottawa",
-  "slug": "cbc-news-ottawa",
-  "topic": "entretenimiento",
-  "country": "Plataformas",
-  "logo": "https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/CA46000149D_20250915T233811SQUARE.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/829499.m3u8"
- },
- {
-  "name": "CBC News PEI",
-  "slug": "cbc-news-pei",
-  "topic": "entretenimiento",
-  "country": "Plataformas",
-  "logo": "https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/CA4600002Z5_20250401T004732SQUARE.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/829498.m3u8"
- },
- {
   "name": "CBC News Quebec",
   "slug": "cbc-news-quebec",
   "topic": "entretenimiento",
@@ -3294,14 +3262,6 @@
   "country": "Plataformas",
   "logo": "https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/CA46000116C_20260310T031450SQUARE.png",
   "url": "http://iptvgo.cc/live/Will1/Will1/829496.m3u8"
- },
- {
-  "name": "CBC News Toronto",
-  "slug": "cbc-news-toronto",
-  "topic": "entretenimiento",
-  "country": "Plataformas",
-  "logo": "https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/CA1500002Q4_20260117T020504SQUARE.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/829495.m3u8"
  },
  {
   "name": "CBC News Windsor",
@@ -3344,14 +3304,6 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/829490.m3u8"
  },
  {
-  "name": "CINEVAULT: Classics",
-  "slug": "cinevault-classics",
-  "topic": "entretenimiento",
-  "country": "Plataformas",
-  "logo": "https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/CAAJ3400009KT_20260421T141155SQUARE.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/829489.m3u8"
- },
- {
   "name": "Gravitas Movies",
   "slug": "gravitas-movies",
   "topic": "entretenimiento",
@@ -3382,14 +3334,6 @@
   "country": "Plataformas",
   "logo": "https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/CA2000005K2_20250826T234649SQUARE.png",
   "url": "http://iptvgo.cc/live/Will1/Will1/829485.m3u8"
- },
- {
-  "name": "Cinevault Westerns",
-  "slug": "cinevault-westerns",
-  "topic": "entretenimiento",
-  "country": "Plataformas",
-  "logo": "https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/CA35000078O_20260421T141201SQUARE.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/829484.m3u8"
  },
  {
   "name": "Grjngo",
@@ -3470,14 +3414,6 @@
   "country": "Plataformas",
   "logo": "https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/CAAJ2700008QA_20251125T191321SQUARE.png",
   "url": "http://iptvgo.cc/live/Will1/Will1/829474.m3u8"
- },
- {
-  "name": "Dhar Mann TV",
-  "slug": "dhar-mann-tv",
-  "topic": "entretenimiento",
-  "country": "Plataformas",
-  "logo": "https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/CA2100002KI_20260414T005035SQUARE.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/829473.m3u8"
  },
  {
   "name": "Heartland",
@@ -3590,14 +3526,6 @@
   "country": "Plataformas",
   "logo": "https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/CABD1200007HY_20260421T140646SQUARE.png",
   "url": "http://iptvgo.cc/live/Will1/Will1/829459.m3u8"
- },
- {
-  "name": "Total Crime",
-  "slug": "total-crime",
-  "topic": "entretenimiento",
-  "country": "Plataformas",
-  "logo": "https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/CABA8000080J_20260421T140434SQUARE.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/829458.m3u8"
  },
  {
   "name": "Crime 360",
@@ -3726,14 +3654,6 @@
   "country": "Plataformas",
   "logo": "https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/CA35000025N_20260421T140722SQUARE.png",
   "url": "http://iptvgo.cc/live/Will1/Will1/829442.m3u8"
- },
- {
-  "name": "Challenge Accepted",
-  "slug": "challenge-accepted",
-  "topic": "entretenimiento",
-  "country": "Plataformas",
-  "logo": "https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/CA2100004VD_20260303T094628SQUARE.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/829441.m3u8"
  },
  {
   "name": "Little Women: LA",
@@ -3896,22 +3816,6 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/829421.m3u8"
  },
  {
-  "name": "Tastemade Home",
-  "slug": "tastemade-home",
-  "topic": "entretenimiento",
-  "country": "Plataformas",
-  "logo": "https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/CABC5200002OG_20260421T141239SQUARE.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/829420.m3u8"
- },
- {
-  "name": "TheSorryGirls TV",
-  "slug": "thesorrygirls-tv",
-  "topic": "entretenimiento",
-  "country": "Plataformas",
-  "logo": "https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/CA2100005JX_20251118T030734SQUARE.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/829419.m3u8"
- },
- {
   "name": "Architectural Digest",
   "slug": "architectural-digest",
   "topic": "entretenimiento",
@@ -3934,14 +3838,6 @@
   "country": "Plataformas",
   "logo": "https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/CABD1200005AV_20260421T141150SQUARE.png",
   "url": "http://iptvgo.cc/live/Will1/Will1/829416.m3u8"
- },
- {
-  "name": "Epic Gardening TV",
-  "slug": "epic-gardening-tv",
-  "topic": "entretenimiento",
-  "country": "Plataformas",
-  "logo": "https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/CA2000008F8_20260407T042157SQUARE.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/829415.m3u8"
  },
  {
   "name": "BBC Home & Garden",
@@ -3998,14 +3894,6 @@
   "country": "Plataformas",
   "logo": "https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/CABB2500021YQ_20260421T140442SQUARE.png",
   "url": "http://iptvgo.cc/live/Will1/Will1/829408.m3u8"
- },
- {
-  "name": "Drool",
-  "slug": "drool",
-  "topic": "entretenimiento",
-  "country": "Plataformas",
-  "logo": "https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/CA210001035_20251125T031034SQUARE.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/829407.m3u8"
  },
  {
   "name": "Tastemade",
@@ -4078,14 +3966,6 @@
   "country": "Plataformas",
   "logo": "https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/CA36000019W_20260414T005106SQUARE.png",
   "url": "http://iptvgo.cc/live/Will1/Will1/829398.m3u8"
- },
- {
-  "name": "Victory",
-  "slug": "victory",
-  "topic": "entretenimiento",
-  "country": "Plataformas",
-  "logo": "https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/CA200052YY_20260421T141248SQUARE.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/829397.m3u8"
  },
  {
   "name": "SLVR",
@@ -4264,14 +4144,6 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/829375.m3u8"
  },
  {
-  "name": "Top Gear",
-  "slug": "top-gear",
-  "topic": "entretenimiento",
-  "country": "Plataformas",
-  "logo": "https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/CABC2300004A4_20260421T140527SQUARE.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/829374.m3u8"
- },
- {
   "name": "RACER Select",
   "slug": "racer-select",
   "topic": "entretenimiento",
@@ -4328,44 +4200,12 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/829367.m3u8"
  },
  {
-  "name": "Letterman TV",
-  "slug": "letterman-tv",
-  "topic": "entretenimiento",
-  "country": "Plataformas",
-  "logo": "https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/CA40000064R_20260421T140731SQUARE.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/829366.m3u8"
- },
- {
-  "name": "AFV with Alfonso Ribeiro",
-  "slug": "afv-with-alfonso-ribeiro",
-  "topic": "entretenimiento",
-  "country": "Plataformas",
-  "logo": "https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/CA4100007AK_20260303T070511SQUARE.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/829365.m3u8"
- },
- {
   "name": "Hot Ones",
   "slug": "hot-ones",
   "topic": "entretenimiento",
   "country": "Plataformas",
   "logo": "https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/CA2900007ZL_20260421T140408SQUARE.png",
   "url": "http://iptvgo.cc/live/Will1/Will1/829364.m3u8"
- },
- {
-  "name": "Smosh",
-  "slug": "smosh",
-  "topic": "entretenimiento",
-  "country": "Plataformas",
-  "logo": "https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/CA21000060M_20260310T031516SQUARE.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/829363.m3u8"
- },
- {
-  "name": "The Try Guys",
-  "slug": "the-try-guys",
-  "topic": "entretenimiento",
-  "country": "Plataformas",
-  "logo": "https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/CA2000010EM_20251021T192258SQUARE.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/829362.m3u8"
  },
  {
   "name": "Mythical 24 7",
@@ -4398,14 +4238,6 @@
   "country": "Plataformas",
   "logo": "https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/CA1400005SO_20260421T140257SQUARE.png",
   "url": "http://iptvgo.cc/live/Will1/Will1/829358.m3u8"
- },
- {
-  "name": "GET Comedy",
-  "slug": "get-comedy",
-  "topic": "entretenimiento",
-  "country": "Plataformas",
-  "logo": "https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/CA3500006PD_20260421T141207SQUARE.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/829357.m3u8"
  },
  {
   "name": "Mr. Bean Animated",
@@ -4480,14 +4312,6 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/829348.m3u8"
  },
  {
-  "name": "Let's Make A Deal Classic",
-  "slug": "let-s-make-a-deal-classic",
-  "topic": "entretenimiento",
-  "country": "Plataformas",
-  "logo": "https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/CA700004T7_20260421T140853SQUARE.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/829347.m3u8"
- },
- {
   "name": "Game Show Central",
   "slug": "game-show-central",
   "topic": "entretenimiento",
@@ -4542,22 +4366,6 @@
   "country": "Plataformas",
   "logo": "https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/CABB1900002SS_20260421T141113SQUARE.png",
   "url": "http://iptvgo.cc/live/Will1/Will1/829340.m3u8"
- },
- {
-  "name": "Divorce Court",
-  "slug": "divorce-court",
-  "topic": "entretenimiento",
-  "country": "Plataformas",
-  "logo": "https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/CABC5200008Q6_20260421T140609SQUARE.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/829339.m3u8"
- },
- {
-  "name": "Cutlers Court",
-  "slug": "cutlers-court",
-  "topic": "entretenimiento",
-  "country": "Plataformas",
-  "logo": "https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/CA700003CI_20260421T140850SQUARE.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/829338.m3u8"
  },
  {
   "name": "OUTflix Movies",
@@ -4632,14 +4440,6 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/829329.m3u8"
  },
  {
-  "name": "Crunchyroll",
-  "slug": "crunchyroll",
-  "topic": "entretenimiento",
-  "country": "Plataformas",
-  "logo": "https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/CA2000009WX_20260421T140345SQUARE.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/829328.m3u8"
- },
- {
   "name": "RetroCrush",
   "slug": "retrocrush",
   "topic": "entretenimiento",
@@ -4656,38 +4456,6 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/829326.m3u8"
  },
  {
-  "name": "Naruto",
-  "slug": "naruto",
-  "topic": "entretenimiento",
-  "country": "Plataformas",
-  "logo": "https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/CA20000034S_20260303T070528SQUARE.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/829325.m3u8"
- },
- {
-  "name": "Sailor Moon",
-  "slug": "sailor-moon",
-  "topic": "entretenimiento",
-  "country": "Plataformas",
-  "logo": "https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/CA2000002N3_20260331T032023SQUARE.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/829324.m3u8"
- },
- {
-  "name": "Hunter x Hunter",
-  "slug": "hunter-x-hunter",
-  "topic": "entretenimiento",
-  "country": "Plataformas",
-  "logo": "https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/CA2700001AQ_20250929T231845SQUARE.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/829323.m3u8"
- },
- {
-  "name": "JoJo's Bizarre Adventure",
-  "slug": "jojo-s-bizarre-adventure",
-  "topic": "entretenimiento",
-  "country": "Plataformas",
-  "logo": "https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/CA2700002RF_20260105T175901SQUARE.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/829322.m3u8"
- },
- {
   "name": "Dungeons & Dragons: Adventures",
   "slug": "dungeons-dragons-adventures",
   "topic": "entretenimiento",
@@ -4702,14 +4470,6 @@
   "country": "Plataformas",
   "logo": "https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/CA2400001LE_20250826T234717SQUARE.png",
   "url": "http://iptvgo.cc/live/Will1/Will1/829320.m3u8"
- },
- {
-  "name": "Brave Wilderness",
-  "slug": "brave-wilderness",
-  "topic": "entretenimiento",
-  "country": "Plataformas",
-  "logo": "https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/CA2100007GY_20260428T032048SQUARE.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/829319.m3u8"
  },
  {
   "name": "The Jack Hanna Channel",
@@ -4750,14 +4510,6 @@
   "country": "Plataformas",
   "logo": "https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/CA3400002KP_20260421T140715SQUARE.png",
   "url": "http://iptvgo.cc/live/Will1/Will1/829314.m3u8"
- },
- {
-  "name": "The Yorkshire Vet",
-  "slug": "the-yorkshire-vet",
-  "topic": "entretenimiento",
-  "country": "Plataformas",
-  "logo": "https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/CA50000031X_20260324T032412SQUARE.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/829313.m3u8"
  },
  {
   "name": "Xplore",
@@ -4808,28 +4560,12 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/829307.m3u8"
  },
  {
-  "name": "TED",
-  "slug": "ted",
-  "topic": "entretenimiento",
-  "country": "Plataformas",
-  "logo": "https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/CABB2500020SS_20260421T140438SQUARE.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/829306.m3u8"
- },
- {
   "name": "WeatherSpy",
   "slug": "weatherspy",
   "topic": "entretenimiento",
   "country": "Plataformas",
   "logo": "https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/CAAJ3400007TS_20260421T140158SQUARE.png",
   "url": "http://iptvgo.cc/live/Will1/Will1/829305.m3u8"
- },
- {
-  "name": "Mark Rober TV",
-  "slug": "mark-rober-tv",
-  "topic": "entretenimiento",
-  "country": "Plataformas",
-  "logo": "https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/CA2000004MI_20260324T032218SQUARE.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/829304.m3u8"
  },
  {
   "name": "Moonbug",
@@ -4862,14 +4598,6 @@
   "country": "Plataformas",
   "logo": "https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/CABC5200004AI_20260421T140559SQUARE.png",
   "url": "http://iptvgo.cc/live/Will1/Will1/829300.m3u8"
- },
- {
-  "name": "My Little Pony",
-  "slug": "my-little-pony",
-  "topic": "entretenimiento",
-  "country": "Plataformas",
-  "logo": "https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/CA47000081Z_20260421T140832SQUARE.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/829299.m3u8"
  },
  {
   "name": "LEGO Channel",
@@ -4918,14 +4646,6 @@
   "country": "Plataformas",
   "logo": "https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/CA2900011BJ_20260421T141214SQUARE.png",
   "url": "http://iptvgo.cc/live/Will1/Will1/829293.m3u8"
- },
- {
-  "name": "Kidoodle.TV",
-  "slug": "kidoodle-tv",
-  "topic": "entretenimiento",
-  "country": "Plataformas",
-  "logo": "https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/CAAJ34000122Z_20260421T141102SQUARE.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/829292.m3u8"
  },
  {
   "name": "HappyKids",
@@ -5070,14 +4790,6 @@
   "country": "Plataformas",
   "logo": "https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/CABC52000180Z_20260303T094849SQUARE.png",
   "url": "http://iptvgo.cc/live/Will1/Will1/829274.m3u8"
- },
- {
-  "name": "Smtown",
-  "slug": "smtown",
-  "topic": "entretenimiento",
-  "country": "Plataformas",
-  "logo": "https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/CA1000003PR_20260421T141121SQUARE.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/829273.m3u8"
  },
  {
   "name": "K vs POP by CJ ENM",
@@ -5312,38 +5024,6 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/829244.m3u8"
  },
  {
-  "name": "Island Vibes",
-  "slug": "island-vibes",
-  "topic": "entretenimiento",
-  "country": "Plataformas",
-  "logo": "https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/CA140001684_20260421T141211SQUARE.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/829243.m3u8"
- },
- {
-  "name": "Storm Vibes",
-  "slug": "storm-vibes",
-  "topic": "entretenimiento",
-  "country": "Plataformas",
-  "logo": "https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/CA14000193D_20260421T140328SQUARE.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/829242.m3u8"
- },
- {
-  "name": "Rainy Day Vibes",
-  "slug": "rainy-day-vibes",
-  "topic": "entretenimiento",
-  "country": "Plataformas",
-  "logo": "https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/CA1400015BB_20260421T140320SQUARE.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/829241.m3u8"
- },
- {
-  "name": "Spring Vibes",
-  "slug": "spring-vibes",
-  "topic": "entretenimiento",
-  "country": "Plataformas",
-  "logo": "https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/CA14000121V_20260428T032053SQUARE.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/829240.m3u8"
- },
- {
   "name": "Stingray Holidayscapes",
   "slug": "stingray-holidayscapes",
   "topic": "entretenimiento",
@@ -5374,38 +5054,6 @@
   "country": "Plataformas",
   "logo": "https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/CABD1200032N6_20250630T232956SQUARE.png",
   "url": "http://iptvgo.cc/live/Will1/Will1/829236.m3u8"
- },
- {
-  "name": "Beach Bonfire Vibes",
-  "slug": "beach-bonfire-vibes",
-  "topic": "entretenimiento",
-  "country": "Plataformas",
-  "logo": "https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/CA1400020K2_20260421T140333SQUARE.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/829235.m3u8"
- },
- {
-  "name": "Campfire Vibes",
-  "slug": "campfire-vibes",
-  "topic": "entretenimiento",
-  "country": "Plataformas",
-  "logo": "https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/CA1500003ZR_20260421T140337SQUARE.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/829234.m3u8"
- },
- {
-  "name": "Cozy Vibes",
-  "slug": "cozy-vibes",
-  "topic": "entretenimiento",
-  "country": "Plataformas",
-  "logo": "https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/CA2900005KG_20260421T140401SQUARE.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/829233.m3u8"
- },
- {
-  "name": "Luxe Fireplace Vibes",
-  "slug": "luxe-fireplace-vibes",
-  "topic": "entretenimiento",
-  "country": "Plataformas",
-  "logo": "https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/CA29000043R_20260421T140357SQUARE.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/829232.m3u8"
  },
  {
   "name": "Fireplace Vibes",
@@ -7192,22 +6840,6 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/657874.m3u8"
  },
  {
-  "name": "Baloncesto: Brazil vs USA @ Nov 28 00:00 AM :MAX ES 02",
-  "slug": "baloncesto-brazil-vs-usa-nov-28-00-00-am-max-es-02",
-  "topic": "deportes",
-  "country": "España",
-  "logo": "https://1000logos.net/wp-content/uploads/2025/03/Max-New-Logo.jpg",
-  "url": "http://iptvgo.cc/live/Will1/Will1/755927.m3u8"
- },
- {
-  "name": "Hockey Hielo: Penguins at Sabres @ Nov 28 02:00 AM :MAX ES 03",
-  "slug": "hockey-hielo-penguins-at-sabres-nov-28-02-00-am-max-es-03",
-  "topic": "deportes",
-  "country": "España",
-  "logo": "https://1000logos.net/wp-content/uploads/2025/03/Max-New-Logo.jpg",
-  "url": "http://iptvgo.cc/live/Will1/Will1/755926.m3u8"
- },
- {
   "name": "Gol Play FHD",
   "slug": "gol-play-fhd",
   "topic": "deportes",
@@ -7256,14 +6888,6 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/663654.m3u8"
  },
  {
-  "name": "LaLiga Plus 2 HD",
-  "slug": "laliga-plus-2-hd",
-  "topic": "deportes",
-  "country": "España",
-  "logo": "https://logo.m3uassets.com/laliga.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/663653.m3u8"
- },
- {
   "name": "Laliga Hypermotion FHD",
   "slug": "laliga-hypermotion-fhd",
   "topic": "deportes",
@@ -7286,38 +6910,6 @@
   "country": "España",
   "logo": "https://assets.laliga.com/assets/logos/LALIGA_HYPERMOTION_RGB_h_color/LALIGA_HYPERMOTION_RGB_h_color.png",
   "url": "http://iptvgo.cc/live/Will1/Will1/663650.m3u8"
- },
- {
-  "name": "Laliga Hypermotion 3 FHD",
-  "slug": "laliga-hypermotion-3-fhd",
-  "topic": "deportes",
-  "country": "España",
-  "logo": "https://assets.laliga.com/assets/logos/LALIGA_HYPERMOTION_RGB_h_color/LALIGA_HYPERMOTION_RGB_h_color.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/663649.m3u8"
- },
- {
-  "name": "Laliga Hypermotion 4 FHD",
-  "slug": "laliga-hypermotion-4-fhd",
-  "topic": "deportes",
-  "country": "España",
-  "logo": "https://assets.laliga.com/assets/logos/LALIGA_HYPERMOTION_RGB_h_color/LALIGA_HYPERMOTION_RGB_h_color.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/663648.m3u8"
- },
- {
-  "name": "Laliga Hypermotion 5 FHD",
-  "slug": "laliga-hypermotion-5-fhd",
-  "topic": "deportes",
-  "country": "España",
-  "logo": "https://assets.laliga.com/assets/logos/LALIGA_HYPERMOTION_RGB_h_color/LALIGA_HYPERMOTION_RGB_h_color.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/663647.m3u8"
- },
- {
-  "name": "Laliga Hypermotion 6 FHD",
-  "slug": "laliga-hypermotion-6-fhd",
-  "topic": "deportes",
-  "country": "España",
-  "logo": "https://assets.laliga.com/assets/logos/LALIGA_HYPERMOTION_RGB_h_color/LALIGA_HYPERMOTION_RGB_h_color.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/663646.m3u8"
  },
  {
   "name": "Laliga Hypermotion 7 FHD",
@@ -7384,44 +6976,12 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/663638.m3u8"
  },
  {
-  "name": "Movistar LaLiga 4 FHD",
-  "slug": "movistar-laliga-4-fhd",
-  "topic": "deportes",
-  "country": "España",
-  "logo": "https://logo.m3uassets.com/movistarlaliga4.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/663637.m3u8"
- },
- {
-  "name": "Sevilla FC",
-  "slug": "sevilla-fc",
-  "topic": "deportes",
-  "country": "España",
-  "logo": "https://logo.m3uassets.com/sevillafc3.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/663636.m3u8"
- },
- {
   "name": "Betis TV FHD",
   "slug": "betis-tv-fhd",
   "topic": "deportes",
   "country": "España",
   "logo": "https://logo.m3uassets.com/betistv.png",
   "url": "http://iptvgo.cc/live/Will1/Will1/663635.m3u8"
- },
- {
-  "name": "Real Madrid TV",
-  "slug": "real-madrid-tv",
-  "topic": "deportes",
-  "country": "España",
-  "logo": "https://logo.m3uassets.com/realmadridtv.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/663634.m3u8"
- },
- {
-  "name": "My Padel TV FHD",
-  "slug": "my-padel-tv-fhd",
-  "topic": "deportes",
-  "country": "España",
-  "logo": "https://yt3.googleusercontent.com/2qPuPEJw7sGoBO7yYtbyVu473BVH0bnNTZ06qf1E_eFoj0zyDbmGcg6BH19rYxrmsNwaX-NYflE=s900-c-k-c0x00ffffff-no-rj",
-  "url": "http://iptvgo.cc/live/Will1/Will1/663632.m3u8"
  },
  {
   "name": "Dazn F1 FHD",
@@ -7488,14 +7048,6 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/663624.m3u8"
  },
  {
-  "name": "DAZN La Liga FHD",
-  "slug": "dazn-la-liga-fhd",
-  "topic": "deportes",
-  "country": "España",
-  "logo": "https://logo.m3uassets.com/daznlaliga.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/663623.m3u8"
- },
- {
   "name": "DAZN La Liga HD",
   "slug": "dazn-la-liga-hd",
   "topic": "deportes",
@@ -7520,38 +7072,6 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/663620.m3u8"
  },
  {
-  "name": "DAZN La Liga 3 SD",
-  "slug": "dazn-la-liga-3-sd",
-  "topic": "deportes",
-  "country": "España",
-  "logo": "https://logo.m3uassets.com/daznlaliga3.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/663619.m3u8"
- },
- {
-  "name": "DAZN La Liga 4 SD",
-  "slug": "dazn-la-liga-4-sd",
-  "topic": "deportes",
-  "country": "España",
-  "logo": "https://logo.m3uassets.com/daznlaliga4.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/663618.m3u8"
- },
- {
-  "name": "DAZN La Liga 5 SD",
-  "slug": "dazn-la-liga-5-sd",
-  "topic": "deportes",
-  "country": "España",
-  "logo": "https://logo.m3uassets.com/daznlaliga5.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/663617.m3u8"
- },
- {
-  "name": "UFC 1 (solo eventos)",
-  "slug": "ufc-1-solo-eventos",
-  "topic": "deportes",
-  "country": "España",
-  "logo": "https://logo.m3uassets.com/ufc.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/663616.m3u8"
- },
- {
   "name": "UFC 2 (solo eventos)",
   "slug": "ufc-2-solo-eventos",
   "topic": "deportes",
@@ -7566,30 +7086,6 @@
   "country": "España",
   "logo": "https://logo.m3uassets.com/ufc.png",
   "url": "http://iptvgo.cc/live/Will1/Will1/663614.m3u8"
- },
- {
-  "name": "Mxgp 1 (solo eventos)",
-  "slug": "mxgp-1-solo-eventos",
-  "topic": "deportes",
-  "country": "España",
-  "logo": "http://trastras.eu:2083/images/ZOnDbzGhDRCD1CaYJeOVoQxhXmDF004ElW_L8i1sYS7gnsrmQPcc_zIYAoRUZ6lBdpBTtNK3uIXCAeZvVlWIUBKqOt2GAHOqF014JQOBCaaPBbRZ_s8EAhOPSCPJzFx8vnqk531-WpXiGJeunWPFlRPFmQm486yrnW7TSWgslnRVektqtLoZBmrxUdp1CaWF.jpg",
-  "url": "http://iptvgo.cc/live/Will1/Will1/663613.m3u8"
- },
- {
-  "name": "Mxgp 2 (solo eventos)",
-  "slug": "mxgp-2-solo-eventos",
-  "topic": "deportes",
-  "country": "España",
-  "logo": "http://trastras.eu:2083/images/ZOnDbzGhDRCD1CaYJeOVoQxhXmDF004ElW_L8i1sYS7gnsrmQPcc_zIYAoRUZ6lBdpBTtNK3uIXCAeZvVlWIUBKqOt2GAHOqF014JQOBCaaPBbRZ_s8EAhOPSCPJzFx8vnqk531-WpXiGJeunWPFlRPFmQm486yrnW7TSWgslnRVektqtLoZBmrxUdp1CaWF.jpg",
-  "url": "http://iptvgo.cc/live/Will1/Will1/663612.m3u8"
- },
- {
-  "name": "Mxgp 3 (solo eventos)",
-  "slug": "mxgp-3-solo-eventos",
-  "topic": "deportes",
-  "country": "España",
-  "logo": "http://trastras.eu:2083/images/ZOnDbzGhDRCD1CaYJeOVoQxhXmDF004ElW_L8i1sYS7gnsrmQPcc_zIYAoRUZ6lBdpBTtNK3uIXCAeZvVlWIUBKqOt2GAHOqF014JQOBCaaPBbRZ_s8EAhOPSCPJzFx8vnqk531-WpXiGJeunWPFlRPFmQm486yrnW7TSWgslnRVektqtLoZBmrxUdp1CaWF.jpg",
-  "url": "http://iptvgo.cc/live/Will1/Will1/663611.m3u8"
  },
  {
   "name": "Dazn NFL 1",
@@ -7752,46 +7248,6 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/663591.m3u8"
  },
  {
-  "name": "DAZN Serie A 6",
-  "slug": "dazn-serie-a-6",
-  "topic": "deportes",
-  "country": "España",
-  "logo": "https://logo.m3uassets.com/daznseriea1.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/663590.m3u8"
- },
- {
-  "name": "DAZN Serie A 7",
-  "slug": "dazn-serie-a-7",
-  "topic": "deportes",
-  "country": "España",
-  "logo": "https://logo.m3uassets.com/daznseriea1.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/663589.m3u8"
- },
- {
-  "name": "DAZN Serie A 8",
-  "slug": "dazn-serie-a-8",
-  "topic": "deportes",
-  "country": "España",
-  "logo": "https://logo.m3uassets.com/daznseriea1.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/663588.m3u8"
- },
- {
-  "name": "DAZN Serie A 9",
-  "slug": "dazn-serie-a-9",
-  "topic": "deportes",
-  "country": "España",
-  "logo": "https://logo.m3uassets.com/daznseriea1.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/663587.m3u8"
- },
- {
-  "name": "DAZN Serie A 10",
-  "slug": "dazn-serie-a-10",
-  "topic": "deportes",
-  "country": "España",
-  "logo": "https://logo.m3uassets.com/daznseriea1.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/663586.m3u8"
- },
- {
   "name": "Esport 3 HD",
   "slug": "esport-3-hd",
   "topic": "deportes",
@@ -7832,14 +7288,6 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/663581.m3u8"
  },
  {
-  "name": "Eurosport 3 FHD",
-  "slug": "eurosport-3-fhd",
-  "topic": "deportes",
-  "country": "España",
-  "logo": "https://logo.m3uassets.com/eurosport3.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/663580.m3u8"
- },
- {
   "name": "Eurosport 4 FHD",
   "slug": "eurosport-4-fhd",
   "topic": "deportes",
@@ -7854,14 +7302,6 @@
   "country": "España",
   "logo": "https://logo.m3uassets.com/eurosport5.png",
   "url": "http://iptvgo.cc/live/Will1/Will1/663578.m3u8"
- },
- {
-  "name": "Eurosport 6 FHD",
-  "slug": "eurosport-6-fhd",
-  "topic": "deportes",
-  "country": "España",
-  "logo": "https://logo.m3uassets.com/eurosport6.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/663577.m3u8"
  },
  {
   "name": "Eurosport 7 FHD",
@@ -7880,14 +7320,6 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/663575.m3u8"
  },
  {
-  "name": "Eurosport 9 FHD",
-  "slug": "eurosport-9-fhd",
-  "topic": "deportes",
-  "country": "España",
-  "logo": "https://logo.m3uassets.com/eurosport9.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/663574.m3u8"
- },
- {
   "name": "Teledeporte FHD",
   "slug": "teledeporte-fhd",
   "topic": "deportes",
@@ -7904,36 +7336,12 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/663572.m3u8"
  },
  {
-  "name": "Movistar F1 HD",
-  "slug": "movistar-f1-hd",
-  "topic": "deportes",
-  "country": "España",
-  "logo": "https://logo.m3uassets.com/movistarf1.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/663571.m3u8"
- },
- {
   "name": "Movistar Futbol HD",
   "slug": "movistar-futbol-hd",
   "topic": "deportes",
   "country": "España",
   "logo": "https://logo.m3uassets.com/movistarfútbol.png",
   "url": "http://iptvgo.cc/live/Will1/Will1/663570.m3u8"
- },
- {
-  "name": "Movistar Golf 2 FHD",
-  "slug": "movistar-golf-2-fhd",
-  "topic": "deportes",
-  "country": "España",
-  "logo": "https://logo.m3uassets.com/movistargolf.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/663569.m3u8"
- },
- {
-  "name": "Movistar Golf FHD",
-  "slug": "movistar-golf-fhd",
-  "topic": "deportes",
-  "country": "España",
-  "logo": "https://logo.m3uassets.com/movistargolf.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/663568.m3u8"
  },
  {
   "name": "Movistar Golf HD",
@@ -8000,22 +7408,6 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/663559.m3u8"
  },
  {
-  "name": "Movistar Liga de Campeones 3",
-  "slug": "movistar-liga-de-campeones-3",
-  "topic": "deportes",
-  "country": "España",
-  "logo": "https://logo.m3uassets.com/movistarligacampeones3.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/663558.m3u8"
- },
- {
-  "name": "Movistar Liga de Campeones 3 FHD",
-  "slug": "movistar-liga-de-campeones-3-fhd",
-  "topic": "deportes",
-  "country": "España",
-  "logo": "https://logo.m3uassets.com/movistarligacampeones3.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/663557.m3u8"
- },
- {
   "name": "Movistar Liga de Campeones 4",
   "slug": "movistar-liga-de-campeones-4",
   "topic": "deportes",
@@ -8080,44 +7472,12 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/663544.m3u8"
  },
  {
-  "name": "Movistar Liga de Campeones 12",
-  "slug": "movistar-liga-de-campeones-12",
-  "topic": "deportes",
-  "country": "España",
-  "logo": "https://logo.m3uassets.com/movistarligacampeones.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/663543.m3u8"
- },
- {
-  "name": "Movistar Liga de Campeones 13",
-  "slug": "movistar-liga-de-campeones-13",
-  "topic": "deportes",
-  "country": "España",
-  "logo": "https://logo.m3uassets.com/movistarligacampeones.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/663542.m3u8"
- },
- {
-  "name": "Movistar Liga de Campeones 14",
-  "slug": "movistar-liga-de-campeones-14",
-  "topic": "deportes",
-  "country": "España",
-  "logo": "https://logo.m3uassets.com/movistarligacampeones.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/663541.m3u8"
- },
- {
   "name": "Movistar Liga de Campeones 15",
   "slug": "movistar-liga-de-campeones-15",
   "topic": "deportes",
   "country": "España",
   "logo": "https://logo.m3uassets.com/movistarligacampeones.png",
   "url": "http://iptvgo.cc/live/Will1/Will1/663540.m3u8"
- },
- {
-  "name": "Movistar Liga de Campeones 16",
-  "slug": "movistar-liga-de-campeones-16",
-  "topic": "deportes",
-  "country": "España",
-  "logo": "https://logo.m3uassets.com/movistarligacampeones.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/663539.m3u8"
  },
  {
   "name": "Movistar Deportes HD",
@@ -8208,14 +7568,6 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/663527.m3u8"
  },
  {
-  "name": "Movistar Deportes 4 HD",
-  "slug": "movistar-deportes-4-hd",
-  "topic": "deportes",
-  "country": "España",
-  "logo": "https://logo.m3uassets.com/movistardeportes4.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/663526.m3u8"
- },
- {
   "name": "Movistar Deportes 5 FHD",
   "slug": "movistar-deportes-5-fhd",
   "topic": "deportes",
@@ -8230,190 +7582,6 @@
   "country": "España",
   "logo": "https://logo.m3uassets.com/movistardeportes5.png",
   "url": "http://iptvgo.cc/live/Will1/Will1/663524.m3u8"
- },
- {
-  "name": "Movistar Deportes 6 FHD",
-  "slug": "movistar-deportes-6-fhd",
-  "topic": "deportes",
-  "country": "España",
-  "logo": "https://logo.m3uassets.com/movistardeportes6.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/663523.m3u8"
- },
- {
-  "name": "Movistar Deportes 6 HD",
-  "slug": "movistar-deportes-6-hd",
-  "topic": "deportes",
-  "country": "España",
-  "logo": "https://logo.m3uassets.com/movistardeportes6.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/663522.m3u8"
- },
- {
-  "name": "Movistar Deportes 7 HD",
-  "slug": "movistar-deportes-7-hd",
-  "topic": "deportes",
-  "country": "España",
-  "logo": "https://logo.m3uassets.com/movistardeportes7.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/663521.m3u8"
- },
- {
-  "name": "FEF TV 1 FHD (solo eventos)",
-  "slug": "fef-tv-1-fhd-solo-eventos",
-  "topic": "deportes",
-  "country": "España",
-  "logo": "http://trastras.eu:2083/images/fef1.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/663520.m3u8"
- },
- {
-  "name": "FEF TV 2 FHD (solo eventos)",
-  "slug": "fef-tv-2-fhd-solo-eventos",
-  "topic": "deportes",
-  "country": "España",
-  "logo": "http://trastras.eu:2083/images/fef2.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/663519.m3u8"
- },
- {
-  "name": "FEF TV 3 FHD (solo eventos)",
-  "slug": "fef-tv-3-fhd-solo-eventos",
-  "topic": "deportes",
-  "country": "España",
-  "logo": "http://trastras.eu:2083/images/fef3.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/663518.m3u8"
- },
- {
-  "name": "FEF TV 4 FHD (solo eventos)",
-  "slug": "fef-tv-4-fhd-solo-eventos",
-  "topic": "deportes",
-  "country": "España",
-  "logo": "http://trastras.eu:2083/images/fef4.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/663517.m3u8"
- },
- {
-  "name": "FEF TV 5 FHD (solo eventos)",
-  "slug": "fef-tv-5-fhd-solo-eventos",
-  "topic": "deportes",
-  "country": "España",
-  "logo": "http://trastras.eu:2083/images/fef5.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/663516.m3u8"
- },
- {
-  "name": "FEF TV 6 FHD (solo eventos)",
-  "slug": "fef-tv-6-fhd-solo-eventos",
-  "topic": "deportes",
-  "country": "España",
-  "logo": "http://trastras.eu:2083/images/fef6.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/663515.m3u8"
- },
- {
-  "name": "FEF TV 7 FHD (solo eventos)",
-  "slug": "fef-tv-7-fhd-solo-eventos",
-  "topic": "deportes",
-  "country": "España",
-  "logo": "http://trastras.eu:2083/images/fef7.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/663514.m3u8"
- },
- {
-  "name": "FEF TV 8 FHD (solo eventos)",
-  "slug": "fef-tv-8-fhd-solo-eventos",
-  "topic": "deportes",
-  "country": "España",
-  "logo": "http://trastras.eu:2083/images/fef8.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/663513.m3u8"
- },
- {
-  "name": "FEF TV 9 FHD (solo eventos)",
-  "slug": "fef-tv-9-fhd-solo-eventos",
-  "topic": "deportes",
-  "country": "España",
-  "logo": "http://trastras.eu:2083/images/fef10.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/663512.m3u8"
- },
- {
-  "name": "FEF TV 10 FHD (solo eventos)",
-  "slug": "fef-tv-10-fhd-solo-eventos",
-  "topic": "deportes",
-  "country": "España",
-  "logo": "http://trastras.eu:2083/images/fef10.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/663511.m3u8"
- },
- {
-  "name": "FEF TV 11 FHD (solo eventos)",
-  "slug": "fef-tv-11-fhd-solo-eventos",
-  "topic": "deportes",
-  "country": "España",
-  "logo": "http://trastras.eu:2083/images/fef11.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/663510.m3u8"
- },
- {
-  "name": "FEF TV 12 FHD (solo eventos)",
-  "slug": "fef-tv-12-fhd-solo-eventos",
-  "topic": "deportes",
-  "country": "España",
-  "logo": "http://trastras.eu:2083/images/fef12.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/663509.m3u8"
- },
- {
-  "name": "FEF TV 13 FHD (solo eventos)",
-  "slug": "fef-tv-13-fhd-solo-eventos",
-  "topic": "deportes",
-  "country": "España",
-  "logo": "http://trastras.eu:2083/images/fef13.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/663508.m3u8"
- },
- {
-  "name": "FEF TV 14 FHD (solo eventos)",
-  "slug": "fef-tv-14-fhd-solo-eventos",
-  "topic": "deportes",
-  "country": "España",
-  "logo": "http://trastras.eu:2083/images/fef14.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/663507.m3u8"
- },
- {
-  "name": "FEF TV 15 FHD (solo eventos)",
-  "slug": "fef-tv-15-fhd-solo-eventos",
-  "topic": "deportes",
-  "country": "España",
-  "logo": "http://trastras.eu:2083/images/fef15.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/663506.m3u8"
- },
- {
-  "name": "FEF TV 16 FHD (solo eventos)",
-  "slug": "fef-tv-16-fhd-solo-eventos",
-  "topic": "deportes",
-  "country": "España",
-  "logo": "http://trastras.eu:2083/images/fef16.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/663505.m3u8"
- },
- {
-  "name": "FEF TV 17 FHD (solo eventos)",
-  "slug": "fef-tv-17-fhd-solo-eventos",
-  "topic": "deportes",
-  "country": "España",
-  "logo": "http://trastras.eu:2083/images/fef17.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/663504.m3u8"
- },
- {
-  "name": "FEF TV 18 FHD (solo eventos)",
-  "slug": "fef-tv-18-fhd-solo-eventos",
-  "topic": "deportes",
-  "country": "España",
-  "logo": "http://trastras.eu:2083/images/fef18.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/663503.m3u8"
- },
- {
-  "name": "FEF TV 19 FHD (solo eventos)",
-  "slug": "fef-tv-19-fhd-solo-eventos",
-  "topic": "deportes",
-  "country": "España",
-  "logo": "http://trastras.eu:2083/images/fef19.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/663502.m3u8"
- },
- {
-  "name": "FEF TV 20 FHD (solo eventos)",
-  "slug": "fef-tv-20-fhd-solo-eventos",
-  "topic": "deportes",
-  "country": "España",
-  "logo": "http://trastras.eu:2083/images/fef20.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/663501.m3u8"
  },
  {
   "name": "NBA TV 1",
@@ -8544,22 +7712,6 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/663485.m3u8"
  },
  {
-  "name": "2RFEF 7",
-  "slug": "2rfef-7",
-  "topic": "deportes",
-  "country": "España",
-  "logo": "http://trastras.eu:2083/images/Kanmk96vTt-hjZj_mC4RcPttLMlmeeoOsTOSXqs4fWViL07s5SzmfV_3vRsNhGfFruy_kCs5YdpJZOrXRT2E8uwvQCCXdon8ja5jAr2qB38.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/663484.m3u8"
- },
- {
-  "name": "2RFEF 8",
-  "slug": "2rfef-8",
-  "topic": "deportes",
-  "country": "España",
-  "logo": "http://trastras.eu:2083/images/Kanmk96vTt-hjZj_mC4RcPttLMlmeeoOsTOSXqs4fWViL07s5SzmfV_3vRsNhGfFruy_kCs5YdpJZOrXRT2E8uwvQCCXdon8ja5jAr2qB38.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/663483.m3u8"
- },
- {
   "name": "2RFEF 9",
   "slug": "2rfef-9",
   "topic": "deportes",
@@ -8574,14 +7726,6 @@
   "country": "España",
   "logo": "http://trastras.eu:2083/images/Kanmk96vTt-hjZj_mC4RcPttLMlmeeoOsTOSXqs4fWViL07s5SzmfV_3vRsNhGfFruy_kCs5YdpJZOrXRT2E8uwvQCCXdon8ja5jAr2qB38.png",
   "url": "http://iptvgo.cc/live/Will1/Will1/663481.m3u8"
- },
- {
-  "name": "2RFEF 11",
-  "slug": "2rfef-11",
-  "topic": "deportes",
-  "country": "España",
-  "logo": "http://trastras.eu:2083/images/Logo_Segunda_RFEF.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/663480.m3u8"
  },
  {
   "name": "2RFEF 12",
@@ -8656,244 +7800,12 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/663471.m3u8"
  },
  {
-  "name": "Footters 1 FHD (solo eventos)",
-  "slug": "footters-1-fhd-solo-eventos",
-  "topic": "deportes",
-  "country": "España",
-  "logo": "https://logos.mypanel.one/nemesislogos/Spain%20General%20logo/footters.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/663470.m3u8"
- },
- {
-  "name": "Footters 2 FHD (solo eventos)",
-  "slug": "footters-2-fhd-solo-eventos",
-  "topic": "deportes",
-  "country": "España",
-  "logo": "https://logos.mypanel.one/nemesislogos/Spain%20General%20logo/footters.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/663469.m3u8"
- },
- {
-  "name": "Footters 3 FHD (solo eventos)",
-  "slug": "footters-3-fhd-solo-eventos",
-  "topic": "deportes",
-  "country": "España",
-  "logo": "https://logos.mypanel.one/nemesislogos/Spain%20General%20logo/footters.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/663468.m3u8"
- },
- {
-  "name": "Footters 4 FHD (solo eventos)",
-  "slug": "footters-4-fhd-solo-eventos",
-  "topic": "deportes",
-  "country": "España",
-  "logo": "https://logos.mypanel.one/nemesislogos/Spain%20General%20logo/footters.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/663467.m3u8"
- },
- {
-  "name": "Footters 5 FHD (solo eventos)",
-  "slug": "footters-5-fhd-solo-eventos",
-  "topic": "deportes",
-  "country": "España",
-  "logo": "https://logos.mypanel.one/nemesislogos/Spain%20General%20logo/footters.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/663466.m3u8"
- },
- {
-  "name": "Footters 6 FHD (solo eventos)",
-  "slug": "footters-6-fhd-solo-eventos",
-  "topic": "deportes",
-  "country": "España",
-  "logo": "https://logos.mypanel.one/nemesislogos/Spain%20General%20logo/footters.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/663465.m3u8"
- },
- {
-  "name": "Footters 7 FHD (solo eventos)",
-  "slug": "footters-7-fhd-solo-eventos",
-  "topic": "deportes",
-  "country": "España",
-  "logo": "https://logos.mypanel.one/nemesislogos/Spain%20General%20logo/footters.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/663464.m3u8"
- },
- {
-  "name": "Footters 8 FHD (solo eventos)",
-  "slug": "footters-8-fhd-solo-eventos",
-  "topic": "deportes",
-  "country": "España",
-  "logo": "https://logos.mypanel.one/nemesislogos/Spain%20General%20logo/footters.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/663463.m3u8"
- },
- {
-  "name": "Footters 9 FHD (solo eventos)",
-  "slug": "footters-9-fhd-solo-eventos",
-  "topic": "deportes",
-  "country": "España",
-  "logo": "https://logos.mypanel.one/nemesislogos/Spain%20General%20logo/footters.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/663462.m3u8"
- },
- {
-  "name": "Footters 10 FHD (solo eventos)",
-  "slug": "footters-10-fhd-solo-eventos",
-  "topic": "deportes",
-  "country": "España",
-  "logo": "https://logos.mypanel.one/nemesislogos/Spain%20General%20logo/footters.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/663461.m3u8"
- },
- {
-  "name": "Footters 11 FHD (solo eventos)",
-  "slug": "footters-11-fhd-solo-eventos",
-  "topic": "deportes",
-  "country": "España",
-  "logo": "https://logos.mypanel.one/nemesislogos/Spain%20General%20logo/footters.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/663460.m3u8"
- },
- {
-  "name": "Footters 12 FHD (solo eventos)",
-  "slug": "footters-12-fhd-solo-eventos",
-  "topic": "deportes",
-  "country": "España",
-  "logo": "https://logos.mypanel.one/nemesislogos/Spain%20General%20logo/footters.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/663459.m3u8"
- },
- {
-  "name": "Footters 13 FHD (solo eventos)",
-  "slug": "footters-13-fhd-solo-eventos",
-  "topic": "deportes",
-  "country": "España",
-  "logo": "https://logos.mypanel.one/nemesislogos/Spain%20General%20logo/footters.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/663458.m3u8"
- },
- {
-  "name": "Footters 14 FHD (solo eventos)",
-  "slug": "footters-14-fhd-solo-eventos",
-  "topic": "deportes",
-  "country": "España",
-  "logo": "https://logos.mypanel.one/nemesislogos/Spain%20General%20logo/footters.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/663457.m3u8"
- },
- {
-  "name": "Footters 15 FHD (solo eventos)",
-  "slug": "footters-15-fhd-solo-eventos",
-  "topic": "deportes",
-  "country": "España",
-  "logo": "https://logos.mypanel.one/nemesislogos/Spain%20General%20logo/footters.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/663456.m3u8"
- },
- {
-  "name": "Footters 16 FHD (solo eventos)",
-  "slug": "footters-16-fhd-solo-eventos",
-  "topic": "deportes",
-  "country": "España",
-  "logo": "https://logos.mypanel.one/nemesislogos/Spain%20General%20logo/footters.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/663455.m3u8"
- },
- {
-  "name": "Footters 17 FHD (solo eventos)",
-  "slug": "footters-17-fhd-solo-eventos",
-  "topic": "deportes",
-  "country": "España",
-  "logo": "https://logos.mypanel.one/nemesislogos/Spain%20General%20logo/footters.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/663454.m3u8"
- },
- {
-  "name": "Footters 18 FHD (solo eventos)",
-  "slug": "footters-18-fhd-solo-eventos",
-  "topic": "deportes",
-  "country": "España",
-  "logo": "https://logos.mypanel.one/nemesislogos/Spain%20General%20logo/footters.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/663453.m3u8"
- },
- {
-  "name": "Footters 19 FHD (solo eventos)",
-  "slug": "footters-19-fhd-solo-eventos",
-  "topic": "deportes",
-  "country": "España",
-  "logo": "https://logos.mypanel.one/nemesislogos/Spain%20General%20logo/footters.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/663452.m3u8"
- },
- {
-  "name": "Footters 20 FHD (solo eventos)",
-  "slug": "footters-20-fhd-solo-eventos",
-  "topic": "deportes",
-  "country": "España",
-  "logo": "https://logos.mypanel.one/nemesislogos/Spain%20General%20logo/footters.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/663451.m3u8"
- },
- {
-  "name": "ATP Tennis 1",
-  "slug": "atp-tennis-1",
-  "topic": "deportes",
-  "country": "España",
-  "logo": "https://logo.m3uassets.com/tennis.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/663450.m3u8"
- },
- {
-  "name": "ATP Tennis 2",
-  "slug": "atp-tennis-2",
-  "topic": "deportes",
-  "country": "España",
-  "logo": "https://logo.m3uassets.com/tennis.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/663449.m3u8"
- },
- {
-  "name": "ATP Tennis 3",
-  "slug": "atp-tennis-3",
-  "topic": "deportes",
-  "country": "España",
-  "logo": "https://logo.m3uassets.com/tennis.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/663448.m3u8"
- },
- {
   "name": "Surf Channel FHD",
   "slug": "surf-channel-fhd",
   "topic": "deportes",
   "country": "España",
   "logo": "https://logo.m3uassets.com/channel.png",
   "url": "http://iptvgo.cc/live/Will1/Will1/663447.m3u8"
- },
- {
-  "name": "ViX Premium Mundial 1",
-  "slug": "vix-premium-mundial-1",
-  "topic": "entretenimiento",
-  "country": "México",
-  "logo": "https://www.izzigo.tv/images/repository/069/19855069-LOGO-m.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/837285.m3u8"
- },
- {
-  "name": "ViX Premium Mundial 2",
-  "slug": "vix-premium-mundial-2",
-  "topic": "entretenimiento",
-  "country": "México",
-  "logo": "https://www.izzigo.tv/images/repository/069/19855069-LOGO-m.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/837284.m3u8"
- },
- {
-  "name": "ViX Premium Mundial 3",
-  "slug": "vix-premium-mundial-3",
-  "topic": "entretenimiento",
-  "country": "México",
-  "logo": "https://www.izzigo.tv/images/repository/069/19855069-LOGO-m.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/837283.m3u8"
- },
- {
-  "name": "ViX Premium Mundial 4",
-  "slug": "vix-premium-mundial-4",
-  "topic": "entretenimiento",
-  "country": "México",
-  "logo": "https://www.izzigo.tv/images/repository/069/19855069-LOGO-m.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/837282.m3u8"
- },
- {
-  "name": "ViX Premium Mundial 5",
-  "slug": "vix-premium-mundial-5",
-  "topic": "entretenimiento",
-  "country": "México",
-  "logo": "https://www.izzigo.tv/images/repository/069/19855069-LOGO-m.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/837281.m3u8"
- },
- {
-  "name": "ViX Premium Mundial 6",
-  "slug": "vix-premium-mundial-6",
-  "topic": "entretenimiento",
-  "country": "México",
-  "logo": "https://www.izzigo.tv/images/repository/069/19855069-LOGO-m.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/837280.m3u8"
  },
  {
   "name": "Las Estrellas HD",
@@ -8960,14 +7872,6 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/716814.m3u8"
  },
  {
-  "name": "Foro TV UHD",
-  "slug": "foro-tv-uhd",
-  "topic": "noticias",
-  "country": "México",
-  "logo": "https://logo.m3uassets.com/forotv.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/716865.m3u8"
- },
- {
   "name": "Multimedios UHD",
   "slug": "multimedios-uhd",
   "topic": "entretenimiento",
@@ -9000,22 +7904,6 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/716844.m3u8"
  },
  {
-  "name": "NU9VE HD",
-  "slug": "nu9ve-hd",
-  "topic": "entretenimiento",
-  "country": "México",
-  "logo": "https://logo.m3uassets.com/elnu9ve.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/716780.m3u8"
- },
- {
-  "name": "Nueve San Luís Potosí (HD)",
-  "slug": "nueve-san-luis-potosi-hd",
-  "topic": "entretenimiento",
-  "country": "México",
-  "logo": "https://logo.m3uassets.com/nuevetv.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/716779.m3u8"
- },
- {
   "name": "Canal 11 UHD",
   "slug": "canal-11-uhd",
   "topic": "entretenimiento",
@@ -9030,22 +7918,6 @@
   "country": "México",
   "logo": "https://logo.m3uassets.com/canalonce.png",
   "url": "http://iptvgo.cc/live/Will1/Will1/716867.m3u8"
- },
- {
-  "name": "A+ 7.2 UHD",
-  "slug": "a-7-2-uhd",
-  "topic": "entretenimiento",
-  "country": "México",
-  "logo": "https://tvazteca.brightspotcdn.com/c1/59/8bfec2044396b3519784ef411d21/logo-pag-bn..png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/716847.m3u8"
- },
- {
-  "name": "a más + TV HD",
-  "slug": "a-mas-tv-hd",
-  "topic": "entretenimiento",
-  "country": "México",
-  "logo": "https://logo.m3uassets.com/mstv.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/716848.m3u8"
  },
  {
   "name": "CANAL 4 Televisa Myt UHD",
@@ -9112,38 +7984,6 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/716748.m3u8"
  },
  {
-  "name": "CNN en Español",
-  "slug": "cnn-en-espanol",
-  "topic": "noticias",
-  "country": "México",
-  "logo": "http://xplatinmedia.com:8080/images/3e0a2a56f4352734ac938b40c7f3cd32.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/7857.m3u8"
- },
- {
-  "name": "@prende",
-  "slug": "prende",
-  "topic": "entretenimiento",
-  "country": "México",
-  "logo": "https://logo.m3uassets.com/aprendetv.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/837275.m3u8"
- },
- {
-  "name": "Heraldo TV",
-  "slug": "heraldo-tv",
-  "topic": "entretenimiento",
-  "country": "México",
-  "logo": "https://www.izzigo.tv/images/repository/925/11674925-LOGO-m.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/837274.m3u8"
- },
- {
-  "name": "Excélsior TV",
-  "slug": "excelsior-tv",
-  "topic": "noticias",
-  "country": "México",
-  "logo": "https://logo.m3uassets.com/excelsiortv.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/837273.m3u8"
- },
- {
   "name": "Canal Judicial HD",
   "slug": "canal-judicial-hd",
   "topic": "entretenimiento",
@@ -9158,14 +7998,6 @@
   "country": "México",
   "logo": "https://logo.m3uassets.com/estrellanews.png",
   "url": "http://iptvgo.cc/live/Will1/Will1/716795.m3u8"
- },
- {
-  "name": "Plural TV",
-  "slug": "plural-tv",
-  "topic": "entretenimiento",
-  "country": "México",
-  "logo": "https://www.izzigo.tv/images/repository/802/19279802-LOGO-m.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/837272.m3u8"
  },
  {
   "name": "ESPN HD",
@@ -9280,14 +8112,6 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/716589.m3u8"
  },
  {
-  "name": "Sky Sports 1",
-  "slug": "sky-sports-1",
-  "topic": "deportes",
-  "country": "México",
-  "logo": "https://logo.m3uassets.com/skysport1.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/716597.m3u8"
- },
- {
   "name": "Sky one",
   "slug": "sky-one",
   "topic": "entretenimiento",
@@ -9296,28 +8120,12 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/716590.m3u8"
  },
  {
-  "name": "PX Sports",
-  "slug": "px-sports",
-  "topic": "deportes",
-  "country": "México",
-  "logo": "https://logo.m3uassets.com/pxsports.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/837278.m3u8"
- },
- {
   "name": "Claro SPORTS (La Liga)",
   "slug": "claro-sports-la-liga",
   "topic": "deportes",
   "country": "México",
   "logo": "https://logo.m3uassets.com/clarosports.png",
   "url": "http://iptvgo.cc/live/Will1/Will1/716591.m3u8"
- },
- {
-  "name": "LAS I Latin American Sports",
-  "slug": "las-i-latin-american-sports",
-  "topic": "deportes",
-  "country": "México",
-  "logo": "https://logo.m3uassets.com/latinamericansportsusa.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/837276.m3u8"
  },
  {
   "name": "HBO FHD",
@@ -9408,14 +8216,6 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/716658.m3u8"
  },
  {
-  "name": "TNT Novelas FHD",
-  "slug": "tnt-novelas-fhd",
-  "topic": "cine",
-  "country": "México",
-  "logo": "https://logo.m3uassets.com/tnt.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/716657.m3u8"
- },
- {
   "name": "TNT Series FHD",
   "slug": "tnt-series-fhd",
   "topic": "cine",
@@ -9488,28 +8288,12 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/716646.m3u8"
  },
  {
-  "name": "Discovery Science FHD",
-  "slug": "discovery-science-fhd",
-  "topic": "documentales",
-  "country": "México",
-  "logo": "https://logo.m3uassets.com/discoveryscience.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/716645.m3u8"
- },
- {
   "name": "Discovery World FHD",
   "slug": "discovery-world-fhd",
   "topic": "documentales",
   "country": "México",
   "logo": "https://logo.m3uassets.com/discoveryworld.png",
   "url": "http://iptvgo.cc/live/Will1/Will1/716644.m3u8"
- },
- {
-  "name": "Quiero TV",
-  "slug": "quiero-tv",
-  "topic": "entretenimiento",
-  "country": "México",
-  "logo": "https://logo.m3uassets.com/quierotv.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/837271.m3u8"
  },
  {
   "name": "Azteca Uno UHD",
@@ -9526,14 +8310,6 @@
   "country": "México",
   "logo": "https://logo.m3uassets.com/canal5.png",
   "url": "http://iptvgo.cc/live/Will1/Will1/716868.m3u8"
- },
- {
-  "name": "CombaTV",
-  "slug": "combatv",
-  "topic": "entretenimiento",
-  "country": "México",
-  "logo": "https://logo.m3uassets.com/combate.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/837269.m3u8"
  },
  {
   "name": "Canal U (Unicable) HD",
@@ -9590,38 +8366,6 @@
   "country": "México",
   "logo": "https://static.wikia.nocookie.net/logopedia/images/0/01/XEWT12.png",
   "url": "http://iptvgo.cc/live/Will1/Will1/716852.m3u8"
- },
- {
-  "name": "TVP Culiacán - (HD)",
-  "slug": "tvp-culiacan-hd",
-  "topic": "entretenimiento",
-  "country": "México",
-  "logo": "https://logo.m3uassets.com/tvpculiacan.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/716850.m3u8"
- },
- {
-  "name": "A + 7.2 HD",
-  "slug": "a-7-2-hd",
-  "topic": "entretenimiento",
-  "country": "México",
-  "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/11/Logo_a%2B_%28canal%29.svg/1200px-Logo_a%2B_%28canal%29.svg.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/716849.m3u8"
- },
- {
-  "name": "Tv Migrante",
-  "slug": "tv-migrante",
-  "topic": "entretenimiento",
-  "country": "México",
-  "logo": "https://logo.m3uassets.com/tvmigrante.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/837279.m3u8"
- },
- {
-  "name": "Hi Sports",
-  "slug": "hi-sports",
-  "topic": "deportes",
-  "country": "México",
-  "logo": "https://logo.m3uassets.com/sports.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/837277.m3u8"
  },
  {
   "name": "ADN 40 HD",
@@ -9736,22 +8480,6 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/716829.m3u8"
  },
  {
-  "name": "Canal 10 NOTICIAS (HD)",
-  "slug": "canal-10-noticias-hd",
-  "topic": "noticias",
-  "country": "México",
-  "logo": "https://logo.m3uassets.com/247canaldenoticias.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/716828.m3u8"
- },
- {
-  "name": "Canal 10 TV (HD)",
-  "slug": "canal-10-tv-hd",
-  "topic": "entretenimiento",
-  "country": "México",
-  "logo": "https://logo.m3uassets.com/canal10.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/716827.m3u8"
- },
- {
   "name": "Canal 15 ILCE HD",
   "slug": "canal-15-ilce-hd",
   "topic": "entretenimiento",
@@ -9784,22 +8512,6 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/716820.m3u8"
  },
  {
-  "name": "Canal 4 HD",
-  "slug": "canal-4-hd",
-  "topic": "entretenimiento",
-  "country": "México",
-  "logo": "https://logo.m3uassets.com/canal4.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/716817.m3u8"
- },
- {
-  "name": "Canal 44 Chihuahua UHD",
-  "slug": "canal-44-chihuahua-uhd",
-  "topic": "entretenimiento",
-  "country": "México",
-  "logo": "https://upload.wikimedia.org/wikipedia/commons/4/45/XHIJ_TV_Canal_44_2012_Logo.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/716816.m3u8"
- },
- {
   "name": "Canal 6 Tecpán (HD)",
   "slug": "canal-6-tecpan-hd",
   "topic": "entretenimiento",
@@ -9822,14 +8534,6 @@
   "country": "México",
   "logo": "https://logo.m3uassets.com/cbtvmichoacan.png",
   "url": "http://iptvgo.cc/live/Will1/Will1/716810.m3u8"
- },
- {
-  "name": "Canal DIEZ Cancún HD",
-  "slug": "canal-diez-cancun-hd",
-  "topic": "entretenimiento",
-  "country": "México",
-  "logo": "https://logo.iptveditor.com/canaldiez.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/716809.m3u8"
  },
  {
   "name": "CANAL Novelas VIKI Rakuten UHD",
@@ -9950,14 +8654,6 @@
   "country": "México",
   "logo": "https://logo.m3uassets.com/itvdeportes.png",
   "url": "http://iptvgo.cc/live/Will1/Will1/716789.m3u8"
- },
- {
-  "name": "MAYA Televison HD",
-  "slug": "maya-televison-hd",
-  "topic": "entretenimiento",
-  "country": "México",
-  "logo": "http://directostv.teleame.com/wp-content/uploads/2018/07/Televisa-Puebla-en-vivo-Online.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/716788.m3u8"
  },
  {
   "name": "France 24 HD",
@@ -10094,14 +8790,6 @@
   "country": "México",
   "logo": "https://logo.m3uassets.com/lrtv.png",
   "url": "http://iptvgo.cc/live/Will1/Will1/716760.m3u8"
- },
- {
-  "name": "Tvmás Xalapa SDT",
-  "slug": "tvmas-xalapa-sdt",
-  "topic": "entretenimiento",
-  "country": "México",
-  "logo": "https://images.viaway.com/6798977_640.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/716758.m3u8"
  },
  {
   "name": "Ultra Cine HD",
@@ -10520,30 +9208,6 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/716637.m3u8"
  },
  {
-  "name": "Discovery Theater FHD",
-  "slug": "discovery-theater-fhd",
-  "topic": "documentales",
-  "country": "México",
-  "logo": "https://logo.m3uassets.com/discoverytheater.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/716635.m3u8"
- },
- {
-  "name": "Discovery Turbo FHD",
-  "slug": "discovery-turbo-fhd",
-  "topic": "documentales",
-  "country": "México",
-  "logo": "https://logo.m3uassets.com/discoveryturbo.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/716634.m3u8"
- },
- {
-  "name": "FOX News",
-  "slug": "fox-news",
-  "topic": "noticias",
-  "country": "México",
-  "logo": "https://logo.m3uassets.com/foxnewsf.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/716632.m3u8"
- },
- {
   "name": "History Channel",
   "slug": "history-channel",
   "topic": "documentales",
@@ -10608,7 +9272,7 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/716623.m3u8"
  },
  {
-  "name": "Disney JR.",
+  "name": "Disney JR",
   "slug": "disney-jr",
   "topic": "entretenimiento",
   "country": "México",
@@ -10654,22 +9318,6 @@
   "country": "México",
   "logo": "https://logo.m3uassets.com/tooncast.png",
   "url": "http://iptvgo.cc/live/Will1/Will1/716614.m3u8"
- },
- {
-  "name": "Bandamax",
-  "slug": "bandamax",
-  "topic": "musica",
-  "country": "México",
-  "logo": "https://logo.m3uassets.com/bandamax.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/716607.m3u8"
- },
- {
-  "name": "MTV HD",
-  "slug": "mtv-hd",
-  "topic": "musica",
-  "country": "México",
-  "logo": "https://logo.m3uassets.com/mtvlive.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/716606.m3u8"
  },
  {
   "name": "Telehit Música",
@@ -10800,28 +9448,12 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/7906.m3u8"
  },
  {
-  "name": "ESPN 2",
-  "slug": "espn-2",
-  "topic": "deportes",
-  "country": "México",
-  "logo": "https://logo.m3uassets.com/espn2.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/7905.m3u8"
- },
- {
   "name": "ESPN 3",
   "slug": "espn-3",
   "topic": "deportes",
   "country": "México",
   "logo": "https://logo.m3uassets.com/espn3.png",
   "url": "http://iptvgo.cc/live/Will1/Will1/7904.m3u8"
- },
- {
-  "name": "ESPN 4",
-  "slug": "espn-4",
-  "topic": "deportes",
-  "country": "México",
-  "logo": "https://www.izzigo.tv/images/repository/895/15603895-LOGO-m.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/7903.m3u8"
  },
  {
   "name": "Cartoon Network",
@@ -10854,14 +9486,6 @@
   "country": "México",
   "logo": "https://logo.m3uassets.com/tnt.png",
   "url": "http://iptvgo.cc/live/Will1/Will1/7701.m3u8"
- },
- {
-  "name": "TNT Novelas HD",
-  "slug": "tnt-novelas-hd",
-  "topic": "cine",
-  "country": "México",
-  "logo": "https://logo.m3uassets.com/tntnovelas.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/7700.m3u8"
  },
  {
   "name": "¡Hola! TV",
@@ -34424,7 +33048,7 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/722664.m3u8"
  },
  {
-  "name": "BRA: ESPN Brasil HD",
+  "name": "BRA: ESPN HD",
   "slug": "bra-espn-brasil-hd",
   "topic": "deportes",
   "country": "Brasil",
@@ -34600,7 +33224,7 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/722641.m3u8"
  },
  {
-  "name": "BRA: TV Brasil HD",
+  "name": "BRA: TV HD",
   "slug": "bra-tv-brasil-hd",
   "topic": "entretenimiento",
   "country": "Brasil",
@@ -35072,7 +33696,7 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/722579.m3u8"
  },
  {
-  "name": "BRA: Rede Brasil HD",
+  "name": "BRA: Rede HD",
   "slug": "bra-rede-brasil-hd",
   "topic": "entretenimiento",
   "country": "Brasil",
@@ -38968,14 +37592,6 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/671067.m3u8"
  },
  {
-  "name": "Enlace TV",
-  "slug": "enlace-tv",
-  "topic": "religion",
-  "country": "Argentina",
-  "logo": "https://logo.m3uassets.com/enlacetv.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/671064.m3u8"
- },
- {
   "name": "ESPN 2 HD",
   "slug": "espn-2-hd",
   "topic": "deportes",
@@ -39384,36 +38000,12 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/670962.m3u8"
  },
  {
-  "name": "Eliminatorias 2026 HD ·",
-  "slug": "eliminatorias-2026-hd",
-  "topic": "deportes",
-  "country": "Argentina",
-  "logo": "https://png.pngtree.com/png-clipart/20191121/original/pngtree-argentina-icon-circle-png-image_5144342.jpg",
-  "url": "http://iptvgo.cc/live/Will1/Will1/670960.m3u8"
- },
- {
-  "name": "Fox Sports 1 UHD",
-  "slug": "fox-sports-1-uhd",
-  "topic": "deportes",
-  "country": "Latinoamérica",
-  "logo": "https://logo.m3uassets.com/foxsports1lam.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/725361.m3u8"
- },
- {
   "name": "Fox Sports 1",
   "slug": "fox-sports-1",
   "topic": "deportes",
   "country": "Latinoamérica",
   "logo": "https://logo.m3uassets.com/foxsports1lam.png",
   "url": "http://iptvgo.cc/live/Will1/Will1/725360.m3u8"
- },
- {
-  "name": "FOX Sports 2 UHD",
-  "slug": "fox-sports-2-uhd",
-  "topic": "deportes",
-  "country": "Latinoamérica",
-  "logo": "https://logo.m3uassets.com/foxsports2lam.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/725359.m3u8"
  },
  {
   "name": "Fox Sports 2",
@@ -39512,14 +38104,6 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/725346.m3u8"
  },
  {
-  "name": "ESPN U",
-  "slug": "espn-u",
-  "topic": "deportes",
-  "country": "Latinoamérica",
-  "logo": "https://logo.m3uassets.com/espnu.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/725345.m3u8"
- },
- {
   "name": "ESPN Deportes UHD",
   "slug": "espn-deportes-uhd",
   "topic": "deportes",
@@ -39544,116 +38128,12 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/725342.m3u8"
  },
  {
-  "name": "DirecTV Sport 1 UHD",
-  "slug": "directv-sport-1-uhd",
-  "topic": "deportes",
-  "country": "Latinoamérica",
-  "logo": "https://logo.m3uassets.com/directvsports.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/725341.m3u8"
- },
- {
-  "name": "DirecTV Sport 2 UHD",
-  "slug": "directv-sport-2-uhd",
-  "topic": "deportes",
-  "country": "Latinoamérica",
-  "logo": "https://logo.m3uassets.com/directvsport2.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/725340.m3u8"
- },
- {
-  "name": "DirecTV Sport UHD",
-  "slug": "directv-sport-uhd",
-  "topic": "deportes",
-  "country": "Latinoamérica",
-  "logo": "https://logo.m3uassets.com/directvsports.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/725339.m3u8"
- },
- {
-  "name": "DirecTV Sports 1",
-  "slug": "directv-sports-1",
-  "topic": "deportes",
-  "country": "Latinoamérica",
-  "logo": "https://logo.m3uassets.com/directvsports.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/725338.m3u8"
- },
- {
   "name": "DirecTV Sports 2",
   "slug": "directv-sports-2",
   "topic": "deportes",
   "country": "Latinoamérica",
   "logo": "https://logo.m3uassets.com/directtvsports2.png",
   "url": "http://iptvgo.cc/live/Will1/Will1/725337.m3u8"
- },
- {
-  "name": "Eliminatorias 2026 HD · Bolivia (solo eventos)",
-  "slug": "eliminatorias-2026-hd-bolivia-solo-eventos",
-  "topic": "deportes",
-  "country": "Latinoamérica",
-  "logo": "https://png.pngtree.com/png-clipart/20191121/original/pngtree-bolivia-icon-circle-png-image_5144440.jpg",
-  "url": "http://iptvgo.cc/live/Will1/Will1/725336.m3u8"
- },
- {
-  "name": "Eliminatorias 2026 HD · Brasil (solo eventos)",
-  "slug": "eliminatorias-2026-hd-brasil-solo-eventos",
-  "topic": "deportes",
-  "country": "Latinoamérica",
-  "logo": "https://png.pngtree.com/png-clipart/20220821/ourmid/pngtree-brazil-flag-png-image_6118899.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/725335.m3u8"
- },
- {
-  "name": "Eliminatorias 2026 HD · Chile (solo eventos)",
-  "slug": "eliminatorias-2026-hd-chile-solo-eventos",
-  "topic": "deportes",
-  "country": "Latinoamérica",
-  "logo": "https://png.pngtree.com/png-clipart/20210912/original/pngtree-chile-flag-png-with-transparent-background-png-image_6731949.jpg",
-  "url": "http://iptvgo.cc/live/Will1/Will1/725334.m3u8"
- },
- {
-  "name": "Eliminatorias 2026 HD · Colombia (solo eventos)",
-  "slug": "eliminatorias-2026-hd-colombia-solo-eventos",
-  "topic": "deportes",
-  "country": "Latinoamérica",
-  "logo": "https://png.pngtree.com/png-clipart/20191121/original/pngtree-colombia-icon-circle-png-image_5144432.jpg",
-  "url": "http://iptvgo.cc/live/Will1/Will1/725332.m3u8"
- },
- {
-  "name": "Eliminatorias 2026 HD · Ecuador (solo eventos)",
-  "slug": "eliminatorias-2026-hd-ecuador-solo-eventos",
-  "topic": "deportes",
-  "country": "Latinoamérica",
-  "logo": "https://png.pngtree.com/png-clipart/20210620/original/pngtree-d-soccer-ball-with-the-national-flag-of-ecuador-isolated-on-png-image_6431696.jpg",
-  "url": "http://iptvgo.cc/live/Will1/Will1/725329.m3u8"
- },
- {
-  "name": "Eliminatorias 2026 HD · Paraguay (solo eventos)",
-  "slug": "eliminatorias-2026-hd-paraguay-solo-eventos",
-  "topic": "deportes",
-  "country": "Latinoamérica",
-  "logo": "https://png.pngtree.com/png-clipart/20210912/original/pngtree-paraguay-flag-png-with-transparent-background-png-image_6731971.jpg",
-  "url": "http://iptvgo.cc/live/Will1/Will1/725327.m3u8"
- },
- {
-  "name": "Eliminatorias 2026 HD · Peru (solo eventos)",
-  "slug": "eliminatorias-2026-hd-peru-solo-eventos",
-  "topic": "deportes",
-  "country": "Latinoamérica",
-  "logo": "https://png.pngtree.com/png-clipart/20210912/original/pngtree-peru-flag-png-with-transparent-background-png-image_6732174.jpg",
-  "url": "http://iptvgo.cc/live/Will1/Will1/725326.m3u8"
- },
- {
-  "name": "Eliminatorias 2026 HD · Uruguay (solo eventos)",
-  "slug": "eliminatorias-2026-hd-uruguay-solo-eventos",
-  "topic": "deportes",
-  "country": "Latinoamérica",
-  "logo": "https://png.pngtree.com/png-clipart/20210912/original/pngtree-uruguay-flag-png-with-transparent-background-png-image_6731957.jpg",
-  "url": "http://iptvgo.cc/live/Will1/Will1/725323.m3u8"
- },
- {
-  "name": "Eliminatorias 2026 HD · Venezuela (solo eventos)",
-  "slug": "eliminatorias-2026-hd-venezuela-solo-eventos",
-  "topic": "deportes",
-  "country": "Latinoamérica",
-  "logo": "https://png.pngtree.com/png-clipart/20210912/original/pngtree-venezuela-flag-png-with-transparent-background-png-image_6731977.jpg",
-  "url": "http://iptvgo.cc/live/Will1/Will1/725321.m3u8"
  },
  {
   "name": "Bein Sport Xtra 4K",
@@ -39822,22 +38302,6 @@
   "country": "Latinoamérica",
   "logo": "https://logo.m3uassets.com/espnpremium.png",
   "url": "http://iptvgo.cc/live/Will1/Will1/725299.m3u8"
- },
- {
-  "name": "ESPN Star+ FHD (solo eventos)",
-  "slug": "espn-star-fhd-solo-eventos",
-  "topic": "deportes",
-  "country": "Latinoamérica",
-  "logo": "https://futbolete.com/wp-content/uploads/2021/07/Cuales-eventos-deportivos-ofrecera-Star-en-Colombia-scaled.jpg",
-  "url": "http://iptvgo.cc/live/Will1/Will1/725298.m3u8"
- },
- {
-  "name": "Eurosports UHD",
-  "slug": "eurosports-uhd",
-  "topic": "deportes",
-  "country": "Latinoamérica",
-  "logo": "https://logo.m3uassets.com/eurosports1.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/725297.m3u8"
  },
  {
   "name": "Eventos Star+ HD",
@@ -40024,7 +38488,7 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/725273.m3u8"
  },
  {
-  "name": "Sport TV · 1 UHD",
+  "name": "1 UHD",
   "slug": "sport-tv-1-uhd",
   "topic": "deportes",
   "country": "Latinoamérica",
@@ -40032,7 +38496,7 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/725272.m3u8"
  },
  {
-  "name": "Sport TV · 2 UHD",
+  "name": "2 UHD",
   "slug": "sport-tv-2-uhd",
   "topic": "deportes",
   "country": "Latinoamérica",
@@ -40224,7 +38688,7 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/725248.m3u8"
  },
  {
-  "name": "USA Network (US)",
+  "name": "Network (US)",
   "slug": "usa-network-us",
   "topic": "deportes",
   "country": "Latinoamérica",
@@ -40406,14 +38870,6 @@
   "country": "Latinoamérica",
   "logo": "https://logo.m3uassets.com/sgolfchannel.png",
   "url": "http://iptvgo.cc/live/Will1/Will1/725223.m3u8"
- },
- {
-  "name": "GolTV Latinoamerica SD",
-  "slug": "goltv-latinoamerica-sd",
-  "topic": "deportes",
-  "country": "Latinoamérica",
-  "logo": "https://logo.m3uassets.com/goltv.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/725222.m3u8"
  },
  {
   "name": "GolTV SD",
@@ -40656,14 +39112,6 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/688768.m3u8"
  },
  {
-  "name": "Canal 10 HD",
-  "slug": "canal-10-hd",
-  "topic": "entretenimiento",
-  "country": "Nicaragua",
-  "logo": "https://logo.m3uassets.com/canal10.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/688766.m3u8"
- },
- {
   "name": "Canal 2 HD",
   "slug": "canal-2-hd",
   "topic": "entretenimiento",
@@ -40758,14 +39206,6 @@
   "country": "Nicaragua",
   "logo": "https://pbs.twimg.com/profile_images/1413772637067689984/QQS6mBuR_400x400.jpg",
   "url": "http://iptvgo.cc/live/Will1/Will1/688754.m3u8"
- },
- {
-  "name": "Canal Vos TV FHD",
-  "slug": "canal-vos-tv-fhd",
-  "topic": "entretenimiento",
-  "country": "Nicaragua",
-  "logo": "https://logo.m3uassets.com/canalv.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/688753.m3u8"
  },
  {
   "name": "Hon-Teleceiba",
@@ -41184,7 +39624,7 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/688698.m3u8"
  },
  {
-  "name": "· FM",
+  "name": "FM",
   "slug": "fm",
   "topic": "musica",
   "country": "Honduras",
@@ -41766,14 +40206,6 @@
   "country": "Rep. Dominicana",
   "logo": "https://i.imgur.com/hN411cz.png",
   "url": "http://iptvgo.cc/live/Will1/Will1/688623.m3u8"
- },
- {
-  "name": "Zol FM",
-  "slug": "zol-fm",
-  "topic": "musica",
-  "country": "Rep. Dominicana",
-  "logo": "https://mytuner.global.ssl.fastly.net/media/tvos_radios/Ubk7TuBu8T.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/688622.m3u8"
  },
  {
   "name": "Cascara TV HD DO (c)",
@@ -42760,7 +41192,7 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/688495.m3u8"
  },
  {
-  "name": "COS FC UHD",
+  "name": "FC UHD",
   "slug": "cos-fc-uhd",
   "topic": "entretenimiento",
   "country": "Panamá",
@@ -42886,14 +41318,6 @@
   "country": "Venezuela",
   "logo": "https://logo.m3uassets.com/promar.pngv",
   "url": "http://iptvgo.cc/live/Will1/Will1/688478.m3u8"
- },
- {
-  "name": "TNO Radio",
-  "slug": "tno-radio",
-  "topic": "musica",
-  "country": "Venezuela",
-  "logo": "https://logo.m3uassets.com/tnoradio.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/688477.m3u8"
  },
  {
   "name": "Canal i (HD)",
@@ -43078,14 +41502,6 @@
   "country": "Venezuela",
   "logo": "https://logo.m3uassets.com/glow.png",
   "url": "http://iptvgo.cc/live/Will1/Will1/688453.m3u8"
- },
- {
-  "name": "Canal Cultura Venezuela (FHD)",
-  "slug": "canal-cultura-venezuela-fhd",
-  "topic": "documentales",
-  "country": "Venezuela",
-  "logo": "https://logo.m3uassets.com/canalculturavenezuela.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/688452.m3u8"
  },
  {
   "name": "Plus UHD",
@@ -43832,14 +42248,6 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/688355.m3u8"
  },
  {
-  "name": "Cultura 24 SD",
-  "slug": "cultura-24-sd",
-  "topic": "documentales",
-  "country": "Perú",
-  "logo": "https://logo.m3uassets.com/cultura24.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/688354.m3u8"
- },
- {
   "name": "Diario Hechicera (Tumbes) HD",
   "slug": "diario-hechicera-tumbes-hd",
   "topic": "entretenimiento",
@@ -44222,14 +42630,6 @@
   "country": "Perú",
   "logo": "https://logo.m3uassets.com/radiosanborjatv.png",
   "url": "http://iptvgo.cc/live/Will1/Will1/688304.m3u8"
- },
- {
-  "name": "Radio TV Juanjui SDT",
-  "slug": "radio-tv-juanjui-sdt",
-  "topic": "musica",
-  "country": "Perú",
-  "logo": "https://logo.m3uassets.com/radiotvjuanjui.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/688303.m3u8"
  },
  {
   "name": "RadioTV Turbo MIX (Yurimaguas) FHD",
@@ -44648,28 +43048,12 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/688218.m3u8"
  },
  {
-  "name": "DTV Play Deporte Total HD",
-  "slug": "dtv-play-deporte-total-hd",
-  "topic": "deportes",
-  "country": "Bolivia",
-  "logo": "https://deportetotal.com.bo/wp-content/uploads/2018/09/dt-horizontal-logo.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/688217.m3u8"
- },
- {
   "name": "Fútbol para FANS HD",
   "slug": "futbol-para-fans-hd",
   "topic": "deportes",
   "country": "Bolivia",
   "logo": "https://www.kindpng.com/picc/m/359-3591273_logo-bolivia-tv-png-transparent-png.png",
   "url": "http://iptvgo.cc/live/Will1/Will1/688216.m3u8"
- },
- {
-  "name": "Esports MAX HD",
-  "slug": "esports-max-hd",
-  "topic": "deportes",
-  "country": "Bolivia",
-  "logo": "https://logo.m3uassets.com/sportsmax.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/688215.m3u8"
  },
  {
   "name": "Atesur TV HD",
@@ -44758,14 +43142,6 @@
   "country": "Bolivia",
   "logo": "https://logo.m3uassets.com/canal7.png",
   "url": "http://iptvgo.cc/live/Will1/Will1/688204.m3u8"
- },
- {
-  "name": "Radio Televisión FHD",
-  "slug": "radio-television-fhd",
-  "topic": "musica",
-  "country": "Bolivia",
-  "logo": "https://i0.wp.com/univalletelevision.com/wp-content/uploads/2022/06/282564259_10158977843387405_6403480060241523290_n.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/688203.m3u8"
  },
  {
   "name": "TV SHOW ORURO sD",
@@ -44870,14 +43246,6 @@
   "country": "Bolivia",
   "logo": "https://logo.m3uassets.com/unitel.png",
   "url": "http://iptvgo.cc/live/Will1/Will1/688190.m3u8"
- },
- {
-  "name": "Deportes TV HD",
-  "slug": "deportes-tv-hd",
-  "topic": "deportes",
-  "country": "Bolivia",
-  "logo": "https://comteco.com.bo/img/upload/canales/boliviatv-2.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/688188.m3u8"
  },
  {
   "name": "TVU HD",
@@ -45696,14 +44064,6 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/688065.m3u8"
  },
  {
-  "name": "Espn 6 Fox 3 HD",
-  "slug": "espn-6-fox-3-hd",
-  "topic": "deportes",
-  "country": "Chile",
-  "logo": "https://barrettmedia.com/wp-content/uploads/2022/10/BIG-12-ESPN-FOX-SPORTS.jpg",
-  "url": "http://iptvgo.cc/live/Will1/Will1/688064.m3u8"
- },
- {
   "name": "DirecTV Sports HD",
   "slug": "directv-sports-hd",
   "topic": "deportes",
@@ -45896,14 +44256,6 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/688036.m3u8"
  },
  {
-  "name": "Opinión SUR Niños (SDT)",
-  "slug": "opinion-sur-ninos-sdt",
-  "topic": "infantil",
-  "country": "Chile",
-  "logo": "https://logo.m3uassets.com/opinionsur.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/688034.m3u8"
- },
- {
   "name": "La Red (HD)",
   "slug": "la-red-hd",
   "topic": "entretenimiento",
@@ -46022,14 +44374,6 @@
   "country": "Chile",
   "logo": "https://logo.m3uassets.com/tvsenado.png",
   "url": "http://iptvgo.cc/live/Will1/Will1/688018.m3u8"
- },
- {
-  "name": "ADN Radio (UHD)",
-  "slug": "adn-radio-uhd",
-  "topic": "musica",
-  "country": "Chile",
-  "logo": "https://logo.m3uassets.com/radio.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/688017.m3u8"
  },
  {
   "name": "Alternativa TV (SDT)",
@@ -46784,14 +45128,6 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/687895.m3u8"
  },
  {
-  "name": "RED+ Noticias",
-  "slug": "red-noticias",
-  "topic": "noticias",
-  "country": "Colombia",
-  "logo": "https://es.wikipedia.org/wiki/Red%2B#/media/Archivo:Red+_2018_logo.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/841862.m3u8"
- },
- {
   "name": "EL Tiempo HD",
   "slug": "el-tiempo-hd",
   "topic": "entretenimiento",
@@ -46894,14 +45230,6 @@
   "country": "Colombia",
   "logo": "https://logo.m3uassets.com/foxsports2.png",
   "url": "http://iptvgo.cc/live/Will1/Will1/687916.m3u8"
- },
- {
-  "name": "FOX Sports 3 Primera HD",
-  "slug": "fox-sports-3-primera-hd",
-  "topic": "deportes",
-  "country": "Colombia",
-  "logo": "https://logo.m3uassets.com/foxsports3.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/687915.m3u8"
  },
  {
   "name": "WIN SPORTS Opc.2 FHD",
@@ -57776,7 +56104,7 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/832020.m3u8"
  },
  {
-  "name": "Panama City · Univision 20 WSDW-LD",
+  "name": "City · Univision 20 WSDW-LD",
   "slug": "panama-city-univision-20-wsdw-ld",
   "topic": "noticias",
   "country": "EE. UU.",
@@ -58958,14 +57286,6 @@
   "country": "EE. UU.",
   "logo": "http://p-img.movetv.com/cms/images/e66be32852219c6a053dbf7a4168813a2369474e.png",
   "url": "http://iptvgo.cc/live/Will1/Will1/830256.m3u8"
- },
- {
-  "name": "Latin Telemundo Noticias California",
-  "slug": "latin-telemundo-noticias-california",
-  "topic": "noticias",
-  "country": "EE. UU.",
-  "logo": "https://image.xumo.com/v1/channels/channel/99951225/168x168.webp?type=color_onBlack",
-  "url": "http://iptvgo.cc/live/Will1/Will1/830255.m3u8"
  },
  {
   "name": "Latin Telemundo Noticias Florida",
@@ -63264,30 +61584,6 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/707070.m3u8"
  },
  {
-  "name": "Latin Cine Retro",
-  "slug": "latin-cine-retro",
-  "topic": "cine",
-  "country": "EE. UU.",
-  "logo": "https://logo.m3uassets.com/plutotvcineretro.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/707069.m3u8"
- },
- {
-  "name": "Latin Cine Clásico",
-  "slug": "latin-cine-clasico",
-  "topic": "cine",
-  "country": "EE. UU.",
-  "logo": "https://logo.m3uassets.com/cinelat.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/707067.m3u8"
- },
- {
-  "name": "Latin CINEVAULT",
-  "slug": "latin-cinevault",
-  "topic": "cine",
-  "country": "EE. UU.",
-  "logo": "https://logo.m3uassets.com/cinelatino.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/707066.m3u8"
- },
- {
   "name": "Latin RCN Mas",
   "slug": "latin-rcn-mas",
   "topic": "entretenimiento",
@@ -63310,30 +61606,6 @@
   "country": "EE. UU.",
   "logo": "https://worldscreen.com/wp-content/uploads/2025/10/Cine-De-Horror-1025.jpg",
   "url": "http://iptvgo.cc/live/Will1/Will1/707063.m3u8"
- },
- {
-  "name": "Latin Cine Vault",
-  "slug": "latin-cine-vault",
-  "topic": "cine",
-  "country": "EE. UU.",
-  "logo": "https://logo.m3uassets.com/cinelatino.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/707062.m3u8"
- },
- {
-  "name": "Latin Cine Vault Classics",
-  "slug": "latin-cine-vault-classics",
-  "topic": "cine",
-  "country": "EE. UU.",
-  "logo": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQLYfObIZurdmgdtQSeLWZGvB47XOC7RmbWwg&s",
-  "url": "http://iptvgo.cc/live/Will1/Will1/707061.m3u8"
- },
- {
-  "name": "Latin Cine Vault Westerns",
-  "slug": "latin-cine-vault-westerns",
-  "topic": "cine",
-  "country": "EE. UU.",
-  "logo": "https://logo.m3uassets.com/cinevaultwesterns.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/707060.m3u8"
  },
  {
   "name": "Latin Centroamerica TV",
@@ -63480,14 +61752,6 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/707034.m3u8"
  },
  {
-  "name": "Latin AMC en español",
-  "slug": "latin-amc-en-espanol",
-  "topic": "cine",
-  "country": "EE. UU.",
-  "logo": "https://logo.m3uassets.com/amcenespanol.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/707033.m3u8"
- },
- {
   "name": "Latin MTV en español",
   "slug": "latin-mtv-en-espanol",
   "topic": "musica",
@@ -63560,14 +61824,6 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/707016.m3u8"
  },
  {
-  "name": "Latin Sala de Emergencias Historias Inéditas",
-  "slug": "latin-sala-de-emergencias-historias-ineditas",
-  "topic": "documentales",
-  "country": "EE. UU.",
-  "logo": "https://logo.m3uassets.com/prontosocorrohistoriasdeemergencia.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/707015.m3u8"
- },
- {
   "name": "Latin Expedientes Sobrenaturales",
   "slug": "latin-expedientes-sobrenaturales",
   "topic": "entretenimiento",
@@ -63598,14 +61854,6 @@
   "country": "EE. UU.",
   "logo": "data:image/png;base64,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",
   "url": "http://iptvgo.cc/live/Will1/Will1/707011.m3u8"
- },
- {
-  "name": "Latin Investiga",
-  "slug": "latin-investiga",
-  "topic": "documentales",
-  "country": "EE. UU.",
-  "logo": "https://logo.m3uassets.com/investigation.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/707010.m3u8"
  },
  {
   "name": "Latin Vevo Regional Mexicano",
@@ -67192,7 +65440,7 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/642144.m3u8"
  },
  {
-  "name": "Ada · PBS Koed",
+  "name": "PBS Koed",
   "slug": "ada-pbs-koed",
   "topic": "entretenimiento",
   "country": "EE. UU.",
@@ -67200,7 +65448,7 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/642143.m3u8"
  },
  {
-  "name": "Ada · FOX Kxii-Dt",
+  "name": "FOX Kxii-Dt",
   "slug": "ada-fox-kxii-dt",
   "topic": "entretenimiento",
   "country": "EE. UU.",
@@ -67208,7 +65456,7 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/642142.m3u8"
  },
  {
-  "name": "Ada · CW KTEN-D2",
+  "name": "CW KTEN-D2",
   "slug": "ada-cw-kten-d2",
   "topic": "entretenimiento",
   "country": "EE. UU.",
@@ -67216,7 +65464,7 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/642141.m3u8"
  },
  {
-  "name": "Ada · CBS Kxii",
+  "name": "CBS Kxii",
   "slug": "ada-cbs-kxii",
   "topic": "entretenimiento",
   "country": "EE. UU.",
@@ -68648,14 +66896,6 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/623471.m3u8"
  },
  {
-  "name": "[US] BBC KIDS HD [sTV+]",
-  "slug": "us-bbc-kids-hd-stv",
-  "topic": "entretenimiento",
-  "country": "EE. UU.",
-  "logo": "https://logo.m3uassets.com/bbckids.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/623470.m3u8"
- },
- {
   "name": "[US] PGA TOUR HD [sTV+]",
   "slug": "us-pga-tour-hd-stv",
   "topic": "entretenimiento",
@@ -68718,14 +66958,6 @@
   "country": "EE. UU.",
   "logo": "https://logo.m3uassets.com/midnightpulp.png",
   "url": "http://iptvgo.cc/live/Will1/Will1/623460.m3u8"
- },
- {
-  "name": "[US] Holiday MOVIE FAVORITES BY LIFETIME FHD [sTV+]",
-  "slug": "us-holiday-movie-favorites-by-lifetime-fhd-stv",
-  "topic": "entretenimiento",
-  "country": "EE. UU.",
-  "logo": "https://s9.gifyu.com/images/Sa8ga.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/623459.m3u8"
  },
  {
   "name": "[US] MYTIME MOVIE NETWORK FHD [sTV+]",
@@ -68800,30 +67032,6 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/623447.m3u8"
  },
  {
-  "name": "[US] CINEVAULT HD [sTV+]",
-  "slug": "us-cinevault-hd-stv",
-  "topic": "entretenimiento",
-  "country": "EE. UU.",
-  "logo": "https://logo.m3uassets.com/cinevault80s.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/623446.m3u8"
- },
- {
-  "name": "[US] CINEVAULT CLASSICS HD [sTV+]",
-  "slug": "us-cinevault-classics-hd-stv",
-  "topic": "entretenimiento",
-  "country": "EE. UU.",
-  "logo": "https://s9.gifyu.com/images/SV3kI.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/623445.m3u8"
- },
- {
-  "name": "[US] CINEVAULT WESTERNS HD [sTV+]",
-  "slug": "us-cinevault-westerns-hd-stv",
-  "topic": "entretenimiento",
-  "country": "EE. UU.",
-  "logo": "https://logo.m3uassets.com/cinevaultwesterns.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/623444.m3u8"
- },
- {
   "name": "[US] NEW KMOVIES HD [sTV+]",
   "slug": "us-new-kmovies-hd-stv",
   "topic": "entretenimiento",
@@ -68862,22 +67070,6 @@
   "country": "EE. UU.",
   "logo": "https://logo.m3uassets.com/tvlanddrama.png",
   "url": "http://iptvgo.cc/live/Will1/Will1/623437.m3u8"
- },
- {
-  "name": "[US] BET PLUTO TV HD [sTV+]",
-  "slug": "us-bet-pluto-tv-hd-stv",
-  "topic": "entretenimiento",
-  "country": "EE. UU.",
-  "logo": "https://logo.m3uassets.com/betplutotv.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/623436.m3u8"
- },
- {
-  "name": "[US] DRAMA LIFE HD [sTV+]",
-  "slug": "us-drama-life-hd-stv",
-  "topic": "entretenimiento",
-  "country": "EE. UU.",
-  "logo": "https://logo.m3uassets.com/dramalife.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/623435.m3u8"
  },
  {
   "name": "[US] BAYWATCH HD [sTV+]",
@@ -68920,28 +67112,12 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/623429.m3u8"
  },
  {
-  "name": "[US] ELECTRIC NOW FHD [sTV+]",
-  "slug": "us-electric-now-fhd-stv",
-  "topic": "entretenimiento",
-  "country": "EE. UU.",
-  "logo": "https://logo.m3uassets.com/electricnow.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/623427.m3u8"
- },
- {
   "name": "[US] NOSEY HD [sTV+]",
   "slug": "us-nosey-hd-stv",
   "topic": "entretenimiento",
   "country": "EE. UU.",
   "logo": "https://logo.m3uassets.com/nosey.png",
   "url": "http://iptvgo.cc/live/Will1/Will1/623426.m3u8"
- },
- {
-  "name": "[US] DIVORCE COURT HD [sTV+]",
-  "slug": "us-divorce-court-hd-stv",
-  "topic": "entretenimiento",
-  "country": "EE. UU.",
-  "logo": "https://logo.m3uassets.com/courttv.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/623425.m3u8"
  },
  {
   "name": "[US] CIRCLE TV FHD [sTV+]",
@@ -69086,14 +67262,6 @@
   "country": "EE. UU.",
   "logo": "https://s9.gifyu.com/images/SaWMl.png",
   "url": "http://iptvgo.cc/live/Will1/Will1/623398.m3u8"
- },
- {
-  "name": "[US] CRIMES CULTS KILLERS by A&E FHD [sTV+]",
-  "slug": "us-crimes-cults-killers-by-a-e-fhd-stv",
-  "topic": "entretenimiento",
-  "country": "EE. UU.",
-  "logo": "https://s9.gifyu.com/images/SV3is.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/623397.m3u8"
  },
  {
   "name": "[US] FILMRISE Westerns [sTV+]",
@@ -69312,14 +67480,6 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/623360.m3u8"
  },
  {
-  "name": "[US] CARS HD [sTV+]",
-  "slug": "us-cars-hd-stv",
-  "topic": "entretenimiento",
-  "country": "EE. UU.",
-  "logo": "https://logo.m3uassets.com/cars.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/623359.m3u8"
- },
- {
   "name": "[US] TORQUE by HISTORY HD [sTV+]",
   "slug": "us-torque-by-history-hd-stv",
   "topic": "entretenimiento",
@@ -69390,14 +67550,6 @@
   "country": "EE. UU.",
   "logo": "https://s9.gifyu.com/images/Sai69.png",
   "url": "http://iptvgo.cc/live/Will1/Will1/623350.m3u8"
- },
- {
-  "name": "[US] MILLION DOLLAR LISTING HD [sTV+]",
-  "slug": "us-million-dollar-listing-hd-stv",
-  "topic": "entretenimiento",
-  "country": "EE. UU.",
-  "logo": "https://s12.gifyu.com/images/Sai6l.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/623349.m3u8"
  },
  {
   "name": "[US] TINY HOUSE NATION FHD [sTV+]",
@@ -69632,38 +67784,6 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/623319.m3u8"
  },
  {
-  "name": "[US] MTV PLUTO TV HD [sTV+]",
-  "slug": "us-mtv-pluto-tv-hd-stv",
-  "topic": "entretenimiento",
-  "country": "EE. UU.",
-  "logo": "https://logo.m3uassets.com/mtvplutotv.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/623318.m3u8"
- },
- {
-  "name": "[US] LOVE & HIP HOP HD [sTV+]",
-  "slug": "us-love-hip-hop-hd-stv",
-  "topic": "entretenimiento",
-  "country": "EE. UU.",
-  "logo": "https://logo.m3uassets.com/love&hiphop.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/623317.m3u8"
- },
- {
-  "name": "[US] BRING IT! FHD [sTV+]",
-  "slug": "us-bring-it-fhd-stv",
-  "topic": "entretenimiento",
-  "country": "EE. UU.",
-  "logo": "https://s12.gifyu.com/images/SadAj.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/623316.m3u8"
- },
- {
-  "name": "[US] DALLAS COWBOYS CHEER HD [sTV+]",
-  "slug": "us-dallas-cowboys-cheer-hd-stv",
-  "topic": "entretenimiento",
-  "country": "EE. UU.",
-  "logo": "https://logo.m3uassets.com/dallascowboyscheerleaders.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/623315.m3u8"
- },
- {
   "name": "[US] ALL WEDDINGS by WE TV HD [sTV+]",
   "slug": "us-all-weddings-by-we-tv-hd-stv",
   "topic": "entretenimiento",
@@ -69678,14 +67798,6 @@
   "country": "EE. UU.",
   "logo": "https://logo.m3uassets.com/infast.png",
   "url": "http://iptvgo.cc/live/Will1/Will1/623313.m3u8"
- },
- {
-  "name": "[US] AMC EN ESPAÑOL HD [sTV+]",
-  "slug": "us-amc-en-espanol-hd-stv",
-  "topic": "entretenimiento",
-  "country": "EE. UU.",
-  "logo": "https://logo.m3uassets.com/amcenespanol.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/623312.m3u8"
  },
  {
   "name": "[US] TELEMUNDO AL DÍA HD [sTV+]",
@@ -69800,14 +67912,6 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/623295.m3u8"
  },
  {
-  "name": "[US] Cine DE ORO FHD [sTV+]",
-  "slug": "us-cine-de-oro-fhd-stv",
-  "topic": "entretenimiento",
-  "country": "EE. UU.",
-  "logo": "https://s12.gifyu.com/images/Salwj.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/623294.m3u8"
- },
- {
   "name": "[US] Cine RETRO FHD [sTV+]",
   "slug": "us-cine-retro-fhd-stv",
   "topic": "entretenimiento",
@@ -69830,14 +67934,6 @@
   "country": "EE. UU.",
   "logo": "https://s12.gifyu.com/images/Saiks.png",
   "url": "http://iptvgo.cc/live/Will1/Will1/623291.m3u8"
- },
- {
-  "name": "[US] AQUÍ Y AHORA FHD [sTV+]",
-  "slug": "us-aqui-y-ahora-fhd-stv",
-  "topic": "entretenimiento",
-  "country": "EE. UU.",
-  "logo": "https://s9.gifyu.com/images/SaIJ9.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/623290.m3u8"
  },
  {
   "name": "[US] NOTICIAS UNIVISION 24/7 FHD [sTV+]",
@@ -69952,22 +68048,6 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/623276.m3u8"
  },
  {
-  "name": "[US] JUST FOR LAUGHS GAGS HD [sTV+]",
-  "slug": "us-just-for-laughs-gags-hd-stv",
-  "topic": "entretenimiento",
-  "country": "EE. UU.",
-  "logo": "https://logo.m3uassets.com/justforlaughsgags.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/623275.m3u8"
- },
- {
-  "name": "[US] FAMILY TIES HD [sTV+]",
-  "slug": "us-family-ties-hd-stv",
-  "topic": "entretenimiento",
-  "country": "EE. UU.",
-  "logo": "https://logo.m3uassets.com/familyties.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/623274.m3u8"
- },
- {
   "name": "[US] LOL! NETWORK HD [sTV+]",
   "slug": "us-lol-network-hd-stv",
   "topic": "entretenimiento",
@@ -70056,14 +68136,6 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/623262.m3u8"
  },
  {
-  "name": "[US] ALONE BY HISTORY FHD [sTV+]",
-  "slug": "us-alone-by-history-fhd-stv",
-  "topic": "entretenimiento",
-  "country": "EE. UU.",
-  "logo": "https://logo.m3uassets.com/history.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/623261.m3u8"
- },
- {
   "name": "[US] FORGED IN FIRE By HISTORY FHD [sTV+]",
   "slug": "us-forged-in-fire-by-history-fhd-stv",
   "topic": "entretenimiento",
@@ -70120,14 +68192,6 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/623253.m3u8"
  },
  {
-  "name": "[US] FIREMAN SAM HD [sTV+]",
-  "slug": "us-fireman-sam-hd-stv",
-  "topic": "entretenimiento",
-  "country": "EE. UU.",
-  "logo": "https://logo.m3uassets.com/firemansam.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/623251.m3u8"
- },
- {
   "name": "[US] BABY EINSTEIN HD [sTV+]",
   "slug": "us-baby-einstein-hd-stv",
   "topic": "entretenimiento",
@@ -70150,14 +68214,6 @@
   "country": "EE. UU.",
   "logo": "https://logo.m3uassets.com/ryanandfriends.png",
   "url": "http://iptvgo.cc/live/Will1/Will1/623248.m3u8"
- },
- {
-  "name": "[US] BOB THE BUILDER FHD [sTV+]",
-  "slug": "us-bob-the-builder-fhd-stv",
-  "topic": "entretenimiento",
-  "country": "EE. UU.",
-  "logo": "https://s12.gifyu.com/images/SVT1A.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/623247.m3u8"
  },
  {
   "name": "[US] STRAWBERRY SHORTCAKE HD [sTV+]",
@@ -70246,14 +68302,6 @@
   "country": "EE. UU.",
   "logo": "https://s12.gifyu.com/images/SaIaf.png",
   "url": "http://iptvgo.cc/live/Will1/Will1/623235.m3u8"
- },
- {
-  "name": "[US] KIDOODLE.TV HD [sTV+]",
-  "slug": "us-kidoodle-tv-hd-stv",
-  "topic": "entretenimiento",
-  "country": "EE. UU.",
-  "logo": "https://logo.m3uassets.com/kidoodletv.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/623233.m3u8"
  },
  {
   "name": "[US] SENSICAL MAKERS FHD [sTV+]",
@@ -70440,14 +68488,6 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/623208.m3u8"
  },
  {
-  "name": "[US] FEAR ZONE FHD [sTV+]",
-  "slug": "us-fear-zone-fhd-stv",
-  "topic": "entretenimiento",
-  "country": "EE. UU.",
-  "logo": "https://s9.gifyu.com/images/SaIis.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/623207.m3u8"
- },
- {
   "name": "[US] THE CURSE OF OAK ISLAND by HISTORY FHD [sTV+]",
   "slug": "us-the-curse-of-oak-island-by-history-fhd-stv",
   "topic": "entretenimiento",
@@ -70518,14 +68558,6 @@
   "country": "EE. UU.",
   "logo": "https://s9.gifyu.com/images/Sa8Ug.png",
   "url": "http://iptvgo.cc/live/Will1/Will1/623198.m3u8"
- },
- {
-  "name": "[US] ANIME ALL DAY HD [sTV+]",
-  "slug": "us-anime-all-day-hd-stv",
-  "topic": "entretenimiento",
-  "country": "EE. UU.",
-  "logo": "https://logo.m3uassets.com/animeallday.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/623197.m3u8"
  },
  {
   "name": "[US] RETROCRUSH FHD [sTV+]",
@@ -70758,14 +68790,6 @@
   "country": "EE. UU.",
   "logo": "https://logo.m3uassets.com/skynews.png",
   "url": "http://iptvgo.cc/live/Will1/Will1/623147.m3u8"
- },
- {
-  "name": "[US] BLOOMBERG TV+ 4K [sTV+]",
-  "slug": "us-bloomberg-tv-4k-stv",
-  "topic": "entretenimiento",
-  "country": "EE. UU.",
-  "logo": "https://logo.m3uassets.com/bloombergtv.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/623146.m3u8"
  },
  {
   "name": "[US] YAHOO! FINANCE FHD [sTV+]",
@@ -74550,14 +72574,6 @@
   "country": "Caribe",
   "logo": "https://logo.m3uassets.com/espncaribbean.png",
   "url": "http://iptvgo.cc/live/Will1/Will1/280197.m3u8"
- },
- {
-  "name": "Flow Sports 1",
-  "slug": "flow-sports-1",
-  "topic": "deportes",
-  "country": "Caribe",
-  "logo": "https://logo.m3uassets.com/flowsports.pngv",
-  "url": "http://iptvgo.cc/live/Will1/Will1/280196.m3u8"
  },
  {
   "name": "FOX 7",
@@ -79352,7 +77368,7 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/1238.m3u8"
  },
  {
-  "name": "Panama City · ABC 13 Wmbb",
+  "name": "City · ABC 13 Wmbb",
   "slug": "panama-city-abc-13-wmbb",
   "topic": "entretenimiento",
   "country": "EE. UU.",
@@ -81072,7 +79088,7 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/1438.m3u8"
  },
  {
-  "name": "Panama City · CBS 18 Wecp",
+  "name": "City · CBS 18 Wecp",
   "slug": "panama-city-cbs-18-wecp",
   "topic": "entretenimiento",
   "country": "EE. UU.",
@@ -82056,7 +80072,7 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/1592.m3u8"
  },
  {
-  "name": "Panama City · FOX 28 Wpgx",
+  "name": "City · FOX 28 Wpgx",
   "slug": "panama-city-fox-28-wpgx",
   "topic": "entretenimiento",
   "country": "EE. UU.",
@@ -83288,7 +81304,7 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/1788.m3u8"
  },
  {
-  "name": "Ada · NBC Kten",
+  "name": "NBC Kten",
   "slug": "ada-nbc-kten",
   "topic": "entretenimiento",
   "country": "EE. UU.",
@@ -83400,7 +81416,7 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/1773.m3u8"
  },
  {
-  "name": "Panama City · NBC 7 Wjhg",
+  "name": "City · NBC 7 Wjhg",
   "slug": "panama-city-nbc-7-wjhg",
   "topic": "entretenimiento",
   "country": "EE. UU.",
@@ -88608,28 +86624,12 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/304096.m3u8"
  },
  {
-  "name": "Flow Sports",
-  "slug": "flow-sports",
-  "topic": "deportes",
-  "country": "Caribe",
-  "logo": "https://logo.m3uassets.com/flowsportscar.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/304095.m3u8"
- },
- {
   "name": "RUSH Sports",
   "slug": "rush-sports",
   "topic": "deportes",
   "country": "Caribe",
   "logo": "https://neulionsmbnyc-a.akamaihd.net/u/univisionnow2/thumbs/channels/73_es.png",
   "url": "http://iptvgo.cc/live/Will1/Will1/304094.m3u8"
- },
- {
-  "name": "Car Sports Max 1",
-  "slug": "car-sports-max-1",
-  "topic": "deportes",
-  "country": "Caribe",
-  "logo": "https://logo.m3uassets.com/sportsmax.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/304093.m3u8"
  },
  {
   "name": "Sport MAX2",
@@ -88798,22 +86798,6 @@
   "country": "Caribe",
   "logo": "https://logo.m3uassets.com/daystartv.png",
   "url": "http://iptvgo.cc/live/Will1/Will1/304069.m3u8"
- },
- {
-  "name": "C Sport",
-  "slug": "c-sport",
-  "topic": "deportes",
-  "country": "Caribe",
-  "logo": "https://logo.m3uassets.com/sport.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/304067.m3u8"
- },
- {
-  "name": "C Sport 2",
-  "slug": "c-sport-2",
-  "topic": "deportes",
-  "country": "Caribe",
-  "logo": "",
-  "url": "http://iptvgo.cc/live/Will1/Will1/304066.m3u8"
  },
  {
   "name": "TV4TTO",
@@ -89200,14 +87184,6 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/304009.m3u8"
  },
  {
-  "name": "BBC America",
-  "slug": "bbc-america",
-  "topic": "noticias",
-  "country": "Caribe",
-  "logo": "https://logo.m3uassets.com/bbcamerica.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/304008.m3u8"
- },
- {
   "name": "ABC",
   "slug": "abc",
   "topic": "entretenimiento",
@@ -89552,140 +87528,12 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/303963.m3u8"
  },
  {
-  "name": "IE Radio (TG)",
-  "slug": "ie-radio-tg",
-  "topic": "musica",
-  "country": "Caribe",
-  "logo": "",
-  "url": "http://iptvgo.cc/live/Will1/Will1/303962.m3u8"
- },
- {
   "name": "Hott 93.5FM (TG)",
   "slug": "hott-93-5fm-tg",
   "topic": "entretenimiento",
   "country": "Caribe",
   "logo": "",
   "url": "http://iptvgo.cc/live/Will1/Will1/303961.m3u8"
- },
- {
-  "name": "Radio VOC - Voice Of The Caribbean (TG)",
-  "slug": "radio-voc-voice-of-the-caribbean-tg",
-  "topic": "musica",
-  "country": "Caribe",
-  "logo": "",
-  "url": "http://iptvgo.cc/live/Will1/Will1/303960.m3u8"
- },
- {
-  "name": "Radio IE (TG)",
-  "slug": "radio-ie-tg",
-  "topic": "musica",
-  "country": "Caribe",
-  "logo": "",
-  "url": "http://iptvgo.cc/live/Will1/Will1/303959.m3u8"
- },
- {
-  "name": "Radio TDG (TG)",
-  "slug": "radio-tdg-tg",
-  "topic": "musica",
-  "country": "Caribe",
-  "logo": "",
-  "url": "http://iptvgo.cc/live/Will1/Will1/303958.m3u8"
- },
- {
-  "name": "Radio WIN 101 (TG)",
-  "slug": "radio-win-101-tg",
-  "topic": "musica",
-  "country": "Caribe",
-  "logo": "",
-  "url": "http://iptvgo.cc/live/Will1/Will1/303957.m3u8"
- },
- {
-  "name": "Radio Pulse (89.5 FM) (TG)",
-  "slug": "radio-pulse-89-5-fm-tg",
-  "topic": "musica",
-  "country": "Caribe",
-  "logo": "",
-  "url": "http://iptvgo.cc/live/Will1/Will1/303956.m3u8"
- },
- {
-  "name": "Radio Real (TG)",
-  "slug": "radio-real-tg",
-  "topic": "musica",
-  "country": "Caribe",
-  "logo": "",
-  "url": "http://iptvgo.cc/live/Will1/Will1/303955.m3u8"
- },
- {
-  "name": "Radio Music for Life (107.7 FM) (TG)",
-  "slug": "radio-music-for-life-107-7-fm-tg",
-  "topic": "musica",
-  "country": "Caribe",
-  "logo": "",
-  "url": "http://iptvgo.cc/live/Will1/Will1/303954.m3u8"
- },
- {
-  "name": "Radio Akash Vani 106.5 FM (106.5 FM) (TG)",
-  "slug": "radio-akash-vani-106-5-fm-106-5-fm-tg",
-  "topic": "musica",
-  "country": "Caribe",
-  "logo": "",
-  "url": "http://iptvgo.cc/live/Will1/Will1/303953.m3u8"
- },
- {
-  "name": "Radio Sangeet (106.1 FM) (TG)",
-  "slug": "radio-sangeet-106-1-fm-tg",
-  "topic": "musica",
-  "country": "Caribe",
-  "logo": "https://logo.iptveditor.com/radiosangeetmala.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/303952.m3u8"
- },
- {
-  "name": "Radio Vibe CT (105.1 FM) (TG)",
-  "slug": "radio-vibe-ct-105-1-fm-tg",
-  "topic": "musica",
-  "country": "Caribe",
-  "logo": "",
-  "url": "http://iptvgo.cc/live/Will1/Will1/303951.m3u8"
- },
- {
-  "name": "Radio More FM (104.7 FM) (TG)",
-  "slug": "radio-more-fm-104-7-fm-tg",
-  "topic": "musica",
-  "country": "Caribe",
-  "logo": "",
-  "url": "http://iptvgo.cc/live/Will1/Will1/303950.m3u8"
- },
- {
-  "name": "Radio Heartbeat (104.1 FM) (TG)",
-  "slug": "radio-heartbeat-104-1-fm-tg",
-  "topic": "musica",
-  "country": "Caribe",
-  "logo": "",
-  "url": "http://iptvgo.cc/live/Will1/Will1/303949.m3u8"
- },
- {
-  "name": "Radio Power (102.1 FM) (TG)",
-  "slug": "radio-power-102-1-fm-tg",
-  "topic": "musica",
-  "country": "Caribe",
-  "logo": "",
-  "url": "http://iptvgo.cc/live/Will1/Will1/303948.m3u8"
- },
- {
-  "name": "Radio Next FM (99.1 FM) (TG)",
-  "slug": "radio-next-fm-99-1-fm-tg",
-  "topic": "musica",
-  "country": "Caribe",
-  "logo": "",
-  "url": "http://iptvgo.cc/live/Will1/Will1/303947.m3u8"
- },
- {
-  "name": "Radio Isaac [The Promise] (98.1 Fm) (TG)",
-  "slug": "radio-isaac-the-promise-98-1-fm-tg",
-  "topic": "musica",
-  "country": "Caribe",
-  "logo": "",
-  "url": "http://iptvgo.cc/live/Will1/Will1/303946.m3u8"
  },
  {
   "name": "TVC (TG)",
@@ -89696,46 +87544,6 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/303945.m3u8"
  },
  {
-  "name": "Radio Jaagriti (102.7 FM) (TG)",
-  "slug": "radio-jaagriti-102-7-fm-tg",
-  "topic": "musica",
-  "country": "Caribe",
-  "logo": "",
-  "url": "http://iptvgo.cc/live/Will1/Will1/303944.m3u8"
- },
- {
-  "name": "Radio Sky (99.5 FM) (TG)",
-  "slug": "radio-sky-99-5-fm-tg",
-  "topic": "musica",
-  "country": "Caribe",
-  "logo": "",
-  "url": "http://iptvgo.cc/live/Will1/Will1/303943.m3u8"
- },
- {
-  "name": "Radio Music 97 (97.1 FM) (TG)",
-  "slug": "radio-music-97-97-1-fm-tg",
-  "topic": "musica",
-  "country": "Caribe",
-  "logo": "",
-  "url": "http://iptvgo.cc/live/Will1/Will1/303942.m3u8"
- },
- {
-  "name": "Radio WEFM (96.1 FM) (TG)",
-  "slug": "radio-wefm-96-1-fm-tg",
-  "topic": "musica",
-  "country": "Caribe",
-  "logo": "",
-  "url": "http://iptvgo.cc/live/Will1/Will1/303941.m3u8"
- },
- {
-  "name": "Radio Star 947 (94.7 FM) (TG)",
-  "slug": "radio-star-947-94-7-fm-tg",
-  "topic": "musica",
-  "country": "Caribe",
-  "logo": "",
-  "url": "http://iptvgo.cc/live/Will1/Will1/303940.m3u8"
- },
- {
   "name": "Radio Boom Champions (94.1 FM) (TG)",
   "slug": "radio-boom-champions-94-1-fm-tg",
   "topic": "deportes",
@@ -89744,60 +87552,12 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/303939.m3u8"
  },
  {
-  "name": "Radio Tambrin (92.7 FM) (TG)",
-  "slug": "radio-tambrin-92-7-fm-tg",
-  "topic": "musica",
-  "country": "Caribe",
-  "logo": "",
-  "url": "http://iptvgo.cc/live/Will1/Will1/303938.m3u8"
- },
- {
-  "name": "Radio Taj 92.3 (92.3 FM) (TG)",
-  "slug": "radio-taj-92-3-92-3-fm-tg",
-  "topic": "musica",
-  "country": "Caribe",
-  "logo": "",
-  "url": "http://iptvgo.cc/live/Will1/Will1/303937.m3u8"
- },
- {
-  "name": "Radio Slam (100.5 FM) (TG)",
-  "slug": "radio-slam-100-5-fm-tg",
-  "topic": "musica",
-  "country": "Caribe",
-  "logo": "",
-  "url": "http://iptvgo.cc/live/Will1/Will1/303936.m3u8"
- },
- {
-  "name": "Radio Talk City (91.1 FM) (TG)",
-  "slug": "radio-talk-city-91-1-fm-tg",
-  "topic": "musica",
-  "country": "Caribe",
-  "logo": "",
-  "url": "http://iptvgo.cc/live/Will1/Will1/303935.m3u8"
- },
- {
-  "name": "Radio 90.5 (90.5 FM) (TG)",
-  "slug": "radio-90-5-90-5-fm-tg",
-  "topic": "musica",
-  "country": "Caribe",
-  "logo": "",
-  "url": "http://iptvgo.cc/live/Will1/Will1/303934.m3u8"
- },
- {
   "name": "Radio Wack (90.1 FM) (TG)",
   "slug": "radio-wack-90-1-fm-tg",
   "topic": "musica",
   "country": "Caribe",
   "logo": "",
   "url": "http://iptvgo.cc/live/Will1/Will1/303933.m3u8"
- },
- {
-  "name": "Radio Sweet FM (100.1 FM) (TG)",
-  "slug": "radio-sweet-fm-100-1-fm-tg",
-  "topic": "musica",
-  "country": "Caribe",
-  "logo": "",
-  "url": "http://iptvgo.cc/live/Will1/Will1/303932.m3u8"
  },
  {
   "name": "ieTV (TG)",
@@ -89872,14 +87632,6 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/303922.m3u8"
  },
  {
-  "name": "99 Music FM",
-  "slug": "99-music-fm",
-  "topic": "musica",
-  "country": "Caribe",
-  "logo": "",
-  "url": "http://iptvgo.cc/live/Will1/Will1/303920.m3u8"
- },
- {
   "name": "Africa Channel",
   "slug": "africa-channel",
   "topic": "entretenimiento",
@@ -89944,14 +87696,6 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/303908.m3u8"
  },
  {
-  "name": "Boomerang",
-  "slug": "boomerang",
-  "topic": "infantil",
-  "country": "Caribe",
-  "logo": "https://logo.m3uassets.com/boomerang.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/303907.m3u8"
- },
- {
   "name": "Bravo",
   "slug": "bravo",
   "topic": "entretenimiento",
@@ -89974,14 +87718,6 @@
   "country": "Caribe",
   "logo": "https://logo.m3uassets.com/carstv.png",
   "url": "http://iptvgo.cc/live/Will1/Will1/303903.m3u8"
- },
- {
-  "name": "Cartoon Netwoork",
-  "slug": "cartoon-netwoork",
-  "topic": "infantil",
-  "country": "Caribe",
-  "logo": "https://logo.m3uassets.com/cacartoonnetwork.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/303902.m3u8"
  },
  {
   "name": "CBC",
@@ -90022,14 +87758,6 @@
   "country": "Caribe",
   "logo": "",
   "url": "http://iptvgo.cc/live/Will1/Will1/303892.m3u8"
- },
- {
-  "name": "Cooking Channel",
-  "slug": "cooking-channel",
-  "topic": "documentales",
-  "country": "Caribe",
-  "logo": "https://logo.m3uassets.com/cookingchannel.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/303891.m3u8"
  },
  {
   "name": "CTV Comedy",
@@ -90088,14 +87816,6 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/303883.m3u8"
  },
  {
-  "name": "Discovery Turbo",
-  "slug": "discovery-turbo",
-  "topic": "documentales",
-  "country": "Caribe",
-  "logo": "https://logo.m3uassets.com/discoveryturbo.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/303882.m3u8"
- },
- {
   "name": "Disney Junior",
   "slug": "disney-junior",
   "topic": "infantil",
@@ -90136,14 +87856,6 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/303872.m3u8"
  },
  {
-  "name": "Euronews",
-  "slug": "euronews",
-  "topic": "noticias",
-  "country": "Caribe",
-  "logo": "https://logo.m3uassets.com/euronews.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/303871.m3u8"
- },
- {
   "name": "Euro Channel",
   "slug": "euro-channel",
   "topic": "entretenimiento",
@@ -90158,14 +87870,6 @@
   "country": "Caribe",
   "logo": "https://logo.m3uassets.com/fame95fm.png",
   "url": "http://iptvgo.cc/live/Will1/Will1/303869.m3u8"
- },
- {
-  "name": "Flow Sports 2",
-  "slug": "flow-sports-2",
-  "topic": "deportes",
-  "country": "Caribe",
-  "logo": "https://logo.m3uassets.com/flowsportscar.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/303868.m3u8"
  },
  {
   "name": "FOX Business",
@@ -90232,22 +87936,6 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/303857.m3u8"
  },
  {
-  "name": "HBO West",
-  "slug": "hbo-west",
-  "topic": "cine",
-  "country": "Caribe",
-  "logo": "https://logo.m3uassets.com/hbowest.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/303856.m3u8"
- },
- {
-  "name": "HBO2",
-  "slug": "hbo2",
-  "topic": "cine",
-  "country": "Caribe",
-  "logo": "https://logo.m3uassets.com/hbo2.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/303855.m3u8"
- },
- {
   "name": "HBO Family",
   "slug": "hbo-family",
   "topic": "cine",
@@ -90270,14 +87958,6 @@
   "country": "Caribe",
   "logo": "https://logo.m3uassets.com/hbosignature.png",
   "url": "http://iptvgo.cc/live/Will1/Will1/303852.m3u8"
- },
- {
-  "name": "History",
-  "slug": "history",
-  "topic": "documentales",
-  "country": "Caribe",
-  "logo": "https://logo.m3uassets.com/history.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/303851.m3u8"
  },
  {
   "name": "Hitz 92fm",
@@ -90360,14 +88040,6 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/303837.m3u8"
  },
  {
-  "name": "Lifetime Movies",
-  "slug": "lifetime-movies",
-  "topic": "cine",
-  "country": "Caribe",
-  "logo": "https://logo.m3uassets.com/lifetimemovies.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/303836.m3u8"
- },
- {
   "name": "MavTV",
   "slug": "mavtv",
   "topic": "entretenimiento",
@@ -90414,14 +88086,6 @@
   "country": "Caribe",
   "logo": "https://logo.m3uassets.com/tvcarib.png",
   "url": "http://iptvgo.cc/live/Will1/Will1/303827.m3u8"
- },
- {
-  "name": "MTV Live",
-  "slug": "mtv-live",
-  "topic": "musica",
-  "country": "Caribe",
-  "logo": "https://logo.m3uassets.com/mtvlive.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/303826.m3u8"
  },
  {
   "name": "Nat Geo",
@@ -90494,14 +88158,6 @@
   "country": "Caribe",
   "logo": "",
   "url": "http://iptvgo.cc/live/Will1/Will1/303813.m3u8"
- },
- {
-  "name": "Power 106 FM",
-  "slug": "power-106-fm",
-  "topic": "musica",
-  "country": "Caribe",
-  "logo": "https://logo.m3uassets.com/247power.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/303809.m3u8"
  },
  {
   "name": "RecipeTV",
@@ -90632,7 +88288,7 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/303782.m3u8"
  },
  {
-  "name": "USA Network",
+  "name": "Network",
   "slug": "usa-network",
   "topic": "entretenimiento",
   "country": "Caribe",
@@ -90694,22 +88350,6 @@
   "country": "Caribe",
   "logo": "https://logo.m3uassets.com/africa7.png",
   "url": "http://iptvgo.cc/live/Will1/Will1/303770.m3u8"
- },
- {
-  "name": "Animal Planet Latin",
-  "slug": "animal-planet-latin",
-  "topic": "documentales",
-  "country": "Caribe",
-  "logo": "https://logo.m3uassets.com/animalplanetlat.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/303769.m3u8"
- },
- {
-  "name": "Eurosport",
-  "slug": "eurosport",
-  "topic": "deportes",
-  "country": "Caribe",
-  "logo": "https://logo.m3uassets.com/eurosport.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/303768.m3u8"
  },
  {
   "name": "CIG TV",
@@ -90952,38 +88592,6 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/303732.m3u8"
  },
  {
-  "name": "Champions Leauge 4",
-  "slug": "champions-leauge-4",
-  "topic": "deportes",
-  "country": "Caribe",
-  "logo": "https://seeklogo.com/vector-logo/298537/uefa-champions-league",
-  "url": "http://iptvgo.cc/live/Will1/Will1/303731.m3u8"
- },
- {
-  "name": "Champions Leauge 3",
-  "slug": "champions-leauge-3",
-  "topic": "deportes",
-  "country": "Caribe",
-  "logo": "https://seeklogo.com/vector-logo/298537/uefa-champions-league",
-  "url": "http://iptvgo.cc/live/Will1/Will1/303730.m3u8"
- },
- {
-  "name": "Champions Leauge 2",
-  "slug": "champions-leauge-2",
-  "topic": "deportes",
-  "country": "Caribe",
-  "logo": "https://seeklogo.com/vector-logo/298537/uefa-champions-league",
-  "url": "http://iptvgo.cc/live/Will1/Will1/303729.m3u8"
- },
- {
-  "name": "Champions Leauge 1",
-  "slug": "champions-leauge-1",
-  "topic": "deportes",
-  "country": "Caribe",
-  "logo": "https://seeklogo.com/vector-logo/298537/uefa-champions-league",
-  "url": "http://iptvgo.cc/live/Will1/Will1/303728.m3u8"
- },
- {
   "name": "NBA League Pass 6",
   "slug": "nba-league-pass-6",
   "topic": "deportes",
@@ -91030,14 +88638,6 @@
   "country": "Caribe",
   "logo": "https://logo.m3uassets.com/nbaleaguepass1.png",
   "url": "http://iptvgo.cc/live/Will1/Will1/303722.m3u8"
- },
- {
-  "name": "Fight Sports",
-  "slug": "fight-sports",
-  "topic": "deportes",
-  "country": "Caribe",
-  "logo": "https://logo.m3uassets.com/fightsports.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/303721.m3u8"
  },
  {
   "name": "SportsMax Cricket (S2)",
@@ -91134,14 +88734,6 @@
   "country": "Caribe",
   "logo": "https://logo.m3uassets.com/ae.png",
   "url": "http://iptvgo.cc/live/Will1/Will1/303700.m3u8"
- },
- {
-  "name": "A&E LA",
-  "slug": "a-e-la",
-  "topic": "cine",
-  "country": "Caribe",
-  "logo": "CAR: A&E",
-  "url": "http://iptvgo.cc/live/Will1/Will1/303699.m3u8"
  },
  {
   "name": "Aljazeera",
@@ -91440,22 +89032,6 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/303644.m3u8"
  },
  {
-  "name": "Duck TV",
-  "slug": "duck-tv",
-  "topic": "infantil",
-  "country": "Caribe",
-  "logo": "https://logo.m3uassets.com/ducktv.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/303641.m3u8"
- },
- {
-  "name": "DW",
-  "slug": "dw",
-  "topic": "noticias",
-  "country": "Caribe",
-  "logo": "https://logo.m3uassets.com/dw.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/303640.m3u8"
- },
- {
   "name": "EL Gourmet",
   "slug": "el-gourmet",
   "topic": "entretenimiento",
@@ -91472,28 +89048,12 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/303637.m3u8"
  },
  {
-  "name": "ESPN DOS",
-  "slug": "espn-dos",
-  "topic": "deportes",
-  "country": "Caribe",
-  "logo": "https://logo.m3uassets.com/espn.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/303635.m3u8"
- },
- {
   "name": "Eurochn",
   "slug": "eurochn",
   "topic": "entretenimiento",
   "country": "Caribe",
   "logo": "https://logo.m3uassets.com/eurochannel.png",
   "url": "http://iptvgo.cc/live/Will1/Will1/303632.m3u8"
- },
- {
-  "name": "Eurosport 2",
-  "slug": "eurosport-2",
-  "topic": "deportes",
-  "country": "Caribe",
-  "logo": "https://logo.m3uassets.com/eurosport2.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/303631.m3u8"
  },
  {
   "name": "Ewtn Latin",
@@ -91584,14 +89144,6 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/303618.m3u8"
  },
  {
-  "name": "Food Network Latino",
-  "slug": "food-network-latino",
-  "topic": "documentales",
-  "country": "Caribe",
-  "logo": "https://logo.m3uassets.com/foodnetwork.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/303617.m3u8"
- },
- {
   "name": "FOX",
   "slug": "fox",
   "topic": "entretenimiento",
@@ -91632,44 +89184,12 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/303610.m3u8"
  },
  {
-  "name": "GOLF",
-  "slug": "golf",
-  "topic": "deportes",
-  "country": "Caribe",
-  "logo": "",
-  "url": "http://iptvgo.cc/live/Will1/Will1/303609.m3u8"
- },
- {
-  "name": "H&H",
-  "slug": "h-h",
-  "topic": "documentales",
-  "country": "Caribe",
-  "logo": "",
-  "url": "http://iptvgo.cc/live/Will1/Will1/303606.m3u8"
- },
- {
-  "name": "HBO Carib",
-  "slug": "hbo-carib",
-  "topic": "cine",
-  "country": "Caribe",
-  "logo": "https://logo.m3uassets.com/hbo.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/303604.m3u8"
- },
- {
   "name": "HBO Mundi",
   "slug": "hbo-mundi",
   "topic": "cine",
   "country": "Caribe",
   "logo": "https://logo.m3uassets.com/hbomundi.png",
   "url": "http://iptvgo.cc/live/Will1/Will1/303601.m3u8"
- },
- {
-  "name": "HBO Munla",
-  "slug": "hbo-munla",
-  "topic": "cine",
-  "country": "Caribe",
-  "logo": "",
-  "url": "http://iptvgo.cc/live/Will1/Will1/303600.m3u8"
  },
  {
   "name": "HBO POP",
@@ -91792,14 +89312,6 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/303575.m3u8"
  },
  {
-  "name": "LifetimeLA",
-  "slug": "lifetimela",
-  "topic": "cine",
-  "country": "Caribe",
-  "logo": "https://logo.m3uassets.com/lifetime.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/303573.m3u8"
- },
- {
   "name": "LMCC",
   "slug": "lmcc",
   "topic": "entretenimiento",
@@ -91840,22 +89352,6 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/303565.m3u8"
  },
  {
-  "name": "MTV Hits",
-  "slug": "mtv-hits",
-  "topic": "musica",
-  "country": "Caribe",
-  "logo": "https://logo.m3uassets.com/mtvhits.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/303562.m3u8"
- },
- {
-  "name": "Much Music",
-  "slug": "much-music",
-  "topic": "musica",
-  "country": "Caribe",
-  "logo": "https://logo.m3uassets.com/muchmusic.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/303561.m3u8"
- },
- {
   "name": "MY33",
   "slug": "my33",
   "topic": "entretenimiento",
@@ -91878,14 +89374,6 @@
   "country": "Caribe",
   "logo": "https://logo.m3uassets.com/nflnetwork.png",
   "url": "http://iptvgo.cc/live/Will1/Will1/303556.m3u8"
- },
- {
-  "name": "NICK",
-  "slug": "nick",
-  "topic": "infantil",
-  "country": "Caribe",
-  "logo": "https://logo.m3uassets.com/nick.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/303555.m3u8"
  },
  {
   "name": "Mctv TT",
@@ -92032,14 +89520,6 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/303530.m3u8"
  },
  {
-  "name": "SKY News",
-  "slug": "sky-news",
-  "topic": "noticias",
-  "country": "Caribe",
-  "logo": "https://logo.m3uassets.com/skynews.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/303529.m3u8"
- },
- {
   "name": "SONY",
   "slug": "sony",
   "topic": "entretenimiento",
@@ -92088,28 +89568,12 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/303521.m3u8"
  },
  {
-  "name": "Universal Kids",
-  "slug": "universal-kids",
-  "topic": "infantil",
-  "country": "Caribe",
-  "logo": "https://logo.m3uassets.com/universalkids.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/303520.m3u8"
- },
- {
   "name": "Synergy",
   "slug": "synergy",
   "topic": "entretenimiento",
   "country": "Caribe",
   "logo": "https://logo.iptveditor.com/energytv.png",
   "url": "http://iptvgo.cc/live/Will1/Will1/303519.m3u8"
- },
- {
-  "name": "TBN Enlace",
-  "slug": "tbn-enlace",
-  "topic": "religion",
-  "country": "Caribe",
-  "logo": "https://logo.m3uassets.com/tbnenlace.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/303517.m3u8"
  },
  {
   "name": "TCM Latin",

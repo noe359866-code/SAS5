@@ -3,7 +3,7 @@
   "name": "ENT Channel",
   "slug": "ent-channel",
   "topic": "entretenimiento",
-  "country": "Latinoamérica",
+  "country": "ENT",
   "logo": "https://www.40mediagroup.com/images/channels/ent-channel.png",
   "url": "https://cdn.40mediagroup.com/live/c7eds/ENT_Channel/SA_LIVE_hls_enc/master.m3u8",
   "unverified": false
@@ -12,16 +12,25 @@
   "name": "ENT Channel",
   "slug": "ent-channel",
   "topic": "entretenimiento",
-  "country": "Latinoamérica",
+  "country": "ENT",
   "logo": "https://www.40mediagroup.com/images/channels/ent-channel.png",
   "url": "https://cdn.global.elektamedia.com/live/c7eds/ENT_Channel/SA_LIVE_hls_enc/master.m3u8",
+  "unverified": false
+ },
+ {
+  "name": "ENT Channel",
+  "slug": "ent-channel",
+  "topic": "entretenimiento",
+  "country": "ENT",
+  "logo": "https://www.40mediagroup.com/images/channels/ent-channel.png",
+  "url": "https://stream.elektamedia.com/live/c7eds/ENT_Channel/SA_LIVE_hls_enc/master.m3u8",
   "unverified": false
  },
  {
   "name": "ENT Family",
   "slug": "ent-family",
   "topic": "entretenimiento",
-  "country": "Latinoamérica",
+  "country": "ENT",
   "logo": "https://www.40mediagroup.com/images/channels/ent-family.png",
   "url": "https://cdn.40mediagroup.com/live/c7eds/ENT_Family/SA_LIVE_hls_enc/master.m3u8",
   "unverified": false
@@ -30,25 +39,25 @@
   "name": "ENT Family",
   "slug": "ent-family",
   "topic": "entretenimiento",
-  "country": "Latinoamérica",
+  "country": "ENT",
   "logo": "https://www.40mediagroup.com/images/channels/ent-family.png",
   "url": "https://cdn.global.elektamedia.com/live/c7eds/ENT_Family/SA_LIVE_hls_enc/master.m3u8",
   "unverified": false
  },
  {
-  "name": "ENT Movies",
-  "slug": "ent-movies",
-  "topic": "cine",
-  "country": "Latinoamérica",
-  "logo": "https://www.40mediagroup.com/images/channels/ent-movies.png",
-  "url": "https://cdn.40mediagroup.com/live/c7eds/ENT_Movies/SA_LIVE_hls_enc/master.m3u8",
+  "name": "ENT Family",
+  "slug": "ent-family",
+  "topic": "entretenimiento",
+  "country": "ENT",
+  "logo": "https://www.40mediagroup.com/images/channels/ent-family.png",
+  "url": "https://stream.elektamedia.com/live/c7eds/ENT_Family/SA_LIVE_hls_enc/master.m3u8",
   "unverified": false
  },
  {
   "name": "ENT Movies",
   "slug": "ent-movies",
   "topic": "cine",
-  "country": "Latinoamérica",
+  "country": "ENT",
   "logo": "https://www.40mediagroup.com/images/channels/ent-movies.png",
   "url": "https://cdn.global.elektamedia.com/live/c7eds/ENT_Movies/SA_LIVE_hls_enc/master.m3u8",
   "unverified": false
@@ -57,7 +66,7 @@
   "name": "ENT Drama",
   "slug": "ent-drama",
   "topic": "cine",
-  "country": "Latinoamérica",
+  "country": "ENT",
   "logo": "https://www.40mediagroup.com/images/channels/ent-drama.png",
   "url": "https://cdn.40mediagroup.com/live/c7eds/ENT_Drama/SA_LIVE_hls_enc/master.m3u8",
   "unverified": false
@@ -66,16 +75,25 @@
   "name": "ENT Drama",
   "slug": "ent-drama",
   "topic": "cine",
-  "country": "Latinoamérica",
+  "country": "ENT",
   "logo": "https://www.40mediagroup.com/images/channels/ent-drama.png",
   "url": "https://cdn.global.elektamedia.com/live/c7eds/ENT_Drama/SA_LIVE_hls_enc/master.m3u8",
+  "unverified": false
+ },
+ {
+  "name": "ENT Drama",
+  "slug": "ent-drama",
+  "topic": "cine",
+  "country": "ENT",
+  "logo": "https://www.40mediagroup.com/images/channels/ent-drama.png",
+  "url": "https://stream.elektamedia.com/live/c7eds/ENT_Drama/SA_LIVE_hls_enc/master.m3u8",
   "unverified": false
  },
  {
   "name": "ENT Classic",
   "slug": "ent-classic",
   "topic": "cine",
-  "country": "Latinoamérica",
+  "country": "ENT",
   "logo": "https://www.40mediagroup.com/images/channels/ent-classic.png",
   "url": "https://cdn.40mediagroup.com/live/c7eds/ENT_Classics/SA_LIVE_hls_enc/master.m3u8",
   "unverified": false
@@ -84,25 +102,223 @@
   "name": "ENT Classic",
   "slug": "ent-classic",
   "topic": "cine",
-  "country": "Latinoamérica",
+  "country": "ENT",
   "logo": "https://www.40mediagroup.com/images/channels/ent-classic.png",
   "url": "https://cdn.global.elektamedia.com/live/c7eds/ENT_Classics/SA_LIVE_hls_enc/master.m3u8",
+  "unverified": false
+ },
+ {
+  "name": "ENT Classic",
+  "slug": "ent-classic",
+  "topic": "cine",
+  "country": "ENT",
+  "logo": "https://www.40mediagroup.com/images/channels/ent-classic.png",
+  "url": "https://stream.elektamedia.com/live/c7eds/ENT_Classics/SA_LIVE_hls_enc/master.m3u8",
+  "unverified": false
+ },
+ {
+  "name": "ENT Life",
+  "slug": "ent-life",
+  "topic": "cine",
+  "country": "ENT",
+  "logo": "https://www.40mediagroup.com/images/channels/ent-life.png",
+  "url": "https://cdn.40mediagroup.com/live/c7eds/ENT_Life/SA_LIVE_hls_enc/master.m3u8",
+  "unverified": false
+ },
+ {
+  "name": "ENT Life",
+  "slug": "ent-life",
+  "topic": "cine",
+  "country": "ENT",
+  "logo": "https://www.40mediagroup.com/images/channels/ent-life.png",
+  "url": "https://cdn.global.elektamedia.com/live/c7eds/ENT_Life/SA_LIVE_hls_enc/master.m3u8",
+  "unverified": false
+ },
+ {
+  "name": "ENT Life",
+  "slug": "ent-life",
+  "topic": "cine",
+  "country": "ENT",
+  "logo": "https://www.40mediagroup.com/images/channels/ent-life.png",
+  "url": "https://stream.elektamedia.com/live/c7eds/ENT_Life/SA_LIVE_hls_enc/master.m3u8",
+  "unverified": false
+ },
+ {
+  "name": "ENT Extreme",
+  "slug": "ent-extreme",
+  "topic": "entretenimiento",
+  "country": "ENT",
+  "logo": "https://www.40mediagroup.com/images/channels/ent-extreme.png",
+  "url": "https://cdn.40mediagroup.com/live/c7eds/Totalmusic_Concerts/SA_LIVE_hls_enc/master.m3u8",
+  "unverified": false
+ },
+ {
+  "name": "ENT Extreme",
+  "slug": "ent-extreme",
+  "topic": "entretenimiento",
+  "country": "ENT",
+  "logo": "https://www.40mediagroup.com/images/channels/ent-extreme.png",
+  "url": "https://cdn.global.elektamedia.com/live/c7eds/Totalmusic_Concerts/SA_LIVE_hls_enc/master.m3u8",
+  "unverified": false
+ },
+ {
+  "name": "ENT Comedy",
+  "slug": "ent-comedy",
+  "topic": "cine",
+  "country": "ENT",
+  "logo": "https://www.40mediagroup.com/images/channels/ent-comedy.png",
+  "url": "https://cdn.40mediagroup.com/live/c7eds/Totalmusic_Dance/SA_LIVE_hls_enc/master.m3u8",
+  "unverified": false
+ },
+ {
+  "name": "ENT Comedy",
+  "slug": "ent-comedy",
+  "topic": "cine",
+  "country": "ENT",
+  "logo": "https://www.40mediagroup.com/images/channels/ent-comedy.png",
+  "url": "https://cdn.global.elektamedia.com/live/c7eds/Totalmusic_Dance/SA_LIVE_hls_enc/master.m3u8",
+  "unverified": false
+ },
+ {
+  "name": "TL+",
+  "slug": "tl",
+  "topic": "entretenimiento",
+  "country": "ENT",
+  "logo": "https://arc.cms.elektamedia.com/media/uploads/channel/51b63550-8da5-41c0-a22b-7cf6324e8aeb/channel-icon/2026/03/08/1773000093297-kyp1tw-tlmaslogo.png",
+  "url": "https://cdn.40mediagroup.com/live/c7eds/TLMasSV/SA_LIVE_hls_enc/master.m3u8",
+  "unverified": false
+ },
+ {
+  "name": "TL+",
+  "slug": "tl",
+  "topic": "entretenimiento",
+  "country": "ENT",
+  "logo": "https://arc.cms.elektamedia.com/media/uploads/channel/51b63550-8da5-41c0-a22b-7cf6324e8aeb/channel-icon/2026/03/08/1773000093297-kyp1tw-tlmaslogo.png",
+  "url": "https://cdn.global.elektamedia.com/live/c7eds/TLMasSV/SA_LIVE_hls_enc/master.m3u8",
+  "unverified": false
+ },
+ {
+  "name": "TL+",
+  "slug": "tl",
+  "topic": "entretenimiento",
+  "country": "ENT",
+  "logo": "https://arc.cms.elektamedia.com/media/uploads/channel/51b63550-8da5-41c0-a22b-7cf6324e8aeb/channel-icon/2026/03/08/1773000093297-kyp1tw-tlmaslogo.png",
+  "url": "https://stream.elektamedia.com/live/c7eds/TLMasSV/SA_LIVE_hls_enc/master.m3u8",
+  "unverified": false
+ },
+ {
+  "name": "TL+ Santa Ana",
+  "slug": "tl-santa-ana",
+  "topic": "entretenimiento",
+  "country": "ENT",
+  "logo": "https://arc.cms.elektamedia.com/media/uploads/channel/a3505eb4-dd18-4e9a-a06f-121c6317dc80/channel-icon/2026/03/08/1773008328214-m22o95-tlmas_santa_ana.png",
+  "url": "https://cdn.40mediagroup.com/live/c7eds/TLMasSV_SantaAna/SA_LIVE_hls_enc/master.m3u8",
+  "unverified": false
+ },
+ {
+  "name": "TL+ Santa Ana",
+  "slug": "tl-santa-ana",
+  "topic": "entretenimiento",
+  "country": "ENT",
+  "logo": "https://arc.cms.elektamedia.com/media/uploads/channel/a3505eb4-dd18-4e9a-a06f-121c6317dc80/channel-icon/2026/03/08/1773008328214-m22o95-tlmas_santa_ana.png",
+  "url": "https://cdn.global.elektamedia.com/live/c7eds/TLMasSV_SantaAna/SA_LIVE_hls_enc/master.m3u8",
+  "unverified": false
+ },
+ {
+  "name": "TL+ Santa Ana",
+  "slug": "tl-santa-ana",
+  "topic": "entretenimiento",
+  "country": "ENT",
+  "logo": "https://arc.cms.elektamedia.com/media/uploads/channel/a3505eb4-dd18-4e9a-a06f-121c6317dc80/channel-icon/2026/03/08/1773008328214-m22o95-tlmas_santa_ana.png",
+  "url": "https://stream.elektamedia.com/live/c7eds/TLMasSV_SantaAna/SA_LIVE_hls_enc/master.m3u8",
+  "unverified": false
+ },
+ {
+  "name": "Primired",
+  "slug": "primired",
+  "topic": "entretenimiento",
+  "country": "ENT",
+  "logo": "https://arc.cms.elektamedia.com/media/uploads/channel/96f47b4f-6559-4b01-b3cb-4e5ea5d3ae36/channel-icon/2026/03/23/1774305986670-qtfeqq-primired.png",
+  "url": "https://cdn.40mediagroup.com/live/c7eds/Primired/SA_LIVE_hls_enc/master.m3u8",
+  "unverified": false
+ },
+ {
+  "name": "Primired",
+  "slug": "primired",
+  "topic": "entretenimiento",
+  "country": "ENT",
+  "logo": "https://arc.cms.elektamedia.com/media/uploads/channel/96f47b4f-6559-4b01-b3cb-4e5ea5d3ae36/channel-icon/2026/03/23/1774305986670-qtfeqq-primired.png",
+  "url": "https://cdn.global.elektamedia.com/live/c7eds/Primired/SA_LIVE_hls_enc/master.m3u8",
+  "unverified": false
+ },
+ {
+  "name": "Primired",
+  "slug": "primired",
+  "topic": "entretenimiento",
+  "country": "ENT",
+  "logo": "https://arc.cms.elektamedia.com/media/uploads/channel/96f47b4f-6559-4b01-b3cb-4e5ea5d3ae36/channel-icon/2026/03/23/1774305986670-qtfeqq-primired.png",
+  "url": "https://stream.elektamedia.com/live/c7eds/Primired/SA_LIVE_hls_enc/master.m3u8",
+  "unverified": false
+ },
+ {
+  "name": "SportMax",
+  "slug": "sportmax",
+  "topic": "deportes",
+  "country": "ENT",
+  "logo": "https://arc.cms.elektamedia.com/media/uploads/channel/ef4cd7cc-89a7-499e-9c04-49249d56db9f/channel-icon/2026/03/23/1774306183054-uhirfw-favicon-1.png",
+  "url": "https://cdn.40mediagroup.com/live/c7eds/SportMax_AR_Feed1/SA_LIVE_hls_enc/master.m3u8",
+  "unverified": false
+ },
+ {
+  "name": "SportMax",
+  "slug": "sportmax",
+  "topic": "deportes",
+  "country": "ENT",
+  "logo": "https://arc.cms.elektamedia.com/media/uploads/channel/ef4cd7cc-89a7-499e-9c04-49249d56db9f/channel-icon/2026/03/23/1774306183054-uhirfw-favicon-1.png",
+  "url": "https://cdn.global.elektamedia.com/live/c7eds/SportMax_AR_Feed1/SA_LIVE_hls_enc/master.m3u8",
+  "unverified": false
+ },
+ {
+  "name": "SportMax",
+  "slug": "sportmax",
+  "topic": "deportes",
+  "country": "ENT",
+  "logo": "https://arc.cms.elektamedia.com/media/uploads/channel/ef4cd7cc-89a7-499e-9c04-49249d56db9f/channel-icon/2026/03/23/1774306183054-uhirfw-favicon-1.png",
+  "url": "https://stream.elektamedia.com/live/c7eds/SportMax_AR_Feed1/SA_LIVE_hls_enc/master.m3u8",
   "unverified": false
  },
  {
   "name": "Totalmusic",
   "slug": "totalmusic",
   "topic": "musica",
-  "country": "Latinoamérica",
+  "country": "ENT",
   "logo": "https://static.elektamedia.com/ch/tmc_main.png",
   "url": "https://cdn.40mediagroup.com/live/c7eds/Totalmusic/SA_LIVE_hls_enc/master.m3u8",
+  "unverified": false
+ },
+ {
+  "name": "Totalmusic",
+  "slug": "totalmusic",
+  "topic": "musica",
+  "country": "ENT",
+  "logo": "https://static.elektamedia.com/ch/tmc_main.png",
+  "url": "https://cdn.global.elektamedia.com/live/c7eds/Totalmusic/SA_LIVE_hls_enc/master.m3u8",
+  "unverified": false
+ },
+ {
+  "name": "Totalmusic",
+  "slug": "totalmusic",
+  "topic": "musica",
+  "country": "ENT",
+  "logo": "https://static.elektamedia.com/ch/tmc_main.png",
+  "url": "https://stream.elektamedia.com/live/c7eds/Totalmusic/SA_LIVE_hls_enc/master.m3u8",
   "unverified": false
  },
  {
   "name": "Totalmusic 80s",
   "slug": "totalmusic-80s",
   "topic": "musica",
-  "country": "Latinoamérica",
+  "country": "ENT",
   "logo": "https://static.elektamedia.com/ch/tmc_80s.png",
   "url": "https://cdn.40mediagroup.com/live/c7eds/Totalmusic_80s/SA_LIVE_hls_enc/master.m3u8",
   "unverified": false
@@ -111,16 +327,25 @@
   "name": "Totalmusic 80s",
   "slug": "totalmusic-80s",
   "topic": "musica",
-  "country": "Latinoamérica",
+  "country": "ENT",
   "logo": "https://static.elektamedia.com/ch/tmc_80s.png",
   "url": "https://cdn.global.elektamedia.com/live/c7eds/Totalmusic_80s/SA_LIVE_hls_enc/master.m3u8",
+  "unverified": false
+ },
+ {
+  "name": "Totalmusic 80s",
+  "slug": "totalmusic-80s",
+  "topic": "musica",
+  "country": "ENT",
+  "logo": "https://static.elektamedia.com/ch/tmc_80s.png",
+  "url": "https://stream.elektamedia.com/live/c7eds/Totalmusic_80s/SA_LIVE_hls_enc/master.m3u8",
   "unverified": false
  },
  {
   "name": "Totalmusic 00s",
   "slug": "totalmusic-00s",
   "topic": "musica",
-  "country": "Latinoamérica",
+  "country": "ENT",
   "logo": "https://static.elektamedia.com/ch/tmc_00s.png",
   "url": "https://cdn.40mediagroup.com/live/c7eds/Totalmusic_00s/SA_LIVE_hls_enc/master.m3u8",
   "unverified": false
@@ -129,17 +354,26 @@
   "name": "Totalmusic 00s",
   "slug": "totalmusic-00s",
   "topic": "musica",
-  "country": "Latinoamérica",
+  "country": "ENT",
   "logo": "https://static.elektamedia.com/ch/tmc_00s.png",
   "url": "https://cdn.global.elektamedia.com/live/c7eds/Totalmusic_00s/SA_LIVE_hls_enc/master.m3u8",
+  "unverified": false
+ },
+ {
+  "name": "Totalmusic 00s",
+  "slug": "totalmusic-00s",
+  "topic": "musica",
+  "country": "ENT",
+  "logo": "https://static.elektamedia.com/ch/tmc_00s.png",
+  "url": "https://stream.elektamedia.com/live/c7eds/Totalmusic_00s/SA_LIVE_hls_enc/master.m3u8",
   "unverified": false
  },
  {
   "name": "Totalmusic Concerts",
   "slug": "totalmusic-concerts",
   "topic": "musica",
-  "country": "Latinoamérica",
-  "logo": "",
+  "country": "ENT",
+  "logo": "https://static.elektamedia.com/ch/tmc_concerts.png",
   "url": "https://cdn.40mediagroup.com/live/c7eds/Totalmusic_Concerts/SA_LIVE_hls_enc/master.m3u8",
   "unverified": false
  },
@@ -147,18 +381,171 @@
   "name": "Totalmusic Concerts",
   "slug": "totalmusic-concerts",
   "topic": "musica",
-  "country": "Latinoamérica",
-  "logo": "",
+  "country": "ENT",
+  "logo": "https://static.elektamedia.com/ch/tmc_concerts.png",
   "url": "https://cdn.global.elektamedia.com/live/c7eds/Totalmusic_Concerts/SA_LIVE_hls_enc/master.m3u8",
+  "unverified": false
+ },
+ {
+  "name": "Totalmusic Concerts",
+  "slug": "totalmusic-concerts",
+  "topic": "musica",
+  "country": "ENT",
+  "logo": "https://static.elektamedia.com/ch/tmc_concerts.png",
+  "url": "https://stream.elektamedia.com/live/c7eds/Totalmusic_Concerts/SA_LIVE_hls_enc/master.m3u8",
   "unverified": false
  },
  {
   "name": "Totalmusic Dance",
   "slug": "totalmusic-dance",
   "topic": "musica",
-  "country": "Latinoamérica",
-  "logo": "",
+  "country": "ENT",
+  "logo": "https://static.elektamedia.com/ch/tmc_dance.png",
+  "url": "https://cdn.40mediagroup.com/live/c7eds/Totalmusic_Dance/SA_LIVE_hls_enc/master.m3u8",
+  "unverified": false
+ },
+ {
+  "name": "Totalmusic Dance",
+  "slug": "totalmusic-dance",
+  "topic": "musica",
+  "country": "ENT",
+  "logo": "https://static.elektamedia.com/ch/tmc_dance.png",
   "url": "https://cdn.global.elektamedia.com/live/c7eds/Totalmusic_Dance/SA_LIVE_hls_enc/master.m3u8",
+  "unverified": false
+ },
+ {
+  "name": "Totalmusic Dance",
+  "slug": "totalmusic-dance",
+  "topic": "musica",
+  "country": "ENT",
+  "logo": "https://static.elektamedia.com/ch/tmc_dance.png",
+  "url": "https://stream.elektamedia.com/live/c7eds/Totalmusic_Dance/SA_LIVE_hls_enc/master.m3u8",
+  "unverified": false
+ },
+ {
+  "name": "Totalmusic 2000s",
+  "slug": "totalmusic-2000s",
+  "topic": "musica",
+  "country": "ENT",
+  "logo": "https://static.elektamedia.com/ch/tmc_00s.png",
+  "url": "https://cdn.global.elektamedia.com/live/c7eds/Totalmusic_00s/SA_LIVE_hls_enc/master.m3u8",
+  "unverified": false
+ },
+ {
+  "name": "EnerGeek Fan",
+  "slug": "energeek-fan",
+  "topic": "entretenimiento",
+  "country": "ENT",
+  "logo": "https://neotv.energeek.cl/assets/img/channels/eg-fan-2.png",
+  "url": "https://cdn.energeek.cl/hls/energeekfan.m3u8",
+  "unverified": false
+ },
+ {
+  "name": "EnerGeek Retro",
+  "slug": "energeek-retro",
+  "topic": "entretenimiento",
+  "country": "ENT",
+  "logo": "https://neotv.energeek.cl/assets/img/channels/energeek-c1.png",
+  "url": "https://cdn.energeek.cl/hls/energeekretro.m3u8",
+  "unverified": false
+ },
+ {
+  "name": "Vconline",
+  "slug": "vconline",
+  "topic": "entretenimiento",
+  "country": "ENT",
+  "logo": "https://neotv.energeek.cl/assets/img/channels/vconline.png",
+  "url": "https://panel.tvstream.cl:1936/8024/8024/playlist.m3u8",
+  "unverified": false
+ },
+ {
+  "name": "Parentesis TV",
+  "slug": "parentesis-tv",
+  "topic": "musica",
+  "country": "ENT",
+  "logo": "https://neotv.energeek.cl/assets/img/channels/parentesis-tv-2.png",
+  "url": "https://freya.mivideo.pro/parentesistv/index.m3u8",
+  "unverified": false
+ },
+ {
+  "name": "Canal 5 del Pueblo",
+  "slug": "canal-5-del-pueblo",
+  "topic": "entretenimiento",
+  "country": "ENT",
+  "logo": "https://neotv.energeek.cl/assets/img/channels/canal-5-arg.png",
+  "url": "https://stmv4.voxtvhd.com.br/canal5pueblo/canal5pueblo/playlist.m3u8",
+  "unverified": false
+ },
+ {
+  "name": "Voice Over Radio TV",
+  "slug": "voice-over-radio-tv",
+  "topic": "musica",
+  "country": "ENT",
+  "logo": "https://neotv.energeek.cl/assets/img/channels/voiceOver-radiotv.png",
+  "url": "https://tvservices.fullhd-streaming.com:3941/multi_web/play.m3u8",
+  "unverified": false
+ },
+ {
+  "name": "Sicardi TV",
+  "slug": "sicardi-tv",
+  "topic": "entretenimiento",
+  "country": "ENT",
+  "logo": "https://neotv.energeek.cl/assets/img/channels/sicardi-tv.png",
+  "url": "https://vivo.solumedia.com:19360/sicarditv/sicarditv.m3u8",
+  "unverified": false
+ },
+ {
+  "name": "ClickTV",
+  "slug": "clicktv",
+  "topic": "entretenimiento",
+  "country": "ENT",
+  "logo": "https://neotv.energeek.cl/assets/img/channels/clicktv.png",
+  "url": "https://v2.tustreaming.cl/clicktv/playlist.m3u8",
+  "unverified": false
+ },
+ {
+  "name": "TeleMAX",
+  "slug": "telemax",
+  "topic": "entretenimiento",
+  "country": "ENT",
+  "logo": "https://neotv.energeek.cl/assets/img/channels/telemax.png",
+  "url": "https://s5.mexside.net:1936/telemax/telemax/playlist.m3u8",
+  "unverified": false
+ },
+ {
+  "name": "UCV Television",
+  "slug": "ucv-television",
+  "topic": "entretenimiento",
+  "country": "ENT",
+  "logo": "https://neotv.energeek.cl/assets/img/channels/ucv-television.png",
+  "url": "https://unlimited2-cl-isp.dps.live/ucvtv2/ucvtv2.smil/ucvtv2/livestream2/playlist.m3u8",
+  "unverified": false
+ },
+ {
+  "name": "UCV Eventos",
+  "slug": "ucv-eventos",
+  "topic": "entretenimiento",
+  "country": "ENT",
+  "logo": "https://neotv.energeek.cl/assets/img/channels/ucv-television.png",
+  "url": "https://unlimited1-cl-isp.dps.live/ucvtveventos/ucvtveventos.smil/playlist.m3u8",
+  "unverified": false
+ },
+ {
+  "name": "NeoTV Digital",
+  "slug": "neotv-digital",
+  "topic": "entretenimiento",
+  "country": "ENT",
+  "logo": "https://neotv.energeek.cl/assets/img/channels/neotv-digital.png",
+  "url": "https://videostream.shockmedia.com.ar:19360/neotvdigital/neotvdigital.m3u8",
+  "unverified": false
+ },
+ {
+  "name": "Next HD",
+  "slug": "next-hd",
+  "topic": "entretenimiento",
+  "country": "ENT",
+  "logo": "https://neotv.energeek.cl/assets/img/channels/next-hd-2.png",
+  "url": "https://live.enhdtv.com:19360/nexthd/nexthd.m3u8",
   "unverified": false
  }
 ]

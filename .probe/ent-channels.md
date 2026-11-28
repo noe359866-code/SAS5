@@ -1,22 +1,50 @@
-# Sonda ENT Pack / Totalmusic (40media Group)
+# Sonda ampliada ENT Pack · 40media Group · Elektamedia · NeoTV
 
-Fecha: 2026-11-28T22:34:59.672Z
+Fecha: 2026-11-28T23:27:05.923Z
 
-| Canal | cdn.40mediagroup.com | cdn.global.elektamedia.com |
-|---|---|---|
-| ENT Channel | ✅ viva | ✅ viva |
-| ENT Family | ✅ viva | ✅ viva |
-| ENT Movies | ✅ viva | ✅ viva |
-| ENT Drama | ✅ viva | ✅ viva |
-| ENT Classic | ✅ viva | ✅ viva |
-| ENT Life | ✖ | ✖ |
-| ENT Extreme | ✖ | ✖ |
-| ENT Comedy | ✖ | ✖ |
-| Totalmusic | ✅ viva | ✅ viva |
-| Totalmusic 80s | ✅ viva | ✅ viva |
-| Totalmusic 00s | ✅ viva | ✅ viva |
-| Totalmusic Concerts | ✅ viva | ✅ viva |
-| Totalmusic Dance | ✖ | ✅ viva |
+## 1. Red oficial 40media Group / Elektamedia
 
-verificados: 10/13 canales (19 señales)
-semilla ENT escrita: 21 -> 19 filas
+| Canal | Tema | cdn.40mediagroup.com | cdn.global.elektamedia.com | stream.elektamedia.com |
+|---|---|---|---|---|
+| ENT Channel | entretenimiento | ✅ viva | ✅ viva | ✅ viva |
+| ENT Family | entretenimiento | ✅ viva | ✅ viva | ✅ viva |
+| ENT Movies | cine | ✅ viva | ✅ viva | ✅ viva |
+| ENT Drama | cine | ✅ viva | ✅ viva | ✅ viva |
+| ENT Classic | cine | ✅ viva | ✅ viva | ✅ viva |
+| ENT Life | cine | ✅ viva | ✅ viva | ✅ viva |
+| ENT Extreme | entretenimiento | ✅ espejo | ✅ espejo | ✖ |
+| ENT Comedy | cine | ✅ espejo | ✅ espejo | ✖ |
+| Spark | entretenimiento | ✖ | ✖ | ✖ |
+| TL+ | entretenimiento | ✅ viva | ✅ viva | ✅ viva |
+| TL+ Santa Ana | entretenimiento | ✅ viva | ✅ viva | ✅ viva |
+| Primired | entretenimiento | ✅ viva | ✅ viva | ✅ viva |
+| ONR | entretenimiento | ✖ | ✖ | ✖ |
+| SportMax | deportes | ✅ viva | ✅ viva | ✅ viva |
+| Z Sound | musica | ✖ | ✖ | ✖ |
+| Totalmusic | musica | ✅ viva | ✅ viva | ✅ viva |
+| Totalmusic 80s | musica | ✅ viva | ✅ viva | ✅ viva |
+| Totalmusic 00s | musica | ✅ viva | ✅ viva | ✅ viva |
+| Totalmusic Concerts | musica | ✅ viva | ✅ viva | ✅ viva |
+| Totalmusic Dance | musica | ✅ viva | ✅ viva | ✅ viva |
+
+Canales oficiales verificados: **17/20**
+
+## 2. Paquete asociado Elektamedia / NeoTV (`elektamedia.m3u`)
+
+- ✅ **Totalmusic 2000s** (musica)
+- ✅ **EnerGeek Fan** (entretenimiento)
+- ✅ **EnerGeek Retro** (entretenimiento)
+- ✅ **Vconline** (entretenimiento)
+- ✅ **Parentesis TV** (musica)
+- ✅ **Canal 5 del Pueblo** (entretenimiento)
+- ✅ **Voice Over Radio TV** (musica)
+- ✅ **Sicardi TV** (entretenimiento)
+- ✅ **ClickTV** (entretenimiento)
+- ✅ **TeleMAX** (entretenimiento)
+- ✅ **UCV Television** (entretenimiento)
+- ✅ **UCV Eventos** (entretenimiento)
+- ✅ **NeoTV Digital** (entretenimiento)
+- ✅ **Next HD** (entretenimiento)
+
+Resumen total ENT: **34** canales únicos (**17** red 40media/Elektamedia + **0** autodescubiertos + **14** socios Elektamedia/NeoTV) · **63** señales verificadas
+semilla ENT escrita: 18 -> 63 filas

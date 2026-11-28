@@ -543,7 +543,9 @@ async function runPool(ids, workerFn) {
       const topic = k?.topic || thematicCategoryOf(rawName, '');
       const country = inferCountry(rawName, item.slug, k?.country);
       const name = cleanName(rawName, country || topic);
-      if (!name || (name.match(/[a-záéíóúñ]/gi) || []).length < 2) continue;
+      const letters = (name.match(/[a-záéíóúñ]/gi) || []).length;
+      const alnum = (name.match(/[a-záéíóúñ0-9]/gi) || []).length;
+      if (!name || letters < 1 || alnum < 2) continue;
 
       const key = `${country}|${slugOf(name)}`;
       if (usedKeys.has(key)) {

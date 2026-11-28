@@ -32,7 +32,7 @@ permissions:
 jobs:
   update-and-prune:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -62,7 +62,7 @@ jobs:
       - name: Auditar señales y descartar canales malos o caídos
         env:
           SKIP_IPTVGO_HTTP: ${{ inputs.skip_iptvgo_http && '1' || '0' }}
-          IPTVGO_BUDGET_MS: '540000'
+          IPTVGO_BUDGET_MS: '660000'
         run: node scripts/channels-prune-probe.mjs
 
       - name: Regenerar lista M3U del repositorio

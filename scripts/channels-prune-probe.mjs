@@ -37,9 +37,9 @@ const GENERIC_UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36
 const DIRECT_TIMEOUT_MS = 9_000;
 const DIRECT_CONCURRENCY = 36;
 
-const IPTVGO_TIMEOUT_MS = 4_000;
-const IPTVGO_INITIAL_CONCURRENCY = 56;
-const IPTVGO_BUDGET_MS = Number(process.env.IPTVGO_BUDGET_MS) || 9 * 60 * 1000;
+const IPTVGO_TIMEOUT_MS = 3_500;
+const IPTVGO_INITIAL_CONCURRENCY = 96;
+const IPTVGO_BUDGET_MS = Number(process.env.IPTVGO_BUDGET_MS) || 11 * 60 * 1000;
 
 const OUT_MD = '.probe/channels-prune.md';
 const SPORTS_SEED_PATH = 'lib/data/liveChannelsSportsSeed.json';
@@ -246,7 +246,11 @@ async function verifyFullHlsChain(url, { ua = '', ref = '' } = {}) {
 
   for (let i = 0; i < headerProfiles.length; i++) {
     const h = headerProfiles[i];
-    const r = await tryWithHeaders(h);
+    let r = await tryWithHeaders(h);
+    if (!r.ok && (r.status === 0 || r.status >= 500)) {
+      await sleep(200);
+      r = await tryWithHeaders(h);
+    }
     if (r.ok) return r;
     lastReason = r.reason;
     if (r.status === 403 && !h.Referer && headerProfiles.length < 4) {
@@ -547,6 +551,7 @@ async function pruneIptvgoSeeds() {
   };
 
   const deadUrls = new Set();
+  const aliveUrls = new Set();
 
   if (process.env.SKIP_IPTVGO_HTTP === '1' || orderedUrls.length === 0) {
     httpStats.stoppedReason = process.env.SKIP_IPTVGO_HTTP === '1' ? 'SKIP_IPTVGO_HTTP=1' : 'sin-urls';
@@ -558,7 +563,10 @@ async function pruneIptvgoSeeds() {
     for (let i = 0; i < Math.min(orderedUrls.length, 400) && canaries.length < 3; i += stride) {
       const candidate = orderedUrls[i];
       const check = await checkIptvgoPlaylist(candidate);
-      if (check.state === 'alive') canaries.push(candidate);
+      if (check.state === 'alive') {
+        canaries.push(candidate);
+        aliveUrls.add(candidate);
+      }
     }
     httpStats.canariesFound = canaries.length;
 
@@ -662,6 +670,7 @@ async function pruneIptvgoSeeds() {
           httpStats.probed += 1;
           if (r.state === 'alive') {
             httpStats.alive += 1;
+            aliveUrls.add(url);
           } else {
             httpStats.dead += 1;
             deadUrls.add(url);
@@ -675,8 +684,12 @@ async function pruneIptvgoSeeds() {
     }
   }
 
-  const unvAfter = unvFiltered.filter((item) => !deadUrls.has(item.url));
-  const megaAfter = megaFiltered.filter((item) => !deadUrls.has(item.url));
+  const markIptvgoVerification = (item) => (aliveUrls.has(item.url)
+    ? { ...item, unverified: false }
+    : { ...item, unverified: item.unverified !== false });
+
+  const unvAfter = unvFiltered.filter((item) => !deadUrls.has(item.url)).map(markIptvgoVerification);
+  const megaAfter = megaFiltered.filter((item) => !deadUrls.has(item.url)).map(markIptvgoVerification);
 
   if (unvAfter.length >= 50) {
     fs.writeFileSync(unvPath, JSON.stringify(unvAfter, null, 1) + '\n');

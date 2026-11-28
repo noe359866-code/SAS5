@@ -23,7 +23,7 @@ on:
       - 'lib/liveChannelFilter.js'
 
 concurrency:
-  group: channels-update-${{ github.ref }}
+  group: channels-prune-${{ github.ref }}
   cancel-in-progress: true
 
 permissions:

@@ -1,0 +1,101 @@
+name: Actualizar canales y descartar caídos
+
+on:
+  workflow_dispatch:
+    inputs:
+      skip_iptvgo_http:
+        description: 'Omitir sondeo HTTP de playlists iptvgo.cc (solo limpieza de metadatos/eventos)'
+        required: false
+        type: boolean
+        default: false
+  schedule:
+    - cron: '17 6 * * 1,4'
+  push:
+    branches: ['arena/**']
+    paths:
+      - '.github/workflows/channels-prune.yml'
+      - 'scripts/channels-prune-probe.mjs'
+      - 'scripts/live-lists-probe.mjs'
+      - 'scripts/tvclub-mega-probe.mjs'
+      - 'scripts/ent-probe.mjs'
+      - 'scripts/iptvgo-seed-build.mjs'
+      - 'scripts/iptvgo-mega-build.mjs'
+      - 'lib/liveChannelFilter.js'
+
+concurrency:
+  group: channels-update-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+
+jobs:
+  update-and-prune:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+
+      - name: Actualizar m3u.tvcluboficial.com (cadena HLS + segmento)
+        continue-on-error: true
+        run: node scripts/tvclub-mega-probe.mjs
+
+      - name: Actualizar listas públicas (Magma TV, Cinecity e iptv-org LATAM)
+        continue-on-error: true
+        run: node scripts/live-lists-probe.mjs
+
+      - name: Actualizar ENT Pack / Totalmusic (40media Group)
+        continue-on-error: true
+        run: node scripts/ent-probe.mjs
+
+      - name: Actualizar catálogo del panel iptvgo.cc
+        continue-on-error: true
+        run: |
+          node scripts/iptvgo-seed-build.mjs
+          node scripts/iptvgo-mega-build.mjs
+
+      - name: Auditar señales y descartar canales malos o caídos
+        env:
+          SKIP_IPTVGO_HTTP: ${{ inputs.skip_iptvgo_http && '1' || '0' }}
+          IPTVGO_BUDGET_MS: '360000'
+        run: node scripts/channels-prune-probe.mjs
+
+      - name: Regenerar lista M3U del repositorio
+        run: node scripts/m3u-export.mjs
+
+      - name: Ejecutar pruebas del addon y la lista
+        run: npm test
+
+      - name: Publicar semillas limpias y lista M3U en la rama
+        run: |
+          git config user.name "sonda"
+          git config user.email "sonda@users.noreply.github.com"
+          for f in \
+            lib/data/liveChannelsSeed.json \
+            lib/data/liveChannelsTvclubSeed.json \
+            lib/data/liveChannelsEntSeed.json \
+            lib/data/liveChannelsSportsSeed.json \
+            lib/data/liveChannelsUnverifiedSeed.json \
+            lib/data/liveChannelsMegaSeed.json \
+            listas/ramdonlatam-tv.m3u \
+            .probe/channels-prune.md \
+            .probe/tvclub-mega.md \
+            .probe/live-lists.md \
+            .probe/live-channels.json \
+            .probe/ent-channels.md \
+            .probe/iptvgo-mega.md \
+            .probe/iptvgo-seed.md \
+            .probe/iptvgo-categories.md \
+            .probe/iptvgo-channels.json; do
+            test -s "$f" && git add -f "$f"
+          done
+          git diff --cached --quiet && exit 0
+          git commit -m "chore(canales): actualizar canales y descartar señales caídas $(date -u +%FT%TZ)"
+          git fetch origin "${{ github.ref_name }}"
+          git rebase -X theirs "origin/${{ github.ref_name }}" || git rebase --abort
+          git push origin "HEAD:refs/heads/${{ github.ref_name }}"

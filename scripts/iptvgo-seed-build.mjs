@@ -70,6 +70,7 @@ const slugOf = (name) => String(name || '')
 // Limpieza compartida con el addon (lib/liveChannelNames.js): letras
 // pequeñas del panel, prefijos de sección/país/operador, MAYÚSCULAS fijas.
 const { cleanChannelName: cleanName } = require('../lib/liveChannelNames');
+const { badChannelReason } = require('../lib/liveChannelFilter');
 const { thematicCategoryOf } = require('../lib/liveTopics');
 
 /** Filas decorativas del panel («===|||-Puerto Rico-|||===», «▂ ▄ ☆ PAÍS ☆ ▄ ▂»). */
@@ -130,10 +131,17 @@ async function api(action = '') {
     let category = '';
     for (const [re, topic] of PANEL_TOPIC) if (re.test(cat)) { category = topic; break; }
     if (isDecoration(ch.name)) continue;
-    const name = cleanName(ch.name, category || undefined);
+    const name = cleanName(ch.name, country || category || undefined);
     if (!category) category = thematicCategoryOf(name, cat);
-    // Al menos dos letras: sin eso no es un canal («=== ===», «| |»…)
-    if (!name || (name.match(/[a-záéíóúñ]/gi) || []).length < 2) continue;
+    const url = `${BASE}/live/${AUTH}/${ch.stream_id}.m3u8`;
+    if (badChannelReason({
+      name,
+      rawName: ch.name,
+      category: cat,
+      url,
+      isAdult: ch.is_adult,
+      unverified: true,
+    })) continue;
     const key = `${category}:${slugOf(name)}`;
     if (seen.has(key)) continue; // un canal por nombre y tema
     seen.add(key);
@@ -143,7 +151,7 @@ async function api(action = '') {
       category,
       country,
       logo: /^https?:\/\//.test(ch.stream_icon || '') ? ch.stream_icon : '',
-      url: `${BASE}/live/${AUTH}/${ch.stream_id}.m3u8`,
+      url,
       ua: '',
       ref: '',
       unverified: true,
@@ -170,6 +178,10 @@ async function api(action = '') {
 
   fs.writeFileSync('.probe/iptvgo-channels.json', JSON.stringify(seed, null, 1) + '\n');
   console.log(`\n.probe/iptvgo-channels.json (${seed.length} canales sin verificar)`);
+  if (seed.length >= 200) {
+    fs.writeFileSync('lib/data/liveChannelsUnverifiedSeed.json', JSON.stringify(seed, null, 1) + '\n');
+    console.log(`lib/data/liveChannelsUnverifiedSeed.json actualizada (${seed.length} canales)`);
+  }
  } catch (err) {
   say(`\nERROR: ${err && err.message}`);
   // Nunca romper el workflow: sin semilla nueva, se conserva la anterior

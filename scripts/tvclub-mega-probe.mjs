@@ -541,10 +541,10 @@ async function runPool(ids, workerFn) {
       const k = known.get(item.id);
       const rawName = k ? k.name : (humanizeSlug(item.slug) || `tvclub ${item.id}`);
       const topic = k?.topic || thematicCategoryOf(rawName, '');
-      const name = cleanName(rawName, topic);
+      const country = inferCountry(rawName, item.slug, k?.country);
+      const name = cleanName(rawName, country || topic);
       if (!name || (name.match(/[a-záéíóúñ]/gi) || []).length < 2) continue;
 
-      const country = inferCountry(rawName, item.slug, k?.country);
       const key = `${country}|${slugOf(name)}`;
       if (usedKeys.has(key)) {
         duplicates.push({ id: item.id, primaryId: usedKeys.get(key), name, slug: item.slug });
@@ -619,15 +619,15 @@ async function runPool(ids, workerFn) {
       say('');
     }
 
-    // Guarda del 80 % antes de sobrescribir la semilla
+    // Guarda contra caída total de red (umbral mínimo 80 canales vivos; sí permite descartar caídos)
     let current = [];
     try { current = JSON.parse(fs.readFileSync(OUT_JSON, 'utf8')); } catch {}
-    const floor = current.length ? Math.floor(current.length * 0.8) : 30;
+    const floor = 80;
     if (picked.length >= floor) {
       fs.writeFileSync(OUT_JSON, JSON.stringify(picked, null, 1) + '\n');
       say(`semilla tvclub escrita: ${current.length} -> ${picked.length}`);
     } else {
-      say(`semilla tvclub NO escrita: ${picked.length} < ${floor} (guarda del 80 %)`);
+      say(`semilla tvclub NO escrita: ${picked.length} < ${floor} (guarda contra caída de red)`);
     }
   } catch (err) {
     say(`ERROR: ${err.message}`);

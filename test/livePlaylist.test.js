@@ -25,15 +25,15 @@ describe('lista M3U del repo por países (listas/ramdonlatam-tv.m3u)', () => {
     assert.equal(blocks.length, 3);
   });
 
-  test('playlistChannels cubre las semillas y los curados, sin perder señales', () => {
+  test('playlistChannels cubre las semillas y los curados, sin perder señales válidas', () => {
     const channels = playlistChannels();
     const urlsLista = channels.reduce((n, c) => n + c.urls.length, 0);
-    const urlsSemillas = liveSeedUrls() + SPORTS_CHANNELS.filter((c) => c.fallback).length;
-    // La fusión deduplica URLs repetidas entre semillas y descarta nombres
-    // basura: margen del 20 % sobre el bruto, nunca una pérdida masiva.
-    assert.ok(urlsLista >= Math.floor(urlsSemillas * 0.8),
-      `se perdieron demasiadas señales: ${urlsLista} < 80% de ${urlsSemillas}`);
-    assert.ok(channels.length >= Math.floor(urlsSemillas * 0.5),
+    const urlsSemillas = liveSeedUrls();
+    // La fusión deduplica URLs repetidas entre semillas y descarta canales malos
+    // (slots vacíos, placeholders, nombres basura): al menos 60 % de señales únicas.
+    assert.ok(urlsLista >= Math.floor(urlsSemillas * 0.6),
+      `se perdieron demasiadas señales: ${urlsLista} < 60% de ${urlsSemillas}`);
+    assert.ok(channels.length >= Math.floor(urlsSemillas * 0.45),
       `pocos canales: ${channels.length} de ${urlsSemillas} señales brutas`);
     // Toda entrada trae grupo, nombre y al menos una URL http(s)
     for (const ch of channels) {
@@ -45,11 +45,11 @@ describe('lista M3U del repo por países (listas/ramdonlatam-tv.m3u)', () => {
 
   test('los canales se agrupan por PAÍS y los nombres van limpios (sin ⚠️)', () => {
     const channels = playlistChannels();
-    // Canal 20 WTV: nombre único de la semilla sin verificar de Nicaragua
-    const nic = channels.find((c) => c.slug === 'canal-20-wtv-hd');
-    assert.ok(nic, 'falta Canal 20 WTV');
-    assert.equal(nic.group, 'Nicaragua');
-    assert.doesNotMatch(nic.name, /\(Nicaragua\)/, 'el país va en el grupo, no en el nombre');
+    const nicChannels = channels.filter((c) => c.group === 'Nicaragua');
+    assert.ok(nicChannels.length > 0, 'falta el grupo Nicaragua');
+    for (const nic of nicChannels) {
+      assert.doesNotMatch(nic.name, /\(Nicaragua\)/i, 'el país va en el grupo, no en el nombre');
+    }
     // Ningún nombre lleva marcas (petición del usuario, 25-11-2026)
     for (const c of channels) assert.doesNotMatch(c.name, /⚠️|sin verificar/i, c.name);
     // Los grupos de país van primero; los temáticos («Deportes», «Cine»…) al final
@@ -79,5 +79,10 @@ function liveSeedUrls() {
   try { tvclub = require('../lib/data/liveChannelsTvclubSeed.json'); } catch {}
   let ent = [];
   try { ent = require('../lib/data/liveChannelsEntSeed.json'); } catch {}
-  return verified.length + unverified.length + mega.length + tvclub.length + ent.length;
+  let sports = null;
+  try { sports = require('../lib/data/liveChannelsSportsSeed.json'); } catch {}
+  const sportsCount = Array.isArray(sports) && sports.length > 0
+    ? sports.length
+    : SPORTS_CHANNELS.filter((c) => c.fallback).length;
+  return verified.length + unverified.length + mega.length + tvclub.length + ent.length + sportsCount;
 }

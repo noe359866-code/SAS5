@@ -22,13 +22,33 @@ const fs = require('node:fs');
 const { enrichSeedWithLogos } = require('./live-logos.cjs');
 
 const GENERIC_UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
-const TIMEOUT = 20_000; // los Xtream IP:puerto tardan >10 s en generar la playlist
-const CONCURRENCY = 12;
+const TIMEOUT = 10_000;
+const CONCURRENCY = 32;
 
 const SOURCES = [
   { id: 'magma', url: 'https://raw.githubusercontent.com/JMigue85/IPTV-SV/main/Magma%20TV%20-Titan2022_XD.m3u' },
   { id: 'cinecity', url: 'https://raw.githubusercontent.com/CINECITY2023/cinecity/cinecity.net/principal.m3u' },
+  { id: 'iptvorg-ni', url: 'https://iptv-org.github.io/iptv/countries/ni.m3u', defaultGroup: 'Nicaragua' },
+  { id: 'iptvorg-mx', url: 'https://iptv-org.github.io/iptv/countries/mx.m3u', defaultGroup: 'México' },
+  { id: 'iptvorg-ar', url: 'https://iptv-org.github.io/iptv/countries/ar.m3u', defaultGroup: 'Argentina' },
+  { id: 'iptvorg-co', url: 'https://iptv-org.github.io/iptv/countries/co.m3u', defaultGroup: 'Colombia' },
+  { id: 'iptvorg-cl', url: 'https://iptv-org.github.io/iptv/countries/cl.m3u', defaultGroup: 'Chile' },
+  { id: 'iptvorg-pe', url: 'https://iptv-org.github.io/iptv/countries/pe.m3u', defaultGroup: 'Perú' },
+  { id: 'iptvorg-es', url: 'https://iptv-org.github.io/iptv/countries/es.m3u', defaultGroup: 'España' },
+  { id: 'iptvorg-cr', url: 'https://iptv-org.github.io/iptv/countries/cr.m3u', defaultGroup: 'Costa Rica' },
+  { id: 'iptvorg-sv', url: 'https://iptv-org.github.io/iptv/countries/sv.m3u', defaultGroup: 'El Salvador' },
+  { id: 'iptvorg-gt', url: 'https://iptv-org.github.io/iptv/countries/gt.m3u', defaultGroup: 'Guatemala' },
+  { id: 'iptvorg-hn', url: 'https://iptv-org.github.io/iptv/countries/hn.m3u', defaultGroup: 'Honduras' },
+  { id: 'iptvorg-pa', url: 'https://iptv-org.github.io/iptv/countries/pa.m3u', defaultGroup: 'Panamá' },
+  { id: 'iptvorg-do', url: 'https://iptv-org.github.io/iptv/countries/do.m3u', defaultGroup: 'República Dominicana' },
+  { id: 'iptvorg-ec', url: 'https://iptv-org.github.io/iptv/countries/ec.m3u', defaultGroup: 'Ecuador' },
+  { id: 'iptvorg-bo', url: 'https://iptv-org.github.io/iptv/countries/bo.m3u', defaultGroup: 'Bolivia' },
+  { id: 'iptvorg-py', url: 'https://iptv-org.github.io/iptv/countries/py.m3u', defaultGroup: 'Paraguay' },
+  { id: 'iptvorg-uy', url: 'https://iptv-org.github.io/iptv/countries/uy.m3u', defaultGroup: 'Uruguay' },
+  { id: 'iptvorg-ve', url: 'https://iptv-org.github.io/iptv/countries/ve.m3u', defaultGroup: 'Venezuela' },
 ];
+
+const SKIP_IPTVORG_MARKER = /\[(?:Geo-blocked|Not 24\/7|Offline)\]/i;
 
 /** Host bloqueado: sus URLs llevan token que caduca en horas (sonda 13). */
 const BLOCKED_HOST = /(^|\.)m3uts\.xyz$/;
@@ -59,8 +79,10 @@ const CATEGORY_BY_GROUP = [
   [/guatemala/i, 'guatemala'],
   [/honduras/i, 'honduras'],
   [/nicaragua/i, 'nicaragua'],
+  [/panam[aá]/i, 'panama'],
   [/paraguay/i, 'paraguay'],
   [/puerto rico/i, 'puertorico'],
+  [/uruguay/i, 'uruguay'],
   [/venezuela/i, 'venezuela'],
 ];
 
@@ -215,7 +237,15 @@ async function mapLimit(items, limit, fn) {
   for (const src of SOURCES) {
     const res = await get(src.url);
     say(`lista ${src.id}: HTTP ${res.status} · ${res.body.length} B`);
-    if (res.status === 200) all.push(...parseM3U(res.body, src.id));
+    if (res.status === 200) {
+      const parsed = parseM3U(res.body, src.id);
+      for (const item of parsed) {
+        if (SKIP_IPTVORG_MARKER.test(item.name)) continue;
+        if (src.defaultGroup) item.group = src.defaultGroup;
+        item.name = item.name.replace(/\s*\(\d{3,4}p\)\s*/gi, ' ').replace(/\s+/g, ' ').trim();
+        all.push(item);
+      }
+    }
   }
 
   // Dedupe por URL base; solo entradas con categoría reconocida.
@@ -299,12 +329,16 @@ async function mapLimit(items, limit, fn) {
   // Orden estable del catálogo: por categoría y nombre alfabético.
   const CAT_ORDER = ['deportes', 'entretenimiento', 'cine', 'infantil', 'anime', 'musica', 'noticias', 'documentales', 'religion',
     'espana', 'mexico', 'argentina', 'bolivia', 'chile', 'colombia', 'costarica', 'dominicana', 'ecuador',
-    'elsalvador', 'guatemala', 'honduras', 'nicaragua', 'paraguay', 'peru', 'puertorico', 'venezuela'];
+    'elsalvador', 'guatemala', 'honduras', 'nicaragua', 'panama', 'paraguay', 'peru', 'puertorico', 'uruguay', 'venezuela'];
   seed.sort((a, b) => CAT_ORDER.indexOf(a.category) - CAT_ORDER.indexOf(b.category)
     || String(a.name).localeCompare(String(b.name), 'es'));
 
   fs.writeFileSync('.probe/live-channels.json', JSON.stringify(seed, null, 1) + '\n');
-  console.log(`\\n.probe/live-channels.json (${seed.length} canales válidos)`);
+  console.log(`\n.probe/live-channels.json (${seed.length} canales válidos)`);
+  if (seed.length >= 80) {
+    fs.writeFileSync('lib/data/liveChannelsSeed.json', JSON.stringify(seed, null, 1) + '\n');
+    console.log(`lib/data/liveChannelsSeed.json actualizada (${seed.length} canales verificados)`);
+  }
  } catch (err) {
   say(`\\nERROR de sonda: ${err && err.message}`);
  } finally {

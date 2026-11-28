@@ -6,7 +6,10 @@ on:
     branches: ['arena/**']
     paths:
       - '.github/workflows/tvclub-mega.yml'
-      - 'scripts/tvclub-mega-probe.mjs'
+
+concurrency:
+  group: channels-update-${{ github.ref }}
+  cancel-in-progress: false
 
 permissions:
   contents: write

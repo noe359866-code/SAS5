@@ -145,7 +145,7 @@ async function verify(url) {
 
     let current = [];
     try { current = JSON.parse(fs.readFileSync(OUT_JSON, 'utf8')); } catch {}
-    const floor = current.length ? Math.floor(current.length * 0.8) : 1;
+    const floor = verifiedChannels > 0 ? 2 : 1;
     if (rows.length >= floor) {
       fs.writeFileSync(OUT_JSON, JSON.stringify(rows, null, 1) + '\n');
       say(`semilla ENT escrita: ${current.length} -> ${rows.length} filas`);

@@ -1,0 +1,63 @@
+'use strict';
+
+const { test, describe } = require('node:test');
+const assert = require('node:assert/strict');
+
+const {
+  isBlockedChannelUrl,
+  isExpiredEvent,
+  isEmptyEventSlot,
+  staticBadChannelReason,
+  badChannelReason,
+  isValidHlsManifest,
+} = require('../lib/liveChannelFilter');
+
+describe('liveChannelFilter: descarte de canales malos', () => {
+  test('detecta hosts bloqueados o URLs no HTTP', () => {
+    assert.equal(isBlockedChannelUrl('http://tv.m3uts.xyz/stream/secure/abc/1.m3u8'), true);
+    assert.equal(isBlockedChannelUrl('ftp://example.com/1.m3u8'), true);
+    assert.equal(isBlockedChannelUrl(''), true);
+    assert.equal(isBlockedChannelUrl('https://cdn.40mediagroup.com/live/master.m3u8'), false);
+  });
+
+  test('descarta placeholders, dummy y carátulas info sin tocar canales reales con Info', () => {
+    assert.equal(staticBadChannelReason({ name: 'CFL 04: No Scheduled Event', url: 'http://x/1.m3u8' }), 'placeholder');
+    assert.equal(staticBadChannelReason({ name: '24/7 Dummy', url: 'http://x/2.m3u8' }), 'placeholder');
+    assert.equal(staticBadChannelReason({ name: 'Netflix Series info', url: 'http://x/3.m3u8' }), 'placeholder');
+    assert.equal(staticBadChannelReason({ name: 'Paramount+ Original info HD', url: 'http://x/4.m3u8' }), 'placeholder');
+    assert.equal(staticBadChannelReason({ name: 'Radio-Canada INFO', url: 'http://x/5.m3u8' }), null);
+    assert.equal(staticBadChannelReason({ name: 'France Info', url: 'http://x/6.m3u8' }), null);
+  });
+
+  test('descarta casillas numeradas vacías de eventos solo cuando no están verificadas', () => {
+    assert.equal(isEmptyEventSlot('MAX ES 05'), true);
+    assert.equal(isEmptyEventSlot('Peacock Event 14'), true);
+    assert.equal(isEmptyEventSlot('Fubo Canada 22'), true);
+    assert.equal(isEmptyEventSlot('ESPN+ 120'), true);
+    assert.equal(isEmptyEventSlot('Hockeyettan 05', ' :Hockeyettan  05'), true);
+    assert.equal(isEmptyEventSlot('ESPN 2'), false);
+    assert.equal(isEmptyEventSlot('DAZN 1'), false);
+    assert.equal(isEmptyEventSlot('Canal 10 HD'), false);
+    // Si una señal está verificada por segmento, no se descarta por nombre de casilla
+    assert.equal(staticBadChannelReason({ name: 'MAX ES 05', url: 'http://x/1.m3u8', unverified: false }), null);
+  });
+
+  test('descarta eventos puntuales con fecha vencida y conserva los del día o futuros', () => {
+    const now = Date.parse('2026-11-28T20:00:00Z');
+    assert.equal(isExpiredEvent('NCAAF 075: Samford vs Auburn @ Nov 21 3:30 PM', now), true);
+    assert.equal(isExpiredEvent('NWSL: Washington Spirit vs Denver @ Jul 26 6:54 PM', now), true);
+    assert.equal(badChannelReason({
+      name: 'UCLA vs St Johns @ Nov 24 16:30 PM',
+      url: 'http://x/1.m3u8',
+    }, now), 'evento-vencido');
+    assert.equal(isExpiredEvent('NBA: Lakers vs Celtics @ Nov 28 8:00 PM', now), false);
+    assert.equal(isExpiredEvent('NFL Sunday @ Nov 29 1:00 PM', now), false);
+  });
+
+  test('valida manifiestos HLS con entradas reales y rechaza vacíos o HTML', () => {
+    assert.equal(isValidHlsManifest('#EXTM3U\n#EXTINF:6,\nseg1.ts\n'), true);
+    assert.equal(isValidHlsManifest('#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=2000000\n720p.m3u8\n'), true);
+    assert.equal(isValidHlsManifest('#EXTM3U\n#EXT-X-VERSION:3\n'), false);
+    assert.equal(isValidHlsManifest('<html>404 Not Found</html>'), false);
+  });
+});

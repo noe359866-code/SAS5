@@ -1,6 +1,6 @@
 # Categorías del panel iptvgo.cc (player_api)
 
-Fecha: 2026-11-28T23:27:39.960Z
+Fecha: 2026-11-28T23:40:19.102Z
 
 | Categoría | Canales | ¿Entra al filtro? |
 |---|---|---|

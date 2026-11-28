@@ -1,6 +1,6 @@
 # Sonda ampliada ENT Pack · 40media Group · Elektamedia · NeoTV
 
-Fecha: 2026-11-28T23:27:05.923Z
+Fecha: 2026-11-28T23:39:46.591Z
 
 ## 1. Red oficial 40media Group / Elektamedia
 
@@ -29,9 +29,15 @@ Fecha: 2026-11-28T23:27:05.923Z
 
 Canales oficiales verificados: **17/20**
 
-## 2. Paquete asociado Elektamedia / NeoTV (`elektamedia.m3u`)
+## 2. Paquete asociado Elektamedia / NeoTV (`elektamedia.m3u` + canales directos)
 
-- ✅ **Totalmusic 2000s** (musica)
+- ✅ **zén!th** (entretenimiento)
+- ✅ **MyTime Movie Network** (cine)
+- ✅ **Orbit TV** (cine)
+- ✅ **Megacine TV** (cine)
+- ✅ **Onda TV** (cine)
+- ✅ **Xtrema Acción** (cine)
+- ✅ **Xtrema Cartoons** (infantil)
 - ✅ **EnerGeek Fan** (entretenimiento)
 - ✅ **EnerGeek Retro** (entretenimiento)
 - ✅ **Vconline** (entretenimiento)
@@ -39,6 +45,7 @@ Canales oficiales verificados: **17/20**
 - ✅ **Canal 5 del Pueblo** (entretenimiento)
 - ✅ **Voice Over Radio TV** (musica)
 - ✅ **Sicardi TV** (entretenimiento)
+- ✅ **Magic Kids** (infantil)
 - ✅ **ClickTV** (entretenimiento)
 - ✅ **TeleMAX** (entretenimiento)
 - ✅ **UCV Television** (entretenimiento)
@@ -46,5 +53,5 @@ Canales oficiales verificados: **17/20**
 - ✅ **NeoTV Digital** (entretenimiento)
 - ✅ **Next HD** (entretenimiento)
 
-Resumen total ENT: **34** canales únicos (**17** red 40media/Elektamedia + **0** autodescubiertos + **14** socios Elektamedia/NeoTV) · **63** señales verificadas
-semilla ENT escrita: 18 -> 63 filas
+Resumen total ENT: **41** canales únicos (**17** red 40media/Elektamedia + **0** autodescubiertos + **21** socios Elektamedia/NeoTV) · **70** señales verificadas
+semilla ENT escrita: 61 -> 70 filas

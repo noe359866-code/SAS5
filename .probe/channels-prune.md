@@ -1,6 +1,6 @@
 # Auditoría y descarte de canales malos
 
-Fecha: 2026-11-28T23:27:44.403Z
+Fecha: 2026-11-28T23:40:27.054Z
 
 ## 1. Deportes curados (`liveChannelsSportsSeed.json`)
 - Candidatas probadas (HLS completo con segmento): **38**
@@ -23,77 +23,80 @@ Fecha: 2026-11-28T23:27:44.403Z
 
 | Semilla | Antes | Después | Descartados | Nota |
 |---|---:|---:|---:|---|
-| `lib/data/liveChannelsSeed.json` | 3238 | **3200** | **38** | actualizada |
-| `lib/data/liveChannelsTvclubSeed.json` | 372 | **370** | **2** | actualizada |
-| `lib/data/liveChannelsEntSeed.json` | 63 | **61** | **2** | actualizada |
+| `lib/data/liveChannelsSeed.json` | 3114 | **3082** | **32** | actualizada |
+| `lib/data/liveChannelsTvclubSeed.json` | 373 | **369** | **4** | actualizada |
+| `lib/data/liveChannelsEntSeed.json` | 70 | **67** | **3** | actualizada |
 
 ### Muestra de señales directas descartadas
 
-- `DSports` (201.240.104.137/play/dtvmas/index.m3u8) → maestra-http-404
-- `DSports 2` (201.240.104.137/play/dtv2/index.m3u8) → maestra-http-404
-- `MTV HD` (201.240.104.137/play/mtvm/index.m3u8) → maestra-http-404
-- `TNT HD [Opc.2]` (201.240.104.137/play/a088/index.m3u8) → maestra-http-404
-- `Warner Channel HD [Opc.2]` (201.240.104.137/play/wch/index.m3u8) → maestra-http-404
-- `Tooncast Brazil` (170.83.16.50/TOONCAST/index.m3u8) → segmento-http-404
-- `Canal Locomotion - Segunda señal [No 24/7]` (183.giatvcdn.com/giatvplayout7/giatv-210075/playlist.m3u8) → segmento-http-404
-- `Canal Metropolitano de Noticias` (stmv5.samcast.com.br/claudio8701/claudio8701/playlist.m3u8) → segmento-http-404
-- `Escúchame Radio TV [No 24/7](Nicaragua)` (stmv1.transmissaodigital.com/pedro9800/pedro9800/playlist.m3u8) → segmento-http-404
-- `Novo Tempo` (186.219.52.187/novo_tempo/index.m3u8) → segmento-http-404
-- `Sony HD` (m3u.tvcluboficial.com/free/ReachBot/Kip/818.m3u8) → segmento-http-404
-- `VH 1` (m3u.tvcluboficial.com/free/ReachBot/Kip/1016.m3u8) → segmento-http-404
-- `ENT Movies` (cdn.40mediagroup.com/live/<cred>/SA_LIVE_hls_enc/master.m3u8) → segmento-http-404
-- `ENT Movies` (stream.elektamedia.com/live/<cred>/SA_LIVE_hls_enc/master.m3u8) → segmento-http-404
+- `ESPN 5` (170.247.204.9/play/a0cc/index.m3u8) → variante-http-404
+- `Canal 5 Del Pueblo (Alcorta / Santa Fe / Argentina)` (stmv4.voxtvhd.com.br/canal5pueblo/canal5pueblo/playlist.m3u8) → segmento-http-404
+- `Ciudades del Ocio TV (España)` (cloudvideo.servers10.com/8024/index.m3u8) → segmento-http-404
+- `Nosotros Los Guapos` (m3u.tvcluboficial.com/free/ReachBot/Kip/739.m3u8) → segmento-http-404
+- `Video KAPC` (stmv2.voxtvhd.com.br/videokapc/videokapc/playlist.m3u8) → segmento-http-404
+- `AXN (Brazil)` (170.83.16.50/AXN/index.m3u8) → segmento-http-404
+- `Maxc TV` (183.giatvcdn.com/giatvplayout7/giatv-208138/playlist.m3u8) → segmento-http-404
+- `Cumbia Mix (Argentina)` (cloud.tvomix.com/CUMBIAMIX/index.m3u8) → segmento-http-404
+- `Metropoli Medios TV (Ecuador)` (eu1.servers10.com/8214/index.m3u8) → segmento-http-404
+- `J3NEWS TV` (video01.brascast.com/d92ebb4f/d92ebb4f/playlist.m3u8) → segmento-http-404
+- `Nosotros Los Guapos` (m3u.tvcluboficial.com/free/ReachBot/Kip/739.m3u8) → segmento-http-404
+- `Universal Reality HD` (m3u.tvcluboficial.com/free/ReachBot/Kip/1006.m3u8) → segmento-http-404
+- `Univision` (m3u.tvcluboficial.com/free/ReachBot/Kip/1009.m3u8) → segmento-http-404
+- `Telefe Internacional` (m3u.tvcluboficial.com/free/ReachBot/Kip/1166.m3u8) → segmento-http-404
+- `TL+ Santa Ana` (cdn.40mediagroup.com/live/<cred>/SA_LIVE_hls_enc/master.m3u8) → segmento-http-404
+- `TL+ Santa Ana` (cdn.global.elektamedia.com/live/<cred>/SA_LIVE_hls_enc/master.m3u8) → segmento-http-404
+- `Canal 5 del Pueblo` (stmv4.voxtvhd.com.br/canal5pueblo/canal5pueblo/playlist.m3u8) → segmento-http-404
 
 ## 3. Semillas de `iptvgo.cc` (metadatos + sondeo HTTP de playlists)
 
-- `liveChannelsUnverifiedSeed.json`: 657 → **194** (descartados: **463**)
-- `liveChannelsMegaSeed.json`: 11729 → **9985** (descartados: **1744**)
+- `liveChannelsUnverifiedSeed.json`: 657 → **367** (descartados: **290**)
+- `liveChannelsMegaSeed.json`: 11729 → **9661** (descartados: **2068**)
 - URLs únicas de `iptvgo.cc` tras limpieza estática: **11731**
-- Canarios vivos detectados: **3** · concurrencia calibrada: **96**
-- URLs sondeadas por HTTP: **2228** (vivas: **484** · muertas descartadas: **1744** · no sondeadas: 9503)
+- Canarios vivos detectados: **3** · concurrencia calibrada: **44**
+- URLs sondeadas por HTTP: **3073** (vivas: **1005** · muertas descartadas: **2068** · no sondeadas: 8658)
 - Nota de sondeo HTTP: rate-limit-panel (canarios dejaron de responder; se conservan los restantes)
 
 ### Desglose de motivos de descarte (`iptvgo.cc`)
 
-- **iptvgo-http-503**: 1069
-- **iptvgo-timeout**: 675
+- **iptvgo-timeout**: 2021
+- **iptvgo-http-503**: 47
 
 ### Muestra de canales malos descartados (`iptvgo.cc`)
 
-- [EE. UU.] [US] ALL BABIES CHANNEL HD [sTV+] → iptvgo-http-503
-- [EE. UU.] [US] ALL WEDDINGS by WE TV HD [sTV+] → iptvgo-http-503
-- [EE. UU.] [US] ANIME ALL DAY HD [sTV+] → iptvgo-http-503
-- [EE. UU.] [US] AT HOME WITH FAMILY HANDYMAN HD [sTV+] → iptvgo-http-503
-- [EE. UU.] [US] AX MEN by HISTORY FHD [sTV+] → iptvgo-http-503
-- [EE. UU.] [US] AMC EN ESPAÑOL HD [sTV+] → iptvgo-http-503
-- [EE. UU.] [US] BACKSTAGE FHD [sTV+] → iptvgo-http-503
-- [EE. UU.] [US] BRING IT! FHD [sTV+] → iptvgo-http-503
-- [EE. UU.] [US] CBS NEWS HD [sTV+] → iptvgo-http-503
-- [EE. UU.] [US] BLOOMBERG TV+ 4K [sTV+] → iptvgo-http-503
-- [EE. UU.] [US] BRAT TV FHD [sTV+] → iptvgo-http-503
-- [EE. UU.] [US] BBC EARTH FHD [sTV+] → iptvgo-http-503
-- [EE. UU.] [US] CANELA.TV FHD [sTV+] → iptvgo-http-503
-- [EE. UU.] [US] Canal ViX [sTV+] → iptvgo-http-503
-- [EE. UU.] [US] BBC HOME & GARDEN HD [sTV+] → iptvgo-http-503
-- [EE. UU.] [US] CRIME THRILLHER FHD [sTV+] → iptvgo-http-503
-- [EE. UU.] [US] DRAMA LIFE HD [sTV+] → iptvgo-http-503
-- [EE. UU.] [US] CRIMES CULTS KILLERS by A&E FHD [sTV+] → iptvgo-http-503
-- [EE. UU.] [US] DEAL ZONE BY HISTORY FHD [sTV+] → iptvgo-http-503
-- [EE. UU.] [US] CINEVAULT HD [sTV+] → iptvgo-http-503
-- [EE. UU.] [US] BON APPÉTIT FHD [sTV+] → iptvgo-http-503
-- [EE. UU.] [US] Barbie and Friends HD [sTV+] → iptvgo-http-503
-- [EE. UU.] [US] DANGER TV HD [sTV+] → iptvgo-http-503
-- [EE. UU.] [US] beIN SPORTS XTRA FHD [sTV+] → iptvgo-http-503
-- [EE. UU.] [US] BBC FOOD HD [sTV+] → iptvgo-http-503
-- [EE. UU.] [US] COMO DICE EL DICHO FHD [sTV+] → iptvgo-http-503
-- [EE. UU.] [US] BET PLUTO TV HD [sTV+] → iptvgo-http-503
-- [EE. UU.] [US] DALLAS COWBOYS CHEER HD [sTV+] → iptvgo-http-503
-- [EE. UU.] [US] CAUGHT ON TAPE by A&E FHD [sTV+] → iptvgo-http-503
-- [EE. UU.] [US] COURT TV FHD [sTV+] → iptvgo-http-503
-- [EE. UU.] [US] CBC NEWS INTERNATIONAL FHD [sTV+] → iptvgo-http-503
-- [EE. UU.] [US] CINEVAULT WESTERNS HD [sTV+] → iptvgo-http-503
-- [EE. UU.] [US] Cine ROMANTICO HD [sTV+] → iptvgo-http-503
-- [EE. UU.] [US] Cine DE ORO FHD [sTV+] → iptvgo-http-503
-- [EE. UU.] [US] CRIME 24/7 FHD [sTV+] → iptvgo-http-503
+- [EE. UU.] [US] BAYWATCH HD [sTV+] → iptvgo-http-503
+- [EE. UU.] [US] AQUÍ Y AHORA FHD [sTV+] → iptvgo-timeout
+- [EE. UU.] [US] ANIME ALL DAY HD [sTV+] → iptvgo-timeout
+- [Nicaragua] Canal 10 HD → iptvgo-timeout
+- [Nicaragua] Canal 2 HD → iptvgo-timeout
+- [Nicaragua] Canal 8 HD → iptvgo-timeout
+- [Nicaragua] Canal CDN23 HD → iptvgo-timeout
+- [Nicaragua] CANAL La Rock 22 HD → iptvgo-timeout
+- [Nicaragua] Canal 14 HD → iptvgo-timeout
+- [Nicaragua] Canal 20 WTV HD → iptvgo-timeout
+- [Nicaragua] Cootel FHD → iptvgo-timeout
+- [Nicaragua] Canal Vos TV FHD → iptvgo-timeout
+- [Honduras] FM → iptvgo-timeout
+- [EE. UU.] [US] 21 JUMP STREET HD [sTV+] → iptvgo-timeout
+- [EE. UU.] [US] 60 DAYS IN BY A&E HD [sTV+] → iptvgo-timeout
+- [EE. UU.] [US] ALIEN NATION BY DUST FHD [sTV+] → iptvgo-timeout
+- [EE. UU.] [US] AMC EN ESPAÑOL HD [sTV+] → iptvgo-timeout
+- [EE. UU.] [US] AMERICAN PICKERS by HISTORY FHD [sTV+] → iptvgo-timeout
+- [EE. UU.] [US] BARNEY AND FRIENDS FHD [sTV+] → iptvgo-timeout
+- [EE. UU.] [US] BET PLUTO TV HD [sTV+] → iptvgo-timeout
+- [EE. UU.] [US] BBC KIDS HD [sTV+] → iptvgo-timeout
+- [EE. UU.] [US] BLOOMBERG TV+ 4K [sTV+] → iptvgo-timeout
+- [EE. UU.] [US] BOB THE BUILDER FHD [sTV+] → iptvgo-timeout
+- [EE. UU.] [US] CINEVAULT WESTERNS HD [sTV+] → iptvgo-timeout
+- [EE. UU.] [US] CINEVAULT HD [sTV+] → iptvgo-timeout
+- [EE. UU.] [US] CARS HD [sTV+] → iptvgo-timeout
+- [EE. UU.] [US] DALLAS COWBOYS CHEER HD [sTV+] → iptvgo-timeout
+- [EE. UU.] [US] CINEVAULT CLASSICS HD [sTV+] → iptvgo-timeout
+- [EE. UU.] [US] DIVORCE COURT HD [sTV+] → iptvgo-timeout
+- [EE. UU.] [US] DANCE MOMS by LIFETIME FHD [sTV+] → iptvgo-timeout
+- [EE. UU.] [US] DRAMA LIFE HD [sTV+] → iptvgo-timeout
+- [EE. UU.] [US] Cine ROMANTICO HD [sTV+] → iptvgo-timeout
+- [EE. UU.] [US] FAMILY TIES HD [sTV+] → iptvgo-timeout
+- [EE. UU.] [US] FEAR ZONE FHD [sTV+] → iptvgo-timeout
+- [EE. UU.] [US] DRAFTKINGS NETWORK FHD [sTV+] → iptvgo-timeout
 
-Duración total de la auditoría: **310.9 s**
+Duración total de la auditoría: **454.3 s**

@@ -37,9 +37,9 @@ const GENERIC_UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36
 const DIRECT_TIMEOUT_MS = 9_000;
 const DIRECT_CONCURRENCY = 36;
 
-const IPTVGO_TIMEOUT_MS = 3_500;
-const IPTVGO_INITIAL_CONCURRENCY = 96;
-const IPTVGO_BUDGET_MS = Number(process.env.IPTVGO_BUDGET_MS) || 11 * 60 * 1000;
+const IPTVGO_TIMEOUT_MS = 3_000;
+const IPTVGO_INITIAL_CONCURRENCY = 44;
+const IPTVGO_BUDGET_MS = Number(process.env.IPTVGO_BUDGET_MS) || 13 * 60 * 1000;
 
 const OUT_MD = '.probe/channels-prune.md';
 const SPORTS_SEED_PATH = 'lib/data/liveChannelsSportsSeed.json';
@@ -589,15 +589,16 @@ async function pruneIptvgoSeeds() {
       let maxWorkers = burstAlive >= 14 ? IPTVGO_INITIAL_CONCURRENCY : Math.max(4, Math.min(12, burstAlive));
       httpStats.calibratedConcurrency = maxWorkers;
 
-      // Pool continuo sin barreras por lote: ningún worker queda ocioso esperando timeouts ajenos.
+      // Pool continuo sin barreras por lote, por debajo del límite limit_conn de Nginx (~60 conexiones/IP).
       let cursor = 0;
+      let inFlight = 0;
       let aborted = false;
       let gate = Promise.resolve();
       let checkingGate = false;
       const ring = [];
       const RING_SIZE = 80;
 
-      const maybeTripCanary = async (triggeredBy429) => {
+      const maybeTripCanary = async (triggeredByRateCode) => {
         if (checkingGate || aborted) {
           await gate;
           return;
@@ -606,15 +607,21 @@ async function pruneIptvgoSeeds() {
         let release;
         gate = new Promise((res) => { release = res; });
         try {
+          // Drenar conexiones abiertas antes de comprobar canarios para no disparar 503 limit_conn
+          const drainDeadline = Date.now() + 4_500;
+          while (inFlight > 1 && Date.now() < drainDeadline) {
+            await sleep(100);
+          }
+          await sleep(400);
           const panelOk = await canariesHealthy();
           if (panelOk) {
             ring.length = 0;
-            if (triggeredBy429) maxWorkers = Math.max(12, Math.floor(maxWorkers / 2));
+            if (triggeredByRateCode) maxWorkers = Math.max(16, Math.floor(maxWorkers * 0.7));
             return;
           }
           httpStats.throttledEvents += 1;
           await sleep(8_000);
-          maxWorkers = 8;
+          maxWorkers = 16;
           const recovered = await canariesHealthy();
           ring.length = 0;
           if (!recovered) {
@@ -646,24 +653,36 @@ async function pruneIptvgoSeeds() {
           if (idx >= orderedUrls.length) return;
           const url = orderedUrls[idx];
 
-          let r = await checkIptvgoPlaylist(url);
-          // Solo reintentar errores HTTP transitorios rápidos (5xx/429), no timeouts completos de 4 s
-          if (r.state === 'error' && r.status >= 500) {
-            await sleep(150);
+          inFlight += 1;
+          let r;
+          try {
             r = await checkIptvgoPlaylist(url);
+            // Reintentar errores HTTP rápidos (5xx/429) tras breve pausa, nunca timeouts de 3 s
+            if (r.state === 'error' && (r.status === 429 || r.status >= 500)) {
+              await sleep(350);
+              r = await checkIptvgoPlaylist(url);
+            }
+          } finally {
+            inFlight -= 1;
           }
 
-          const rateCode = r.status === 403 || r.status === 429;
+          const rateCode = r.status === 403 || r.status === 429 || r.status === 503;
           ring.push(r.state === 'alive' ? 1 : 0);
           if (ring.length > RING_SIZE) ring.shift();
           const recentFails = ring.length >= 40 ? ring.reduce((acc, v) => acc + (v === 0 ? 1 : 0), 0) : 0;
 
-          if (rateCode || (ring.length >= 50 && recentFails / ring.length >= 0.85)) {
-            await maybeTripCanary(rateCode);
-            if (aborted) {
-              // No descartar un canal que cayó justo cuando el panel bloqueó la IP
-              httpStats.unprobed += 1;
-              return;
+          if (rateCode || (ring.length >= 60 && recentFails / ring.length >= 0.9)) {
+            if (r.status === 403 || r.status === 429 || (ring.length >= 60 && recentFails / ring.length >= 0.9)) {
+              await maybeTripCanary(rateCode);
+              if (aborted) {
+                httpStats.unprobed += 1;
+                return;
+              }
+              // Si el fallo vino por saturación momentánea (503/429), dar una última oportunidad limpia
+              if (r.status === 429 || r.status === 503) {
+                inFlight += 1;
+                try { r = await checkIptvgoPlaylist(url); } finally { inFlight -= 1; }
+              }
             }
           }
 

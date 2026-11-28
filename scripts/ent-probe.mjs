@@ -201,6 +201,18 @@ const DISCOVERY_CANDIDATES = [
   { name: 'Totalmusic Latin', slug: 'Totalmusic_Latin', topic: 'musica', logo: '' },
 ];
 
+/** Canales directos adicionales de entretenimiento y cine web asociados al bloque ENT. */
+const EXTRA_DIRECT_ENT = [
+  { name: 'zén!th', topic: 'entretenimiento', logo: 'https://iptv.toonix.ink/channelLogos/Custom/Webchannel/ZEN1TH.png', url: 'https://live.azenagroup.com/zenith/index.m3u8' },
+  { name: 'MyTime Movie Network', topic: 'cine', logo: '', url: 'https://appletree-mytime-samsungmexico.amagi.tv/playlist720_p.m3u8' },
+  { name: 'Orbit TV', topic: 'cine', logo: 'https://www.vivalivetv.com/public/files/shows/0/1/2405-640x360-FFFFFF.jpg', url: 'https://edge.essastream.com/orbittv/tracks-v1a1/mono.m3u8' },
+  { name: 'Megacine TV', topic: 'cine', logo: '', url: 'https://cnn.hostlagarto.com/megacinetv/playlist.m3u8' },
+  { name: 'Onda TV', topic: 'cine', logo: 'https://i.imgur.com/RUIyD9a.png', url: 'https://cnn.hostlagarto.com/ondatv/index.m3u8' },
+  { name: 'Xtrema Acción', topic: 'cine', logo: '', url: 'https://stmv6.voxtvhd.com.br/cineaccion/cineaccion/playlist.m3u8' },
+  { name: 'Xtrema Cartoons', topic: 'infantil', logo: '', url: 'https://stmv6.voxtvhd.com.br/xtremacartoons/xtremacartoons/playlist.m3u8' },
+  { name: 'El Chavo TV', topic: 'entretenimiento', logo: '', url: 'https://live20.bozztv.com/giatvplayout7/giatv-211465/playlist.m3u8' },
+];
+
 const slugOf = (name) => String(name || '')
   .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
   .toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60);
@@ -480,22 +492,31 @@ async function discoverExtraFrom40MediaWeb() {
     }
 
     // 3. Canales asociados del paquete Elektamedia / NeoTV (entretenimiento, cine, anime, infantil, música)
-    say('## 2. Paquete asociado Elektamedia / NeoTV (`elektamedia.m3u`)');
+    say('## 2. Paquete asociado Elektamedia / NeoTV (`elektamedia.m3u` + canales directos)');
     say('');
+    const usedStreamUrls = new Set(rows.map((r) => r.url.split('?')[0]));
     const elektaRes = await fetchHeadBytes(ELEKTAMEDIA_M3U_URL, { maxBytes: 512_000, useRange: false });
     let partnerVerified = 0;
+    const wantedPartners = [...EXTRA_DIRECT_ENT.map((e) => ({
+      name: cleanChannelName(e.name, 'ENT'),
+      slug: slugOf(cleanChannelName(e.name, 'ENT')),
+      topic: e.topic,
+      logo: sanitizeLogo(e.logo),
+      url: e.url,
+    }))];
     if (elektaRes.status === 200) {
       const parsed = parseM3U(elektaRes.buf.toString('utf8'));
-      const wantedPartners = [];
       for (const entry of parsed) {
+        // Excluir URLs ya cubiertas por la red oficial 40media/Elektamedia
+        if (/40mediagroup\.com|elektamedia\.com/i.test(entry.url)) continue;
         // Excluir radios puras y señales regionales locales; quedarnos con entretenimiento, cine, anime, retro, música, deportes
         if (/^radio$/i.test(entry.group)) continue;
-        if (/^regional$/i.test(entry.group) && !/elektamedia|azenagroup/i.test(entry.url)) continue;
+        if (/^regional$/i.test(entry.group) && !/azenagroup/i.test(entry.url)) continue;
         // Evitar URLs con credenciales privadas incrustadas en query
         if (/[?&](?:username|password)=/i.test(entry.url)) continue;
         const clean = cleanChannelName(entry.name, 'ENT');
         const s = slugOf(clean);
-        if (!clean || knownNames.has(s)) continue;
+        if (!clean || knownNames.has(s) || usedStreamUrls.has(entry.url.split('?')[0])) continue;
         if (badChannelReason({ name: clean, rawName: entry.name, category: entry.group, url: entry.url, unverified: false })) {
           continue;
         }
@@ -508,27 +529,28 @@ async function discoverExtraFrom40MediaWeb() {
         else topic = thematicCategoryOf(clean, '');
         wantedPartners.push({ name: clean, slug: s, topic, logo: entry.logo, url: entry.url });
       }
+    }
 
-      const checkedPartners = await mapLimit(wantedPartners, CONCURRENCY, async (p) => ({
-        p,
-        ok: await verifyWithRetry(p.url),
-      }));
+    const checkedPartners = await mapLimit(wantedPartners, CONCURRENCY, async (p) => ({
+      p,
+      ok: await verifyWithRetry(p.url),
+    }));
 
-      for (const { p, ok } of checkedPartners) {
-        if (!ok || knownNames.has(p.slug)) continue;
-        knownNames.add(p.slug);
-        partnerVerified += 1;
-        rows.push({
-          name: p.name,
-          slug: p.slug,
-          topic: p.topic,
-          country: 'ENT',
-          logo: p.logo,
-          url: p.url,
-          unverified: false,
-        });
-        say(`- ✅ **${p.name}** (${p.topic})`);
-      }
+    for (const { p, ok } of checkedPartners) {
+      if (!ok || knownNames.has(p.slug) || usedStreamUrls.has(p.url.split('?')[0])) continue;
+      knownNames.add(p.slug);
+      usedStreamUrls.add(p.url.split('?')[0]);
+      partnerVerified += 1;
+      rows.push({
+        name: p.name,
+        slug: p.slug,
+        topic: p.topic,
+        country: 'ENT',
+        logo: p.logo,
+        url: p.url,
+        unverified: false,
+      });
+      say(`- ✅ **${p.name}** (${p.topic})`);
     }
     say('');
     say(`Resumen total ENT: **${knownNames.size}** canales únicos (**${coreVerified}** red 40media/Elektamedia + **${extraFound}** autodescubiertos + **${partnerVerified}** socios Elektamedia/NeoTV) · **${rows.length}** señales verificadas`);

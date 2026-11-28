@@ -65,7 +65,7 @@ const SOURCES = [
   { id: 'iptvorg-br', url: 'https://iptv-org.github.io/iptv/countries/br.m3u', defaultGroup: 'Brasil' },
 ];
 
-const SKIP_IPTVORG_MARKER = /\[(?:Geo-blocked|Not 24\/7|Offline)\]/i;
+const SKIP_IPTVORG_MARKER = /\[(?:Geo-blocked|Not?\s*24\/7|Offline|Fuera de aire)\]/i;
 
 /** Hosts gestionados por su propia sonda dedicada (ENT Pack) o bloqueados por tokens efímeros. */
 const SKIP_DEDICATED_OR_BLOCKED_HOST = /(?:^|\.)(?:m3uts\.xyz|40mediagroup\.com|elektamedia\.com)$/i;

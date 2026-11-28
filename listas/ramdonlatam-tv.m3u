@@ -1,6 +1,6 @@
 #EXTM3U
 # Generada por scripts/m3u-export.mjs — no editar a mano
-# Fecha: 2026-11-28T23:33:02.710Z
+# Fecha: 2026-11-28T23:36:17.139Z
 #EXTINF:-1 tvg-id="24-7-100-percent-hotter" tvg-logo="" group-title="24/7",24/7 100 Percent Hotter
 http://iptvgo.cc/live/Will1/Will1/291390.m3u8
 #EXTINF:-1 tvg-id="24-7-12-oz-mouse" tvg-logo="https://i.postimg.cc/hPyNXnz4/shows.png" group-title="24/7",24/7 12 oz Mouse
@@ -20429,11 +20429,11 @@ https://stream.elektamedia.com/live/c7eds/Primired/SA_LIVE_hls_enc/master.m3u8
 https://vivo.solumedia.com:19360/sicarditv/sicarditv.m3u8
 #EXTINF:-1 tvg-id="telemax" tvg-logo="https://neotv.energeek.cl/assets/img/channels/telemax.png" group-title="ENT",TeleMAX
 https://s5.mexside.net:1936/telemax/telemax/playlist.m3u8
-#EXTINF:-1 tvg-id="tl" tvg-logo="https://arc.cms.elektamedia.com/media/uploads/channel/51b63550-8da5-41c0-a22b-7cf6324e8aeb/channel-icon/2026/03/08/1773000093297-kyp1tw-tlmaslogo.png" group-title="ENT",TL
+#EXTINF:-1 tvg-id="tl" tvg-logo="https://arc.cms.elektamedia.com/media/uploads/channel/51b63550-8da5-41c0-a22b-7cf6324e8aeb/channel-icon/2026/03/08/1773000093297-kyp1tw-tlmaslogo.png" group-title="ENT",TL+
 https://cdn.40mediagroup.com/live/c7eds/TLMasSV/SA_LIVE_hls_enc/master.m3u8
-#EXTINF:-1 tvg-id="tl-senal-2" tvg-logo="https://arc.cms.elektamedia.com/media/uploads/channel/51b63550-8da5-41c0-a22b-7cf6324e8aeb/channel-icon/2026/03/08/1773000093297-kyp1tw-tlmaslogo.png" group-title="ENT",TL · señal 2
+#EXTINF:-1 tvg-id="tl-senal-2" tvg-logo="https://arc.cms.elektamedia.com/media/uploads/channel/51b63550-8da5-41c0-a22b-7cf6324e8aeb/channel-icon/2026/03/08/1773000093297-kyp1tw-tlmaslogo.png" group-title="ENT",TL+ · señal 2
 https://cdn.global.elektamedia.com/live/c7eds/TLMasSV/SA_LIVE_hls_enc/master.m3u8
-#EXTINF:-1 tvg-id="tl-senal-3" tvg-logo="https://arc.cms.elektamedia.com/media/uploads/channel/51b63550-8da5-41c0-a22b-7cf6324e8aeb/channel-icon/2026/03/08/1773000093297-kyp1tw-tlmaslogo.png" group-title="ENT",TL · señal 3
+#EXTINF:-1 tvg-id="tl-senal-3" tvg-logo="https://arc.cms.elektamedia.com/media/uploads/channel/51b63550-8da5-41c0-a22b-7cf6324e8aeb/channel-icon/2026/03/08/1773000093297-kyp1tw-tlmaslogo.png" group-title="ENT",TL+ · señal 3
 https://stream.elektamedia.com/live/c7eds/TLMasSV/SA_LIVE_hls_enc/master.m3u8
 #EXTINF:-1 tvg-id="tl-santa-ana" tvg-logo="https://arc.cms.elektamedia.com/media/uploads/channel/a3505eb4-dd18-4e9a-a06f-121c6317dc80/channel-icon/2026/03/08/1773008328214-m22o95-tlmas_santa_ana.png" group-title="ENT",TL+ Santa Ana
 https://cdn.40mediagroup.com/live/c7eds/TLMasSV_SantaAna/SA_LIVE_hls_enc/master.m3u8

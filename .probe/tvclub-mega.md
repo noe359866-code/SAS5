@@ -1,114 +1,69 @@
-# Sonda-barrido m3u.tvcluboficial.com (para la lista M3U)
+# Mega-sonda completa: tvcluboficial.com
 
-Fecha: 2026-11-28T22:15:03.512Z
+Fecha: 2026-11-28T22:32:04.090Z
 
-player_api: HTTP 404 (404 = host de solo-streams, se barre por ids)
-ids conocidos con nombre: 163 · máximo conocido: 1173 · barrido: 1..1600
+## 1. Hosts y endpoints
 
 | URL | HTTP | Content-Type | CORS | Server | Latencia | Nota |
 |---|---|---|---|---|---|---|
-| http://tvcluboficial.com/ | 521 | text/html; charset=UTF-8 | — | cloudflare | 152 ms | raíz HTTP |
-| https://tvcluboficial.com/ | 521 | text/html; charset=UTF-8 | — | cloudflare | 92 ms | raíz HTTPS |
-| http://m3u.tvcluboficial.com/ | 404 | application/json; charset=utf-8 | * | cloudflare | 132 ms | m3u HTTP |
-| https://m3u.tvcluboficial.com/ | 404 | application/json; charset=utf-8 | * | cloudflare | 103 ms | m3u HTTPS |
-| http://m3u.tvcluboficial.com/player_api.php | 404 | application/json; charset=utf-8 | * | cloudflare | 54 ms | Xtream player_api |
-| http://m3u.tvcluboficial.com/get.php | 404 | application/json; charset=utf-8 | * | cloudflare | 44 ms | Xtream get.php |
-| http://m3u.tvcluboficial.com/xmltv.php | 404 | application/json; charset=utf-8 | * | cloudflare | 43 ms | EPG xmltv.php |
-| http://m3u.tvcluboficial.com/panel_api.php | 404 | application/json; charset=utf-8 | * | cloudflare | 62 ms | Xtream panel_api |
+| http://tvcluboficial.com/ | 521 | text/html; charset=UTF-8 | — | cloudflare | 146 ms | raíz HTTP |
+| https://tvcluboficial.com/ | 521 | text/html; charset=UTF-8 | — | cloudflare | 79 ms | raíz HTTPS |
+| http://m3u.tvcluboficial.com/ | 404 | application/json; charset=utf-8 | * | cloudflare | 136 ms | m3u HTTP |
+| https://m3u.tvcluboficial.com/ | 404 | application/json; charset=utf-8 | * | cloudflare | 135 ms | m3u HTTPS |
+| http://m3u.tvcluboficial.com/player_api.php | 404 | application/json; charset=utf-8 | * | cloudflare | 56 ms | Xtream player_api |
+| http://m3u.tvcluboficial.com/get.php | 404 | application/json; charset=utf-8 | * | cloudflare | 65 ms | Xtream get.php |
+| http://m3u.tvcluboficial.com/xmltv.php | 404 | application/json; charset=utf-8 | * | cloudflare | 54 ms | EPG xmltv.php |
+| http://m3u.tvcluboficial.com/panel_api.php | 404 | application/json; charset=utf-8 | * | cloudflare | 46 ms | Xtream panel_api |
 | http://m3u.tvcluboficial.com/playlist.m3u | 404 | application/json; charset=utf-8 | * | cloudflare | 44 ms | playlist pública |
 
-maestra id 5 (sin nombre conocido):
-```
-#EXTM3U
-#EXT-X-VERSION:3
-#EXT-X-TARGETDURATION:6
-#EXT-X-MEDIA-SEQUENCE:510088
-#EXTINF:6.016611,
-http://ts0.tvcluboficial.com/get_ts/ReachBot/Kip/AE/_510088.ts
-#EXTINF:6.033267,
-http://ts0.tvcluboficial.com/get_ts/ReachBot/Kip/AE/_510089.ts
-#EXTINF:6.016622,
-http://ts0.tvcluboficial.com/get_ts/ReachBot/Kip/AE/_510090.ts
-#EXTINF:6.033289,
-http://ts0.tvcluboficial.com/get_ts/ReachBot/Kip/AE/_510091.t
-```
-maestra id 6 (sin nombre conocido):
-```
-#EXTM3U
-#EXT-X-VERSION:3
-#EXT-X-TARGETDURATION:6
-#EXT-X-MEDIA-SEQUENCE:2436432
-#EXTINF:6.000000,
-http://ts0.tvcluboficial.com/get_ts/ReachBot/Kip/Eventos3/_2436432.ts
-#EXTINF:6.000000,
-http://ts0.tvcluboficial.com/get_ts/ReachBot/Kip/Eventos3/_2436433.ts
-#EXTINF:6.000000,
-http://ts0.tvcluboficial.com/get_ts/ReachBot/Kip/Eventos3/_2436434.ts
-#EXTINF:6.000000,
-http://ts0.tvcluboficial.com/get_ts/Rea
-```
-maestra id 14 (sin nombre conocido):
-```
-#EXTM3U
-#EXT-X-VERSION:3
-#EXT-X-TARGETDURATION:6
-#EXT-X-MEDIA-SEQUENCE:103119
-#EXTINF:5.805811,
-http://ts6.tvcluboficial.com/get_ts/ReachBot/Kip/A3Cine/_103119.ts
-#EXTINF:4.104100,
-http://ts6.tvcluboficial.com/get_ts/ReachBot/Kip/A3Cine/_103120.ts
-#EXTINF:6.005989,
-http://ts6.tvcluboficial.com/get_ts/ReachBot/Kip/A3Cine/_103121.ts
-#EXTINF:4.104100,
-http://ts6.tvcluboficial.com/get_ts/ReachBot/Kip/
-```
+## 2. Requisitos de acceso (canal muestra id 5)
 
 | Perfil | HTTP | Content-Type | CORS | #EXTM3U | Latencia |
 |---|---|---|---|---|---|
-| UA Android | 200 | text/plain; charset=utf-8 | * | sí | 42 ms |
-| UA navegador genérico | 200 | text/plain; charset=utf-8 | * | sí | 42 ms |
+| UA Android | 200 | text/plain; charset=utf-8 | * | sí | 44 ms |
+| UA navegador genérico | 200 | text/plain; charset=utf-8 | * | sí | 45 ms |
 | Sin User-Agent | 200 | text/plain; charset=utf-8 | * | sí | 44 ms |
-| Con Referer al host | 200 | text/plain; charset=utf-8 | * | sí | 42 ms |
+| Con Referer al host | 200 | text/plain; charset=utf-8 | * | sí | 45 ms |
 
-## Canales por grupo
+## 3. Resumen del barrido
 
 - **IDs sondeados**: 3930 (denso `1..3500` + 430 centinelas `3550..25000`)
-- **IDs vivos (cadena HLS completa OK)**: **410** (rango `5..1181`)
-- **Maestras rotas (200 #EXTM3U pero segmento fallido)**: 96
+- **IDs vivos (cadena HLS completa OK)**: **414** (rango `5..1181`)
+- **Maestras rotas (200 #EXTM3U pero segmento fallido)**: 92
 - **IDs inactivos (404/vacíos)**: 3424
 - **Hallazgos en centinelas > 3500**: 0
-- **Latencia maestra**: p50 = 44 ms · p95 = 70 ms
-- **Latencia primer segmento**: p50 = 34 ms · p95 = 118 ms
-- **Formato de segmentos**: MPEG-TS: 410
-- **Duración total de la mega-sonda**: 6.7 s
+- **Latencia maestra**: p50 = 47 ms · p95 = 70 ms
+- **Latencia primer segmento**: p50 = 33 ms · p95 = 139 ms
+- **Formato de segmentos**: MPEG-TS: 414
+- **Duración total de la mega-sonda**: 7.0 s
 
 ## 4. Clúster de servidores de segmentos (`tsN.tvcluboficial.com`)
 
 | Servidor | Vivos | Segmento roto | Latencia seg. p50 |
 |---|---:|---:|---:|
-| ts6.tvcluboficial.com | 214 | 71 | 33 ms |
-| ts1.tvcluboficial.com | 69 | 6 | 35 ms |
-| ts0.tvcluboficial.com | 46 | 9 | 36 ms |
-| ts4.tvcluboficial.com | 29 | 4 | 62 ms |
-| ts9.tvcluboficial.com | 31 | 1 | 38 ms |
+| ts6.tvcluboficial.com | 218 | 67 | 32 ms |
+| ts1.tvcluboficial.com | 72 | 6 | 34 ms |
+| ts0.tvcluboficial.com | 49 | 7 | 32 ms |
+| ts4.tvcluboficial.com | 29 | 5 | 56 ms |
+| ts9.tvcluboficial.com | 25 | 2 | 36 ms |
 | ts5.tvcluboficial.com | 17 | 3 | 36 ms |
-| ts8.tvcluboficial.com | 4 | 2 | 82 ms |
+| ts8.tvcluboficial.com | 4 | 2 | 87 ms |
 
 ## 5. Catálogo resultante y cobertura
 
-- **Canales únicos válidos**: **370** (duplicados colapsados: 38)
-- **Origen del nombre**: 157 conocidos · 213 por slug interno · 0 genéricos
-- **Cobertura de logos**: **169/370** (46 %)
+- **Canales únicos válidos**: **374** (duplicados colapsados: 38)
+- **Origen del nombre**: 159 conocidos · 215 por slug interno · 0 genéricos
+- **Cobertura de logos**: **204/374** (55 %)
 - **IDs vivos por encima del máximo previo (1173)**: 3
 
 ### Por país
 
-- Latinoamérica: 282
-- México: 18
-- España: 14
+- Latinoamérica: 283
+- México: 19
+- España: 15
 - Argentina: 13
 - Colombia: 11
-- EE. UU.: 8
+- EE. UU.: 9
 - Perú: 6
 - Ecuador: 6
 - Honduras: 3
@@ -120,17 +75,17 @@ http://ts6.tvcluboficial.com/get_ts/ReachBot/Kip/
 
 ### Por tema
 
-- entretenimiento: 119
+- entretenimiento: 120
 - cine: 85
-- deportes: 74
+- deportes: 75
 - infantil: 48
-- documentales: 19
+- documentales: 21
 - anime: 17
 - noticias: 4
 - musica: 3
 - religion: 1
 
-### Muestra de maestras rotas (96 en total)
+### Muestra de maestras rotas (92 en total)
 
 - id 8 (`AE_HD` · ts6.tvcluboficial.com): segmento HTTP 404 bytes=548
 - id 9 (`APlus` · ts6.tvcluboficial.com): segmento HTTP 404 bytes=548
@@ -176,4 +131,4 @@ http://ts6.tvcluboficial.com/get_ts/ReachBot/Kip/
 - Space: id 826 duplicado de id 823
 - Star: id 835 duplicado de id 832
 
-semilla tvclub escrita: 373 -> 370
+semilla tvclub escrita: 370 -> 374

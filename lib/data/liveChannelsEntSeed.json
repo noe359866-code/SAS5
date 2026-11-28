@@ -90,24 +90,6 @@
   "unverified": false
  },
  {
-  "name": "ENT Life",
-  "slug": "ent-life",
-  "topic": "cine",
-  "country": "Latinoamérica",
-  "logo": "https://www.40mediagroup.com/images/channels/ent-life.png",
-  "url": "https://cdn.40mediagroup.com/live/c7eds/ENT_Life/SA_LIVE_hls_enc/master.m3u8",
-  "unverified": false
- },
- {
-  "name": "ENT Life",
-  "slug": "ent-life",
-  "topic": "cine",
-  "country": "Latinoamérica",
-  "logo": "https://www.40mediagroup.com/images/channels/ent-life.png",
-  "url": "https://cdn.global.elektamedia.com/live/c7eds/ENT_Life/SA_LIVE_hls_enc/master.m3u8",
-  "unverified": false
- },
- {
   "name": "Totalmusic",
   "slug": "totalmusic",
   "topic": "musica",
@@ -117,12 +99,12 @@
   "unverified": false
  },
  {
-  "name": "Totalmusic",
-  "slug": "totalmusic",
+  "name": "Totalmusic 80s",
+  "slug": "totalmusic-80s",
   "topic": "musica",
   "country": "Latinoamérica",
-  "logo": "https://static.elektamedia.com/ch/tmc_main.png",
-  "url": "https://cdn.global.elektamedia.com/live/c7eds/Totalmusic/SA_LIVE_hls_enc/master.m3u8",
+  "logo": "https://static.elektamedia.com/ch/tmc_80s.png",
+  "url": "https://cdn.40mediagroup.com/live/c7eds/Totalmusic_80s/SA_LIVE_hls_enc/master.m3u8",
   "unverified": false
  },
  {
@@ -168,15 +150,6 @@
   "country": "Latinoamérica",
   "logo": "",
   "url": "https://cdn.global.elektamedia.com/live/c7eds/Totalmusic_Concerts/SA_LIVE_hls_enc/master.m3u8",
-  "unverified": false
- },
- {
-  "name": "Totalmusic Dance",
-  "slug": "totalmusic-dance",
-  "topic": "musica",
-  "country": "Latinoamérica",
-  "logo": "",
-  "url": "https://cdn.40mediagroup.com/live/c7eds/Totalmusic_Dance/SA_LIVE_hls_enc/master.m3u8",
   "unverified": false
  },
  {

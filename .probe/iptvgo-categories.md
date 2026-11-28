@@ -1,6 +1,6 @@
 # Categorías del panel iptvgo.cc (player_api)
 
-Fecha: 2026-11-28T22:18:06.339Z
+Fecha: 2026-11-28T22:35:52.964Z
 
 | Categoría | Canales | ¿Entra al filtro? |
 |---|---|---|
@@ -10,18 +10,18 @@ Fecha: 2026-11-28T22:18:06.339Z
 | 24/7 | Arabic | 399 | no |
 | 24/7 | CARTOON | 108 | no |
 | 24/7 | CLASSIC SHOWS | 112 | no |
-| 24/7 | COMEDY | 511 | no |
+| 24/7 | COMEDY | 519 | no |
 | 24/7 | COOKING | 11 | no |
 | 24/7 | CRIME | 131 | no |
-| 24/7 | DRAMA | 475 | no |
+| 24/7 | DRAMA | 529 | no |
 | 24/7 | FAMILY | 42 | no |
 | 24/7 | KIDS | 60 | no |
-| 24/7 | MOVIES | 217 | no |
+| 24/7 | MOVIES | 262 | no |
 | 24/7 | MUSIC | 27 | no |
 | 24/7 | Mystery | 45 | no |
 | 24/7 | REALITY | 203 | no |
 | 24/7 | Sci-Fi | 87 | no |
-| 24/7 | SHOWS | 740 | no |
+| 24/7 | SHOWS | 773 | no |
 | 24/7 | TALK | 13 | no |
 | Africa | General | 229 | no |
 | Africa | Locals | 300 | no |

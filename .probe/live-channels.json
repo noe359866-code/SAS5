@@ -351,6 +351,15 @@
   "ref": ""
  },
  {
+  "name": "FOX Sports 3 (México)",
+  "slug": "fox-sports-3-mexico",
+  "category": "deportes",
+  "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a9/Fox_sports_3_logo.svg/960px-Fox_sports_3_logo.svg.png",
+  "url": "http://m3u.tvcluboficial.com/free/ReachBot/Kip/448.m3u8",
+  "ua": "",
+  "ref": ""
+ },
+ {
   "name": "FOX Sports 3 (Sur)",
   "slug": "fox-sports-3-sur",
   "category": "deportes",
@@ -1386,15 +1395,6 @@
   "ref": ""
  },
  {
-  "name": "Dreiko TV",
-  "slug": "dreiko-tv",
-  "category": "anime",
-  "logo": "https://raw.githubusercontent.com/CINECITY2023/cinecity/refs/heads/cinecity.net/logos/animacion/CHdreikotv.png",
-  "url": "https://cloudvideo.servers10.com:8081/8020/tracks-v1a1/mono.m3u8",
-  "ua": "",
-  "ref": ""
- },
- {
   "name": "Duelo Xiaolin",
   "slug": "duelo-xiaolin",
   "category": "anime",
@@ -1418,15 +1418,6 @@
   "category": "anime",
   "logo": "https://raw.githubusercontent.com/CINECITY2023/cinecity/refs/heads/cinecity.net/logos/animacion/CHenergeekfan.png",
   "url": "https://cdn.energeek.cl/hls/energeekfan.m3u8",
-  "ua": "",
-  "ref": ""
- },
- {
-  "name": "EnerGeek Retro",
-  "slug": "energeek-retro",
-  "category": "anime",
-  "logo": "https://raw.githubusercontent.com/CINECITY2023/cinecity/refs/heads/cinecity.net/logos/animacion/CHenergeek.png",
-  "url": "https://cdn.energeek.cl/hls/energeekretro.m3u8",
   "ua": "",
   "ref": ""
  },
@@ -1548,15 +1539,6 @@
   "ref": ""
  },
  {
-  "name": "Canal VM Latino",
-  "slug": "canal-vm-latino",
-  "category": "musica",
-  "logo": "https://raw.githubusercontent.com/CINECITY2023/cinecity/refs/heads/cinecity.net/logos/musica/CHcanalvmlatino.png",
-  "url": "https://59ef525c24caa.streamlock.net/vmtv/vmlatino/playlist.m3u8",
-  "ua": "",
-  "ref": ""
- },
- {
   "name": "CM",
   "slug": "cm",
   "category": "musica",
@@ -1625,6 +1607,15 @@
   "category": "musica",
   "logo": "https://raw.githubusercontent.com/CINECITY2023/cinecity/refs/heads/cinecity.net/logos/radio-en-vivo/CHrneparatodos.png",
   "url": "https://ztnr.rtve.es/ztnr/6688753.m3u8",
+  "ua": "",
+  "ref": ""
+ },
+ {
+  "name": "Telpin TV Pinamar",
+  "slug": "telpin-tv-pinamar",
+  "category": "musica",
+  "logo": "https://raw.githubusercontent.com/CINECITY2023/cinecity/refs/heads/cinecity.net/logos/musica/CHtelpintvpinamar.png",
+  "url": "https://mistserver.telpin.com.ar:8443/hls/telpinlive/main_stream.m3u8",
   "ua": "",
   "ref": ""
  },
@@ -2313,6 +2304,15 @@
   "ref": ""
  },
  {
+  "name": "Ciudades del Ocio TV",
+  "slug": "ciudades-del-ocio-tv",
+  "category": "espana",
+  "logo": "https://i.imgur.com/CTQgqsM.png",
+  "url": "https://cloudvideo.servers10.com:8081/8024/index.m3u8",
+  "ua": "",
+  "ref": ""
+ },
+ {
   "name": "Clan",
   "slug": "clan",
   "category": "espana",
@@ -2570,15 +2570,6 @@
   "category": "espana",
   "logo": "https://i.imgur.com/VUy8xIG.png",
   "url": "https://d1k3vzh2ivy22k.cloudfront.net/Historia.m3u8",
-  "ua": "",
-  "ref": ""
- },
- {
-  "name": "Interalmeria TV",
-  "slug": "interalmeria-tv",
-  "category": "espana",
-  "logo": "https://i.imgur.com/ulSkAjZ.png",
-  "url": "https://interalmeria.tv/directo/live.m3u8",
   "ua": "",
   "ref": ""
  },
@@ -3537,15 +3528,6 @@
   "ref": ""
  },
  {
-  "name": "MC",
-  "slug": "mc",
-  "category": "mexico",
-  "logo": "https://i.imgur.com/TAjbaml.png",
-  "url": "http://168.196.127.137:6001/play/a070/index.m3u8",
-  "ua": "",
-  "ref": ""
- },
- {
   "name": "Mexiquense",
   "slug": "mexiquense",
   "category": "mexico",
@@ -3650,6 +3632,24 @@
   "category": "mexico",
   "logo": "https://i.imgur.com/ULGVjyC.png",
   "url": "https://oly-ftvpc.otteravision.com/oly/ftvpc/ftvpc.m3u8",
+  "ua": "",
+  "ref": ""
+ },
+ {
+  "name": "PSN",
+  "slug": "psn",
+  "category": "mexico",
+  "logo": "https://i.imgur.com/7i7GkSL.png",
+  "url": "https://srspsn.live/live/livestream.m3u8",
+  "ua": "",
+  "ref": ""
+ },
+ {
+  "name": "PSN Canal 45.2",
+  "slug": "psn-canal-45-2",
+  "category": "mexico",
+  "logo": "https://i.imgur.com/7i7GkSL.png",
+  "url": "https://srspsn2.live/live/livestream.m3u8",
   "ua": "",
   "ref": ""
  },
@@ -3839,6 +3839,15 @@
   "category": "mexico",
   "logo": "https://i.imgur.com/KIEKOt1.png",
   "url": "https://jukin-weatherspy-2-mx.samsung.wurl.tv/playlist.m3u8",
+  "ua": "",
+  "ref": ""
+ },
+ {
+  "name": "XHTTG-TDT",
+  "slug": "xhttg-tdt",
+  "category": "mexico",
+  "logo": "https://i.imgur.com/dw6puHC.png",
+  "url": "https://5ca9af4645e15.streamlock.net/chiapas/videochiapas/playlist.m3u8",
   "ua": "",
   "ref": ""
  },
@@ -4100,15 +4109,6 @@
   "category": "argentina",
   "logo": "https://i.imgur.com/hgj3CaR.jpeg",
   "url": "https://edge.enhdtv.com/nexthd/index.m3u8",
-  "ua": "",
-  "ref": ""
- },
- {
-  "name": "Canal 20 Villa Maria",
-  "slug": "canal-20-villa-maria",
-  "category": "argentina",
-  "logo": "https://i.imgur.com/PaQH5JM.png",
-  "url": "https://stmvideo3.livecastv.com/canal20/canal20/playlist.m3u8",
   "ua": "",
   "ref": ""
  },
@@ -5058,6 +5058,15 @@
   "ref": ""
  },
  {
+  "name": "TIV Television",
+  "slug": "tiv-television",
+  "category": "argentina",
+  "logo": "https://i.imgur.com/gsgXGEj.png",
+  "url": "https://videohd.live:19360/8008/8008.m3u8",
+  "ua": "",
+  "ref": ""
+ },
+ {
   "name": "TNT Latin America Argentina",
   "slug": "tnt-latin-america-argentina",
   "category": "argentina",
@@ -5211,29 +5220,11 @@
   "ref": ""
  },
  {
-  "name": "Bolivia TV",
-  "slug": "bolivia-tv",
-  "category": "bolivia",
-  "logo": "https://upload.wikimedia.org/wikipedia/commons/8/8a/BTV_logo_2026.png",
-  "url": "http://190.181.61.93:8000/play/a001/index.m3u8",
-  "ua": "",
-  "ref": ""
- },
- {
   "name": "Bolivision",
   "slug": "bolivision",
   "category": "bolivia",
   "logo": "https://upload.wikimedia.org/wikipedia/commons/7/75/Bolivisi%C3%B3n2025.png",
   "url": "http://190.181.61.93:8000/play/a00j/index.m3u8",
-  "ua": "",
-  "ref": ""
- },
- {
-  "name": "Cadena A",
-  "slug": "cadena-a",
-  "category": "bolivia",
-  "logo": "https://i.imgur.com/BxQPPAA.png",
-  "url": "http://190.181.61.93:8000/play/a00k/index.m3u8",
   "ua": "",
   "ref": ""
  },
@@ -5279,6 +5270,15 @@
   "category": "bolivia",
   "logo": "https://dmoda.com.bo/wp-content/uploads/2025/07/09-LOGO-EN-BLANCO-LIGHT-380-X-180-pixeles.png",
   "url": "https://master.tucableip.com/dmoda/index.m3u8",
+  "ua": "",
+  "ref": ""
+ },
+ {
+  "name": "EL DEBER",
+  "slug": "el-deber",
+  "category": "bolivia",
+  "logo": "https://www.trabajopolis.bo/attachment/images/cw600_ch315_sw585_sh300_clfff_q100_id618378_8e3aaf1db590f10.jpeg",
+  "url": "https://master.tucableip.com/eldebertv/index.m3u8",
   "ua": "",
   "ref": ""
  },
@@ -5423,24 +5423,6 @@
   "category": "bolivia",
   "logo": "https://pxcdn.reduno.com.bo/reduno/102025/1761881380017.webp?cw=800&ch=450&extw=jpg",
   "url": "http://190.181.61.93:8000/play/a002/index.m3u8",
-  "ua": "",
-  "ref": ""
- },
- {
-  "name": "Red Uno La Paz",
-  "slug": "red-uno-la-paz",
-  "category": "bolivia",
-  "logo": "https://pxcdn.reduno.com.bo/reduno/102025/1761881380017.webp?cw=800&ch=450&extw=jpg",
-  "url": "http://190.181.61.93:8000/play/a003/index.m3u8",
-  "ua": "",
-  "ref": ""
- },
- {
-  "name": "RTP (Bolivia)",
-  "slug": "rtp-bolivia",
-  "category": "bolivia",
-  "logo": "https://upload.wikimedia.org/wikipedia/commons/1/14/Rtpbolivia2021.png",
-  "url": "http://190.181.61.93:8000/play/a00n/index.m3u8",
   "ua": "",
   "ref": ""
  },
@@ -5697,20 +5679,11 @@
   "ref": ""
  },
  {
-  "name": "ADN",
-  "slug": "adn",
+  "name": "Agricultura TV",
+  "slug": "agricultura-tv",
   "category": "chile",
-  "logo": "https://raw.githubusercontent.com/CINECITY2023/cinecity/refs/heads/cinecity.net/logos/canales-internacionales/CHadnchile.png",
-  "url": "https://redirector.rudo.video/hls-video/931b584451fa6dd1313ee66efbfd5802e3f3bcea/adntv/adntv.smil/.m3u8",
-  "ua": "",
-  "ref": ""
- },
- {
-  "name": "ADN TV",
-  "slug": "adn-tv",
-  "category": "chile",
-  "logo": "https://i.imgur.com/AVfTwNw.png",
-  "url": "https://redirector.rudo.video/hls-video/931b584451fa6dd1313ee66efbfd5802e3f3bcea/adntv/adntv.smil/playlist.m3u8",
+  "logo": "https://i.imgur.com/sxrYc3Q.png",
+  "url": "https://redirector.rudo.video/hls-video/ey6283je82983je9823je8jowowiekldk9838274/921tv/921tv.smil/playlist.m3u8",
   "ua": "",
   "ref": ""
  },
@@ -5792,15 +5765,6 @@
   "category": "chile",
   "logo": "https://raw.githubusercontent.com/CINECITY2023/cinecity/refs/heads/cinecity.net/logos/canales-internacionales/CHcanal2quellon.png",
   "url": "https://unlimited1-us.dps.live/tvquellon/tvquellon.smil/tvquellon/livestream1/chunks.m3u8",
-  "ua": "",
-  "ref": ""
- },
- {
-  "name": "Canal 30 Loncomilla",
-  "slug": "canal-30-loncomilla",
-  "category": "chile",
-  "logo": "https://i.imgur.com/dgUHqrQ.png",
-  "url": "https://v1.tustreaming.cl/canal30loncomilla/index.m3u8",
   "ua": "",
   "ref": ""
  },
@@ -6048,15 +6012,6 @@
   "ref": ""
  },
  {
-  "name": "El Pinguino TV",
-  "slug": "el-pinguino-tv",
-  "category": "chile",
-  "logo": "https://i.imgur.com/ikEs9b8.png",
-  "url": "https://redirector.dps.live/hls/pinguinotv/playlist.m3u8",
-  "ua": "",
-  "ref": ""
- },
- {
   "name": "El Radar",
   "slug": "el-radar",
   "category": "chile",
@@ -6242,6 +6197,15 @@
   "category": "chile",
   "logo": "https://i.imgur.com/I0nzI1y.png",
   "url": "https://v1.tustreaming.cl/melinkana/index.m3u8",
+  "ua": "",
+  "ref": ""
+ },
+ {
+  "name": "La Metro TV",
+  "slug": "la-metro-tv",
+  "category": "chile",
+  "logo": "https://i.imgur.com/0aoI5Zd.jpeg",
+  "url": "https://jireh-8-hls-video-us-isp.dps.live/hls-video/931b584451fa6dd1313ee66efbfd5802e3f3bcea/metropolitanatv/metropolitanatv.smil/playlist.m3u8",
   "ua": "",
   "ref": ""
  },
@@ -7071,7 +7035,7 @@
   "logo": "https://raw.githubusercontent.com/CINECITY2023/cinecity/refs/heads/cinecity.net/logos/canales-internacionales/CHalpavisiónneivacolombia.png",
   "url": "https://stmv1.voxtvhd.com.br/alpavision/alpavision/playlist.m3u8",
   "ua": "",
-  "ref": ""
+  "ref": "https://stmv1.voxtvhd.com.br/"
  },
  {
   "name": "ANC Television",
@@ -7079,15 +7043,6 @@
   "category": "colombia",
   "logo": "https://i.imgur.com/xjTU14t.jpg",
   "url": "https://live.amelbatv.co:81/anctvlive/index.m3u8",
-  "ua": "",
-  "ref": ""
- },
- {
-  "name": "Aupur Television",
-  "slug": "aupur-television",
-  "category": "colombia",
-  "logo": "https://i.imgur.com/FTv7zpJ.jpeg",
-  "url": "https://canal.aupurtv.co/live/stream/index.m3u8",
   "ua": "",
   "ref": ""
  },
@@ -7232,6 +7187,15 @@
   "category": "colombia",
   "logo": "https://i.imgur.com/S4xqZgV.png",
   "url": "https://canal.mediaserver.com.co/live/cinedios.m3u8",
+  "ua": "",
+  "ref": ""
+ },
+ {
+  "name": "Canal Congreso",
+  "slug": "canal-congreso",
+  "category": "colombia",
+  "logo": "https://i.imgur.com/erJDwtY.jpeg",
+  "url": "http://138.121.15.230:9002/CANAL-CONGRESO/index.m3u8",
   "ua": "",
   "ref": ""
  },
@@ -7448,6 +7412,15 @@
   "category": "colombia",
   "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c7/ESPN_5_logo.svg/960px-ESPN_5_logo.svg.png",
   "url": "http://181.78.12.119:16123/play/ch19/index.m3u8",
+  "ua": "",
+  "ref": ""
+ },
+ {
+  "name": "Fiesta TV",
+  "slug": "fiesta-tv",
+  "category": "colombia",
+  "logo": "https://i.imgur.com/42wImV2.png",
+  "url": "https://panelvideo1.intermediahost.co:3286/live/ruzfpkqklive.m3u8",
   "ua": "",
   "ref": ""
  },
@@ -7794,15 +7767,6 @@
   "ref": ""
  },
  {
-  "name": "Telecaribe",
-  "slug": "telecaribe",
-  "category": "colombia",
-  "logo": "https://i.imgur.com/E35cXHt.png",
-  "url": "http://138.121.15.230:9002/TELECARIBE/index.m3u8",
-  "ua": "",
-  "ref": ""
- },
- {
   "name": "Telemedellin",
   "slug": "telemedellin",
   "category": "colombia",
@@ -8042,15 +8006,6 @@
   "category": "costarica",
   "logo": "https://i.imgur.com/hwuaomt.png",
   "url": "https://rtmp.info/iqtv/envivo/playlist.m3u8",
-  "ua": "",
-  "ref": ""
- },
- {
-  "name": "La Potente Radio TV",
-  "slug": "la-potente-radio-tv",
-  "category": "costarica",
-  "logo": "https://i.imgur.com/ti5Fg5D.png",
-  "url": "https://latamvdo.com:3626/hybrid/play.m3u8",
   "ua": "",
   "ref": ""
  },
@@ -8523,6 +8478,15 @@
   "ref": ""
  },
  {
+  "name": "Naranja TV",
+  "slug": "naranja-tv",
+  "category": "dominicana",
+  "logo": "https://i.imgur.com/g7iFN3s.png",
+  "url": "https://cdn.streamingcpanel.com:3526/live/teleraiceslive.m3u8",
+  "ua": "",
+  "ref": ""
+ },
+ {
   "name": "Nexxo TV",
   "slug": "nexxo-tv",
   "category": "dominicana",
@@ -8703,6 +8667,15 @@
   "ref": ""
  },
  {
+  "name": "Villa Altagracia TV",
+  "slug": "villa-altagracia-tv",
+  "category": "dominicana",
+  "logo": "https://i.imgur.com/uQAeKKa.png",
+  "url": "https://cdn.streamrd.cloud/watch/villa-altagracia-tv.m3u8",
+  "ua": "",
+  "ref": ""
+ },
+ {
   "name": "America Estereo Guayaquil",
   "slug": "america-estereo-guayaquil",
   "category": "ecuador",
@@ -8775,6 +8748,15 @@
   "ref": ""
  },
  {
+  "name": "Ecuavisa",
+  "slug": "ecuavisa",
+  "category": "ecuador",
+  "logo": "https://raw.githubusercontent.com/CINECITY2023/cinecity/refs/heads/cinecity.net/logos/canales-internacionales/CHecuavisaecuador.png",
+  "url": "https://redirector.rudo.video/hls-video/c54ac2799874375c81c1672abb700870537c5223/ecuavisa/ecuavisa.smil/playlist_dvr.m3u8?did=b2163355050067fdfde47773e",
+  "ua": "",
+  "ref": ""
+ },
+ {
   "name": "FM Mundo",
   "slug": "fm-mundo",
   "category": "ecuador",
@@ -8807,15 +8789,6 @@
   "category": "ecuador",
   "logo": "https://i.imgur.com/19FN4Lp.png",
   "url": "https://sv72.ecuaradiotv.net/lanuevatv/live/playlist.m3u8",
-  "ua": "",
-  "ref": ""
- },
- {
-  "name": "LatacungaTV",
-  "slug": "latacungatv",
-  "category": "ecuador",
-  "logo": "https://i.imgur.com/YjgYYH3.png",
-  "url": "https://stmv1.voxtvhd.com.br/latacungatv/latacungatv/playlist.m3u8",
   "ua": "",
   "ref": ""
  },
@@ -8906,6 +8879,15 @@
   "category": "ecuador",
   "logo": "https://i.imgur.com/qZzSOeU.png",
   "url": "https://eu1.servers10.com:8081/8074/index.m3u8",
+  "ua": "",
+  "ref": ""
+ },
+ {
+  "name": "Radio Fantastica 98.9 FM",
+  "slug": "radio-fantastica-98-9-fm",
+  "category": "ecuador",
+  "logo": "https://i.imgur.com/mpcIbrH.jpg",
+  "url": "http://190.107.232.9:8082/livestream/stream.m3u8",
   "ua": "",
   "ref": ""
  },
@@ -10584,6 +10566,15 @@
   "ref": ""
  },
  {
+  "name": "Genios TV",
+  "slug": "genios-tv",
+  "category": "peru",
+  "logo": "https://i.imgur.com/iH2Lx6E.png",
+  "url": "https://sc3.wasidata.com/Genios2_1902/video.m3u8",
+  "ua": "",
+  "ref": ""
+ },
+ {
   "name": "Global TV (Peru)",
   "slug": "global-tv-peru",
   "category": "peru",
@@ -10677,6 +10668,15 @@
   "name": "Latina",
   "slug": "latina",
   "category": "peru",
+  "logo": "https://raw.githubusercontent.com/CINECITY2023/cinecity/refs/heads/cinecity.net/logos/canales-internacionales/CHlatinatvPeru.png",
+  "url": "https://redirector.rudo.video/hls-video/567ffde3fa319fadf3419efda25619456231dfea/latina/latina.smil/playlist.m3u8",
+  "ua": "",
+  "ref": ""
+ },
+ {
+  "name": "Latina",
+  "slug": "latina",
+  "category": "peru",
   "logo": "https://i.imgur.com/MOsWriY.png",
   "url": "http://190.93.224.42/LATINA/index.m3u8",
   "ua": "",
@@ -10697,6 +10697,15 @@
   "category": "peru",
   "logo": "https://i.imgur.com/q0dAWyj.png",
   "url": "http://45.171.108.253:8888/LATINA/index.m3u8",
+  "ua": "",
+  "ref": ""
+ },
+ {
+  "name": "Latina Noticias 24/7",
+  "slug": "latina-noticias-24-7",
+  "category": "peru",
+  "logo": "https://assets.rudo.video/assets/latina/live/logoApi_4b43aad719f5bbf7aa2813c2199e6e3e1755620584.png",
+  "url": "https://dai.google.com/linear/hls/event/oYQGDqEGTmGdHE_fz9oLlg/master.m3u8",
   "ua": "",
   "ref": ""
  },
@@ -10823,6 +10832,15 @@
   "category": "peru",
   "logo": "https://i.imgur.com/Wkdibpv.png",
   "url": "https://live-evg8.tv360.bitel.com.pe/bitel/ozonotv/playlist.m3u8",
+  "ua": "",
+  "ref": ""
+ },
+ {
+  "name": "Panamericana TV",
+  "slug": "panamericana-tv",
+  "category": "peru",
+  "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/71/Logo_Panamericana_2020.png/1280px-Logo_Panamericana_2020.png",
+  "url": "http://45.171.108.253:8888/PANAMERICANA/index.m3u8",
   "ua": "",
   "ref": ""
  },
@@ -11430,6 +11448,15 @@
   "ref": ""
  },
  {
+  "name": "Canal ALMA",
+  "slug": "canal-alma",
+  "category": "uruguay",
+  "logo": "https://i.imgur.com/rB7iFUF.jpg",
+  "url": "https://stmv1.voxtvhd.com.br/canalalmatv/canalalmatv/playlist.m3u8",
+  "ua": "",
+  "ref": ""
+ },
+ {
   "name": "Canal Mas",
   "slug": "canal-mas",
   "category": "uruguay",
@@ -11525,6 +11552,15 @@
   "category": "venezuela",
   "logo": "https://i.imgur.com/vygOosC.png",
   "url": "https://cloud.fastchannel.es/manifiest/hls/prog9/btatv.m3u8",
+  "ua": "",
+  "ref": ""
+ },
+ {
+  "name": "Canal 21 Tachira",
+  "slug": "canal-21-tachira",
+  "category": "venezuela",
+  "logo": "https://i.imgur.com/7Tb7CF4.jpg",
+  "url": "https://stmv2.voxtvhd.com.br/canal21/canal21/playlist.m3u8",
   "ua": "",
   "ref": ""
  },

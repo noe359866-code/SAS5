@@ -1,6 +1,6 @@
 # Sonda ENT Pack / Totalmusic (40media Group)
 
-Fecha: 2026-11-28T22:17:55.057Z
+Fecha: 2026-11-28T22:34:59.672Z
 
 | Canal | cdn.40mediagroup.com | cdn.global.elektamedia.com |
 |---|---|---|
@@ -9,14 +9,14 @@ Fecha: 2026-11-28T22:17:55.057Z
 | ENT Movies | ✅ viva | ✅ viva |
 | ENT Drama | ✅ viva | ✅ viva |
 | ENT Classic | ✅ viva | ✅ viva |
-| ENT Life | ✅ viva | ✅ viva |
+| ENT Life | ✖ | ✖ |
 | ENT Extreme | ✖ | ✖ |
 | ENT Comedy | ✖ | ✖ |
 | Totalmusic | ✅ viva | ✅ viva |
 | Totalmusic 80s | ✅ viva | ✅ viva |
 | Totalmusic 00s | ✅ viva | ✅ viva |
 | Totalmusic Concerts | ✅ viva | ✅ viva |
-| Totalmusic Dance | ✅ viva | ✅ viva |
+| Totalmusic Dance | ✖ | ✅ viva |
 
-verificados: 11/13 canales (22 señales)
-semilla ENT escrita: 22 -> 22 filas
+verificados: 10/13 canales (19 señales)
+semilla ENT escrita: 21 -> 19 filas

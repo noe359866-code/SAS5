@@ -27,6 +27,11 @@ describe('liveChannelFilter: descarte de canales malos', () => {
     assert.equal(staticBadChannelReason({ name: 'Paramount+ Original info HD', url: 'http://x/4.m3u8' }), 'placeholder');
     assert.equal(staticBadChannelReason({ name: 'Radio-Canada INFO', url: 'http://x/5.m3u8' }), null);
     assert.equal(staticBadChannelReason({ name: 'France Info', url: 'http://x/6.m3u8' }), null);
+    // Siglas alfanuméricas reales (A24, H2, 13C, E40) son canales válidos; números sueltos («5») no.
+    assert.equal(staticBadChannelReason({ name: 'A24', url: 'http://x/7.m3u8' }), null);
+    assert.equal(staticBadChannelReason({ name: 'H2', url: 'http://x/8.m3u8' }), null);
+    assert.equal(staticBadChannelReason({ name: '13C', url: 'http://x/9.m3u8' }), null);
+    assert.equal(staticBadChannelReason({ name: '5', url: 'http://x/10.m3u8' }), 'nombre-invalido');
   });
 
   test('descarta casillas numeradas vacías de eventos solo cuando no están verificadas', () => {

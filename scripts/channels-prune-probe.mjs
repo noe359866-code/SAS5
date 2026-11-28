@@ -37,9 +37,8 @@ const GENERIC_UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36
 const DIRECT_TIMEOUT_MS = 9_000;
 const DIRECT_CONCURRENCY = 36;
 
-const IPTVGO_TIMEOUT_MS = 6_500;
-const IPTVGO_INITIAL_CONCURRENCY = 18;
-const IPTVGO_BATCH_SIZE = 80;
+const IPTVGO_TIMEOUT_MS = 4_000;
+const IPTVGO_INITIAL_CONCURRENCY = 56;
 const IPTVGO_BUDGET_MS = Number(process.env.IPTVGO_BUDGET_MS) || 9 * 60 * 1000;
 
 const OUT_MD = '.probe/channels-prune.md';
@@ -576,50 +575,90 @@ async function pruneIptvgoSeeds() {
       httpStats.unprobed = orderedUrls.length;
     } else {
       const deadline = Date.now() + IPTVGO_BUDGET_MS;
-      // Autocalibración frente a max_connections del panel: probamos 12 lecturas paralelas del canario.
-      const burst = await Promise.all(Array.from({ length: 12 }, () => checkIptvgoPlaylist(canaries[0])));
+      // Autocalibración frente a max_connections del panel: probamos 16 lecturas paralelas del canario.
+      const burst = await Promise.all(Array.from({ length: 16 }, () => checkIptvgoPlaylist(canaries[0])));
       const burstAlive = burst.filter((b) => b.state === 'alive').length;
-      let concurrency = burstAlive >= 11 ? IPTVGO_INITIAL_CONCURRENCY : Math.max(3, Math.min(8, burstAlive));
-      httpStats.calibratedConcurrency = concurrency;
-      let cursor = 0;
+      let maxWorkers = burstAlive >= 14 ? IPTVGO_INITIAL_CONCURRENCY : Math.max(4, Math.min(12, burstAlive));
+      httpStats.calibratedConcurrency = maxWorkers;
 
-      while (cursor < orderedUrls.length) {
-        if (Date.now() >= deadline) {
-          httpStats.stoppedReason = `presupuesto-tiempo (${Math.round(IPTVGO_BUDGET_MS / 1000)} s)`;
-          break;
+      // Pool continuo sin barreras por lote: ningún worker queda ocioso esperando timeouts ajenos.
+      let cursor = 0;
+      let aborted = false;
+      let gate = Promise.resolve();
+      let checkingGate = false;
+      const ring = [];
+      const RING_SIZE = 80;
+
+      const maybeTripCanary = async (triggeredBy429) => {
+        if (checkingGate || aborted) {
+          await gate;
+          return;
         }
-        const batch = orderedUrls.slice(cursor, cursor + IPTVGO_BATCH_SIZE);
-        const batchRes = await mapLimit(batch, concurrency, async (url) => {
+        checkingGate = true;
+        let release;
+        gate = new Promise((res) => { release = res; });
+        try {
+          const panelOk = await canariesHealthy();
+          if (panelOk) {
+            ring.length = 0;
+            if (triggeredBy429) maxWorkers = Math.max(12, Math.floor(maxWorkers / 2));
+            return;
+          }
+          httpStats.throttledEvents += 1;
+          await sleep(8_000);
+          maxWorkers = 8;
+          const recovered = await canariesHealthy();
+          ring.length = 0;
+          if (!recovered) {
+            aborted = true;
+            httpStats.stoppedReason = 'rate-limit-panel (canarios dejaron de responder; se conservan los restantes)';
+          }
+        } finally {
+          checkingGate = false;
+          release();
+        }
+      };
+
+      const runWorker = async (workerIdx) => {
+        while (!aborted) {
+          if (workerIdx >= maxWorkers) {
+            await sleep(500);
+            if (workerIdx >= maxWorkers) return;
+          }
+          await gate;
+          if (aborted) return;
+          if (Date.now() >= deadline) {
+            if (!httpStats.stoppedReason) {
+              httpStats.stoppedReason = `presupuesto-tiempo (${Math.round(IPTVGO_BUDGET_MS / 1000)} s)`;
+            }
+            aborted = true;
+            return;
+          }
+          const idx = cursor++;
+          if (idx >= orderedUrls.length) return;
+          const url = orderedUrls[idx];
+
           let r = await checkIptvgoPlaylist(url);
-          if (r.state === 'error') {
-            await sleep(250);
+          // Solo reintentar errores HTTP transitorios rápidos (5xx/429), no timeouts completos de 4 s
+          if (r.state === 'error' && r.status >= 500) {
+            await sleep(150);
             r = await checkIptvgoPlaylist(url);
           }
-          return { url, r };
-        });
 
-        const hasRateBlockCode = batchRes.some(({ r }) => r.status === 403 || r.status === 429);
-        const failCount = batchRes.filter(({ r }) => r.state !== 'alive').length;
-        const suspiciousSpike = hasRateBlockCode || (batch.length >= 20 && failCount / batch.length >= 0.8);
+          const rateCode = r.status === 403 || r.status === 429;
+          ring.push(r.state === 'alive' ? 1 : 0);
+          if (ring.length > RING_SIZE) ring.shift();
+          const recentFails = ring.length >= 40 ? ring.reduce((acc, v) => acc + (v === 0 ? 1 : 0), 0) : 0;
 
-        if (suspiciousSpike) {
-          const panelOk = await canariesHealthy();
-          if (!panelOk) {
-            httpStats.throttledEvents += 1;
-            await sleep(8_000);
-            concurrency = 6;
-            const recovered = await canariesHealthy();
-            if (!recovered) {
-              httpStats.stoppedReason = 'rate-limit-panel (canarios dejaron de responder; se conservan los restantes)';
-              break;
+          if (rateCode || (ring.length >= 50 && recentFails / ring.length >= 0.85)) {
+            await maybeTripCanary(rateCode);
+            if (aborted) {
+              // No descartar un canal que cayó justo cuando el panel bloqueó la IP
+              httpStats.unprobed += 1;
+              return;
             }
-            // Reintentar este mismo lote con concurrencia reducida
-            continue;
           }
-        }
 
-        // Los canarios siguen vivos: todo fallo de este lote es un canal realmente caído
-        for (const { url, r } of batchRes) {
           httpStats.probed += 1;
           if (r.state === 'alive') {
             httpStats.alive += 1;
@@ -629,10 +668,10 @@ async function pruneIptvgoSeeds() {
             noteDiscard(urlLabel.get(url) || redactUrl(url), `iptvgo-${r.reason}`);
           }
         }
-        cursor += batch.length;
-      }
+      };
 
-      httpStats.unprobed = Math.max(0, orderedUrls.length - cursor);
+      await Promise.all(Array.from({ length: maxWorkers }, (_, idx) => runWorker(idx)));
+      httpStats.unprobed += Math.max(0, orderedUrls.length - cursor);
     }
   }
 

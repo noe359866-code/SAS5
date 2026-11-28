@@ -1,6 +1,6 @@
 #EXTM3U
 # Generada por scripts/m3u-export.mjs — no editar a mano
-# Fecha: 2026-11-28T22:25:31.964Z
+# Fecha: 2026-11-28T22:31:33.256Z
 #EXTINF:-1 tvg-id="24-7-100-percent-hotter" tvg-logo="" group-title="24/7",24/7 100 Percent Hotter
 http://iptvgo.cc/live/Will1/Will1/291390.m3u8
 #EXTINF:-1 tvg-id="24-7-12-oz-mouse" tvg-logo="https://i.postimg.cc/hPyNXnz4/shows.png" group-title="24/7",24/7 12 oz Mouse
@@ -5620,8 +5620,6 @@ http://iptvgo.cc/live/Will1/Will1/671145.m3u8
 #EXTINF:-1 tvg-id="espn-premium" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a1/ESPN_Premium_logo.svg/960px-ESPN_Premium_logo.svg.png" group-title="Argentina",ESPN Premium
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Safari/537.36 VLC/3.0.18 LibVLC/3.0.18
 http://45.134.141.161:2200/ARG/ESPN_Premium_Argentina_HD/tracks-v1a1/mono.m3u8
-#EXTINF:-1 tvg-id="eventos-deportivos" tvg-logo="" group-title="Argentina",Eventos Deportivos
-http://m3u.tvcluboficial.com/free/ReachBot/Kip/1131.m3u8
 #EXTINF:-1 tvg-id="fox-sports-hd" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0c/FOX_Sports_logo.svg/960px-FOX_Sports_logo.svg.png" group-title="Argentina",Fox Sports HD
 http://45.184.109.10/live/69393EAE6ADBC65A68F942022362A202/1552.m3u8
 #EXTINF:-1 tvg-id="tnt-sports" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d3/TNT_Sports_2021_logo.svg/960px-TNT_Sports_2021_logo.svg.png" group-title="Argentina",TNT Sports
@@ -5634,11 +5632,7 @@ http://iptvgo.cc/live/Will1/Will1/671135.m3u8
 #EXTINF:-1 tvg-id="tyc-sports" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/5/54/TyC_Sports_logo.svg/960px-TyC_Sports_logo.svg.png" group-title="Argentina",TyC Sports
 https://amg26268-amg26268c14-freelivesports-emea-10267.playouts.now.amagi.tv/ts-us-e2-n2/playlist/amg26268-sportsstudio-tycsports-freelivesportsemea/playlist.m3u8
 #EXTINF:-1 tvg-id="tyc-sports-senal-2" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/5/54/TyC_Sports_logo.svg/960px-TyC_Sports_logo.svg.png" group-title="Argentina",TyC Sports · señal 2
-http://m3u.tvcluboficial.com/free/ReachBot/Kip/974.m3u8
-#EXTINF:-1 tvg-id="tyc-sports-senal-3" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/5/54/TyC_Sports_logo.svg/960px-TyC_Sports_logo.svg.png" group-title="Argentina",TyC Sports · señal 3
 http://iptvgo.cc/live/Will1/Will1/671139.m3u8
-#EXTINF:-1 tvg-id="tyc-sports-hd" tvg-logo="https://logo.m3uassets.com/tycsports.png" group-title="Argentina",TyC Sports HD
-http://m3u.tvcluboficial.com/free/ReachBot/Kip/1143.m3u8
 #EXTINF:-1 tvg-id="d-sports" tvg-logo="https://match-images.icdb.tv/2e8bb4c6-ce36-458e-8397-5e5182cc0474.jpg" group-title="Argentina",D Sports
 http://iptvgo.cc/live/Will1/Will1/671133.m3u8
 #EXTINF:-1 tvg-id="d-sports-2" tvg-logo="https://match-images.icdb.tv/2e8bb4c6-ce36-458e-8397-5e5182cc0474.jpg" group-title="Argentina",D Sports 2
@@ -5649,8 +5643,6 @@ http://iptvgo.cc/live/Will1/Will1/671080.m3u8
 http://iptvgo.cc/live/Will1/Will1/671078.m3u8
 #EXTINF:-1 tvg-id="espn" tvg-logo="https://logo.m3uassets.com/espn.png" group-title="Argentina",ESPN
 http://iptvgo.cc/live/Will1/Will1/671060.m3u8
-#EXTINF:-1 tvg-id="espn-1" tvg-logo="https://logo.m3uassets.com/espn1.png" group-title="Argentina",ESPN 1
-http://iptvgo.cc/live/Will1/Will1/671145.m3u8
 #EXTINF:-1 tvg-id="espn-2" tvg-logo="https://logo.m3uassets.com/espn2.png" group-title="Argentina",ESPN 2
 http://iptvgo.cc/live/Will1/Will1/671144.m3u8
 #EXTINF:-1 tvg-id="espn-2-hd" tvg-logo="https://logo.m3uassets.com/espn2.png" group-title="Argentina",ESPN 2 HD
@@ -5679,14 +5671,10 @@ http://iptvgo.cc/live/Will1/Will1/671136.m3u8
 http://iptvgo.cc/live/Will1/Will1/670969.m3u8
 #EXTINF:-1 tvg-id="px-sports-hd" tvg-logo="https://logo.m3uassets.com/pxsports.png" group-title="Argentina",PX Sports HD
 http://iptvgo.cc/live/Will1/Will1/671134.m3u8
-#EXTINF:-1 tvg-id="tnt-sports" tvg-logo="https://logo.m3uassets.com/tntsports.png" group-title="Argentina",TNT Sports
-http://iptvgo.cc/live/Will1/Will1/671135.m3u8
 #EXTINF:-1 tvg-id="tnt-sports-premium-fhd" tvg-logo="https://logo.m3uassets.com/tntsports.png" group-title="Argentina",TNT Sports Premium FHD
 http://iptvgo.cc/live/Will1/Will1/670997.m3u8
 #EXTINF:-1 tvg-id="tyc" tvg-logo="https://static.wikia.nocookie.net/logopedia/images/d/dc/TYC94.png" group-title="Argentina",TYC
 http://iptvgo.cc/live/Will1/Will1/670988.m3u8
-#EXTINF:-1 tvg-id="tyc-sports" tvg-logo="https://logo.m3uassets.com/tycsports.png" group-title="Argentina",TyC SPORTS
-http://iptvgo.cc/live/Will1/Will1/671139.m3u8
 #EXTINF:-1 tvg-id="tyc-sports-2" tvg-logo="https://logo.m3uassets.com/tycsports2.png" group-title="Argentina",TYC Sports 2
 http://iptvgo.cc/live/Will1/Will1/841846.m3u8
 #EXTINF:-1 tvg-id="tyc-sports-internacional" tvg-logo="https://logo.m3uassets.com/rtpinternacional.png" group-title="Argentina",TyC SPORTS INTERNACIONAL
@@ -5946,10 +5934,6 @@ https://stream-gtlc.telecentro.net.ar/hls/telemaxhls/main.m3u8
 http://iptvgo.cc/live/Will1/Will1/841854.m3u8
 #EXTINF:-1 tvg-id="tv-canal-72" tvg-logo="https://tvcanal72.com.ar/wp-content/uploads/2022/08/LOGO-CANAL-72-1-1024x256.png" group-title="Argentina",TV Canal 72
 https://stmv1.voxtvhd.com.br/canal72tv2/canal72tv2/playlist.m3u8
-#EXTINF:-1 tvg-id="tv-publica" tvg-logo="https://logo.m3uassets.com/tvpublica.png" group-title="Argentina",Tv Publica
-http://m3u.tvcluboficial.com/free/ReachBot/Kip/1171.m3u8
-#EXTINF:-1 tvg-id="tv-publica-senal-2" tvg-logo="https://logo.m3uassets.com/tvpublica.png" group-title="Argentina",Tv Publica · señal 2
-http://iptvgo.cc/live/Will1/Will1/670993.m3u8
 #EXTINF:-1 tvg-id="tv-publica-fueguina" tvg-logo="https://i.imgur.com/4dUvFqa.png" group-title="Argentina",TV Publica Fueguina
 https://nd106.republicaservers.com/hls/c8094/index.m3u8
 #EXTINF:-1 tvg-id="tv-publica-marcos-paz" tvg-logo="https://i.imgur.com/CRmY4Oi.png" group-title="Argentina",TV Publica Marcos Paz
@@ -10163,15 +10147,7 @@ https://stmv7.voxtvhd.com.br/golfo/golfo/playlist.m3u8
 #EXTINF:-1 tvg-id="win-sports" tvg-logo="https://i.imgur.com/DuSSrHV.png" group-title="Colombia",Win Sports
 http://138.121.15.230:9002/WIN-SPORT/index.m3u8
 #EXTINF:-1 tvg-id="win-sports-senal-2" tvg-logo="https://i.imgur.com/DuSSrHV.png" group-title="Colombia",Win Sports · señal 2
-http://m3u.tvcluboficial.com/free/ReachBot/Kip/1039.m3u8
-#EXTINF:-1 tvg-id="win-sports-senal-3" tvg-logo="https://i.imgur.com/DuSSrHV.png" group-title="Colombia",Win Sports · señal 3
 http://iptvgo.cc/live/Will1/Will1/687841.m3u8
-#EXTINF:-1 tvg-id="win-sports-hd" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5c/Win_Sports_logo.svg/960px-Win_Sports_logo.svg.png" group-title="Colombia",Win Sports HD
-http://m3u.tvcluboficial.com/free/ReachBot/Kip/1044.m3u8
-#EXTINF:-1 tvg-id="win-sports-plus" tvg-logo="" group-title="Colombia",Win Sports Plus
-http://m3u.tvcluboficial.com/free/ReachBot/Kip/1041.m3u8
-#EXTINF:-1 tvg-id="win-sports-plus-hd" tvg-logo="" group-title="Colombia",Win Sports Plus HD
-http://m3u.tvcluboficial.com/free/ReachBot/Kip/1040.m3u8
 #EXTINF:-1 tvg-id="win-futbol" tvg-logo="https://i.imgur.com/0UN87vB.png" group-title="Colombia",Win+ Futbol
 http://190.61.42.218:9000/play/a01s/index.m3u8
 #EXTINF:-1 tvg-id="directv-sports-primera-hd" tvg-logo="https://logo.m3uassets.com/directvsports.png" group-title="Colombia",DirecTV Sports Primera HD
@@ -10242,16 +10218,10 @@ http://38.134.250.110:8000/play/a00i/index.m3u8
 https://stream.canaltelesantiago.com:8000/play/TELESANTIAGO/index.m3u8
 #EXTINF:-1 tvg-id="canica-tv" tvg-logo="https://i.imgur.com/RuQDwTt.jpeg" group-title="Colombia",Canica TV
 https://stmv4.voxtvhd.com.br/canicatv/canicatv/playlist.m3u8
-#EXTINF:-1 tvg-id="caracol" tvg-logo="https://logo.m3uassets.com/caracol.png" group-title="Colombia",Caracol
-http://m3u.tvcluboficial.com/free/ReachBot/Kip/126.m3u8
-#EXTINF:-1 tvg-id="caracol-senal-2" tvg-logo="https://logo.m3uassets.com/caracol.png" group-title="Colombia",Caracol · señal 2
-http://iptvgo.cc/live/Will1/Will1/687843.m3u8
 #EXTINF:-1 tvg-id="caracol-hd2" tvg-logo="https://i.imgur.com/Fww94l9.png" group-title="Colombia",Caracol HD2
 http://181.78.14.26:4000/play/a00d/index.m3u8
 #EXTINF:-1 tvg-id="caracol-internacional" tvg-logo="https://i.imgur.com/h7LWbt5.png" group-title="Colombia",Caracol Internacional
 http://45.5.117.57:8200/play/a0e9/index.m3u8
-#EXTINF:-1 tvg-id="caracol-internacional-senal-2" tvg-logo="https://i.imgur.com/h7LWbt5.png" group-title="Colombia",Caracol Internacional · señal 2
-http://m3u.tvcluboficial.com/free/ReachBot/Kip/127.m3u8
 #EXTINF:-1 tvg-id="citytv-bogota" tvg-logo="https://i.imgur.com/h7K9EW9.png" group-title="Colombia",Citytv Bogota
 http://138.121.15.230:9002/CITY-TV/index.m3u8
 #EXTINF:-1 tvg-id="cmb-television" tvg-logo="https://i.imgur.com/akGKPsk.png" group-title="Colombia",CMB Television
@@ -10296,8 +10266,6 @@ https://vs20.live.opencaster.com/panche_3c70d368/index.m3u8
 https://backupmaxmedia.hvmultiplay.com/hls/stream3/parrandavallenata.m3u8
 #EXTINF:-1 tvg-id="ranchenato-tv" tvg-logo="https://i.imgur.com/TCv5NqN.png" group-title="Colombia",Ranchenato TV
 http://181.78.12.119:16123/play/ch15/index.m3u8
-#EXTINF:-1 tvg-id="rcn" tvg-logo="https://raw.githubusercontent.com/CINECITY2023/cinecity/refs/heads/cinecity.net/logos/canales-internacionales/CHrcncolombia.png" group-title="Colombia",RCN
-http://m3u.tvcluboficial.com/free/ReachBot/Kip/785.m3u8
 #EXTINF:-1 tvg-id="rcn-hd2" tvg-logo="https://i.imgur.com/SrMPTfc.png" group-title="Colombia",RCN HD2
 http://181.78.14.26:4000/play/a07m/index.m3u8
 #EXTINF:-1 tvg-id="rcn-mas" tvg-logo="https://raw.githubusercontent.com/CINECITY2023/cinecity/refs/heads/cinecity.net/logos/canales-internacionales/CHrcnmascolombia.png" group-title="Colombia",RCN Mas
@@ -10340,14 +10308,10 @@ http://38.134.250.110:8000/play/a01q/index.m3u8
 http://138.121.15.230:9002/TELEPACIFICO/index.m3u8
 #EXTINF:-1 tvg-id="trece" tvg-logo="https://i.imgur.com/jsuXXIg.png" group-title="Colombia",Trece
 http://190.60.46.228:8888/play/a030/index.m3u8
-#EXTINF:-1 tvg-id="trece-senal-2" tvg-logo="https://i.imgur.com/jsuXXIg.png" group-title="Colombia",Trece · señal 2
-http://m3u.tvcluboficial.com/free/ReachBot/Kip/943.m3u8
 #EXTINF:-1 tvg-id="umc-tv" tvg-logo="https://i.imgur.com/YQUK4wO.png" group-title="Colombia",UMC TV
 https://streaming5.globalhostla.com/rtplive/unamirad/playlist.m3u8
 #EXTINF:-1 tvg-id="universal-tv-latin-america" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/4/42/Universal_TV_logo.svg/960px-Universal_TV_logo.svg.png" group-title="Colombia",Universal TV Latin America
 http://38.134.250.110:8000/play/a006/index.m3u8
-#EXTINF:-1 tvg-id="uno" tvg-logo="" group-title="Colombia",Uno
-http://m3u.tvcluboficial.com/free/ReachBot/Kip/1014.m3u8
 #EXTINF:-1 tvg-id="warner-channel" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b0/Warner_Channel_2026.svg/960px-Warner_Channel_2026.svg.png" group-title="Colombia",Warner Channel
 http://38.134.250.110:8000/play/a029/index.m3u8
 #EXTINF:-1 tvg-id="zoom" tvg-logo="https://i.imgur.com/euy5zp6.png" group-title="Colombia",Zoom
@@ -10566,8 +10530,6 @@ http://191.102.39.254:5000/live/5up3r5/playlist.m3u8
 https://cloudvideo.servers10.com:8081/8230/index.m3u8
 #EXTINF:-1 tvg-id="tele-uno" tvg-logo="https://raw.githubusercontent.com/CINECITY2023/cinecity/refs/heads/cinecity.net/logos/canales-internacionales/CHteleunocostarica.png" group-title="Costa Rica",Tele Uno
 https://5eac7b031d945.streamlock.net/TVUNO/TVUNO/chunklist_w1246775036.m3u8
-#EXTINF:-1 tvg-id="teletica" tvg-logo="" group-title="Costa Rica",Teletica
-http://m3u.tvcluboficial.com/free/ReachBot/Kip/1073.m3u8
 #EXTINF:-1 tvg-id="ticavision" tvg-logo="https://i.imgur.com/mev90pC.jpg" group-title="Costa Rica",TicaVision
 https://5eac7b031d945.streamlock.net/TICAVISION/TICAVISION/playlist.m3u8
 #EXTINF:-1 tvg-id="tv-sur-canal-14" tvg-logo="https://i.imgur.com/OpHYYZA.png" group-title="Costa Rica",TV Sur Canal 14
@@ -10712,8 +10674,6 @@ https://stmv3.voxtvhd.com.br/australtv/australtv/playlist.m3u8
 https://stmv6.voxtvhd.com.br/vacantveo2/vacantveo2/playlist.m3u8
 #EXTINF:-1 tvg-id="ecuavisa" tvg-logo="https://logo.m3uassets.com/ecuavisa.png" group-title="Ecuador",Ecuavisa
 http://m3u.tvcluboficial.com/free/ReachBot/Kip/338.m3u8
-#EXTINF:-1 tvg-id="gama" tvg-logo="" group-title="Ecuador",Gama
-http://m3u.tvcluboficial.com/free/ReachBot/Kip/483.m3u8
 #EXTINF:-1 tvg-id="ieanjesus" tvg-logo="https://i.imgur.com/TyckDSV.png" group-title="Ecuador",IeanJesus
 https://cloud37.ecuatel.com/iglesia2020/Stream1/playlist.m3u8
 #EXTINF:-1 tvg-id="infinita-tv" tvg-logo="https://i.imgur.com/1nHxdkR.png" group-title="Ecuador",Infinita TV
@@ -10744,8 +10704,6 @@ http://m3u.tvcluboficial.com/free/ReachBot/Kip/1090.m3u8
 https://live.obslivestream.com/sonoondatv/index.m3u8
 #EXTINF:-1 tvg-id="studio-tv" tvg-logo="https://carjocosa.space/studio/logo.png" group-title="Ecuador",Studio + TV
 https://vd01.streaminghd.net.ar:3113/hybrid/play.m3u8
-#EXTINF:-1 tvg-id="tc" tvg-logo="" group-title="Ecuador",TC
-http://m3u.tvcluboficial.com/free/ReachBot/Kip/861.m3u8
 #EXTINF:-1 tvg-id="tc-television" tvg-logo="https://i.imgur.com/okK02EN.png" group-title="Ecuador",TC Television
 http://45.224.97.181:9999/TC/index.m3u8
 #EXTINF:-1 tvg-id="teleamazonas" tvg-logo="https://logo.m3uassets.com/teleamazonas.png" group-title="Ecuador",Teleamazonas
@@ -10844,10 +10802,6 @@ http://iptvgo.cc/live/Will1/Will1/683432.m3u8
 http://iptvgo.cc/live/Will1/Will1/683425.m3u8
 #EXTINF:-1 tvg-id="uniandes-radio-tv-hd" tvg-logo="https://logo.m3uassets.com/uniandestv.png" group-title="Ecuador",UNIANDES Radio TV HD
 http://iptvgo.cc/live/Will1/Will1/683412.m3u8
-#EXTINF:-1 tvg-id="espn-deportes" tvg-logo="https://imgx.fubo.tv/station_logos/espn-hd-deportes_c.png" group-title="EE. UU.",ESPN Deportes
-http://m3u.tvcluboficial.com/free/ReachBot/Kip/1165.m3u8
-#EXTINF:-1 tvg-id="espn-deportes-senal-2" tvg-logo="https://imgx.fubo.tv/station_logos/espn-hd-deportes_c.png" group-title="EE. UU.",ESPN Deportes · señal 2
-http://iptvgo.cc/live/Will1/Will1/3165.m3u8
 #EXTINF:-1 tvg-id="fox-sports-1-hd" tvg-logo="https://logo.m3uassets.com/foxsports1.png" group-title="EE. UU.",Fox Sports 1 HD
 http://m3u.tvcluboficial.com/free/ReachBot/Kip/471.m3u8
 #EXTINF:-1 tvg-id="us-bein-sports-xtra-fhd-stv" tvg-logo="https://logo.m3uassets.com/beinsportsxtra.png" group-title="EE. UU.",[US] beIN SPORTS XTRA FHD [sTV+]
@@ -11202,6 +11156,8 @@ http://iptvgo.cc/live/Will1/Will1/932.m3u8
 http://iptvgo.cc/live/Will1/Will1/268982.m3u8
 #EXTINF:-1 tvg-id="espn-backup" tvg-logo="https://logo.m3uassets.com/espn.png" group-title="EE. UU.",ESPN Backup
 http://iptvgo.cc/live/Will1/Will1/923.m3u8
+#EXTINF:-1 tvg-id="espn-deportes" tvg-logo="https://a1.espncdn.com/combiner/i?img=%2Fi%2Fespn%2Fespn_logos%2Fespndeportes_white.png" group-title="EE. UU.",ESPN Deportes
+http://iptvgo.cc/live/Will1/Will1/3165.m3u8
 #EXTINF:-1 tvg-id="espn-fc-daily-sat-11-28-espn-fc-nov-28-5-00-pm-espn-154" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/8/80/ESPN_Plus.svg/512px-ESPN_Plus.svg.png" group-title="EE. UU.",ESPN FC Daily: Sat 11-28 ESPN FC @ Nov 28 5:00 PM :ESPN+ 154
 http://iptvgo.cc/live/Will1/Will1/635382.m3u8
 #EXTINF:-1 tvg-id="espn-news" tvg-logo="https://logo.m3uassets.com/espnnews.png" group-title="EE. UU.",ESPN News
@@ -13018,20 +12974,10 @@ http://iptvgo.cc/live/Will1/Will1/3390.m3u8
 http://iptvgo.cc/live/Will1/Will1/1020.m3u8
 #EXTINF:-1 tvg-id="yahoo-finance" tvg-logo="https://logo.m3uassets.com/yahoo!finance.png" group-title="EE. UU.",Yahoo Finance
 http://iptvgo.cc/live/Will1/Will1/636592.m3u8
-#EXTINF:-1 tvg-id="estrella-tv-hd" tvg-logo="https://raw.githubusercontent.com/CINECITY2023/cinecity/refs/heads/cinecity.net/logos/canales-internacionales/CHestrellatvmexico.png" group-title="EE. UU.",Estrella TV HD
-http://m3u.tvcluboficial.com/free/ReachBot/Kip/409.m3u8
-#EXTINF:-1 tvg-id="telemundo" tvg-logo="https://raw.githubusercontent.com/CINECITY2023/cinecity/refs/heads/cinecity.net/logos/canales-internacionales/CHtelemundopuertorico.png" group-title="EE. UU.",Telemundo
-http://m3u.tvcluboficial.com/free/ReachBot/Kip/888.m3u8
-#EXTINF:-1 tvg-id="telemundo-internacional" tvg-logo="" group-title="EE. UU.",Telemundo Internacional
-http://m3u.tvcluboficial.com/free/ReachBot/Kip/1108.m3u8
 #EXTINF:-1 tvg-id="tudn" tvg-logo="https://logo.m3uassets.com/tudn.png" group-title="EE. UU.",TUDN
 http://m3u.tvcluboficial.com/free/ReachBot/Kip/956.m3u8
 #EXTINF:-1 tvg-id="tudn-hd" tvg-logo="https://logo.m3uassets.com/tudn.png" group-title="EE. UU.",Tudn HD
 http://m3u.tvcluboficial.com/free/ReachBot/Kip/957.m3u8
-#EXTINF:-1 tvg-id="univision-tlnovelas" tvg-logo="https://bostonglobe-prod.cdn.arcpublishing.com/resizer/Bd5dGQpgq11xtNELGWUhAiM0r7Y=/960x0/arc-anglerfish-arc2-prod-bostonglobe.s3.amazonaws.com/public/VW4KDLVCKII6JFOT2S7WAIOUGA.jpg" group-title="EE. UU.",Univision Tlnovelas
-http://m3u.tvcluboficial.com/free/ReachBot/Kip/1013.m3u8
-#EXTINF:-1 tvg-id="univision-tlnovelas-senal-2" tvg-logo="https://bostonglobe-prod.cdn.arcpublishing.com/resizer/Bd5dGQpgq11xtNELGWUhAiM0r7Y=/960x0/arc-anglerfish-arc2-prod-bostonglobe.s3.amazonaws.com/public/VW4KDLVCKII6JFOT2S7WAIOUGA.jpg" group-title="EE. UU.",Univision Tlnovelas · señal 2
-http://iptvgo.cc/live/Will1/Will1/3382.m3u8
 #EXTINF:-1 tvg-id="delete-nov-28-10-00-am-flo-wrestling-01" tvg-logo="https://images.squarespace-cdn.com/content/v1/657a05da9add5a7ceb55598b/cf6e1f38-ab3a-4d91-b5c9-3b35e59ef35c/FloWrestling.png" group-title="EE. UU.",(delete) @ Nov 28 10:00 AM :Flo Wrestling 01
 http://iptvgo.cc/live/Will1/Will1/868418.m3u8
 #EXTINF:-1 tvg-id="us-21-jump-street-hd-stv" tvg-logo="https://raw.githubusercontent.com/tv-logo/tv-logos/main/misc/vod/21-jump-street-vod.png" group-title="EE. UU.",[US] 21 JUMP STREET HD [sTV+]
@@ -21131,12 +21077,6 @@ http://iptvgo.cc/live/Will1/Will1/663630.m3u8
 http://45.134.141.161:2200/ARG/Eurosport_1_HD/index.m3u8
 #EXTINF:-1 tvg-id="eurosport-2" tvg-logo="https://i.imgur.com/f56dHgR.png" group-title="España",Eurosport 2
 http://45.134.141.161:2200/ARG/Eurosport_2_HD/index.m3u8
-#EXTINF:-1 tvg-id="movistar-deportes-2-hd" tvg-logo="https://logo.m3uassets.com/movistardeportes2.png" group-title="España",Movistar Deportes 2 HD
-http://m3u.tvcluboficial.com/free/ReachBot/Kip/664.m3u8
-#EXTINF:-1 tvg-id="movistar-deportes-2-hd-senal-2" tvg-logo="https://logo.m3uassets.com/movistardeportes2.png" group-title="España",Movistar Deportes 2 HD · señal 2
-http://iptvgo.cc/live/Will1/Will1/663531.m3u8
-#EXTINF:-1 tvg-id="movistar-la-liga" tvg-logo="" group-title="España",Movistar La Liga
-http://m3u.tvcluboficial.com/free/ReachBot/Kip/668.m3u8
 #EXTINF:-1 tvg-id="2rfef-1" tvg-logo="http://trastras.eu:2083/images/Kanmk96vTt-hjZj_mC4RcPttLMlmeeoOsTOSXqs4fWViL07s5SzmfV_3vRsNhGfFruy_kCs5YdpJZOrXRT2E8uwvQCCXdon8ja5jAr2qB38.png" group-title="España",2RFEF 1
 http://iptvgo.cc/live/Will1/Will1/663490.m3u8
 #EXTINF:-1 tvg-id="2rfef-10" tvg-logo="http://trastras.eu:2083/images/Kanmk96vTt-hjZj_mC4RcPttLMlmeeoOsTOSXqs4fWViL07s5SzmfV_3vRsNhGfFruy_kCs5YdpJZOrXRT2E8uwvQCCXdon8ja5jAr2qB38.png" group-title="España",2RFEF 10
@@ -21479,8 +21419,6 @@ https://cdn1.etbon.eus/etb1on/index.m3u8
 https://cdn1.etbon.eus/etb2on/index.m3u8
 #EXTINF:-1 tvg-id="fifa" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9c/FIFA%2B_(2025).svg/960px-FIFA%2B_(2025).svg.png" group-title="España",Fifa+
 https://d63fabad.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/UmFrdXRlblRWLWVzX0ZJRkFQbHVzU3BhbmlzaF9ITFM/playlist.m3u8
-#EXTINF:-1 tvg-id="fox-hd" tvg-logo="https://logo.m3uassets.com/fox.png" group-title="España",Fox HD
-http://m3u.tvcluboficial.com/free/ReachBot/Kip/430.m3u8
 #EXTINF:-1 tvg-id="france-24-spanish" tvg-logo="https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_FRANCE_24/images/LOGO_HD/image.png" group-title="España",France 24 Spanish
 https://live.france24.com/hls/live/2037220-b/F24_ES_HI_HLS/master_5000.m3u8
 #EXTINF:-1 tvg-id="fuengirola-tv" tvg-logo="https://i.ibb.co/D9LGcNf/Patalla-streaming.png" group-title="España",Fuengirola TV
@@ -21507,18 +21445,12 @@ https://ztnr.rtve.es/ztnr/3987218.m3u8
 http://m3u.tvcluboficial.com/free/ReachBot/Kip/589.m3u8
 #EXTINF:-1 tvg-id="la-8-mediterraneo" tvg-logo="https://tbsfibra.es/wp-content/uploads/2022/07/17-8-MEDITERRANEO.png" group-title="España",La 8 Mediterraneo
 https://newscript.gestec-video.com/hls/8TVEVENTOS.m3u8
-#EXTINF:-1 tvg-id="la-sexta-hd" tvg-logo="" group-title="España",La Sexta HD
-http://m3u.tvcluboficial.com/free/ReachBot/Kip/603.m3u8
 #EXTINF:-1 tvg-id="lancelot-tv" tvg-logo="https://i.imgur.com/RlzVIJP.png" group-title="España",Lancelot TV
 https://5c0956165db0b.streamlock.net:8090/directo/_definst_/lancelot.television/master.m3u8
 #EXTINF:-1 tvg-id="liratv" tvg-logo="https://i.imgur.com/hBswXYZ.png" group-title="España",LiraTV
 https://cloud2.streaminglivehd.com:1936/liratv/liratv/playlist.m3u8
 #EXTINF:-1 tvg-id="mijas-3-40tv" tvg-logo="https://i.imgur.com/RH1zLLs.png" group-title="España",Mijas 3.40TV
 https://streaming004.gestec-video.com/hls/MIJAS.m3u8
-#EXTINF:-1 tvg-id="movistar-comedia-hd" tvg-logo="" group-title="España",Movistar Comedia HD
-http://m3u.tvcluboficial.com/free/ReachBot/Kip/663.m3u8
-#EXTINF:-1 tvg-id="movistar-estrenos-hd" tvg-logo="" group-title="España",Movistar Estrenos HD
-http://m3u.tvcluboficial.com/free/ReachBot/Kip/667.m3u8
 #EXTINF:-1 tvg-id="mr-bean-animated" tvg-logo="https://static.wikia.nocookie.net/logopedia/images/2/25/Mr._Bean_Animated_Series_stacked_logo.png" group-title="España",Mr Bean Animated
 https://amg00627-amg00627c30-rakuten-es-3990.playouts.now.amagi.tv/playlist/amg00627-banijayfast-mrbeanescc-rakutenes/playlist.m3u8
 #EXTINF:-1 tvg-id="naturetime" tvg-logo="https://i.imgur.com/72JmyjM.png" group-title="España",NatureTime
@@ -21599,8 +21531,6 @@ https://valldeuxo.gestec-video.com/hls/lavall.m3u8
 #EXTINF:-1 tvg-id="tva" tvg-logo="https://i.imgur.com/aobkgrS.png" group-title="España",TVA
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/83.0.4103.97 Safari/537.36 CrKey/1.44.191160
 https://streaming007.gestec-video.com/hls/artequatreTVA.m3u8
-#EXTINF:-1 tvg-id="tve-hd" tvg-logo="" group-title="España",TVE HD
-http://m3u.tvcluboficial.com/free/ReachBot/Kip/968.m3u8
 #EXTINF:-1 tvg-id="tve-internacional-europe" tvg-logo="https://i.ibb.co/RpKLCMvp/tve.png" group-title="España",TVE Internacional Europe
 https://r.eu.cdn-redge.media/livehls/oeu/mt/live/tve/live.livx/playlist.m3u8
 #EXTINF:-1 tvg-id="tve-star" tvg-logo="https://i.ibb.co/j98NY8Mr/starcolor.png" group-title="España",TVE Star
@@ -21633,8 +21563,6 @@ https://janus.xpbroadcasting.com:8443/hls/xptvUS.m3u8
 https://janus.xpbroadcasting.com:8443/hls/xptv1.m3u8
 #EXTINF:-1 tvg-id="xptv2" tvg-logo="https://i.imgur.com/74Z8ATB.png" group-title="España",XPTV2
 https://janus.xpbroadcasting.com:8443/hls/xptv2.m3u8
-#EXTINF:-1 tvg-id="a3-cine" tvg-logo="" group-title="España",A3 Cine
-http://m3u.tvcluboficial.com/free/ReachBot/Kip/14.m3u8
 #EXTINF:-1 tvg-id="axn-hd" tvg-logo="https://logo.m3uassets.com/axn.png" group-title="España",AXN HD
 http://m3u.tvcluboficial.com/free/ReachBot/Kip/59.m3u8
 #EXTINF:-1 tvg-id="axn-white-united-states-576i" tvg-logo="https://i.imgur.com/47IKxmt.png" group-title="España",AXN White (United States) (576i)
@@ -21643,8 +21571,6 @@ https://rundle.tv/proxy5.php?src=https://onyx1.mofta001.cfd/axwhite/usergenx23rn
 https://d2mr4fu91mjx9m.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-rb0tx75ojbc5u/CineFriki_ES.m3u8
 #EXTINF:-1 tvg-id="cine-western" tvg-logo="https://i.imgur.com/2UROzSc.png" group-title="España",Cine Western
 https://d2nq34q0i1r3la.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-awohw8g217ho8/CineWestern_ES.m3u8
-#EXTINF:-1 tvg-id="movistar-cine-n-hd" tvg-logo="" group-title="España",Movistar Cine N HD
-http://m3u.tvcluboficial.com/free/ReachBot/Kip/662.m3u8
 #EXTINF:-1 tvg-id="radio-3" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/1/1b/RNE_Radio_3_2026.svg/500px-RNE_Radio_3_2026.svg.png" group-title="España",Radio 3
 https://rtvelivestream.rtve.es/rtvesec/rne/rne3_main.m3u8
 #EXTINF:-1 tvg-id="radio-television-marbella" tvg-logo="https://i.imgur.com/o9Ro8TR.png" group-title="España",Radio Television Marbella
@@ -21791,8 +21717,6 @@ http://iptvgo.cc/live/Will1/Will1/688666.m3u8
 http://iptvgo.cc/live/Will1/Will1/688678.m3u8
 #EXTINF:-1 tvg-id="florencia-tv-fhd" tvg-logo="https://logo.m3uassets.com/tvflorencia.png" group-title="Guatemala",Florencia TV (FHD)
 http://iptvgo.cc/live/Will1/Will1/688672.m3u8
-#EXTINF:-1 tvg-id="guatevision" tvg-logo="https://logo.m3uassets.com/guatevision.png" group-title="Guatemala",Guatevision
-http://iptvgo.cc/live/Will1/Will1/688691.m3u8
 #EXTINF:-1 tvg-id="nim-tv-fhd" tvg-logo="https://logo.m3uassets.com/nimtv.png" group-title="Guatemala",NIM TV (FHD)
 http://iptvgo.cc/live/Will1/Will1/688669.m3u8
 #EXTINF:-1 tvg-id="telecosta-canal-9-hd" tvg-logo="https://logo.m3uassets.com/telecosta.png" group-title="Guatemala",Telecosta Canal 9 (HD)
@@ -21851,10 +21775,6 @@ https://tv.bitstreaming.net:8443/live/guayapetv.m3u8
 http://45.228.234.9:8000/play/a06t/index.m3u8
 #EXTINF:-1 tvg-id="hch-senal-2" tvg-logo="https://i.imgur.com/2CB5ezq.png" group-title="Honduras",HCH · señal 2
 http://iptvgo.cc/live/Will1/Will1/688742.m3u8
-#EXTINF:-1 tvg-id="ho-canal-5" tvg-logo="" group-title="Honduras",HO Canal 5
-http://m3u.tvcluboficial.com/free/ReachBot/Kip/109.m3u8
-#EXTINF:-1 tvg-id="ho-hch" tvg-logo="" group-title="Honduras",HO HCH
-http://m3u.tvcluboficial.com/free/ReachBot/Kip/547.m3u8
 #EXTINF:-1 tvg-id="icn-digital" tvg-logo="https://i.imgur.com/UCZVQgj.png" group-title="Honduras",ICN Digital
 https://streaming.icndigital.com/live_output/icn_live_stream_1.m3u8
 #EXTINF:-1 tvg-id="jbn-tv" tvg-logo="https://i.imgur.com/4EbHIvf.png" group-title="Honduras",JBN TV
@@ -22001,6 +21921,8 @@ http://m3u.tvcluboficial.com/free/ReachBot/Kip/88.m3u8
 http://m3u.tvcluboficial.com/free/ReachBot/Kip/90.m3u8
 #EXTINF:-1 tvg-id="bein-sports-n-senal-2" tvg-logo="https://logo.m3uassets.com/beinsportsn.png" group-title="Latinoamérica",Bein Sports N · señal 2
 http://iptvgo.cc/live/Will1/Will1/725342.m3u8
+#EXTINF:-1 tvg-id="canal-del-futbol" tvg-logo="" group-title="Latinoamérica",Canal Del Futbol
+http://m3u.tvcluboficial.com/free/ReachBot/Kip/342.m3u8
 #EXTINF:-1 tvg-id="cantinflas" tvg-logo="" group-title="Latinoamérica",Cantinflas
 http://m3u.tvcluboficial.com/free/ReachBot/Kip/123.m3u8
 #EXTINF:-1 tvg-id="claro-sports" tvg-logo="" group-title="Latinoamérica",Claro Sports
@@ -22015,14 +21937,6 @@ http://m3u.tvcluboficial.com/free/ReachBot/Kip/317.m3u8
 http://m3u.tvcluboficial.com/free/ReachBot/Kip/324.m3u8
 #EXTINF:-1 tvg-id="dsports-hd-senal-2" tvg-logo="" group-title="Latinoamérica",DSports HD · señal 2
 http://m3u.tvcluboficial.com/free/ReachBot/Kip/1144.m3u8
-#EXTINF:-1 tvg-id="ec-canal-del-futbol" tvg-logo="" group-title="Latinoamérica",EC Canal Del Futbol
-http://m3u.tvcluboficial.com/free/ReachBot/Kip/342.m3u8
-#EXTINF:-1 tvg-id="espn-1-argentina" tvg-logo="" group-title="Latinoamérica",ESPN 1 (Argentina)
-http://m3u.tvcluboficial.com/free/ReachBot/Kip/1111.m3u8
-#EXTINF:-1 tvg-id="espn-1-chile" tvg-logo="" group-title="Latinoamérica",ESPN 1 (Chile)
-http://m3u.tvcluboficial.com/free/ReachBot/Kip/1132.m3u8
-#EXTINF:-1 tvg-id="espn-1-colombia" tvg-logo="" group-title="Latinoamérica",ESPN 1 (Colombia)
-http://m3u.tvcluboficial.com/free/ReachBot/Kip/1107.m3u8
 #EXTINF:-1 tvg-id="espn-1-mexico" tvg-logo="" group-title="Latinoamérica",ESPN 1 (México)
 http://m3u.tvcluboficial.com/free/ReachBot/Kip/401.m3u8
 #EXTINF:-1 tvg-id="espn-1-sur" tvg-logo="" group-title="Latinoamérica",ESPN 1 (Sur)
@@ -22061,10 +21975,6 @@ http://m3u.tvcluboficial.com/free/ReachBot/Kip/1165.m3u8
 http://iptvgo.cc/live/Will1/Will1/725303.m3u8
 #EXTINF:-1 tvg-id="espn-hd" tvg-logo="" group-title="Latinoamérica",ESPN HD
 http://m3u.tvcluboficial.com/free/ReachBot/Kip/400.m3u8
-#EXTINF:-1 tvg-id="espn-hd-colombia" tvg-logo="https://logo.m3uassets.com/espn.png" group-title="Latinoamérica",ESPN HD (Colombia)
-http://m3u.tvcluboficial.com/free/ReachBot/Kip/1161.m3u8
-#EXTINF:-1 tvg-id="espn-hd-colombia-senal-2" tvg-logo="https://logo.m3uassets.com/espn.png" group-title="Latinoamérica",ESPN HD (Colombia) · señal 2
-http://iptvgo.cc/live/Will1/Will1/725300.m3u8
 #EXTINF:-1 tvg-id="espn-plus" tvg-logo="https://logo.m3uassets.com/espnplus.png" group-title="Latinoamérica",ESPN Plus
 http://m3u.tvcluboficial.com/free/ReachBot/Kip/404.m3u8
 #EXTINF:-1 tvg-id="espn-plus-senal-2" tvg-logo="https://logo.m3uassets.com/espnplus.png" group-title="Latinoamérica",ESPN Plus · señal 2
@@ -22087,8 +21997,6 @@ http://m3u.tvcluboficial.com/free/ReachBot/Kip/456.m3u8
 http://m3u.tvcluboficial.com/free/ReachBot/Kip/435.m3u8
 #EXTINF:-1 tvg-id="fox-sports-1-hd-sur" tvg-logo="" group-title="Latinoamérica",FOX Sports 1 HD (Sur)
 http://m3u.tvcluboficial.com/free/ReachBot/Kip/452.m3u8
-#EXTINF:-1 tvg-id="fox-sports-1-usa-hd" tvg-logo="" group-title="Latinoamérica",Fox Sports 1 USA HD
-http://m3u.tvcluboficial.com/free/ReachBot/Kip/471.m3u8
 #EXTINF:-1 tvg-id="fox-sports-2" tvg-logo="https://logo.m3uassets.com/foxsports2lam.png" group-title="Latinoamérica",Fox Sports 2
 http://m3u.tvcluboficial.com/free/ReachBot/Kip/467.m3u8
 #EXTINF:-1 tvg-id="fox-sports-2-senal-2" tvg-logo="https://logo.m3uassets.com/foxsports2lam.png" group-title="Latinoamérica",Fox Sports 2 · señal 2
@@ -22101,7 +22009,7 @@ http://m3u.tvcluboficial.com/free/ReachBot/Kip/436.m3u8
 http://m3u.tvcluboficial.com/free/ReachBot/Kip/439.m3u8
 #EXTINF:-1 tvg-id="fox-sports-3-sur" tvg-logo="" group-title="Latinoamérica",FOX Sports 3 (Sur)
 http://m3u.tvcluboficial.com/free/ReachBot/Kip/468.m3u8
-#EXTINF:-1 tvg-id="fox-sports-3-hd" tvg-logo="" group-title="Latinoamérica",FOX Sports 3 HD
+#EXTINF:-1 tvg-id="fox-sports-3-hd" tvg-logo="https://logo.m3uassets.com/foxsports.png" group-title="Latinoamérica",FOX Sports 3 HD
 http://m3u.tvcluboficial.com/free/ReachBot/Kip/446.m3u8
 #EXTINF:-1 tvg-id="fox-sports-hd" tvg-logo="" group-title="Latinoamérica",FOX Sports HD
 http://m3u.tvcluboficial.com/free/ReachBot/Kip/454.m3u8
@@ -22117,11 +22025,19 @@ http://m3u.tvcluboficial.com/free/ReachBot/Kip/465.m3u8
 http://m3u.tvcluboficial.com/free/ReachBot/Kip/1060.m3u8
 #EXTINF:-1 tvg-id="gol-tvhd" tvg-logo="" group-title="Latinoamérica",Gol TVHD
 http://m3u.tvcluboficial.com/free/ReachBot/Kip/492.m3u8
+#EXTINF:-1 tvg-id="ho-deportes-tvc-hd" tvg-logo="" group-title="Latinoamérica",HO Deportes TVC HD
+http://m3u.tvcluboficial.com/free/ReachBot/Kip/1071.m3u8
 #EXTINF:-1 tvg-id="itvdeportes" tvg-logo="" group-title="Latinoamérica",ITVDeportes
 http://m3u.tvcluboficial.com/free/ReachBot/Kip/1095.m3u8
+#EXTINF:-1 tvg-id="liga-1-max-hd" tvg-logo="" group-title="Latinoamérica",Liga 1 Max HD
+http://m3u.tvcluboficial.com/free/ReachBot/Kip/1070.m3u8
 #EXTINF:-1 tvg-id="mlbnetwork" tvg-logo="" group-title="Latinoamérica",MLBNetwork
 http://m3u.tvcluboficial.com/free/ReachBot/Kip/658.m3u8
-#EXTINF:-1 tvg-id="nhl" tvg-logo="https://logo.m3uassets.com/nhl.png" group-title="Latinoamérica",NHL
+#EXTINF:-1 tvg-id="movistar-deportes-2-hd" tvg-logo="" group-title="Latinoamérica",Movistar Deportes 2 HD
+http://m3u.tvcluboficial.com/free/ReachBot/Kip/664.m3u8
+#EXTINF:-1 tvg-id="movistar-la-liga" tvg-logo="" group-title="Latinoamérica",Movistar La Liga
+http://m3u.tvcluboficial.com/free/ReachBot/Kip/668.m3u8
+#EXTINF:-1 tvg-id="nhl" tvg-logo="" group-title="Latinoamérica",NHL
 http://m3u.tvcluboficial.com/free/ReachBot/Kip/723.m3u8
 #EXTINF:-1 tvg-id="sky-sports-bundesliga" tvg-logo="" group-title="Latinoamérica",Sky Sports Bundesliga
 http://m3u.tvcluboficial.com/free/ReachBot/Kip/1124.m3u8
@@ -22137,8 +22053,6 @@ http://m3u.tvcluboficial.com/free/ReachBot/Kip/905.m3u8
 http://m3u.tvcluboficial.com/free/ReachBot/Kip/904.m3u8
 #EXTINF:-1 tvg-id="tigo-sports-pa" tvg-logo="" group-title="Latinoamérica",Tigo Sports PA
 http://m3u.tvcluboficial.com/free/ReachBot/Kip/906.m3u8
-#EXTINF:-1 tvg-id="tnt-sports-argentina" tvg-logo="" group-title="Latinoamérica",TNT Sports (Argentina)
-http://m3u.tvcluboficial.com/free/ReachBot/Kip/934.m3u8
 #EXTINF:-1 tvg-id="tvcdeportes" tvg-logo="" group-title="Latinoamérica",TVCDeportes
 http://m3u.tvcluboficial.com/free/ReachBot/Kip/965.m3u8
 #EXTINF:-1 tvg-id="tyc-sports" tvg-logo="" group-title="Latinoamérica",TyC Sports
@@ -22377,12 +22291,10 @@ http://m3u.tvcluboficial.com/free/ReachBot/Kip/5.m3u8
 http://m3u.tvcluboficial.com/free/ReachBot/Kip/27.m3u8
 #EXTINF:-1 tvg-id="amc-hd" tvg-logo="" group-title="Latinoamérica",AMC HD
 http://m3u.tvcluboficial.com/free/ReachBot/Kip/33.m3u8
-#EXTINF:-1 tvg-id="ar-america" tvg-logo="" group-title="Latinoamérica",AR America
-http://m3u.tvcluboficial.com/free/ReachBot/Kip/1068.m3u8
-#EXTINF:-1 tvg-id="ar-tv-publica" tvg-logo="" group-title="Latinoamérica",AR Tv Publica
-http://m3u.tvcluboficial.com/free/ReachBot/Kip/1171.m3u8
-#EXTINF:-1 tvg-id="axn-es-hd" tvg-logo="" group-title="Latinoamérica",AXN ES HD
-http://m3u.tvcluboficial.com/free/ReachBot/Kip/59.m3u8
+#EXTINF:-1 tvg-id="america" tvg-logo="" group-title="Latinoamérica",America
+http://m3u.tvcluboficial.com/free/ReachBot/Kip/35.m3u8
+#EXTINF:-1 tvg-id="atv-hd" tvg-logo="" group-title="Latinoamérica",ATV HD
+http://m3u.tvcluboficial.com/free/ReachBot/Kip/1063.m3u8
 #EXTINF:-1 tvg-id="axn-hd" tvg-logo="" group-title="Latinoamérica",AXN HD
 http://m3u.tvcluboficial.com/free/ReachBot/Kip/58.m3u8
 #EXTINF:-1 tvg-id="axnwhite-hd" tvg-logo="" group-title="Latinoamérica",AXNWhite HD
@@ -22417,34 +22329,16 @@ http://m3u.tvcluboficial.com/free/ReachBot/Kip/127.m3u8
 http://m3u.tvcluboficial.com/free/ReachBot/Kip/651.m3u8
 #EXTINF:-1 tvg-id="ch-tvchile" tvg-logo="" group-title="Latinoamérica",CH TVChile
 http://m3u.tvcluboficial.com/free/ReachBot/Kip/958.m3u8
-#EXTINF:-1 tvg-id="co-trece" tvg-logo="" group-title="Latinoamérica",CO Trece
-http://m3u.tvcluboficial.com/free/ReachBot/Kip/943.m3u8
-#EXTINF:-1 tvg-id="co-uno" tvg-logo="" group-title="Latinoamérica",CO Uno
-http://m3u.tvcluboficial.com/free/ReachBot/Kip/1014.m3u8
 #EXTINF:-1 tvg-id="comedy-central" tvg-logo="" group-title="Latinoamérica",Comedy Central
 http://m3u.tvcluboficial.com/free/ReachBot/Kip/216.m3u8
 #EXTINF:-1 tvg-id="comedy-central-hd" tvg-logo="" group-title="Latinoamérica",Comedy Central HD
 http://m3u.tvcluboficial.com/free/ReachBot/Kip/220.m3u8
-#EXTINF:-1 tvg-id="cr-futv-hd" tvg-logo="" group-title="Latinoamérica",CR Futv HD
-http://m3u.tvcluboficial.com/free/ReachBot/Kip/1074.m3u8
-#EXTINF:-1 tvg-id="cr-teletica" tvg-logo="" group-title="Latinoamérica",CR Teletica
-http://m3u.tvcluboficial.com/free/ReachBot/Kip/1073.m3u8
 #EXTINF:-1 tvg-id="dazn-1-hd" tvg-logo="" group-title="Latinoamérica",Dazn 1 HD
 http://m3u.tvcluboficial.com/free/ReachBot/Kip/1148.m3u8
 #EXTINF:-1 tvg-id="dhe" tvg-logo="" group-title="Latinoamérica",DHE
 http://m3u.tvcluboficial.com/free/ReachBot/Kip/242.m3u8
 #EXTINF:-1 tvg-id="e-hd" tvg-logo="" group-title="Latinoamérica",E HD
 http://m3u.tvcluboficial.com/free/ReachBot/Kip/336.m3u8
-#EXTINF:-1 tvg-id="ec-ecuavisa" tvg-logo="" group-title="Latinoamérica",EC Ecuavisa
-http://m3u.tvcluboficial.com/free/ReachBot/Kip/338.m3u8
-#EXTINF:-1 tvg-id="ec-gama" tvg-logo="" group-title="Latinoamérica",EC Gama
-http://m3u.tvcluboficial.com/free/ReachBot/Kip/483.m3u8
-#EXTINF:-1 tvg-id="ec-rts" tvg-logo="" group-title="Latinoamérica",EC RTS
-http://m3u.tvcluboficial.com/free/ReachBot/Kip/1090.m3u8
-#EXTINF:-1 tvg-id="ec-tc" tvg-logo="" group-title="Latinoamérica",EC TC
-http://m3u.tvcluboficial.com/free/ReachBot/Kip/861.m3u8
-#EXTINF:-1 tvg-id="ec-teleamazonas" tvg-logo="" group-title="Latinoamérica",EC Teleamazonas
-http://m3u.tvcluboficial.com/free/ReachBot/Kip/867.m3u8
 #EXTINF:-1 tvg-id="eentertainment" tvg-logo="" group-title="Latinoamérica",EEntertainment
 http://m3u.tvcluboficial.com/free/ReachBot/Kip/333.m3u8
 #EXTINF:-1 tvg-id="el-gourmet" tvg-logo="" group-title="Latinoamérica",El Gourmet
@@ -22467,14 +22361,16 @@ http://m3u.tvcluboficial.com/free/ReachBot/Kip/1179.m3u8
 http://m3u.tvcluboficial.com/free/ReachBot/Kip/325.m3u8
 #EXTINF:-1 tvg-id="eventos-3" tvg-logo="" group-title="Latinoamérica",Eventos 3
 http://m3u.tvcluboficial.com/free/ReachBot/Kip/6.m3u8
+#EXTINF:-1 tvg-id="fox-hd" tvg-logo="" group-title="Latinoamérica",Fox HD
+http://m3u.tvcluboficial.com/free/ReachBot/Kip/430.m3u8
+#EXTINF:-1 tvg-id="fx-hd" tvg-logo="" group-title="Latinoamérica",FX HD
+http://m3u.tvcluboficial.com/free/ReachBot/Kip/477.m3u8
 #EXTINF:-1 tvg-id="gala-tv" tvg-logo="" group-title="Latinoamérica",Gala TV
 http://m3u.tvcluboficial.com/free/ReachBot/Kip/481.m3u8
+#EXTINF:-1 tvg-id="gama" tvg-logo="" group-title="Latinoamérica",Gama
+http://m3u.tvcluboficial.com/free/ReachBot/Kip/483.m3u8
 #EXTINF:-1 tvg-id="garage-tv-hd" tvg-logo="" group-title="Latinoamérica",Garage TV HD
 http://m3u.tvcluboficial.com/free/ReachBot/Kip/485.m3u8
-#EXTINF:-1 tvg-id="gt-canal-7" tvg-logo="" group-title="Latinoamérica",GT Canal 7
-http://m3u.tvcluboficial.com/free/ReachBot/Kip/1067.m3u8
-#EXTINF:-1 tvg-id="gt-guatevision" tvg-logo="" group-title="Latinoamérica",GT Guatevision
-http://m3u.tvcluboficial.com/free/ReachBot/Kip/1089.m3u8
 #EXTINF:-1 tvg-id="ho-canal-5" tvg-logo="" group-title="Latinoamérica",HO Canal 5
 http://m3u.tvcluboficial.com/free/ReachBot/Kip/109.m3u8
 #EXTINF:-1 tvg-id="ho-hch" tvg-logo="" group-title="Latinoamérica",HO HCH
@@ -22489,6 +22385,8 @@ http://m3u.tvcluboficial.com/free/ReachBot/Kip/1169.m3u8
 http://m3u.tvcluboficial.com/free/ReachBot/Kip/1181.m3u8
 #EXTINF:-1 tvg-id="la-sexta-hd" tvg-logo="" group-title="Latinoamérica",La Sexta HD
 http://m3u.tvcluboficial.com/free/ReachBot/Kip/603.m3u8
+#EXTINF:-1 tvg-id="latina" tvg-logo="" group-title="Latinoamérica",Latina
+http://m3u.tvcluboficial.com/free/ReachBot/Kip/765.m3u8
 #EXTINF:-1 tvg-id="liga-de-campeones-hd" tvg-logo="" group-title="Latinoamérica",Liga De Campeones HD
 http://m3u.tvcluboficial.com/free/ReachBot/Kip/616.m3u8
 #EXTINF:-1 tvg-id="mariavision" tvg-logo="" group-title="Latinoamérica",Mariavision
@@ -22509,26 +22407,14 @@ http://m3u.tvcluboficial.com/free/ReachBot/Kip/691.m3u8
 http://m3u.tvcluboficial.com/free/ReachBot/Kip/696.m3u8
 #EXTINF:-1 tvg-id="nbc-hd" tvg-logo="" group-title="Latinoamérica",NBC HD
 http://m3u.tvcluboficial.com/free/ReachBot/Kip/713.m3u8
-#EXTINF:-1 tvg-id="ni-canal-10-hd" tvg-logo="" group-title="Latinoamérica",NI Canal 10 HD
-http://m3u.tvcluboficial.com/free/ReachBot/Kip/1076.m3u8
-#EXTINF:-1 tvg-id="ni-canal-2" tvg-logo="" group-title="Latinoamérica",NI Canal 2
-http://m3u.tvcluboficial.com/free/ReachBot/Kip/1075.m3u8
 #EXTINF:-1 tvg-id="nick-hd" tvg-logo="" group-title="Latinoamérica",Nick HD
 http://m3u.tvcluboficial.com/free/ReachBot/Kip/728.m3u8
 #EXTINF:-1 tvg-id="novelisima" tvg-logo="" group-title="Latinoamérica",Novelisima
 http://m3u.tvcluboficial.com/free/ReachBot/Kip/1149.m3u8
 #EXTINF:-1 tvg-id="novelisima-hd" tvg-logo="" group-title="Latinoamérica",Novelisima HD
 http://m3u.tvcluboficial.com/free/ReachBot/Kip/1150.m3u8
-#EXTINF:-1 tvg-id="panamericana" tvg-logo="" group-title="Latinoamérica",Panamericana
-http://m3u.tvcluboficial.com/free/ReachBot/Kip/1064.m3u8
 #EXTINF:-1 tvg-id="pasiones-hd" tvg-logo="" group-title="Latinoamérica",Pasiones HD
 http://m3u.tvcluboficial.com/free/ReachBot/Kip/757.m3u8
-#EXTINF:-1 tvg-id="pe-america" tvg-logo="" group-title="Latinoamérica",PE America
-http://m3u.tvcluboficial.com/free/ReachBot/Kip/35.m3u8
-#EXTINF:-1 tvg-id="pe-atv-hd" tvg-logo="" group-title="Latinoamérica",PE ATV HD
-http://m3u.tvcluboficial.com/free/ReachBot/Kip/1063.m3u8
-#EXTINF:-1 tvg-id="pe-latina" tvg-logo="" group-title="Latinoamérica",PE Latina
-http://m3u.tvcluboficial.com/free/ReachBot/Kip/765.m3u8
 #EXTINF:-1 tvg-id="rcn" tvg-logo="" group-title="Latinoamérica",RCN
 http://m3u.tvcluboficial.com/free/ReachBot/Kip/785.m3u8
 #EXTINF:-1 tvg-id="rick-ymorty" tvg-logo="" group-title="Latinoamérica",Rick YMorty
@@ -22551,32 +22437,38 @@ http://m3u.tvcluboficial.com/free/ReachBot/Kip/832.m3u8
 http://m3u.tvcluboficial.com/free/ReachBot/Kip/834.m3u8
 #EXTINF:-1 tvg-id="sy-fy" tvg-logo="" group-title="Latinoamérica",Sy Fy
 http://m3u.tvcluboficial.com/free/ReachBot/Kip/853.m3u8
+#EXTINF:-1 tvg-id="tc" tvg-logo="" group-title="Latinoamérica",TC
+http://m3u.tvcluboficial.com/free/ReachBot/Kip/861.m3u8
 #EXTINF:-1 tvg-id="tcm" tvg-logo="" group-title="Latinoamérica",TCM
 http://m3u.tvcluboficial.com/free/ReachBot/Kip/862.m3u8
 #EXTINF:-1 tvg-id="telemundo" tvg-logo="" group-title="Latinoamérica",Telemundo
 http://m3u.tvcluboficial.com/free/ReachBot/Kip/888.m3u8
 #EXTINF:-1 tvg-id="telemundo-internacional" tvg-logo="" group-title="Latinoamérica",Telemundo Internacional
 http://m3u.tvcluboficial.com/free/ReachBot/Kip/1108.m3u8
+#EXTINF:-1 tvg-id="teletica" tvg-logo="" group-title="Latinoamérica",Teletica
+http://m3u.tvcluboficial.com/free/ReachBot/Kip/1073.m3u8
 #EXTINF:-1 tvg-id="tlc" tvg-logo="" group-title="Latinoamérica",TLC
 http://m3u.tvcluboficial.com/free/ReachBot/Kip/911.m3u8
 #EXTINF:-1 tvg-id="tlnovelas" tvg-logo="" group-title="Latinoamérica",Tlnovelas
 http://m3u.tvcluboficial.com/free/ReachBot/Kip/912.m3u8
+#EXTINF:-1 tvg-id="tnt-hd" tvg-logo="" group-title="Latinoamérica",TNT HD
+http://m3u.tvcluboficial.com/free/ReachBot/Kip/926.m3u8
 #EXTINF:-1 tvg-id="tntnovelas" tvg-logo="" group-title="Latinoamérica",TNTNovelas
 http://m3u.tvcluboficial.com/free/ReachBot/Kip/1176.m3u8
 #EXTINF:-1 tvg-id="tntseries" tvg-logo="" group-title="Latinoamérica",TNTSeries
 http://m3u.tvcluboficial.com/free/ReachBot/Kip/929.m3u8
 #EXTINF:-1 tvg-id="tntseries-hd" tvg-logo="" group-title="Latinoamérica",TNTSeries HD
 http://m3u.tvcluboficial.com/free/ReachBot/Kip/933.m3u8
+#EXTINF:-1 tvg-id="trece" tvg-logo="" group-title="Latinoamérica",Trece
+http://m3u.tvcluboficial.com/free/ReachBot/Kip/943.m3u8
 #EXTINF:-1 tvg-id="tru-tv" tvg-logo="" group-title="Latinoamérica",Tru TV
 http://m3u.tvcluboficial.com/free/ReachBot/Kip/949.m3u8
 #EXTINF:-1 tvg-id="tudn" tvg-logo="" group-title="Latinoamérica",TUDN
 http://m3u.tvcluboficial.com/free/ReachBot/Kip/952.m3u8
 #EXTINF:-1 tvg-id="tudn-hd" tvg-logo="" group-title="Latinoamérica",Tudn HD
 http://m3u.tvcluboficial.com/free/ReachBot/Kip/953.m3u8
-#EXTINF:-1 tvg-id="tudn-usa" tvg-logo="" group-title="Latinoamérica",Tudn USA
-http://m3u.tvcluboficial.com/free/ReachBot/Kip/956.m3u8
-#EXTINF:-1 tvg-id="tudn-usa-hd" tvg-logo="" group-title="Latinoamérica",Tudn USA HD
-http://m3u.tvcluboficial.com/free/ReachBot/Kip/957.m3u8
+#EXTINF:-1 tvg-id="tv-publica" tvg-logo="" group-title="Latinoamérica",Tv Publica
+http://m3u.tvcluboficial.com/free/ReachBot/Kip/1171.m3u8
 #EXTINF:-1 tvg-id="tve-hd" tvg-logo="" group-title="Latinoamérica",TVE HD
 http://m3u.tvcluboficial.com/free/ReachBot/Kip/968.m3u8
 #EXTINF:-1 tvg-id="unicable" tvg-logo="" group-title="Latinoamérica",Unicable
@@ -22595,6 +22487,8 @@ http://m3u.tvcluboficial.com/free/ReachBot/Kip/1003.m3u8
 http://m3u.tvcluboficial.com/free/ReachBot/Kip/1006.m3u8
 #EXTINF:-1 tvg-id="univision-tlnovelas" tvg-logo="" group-title="Latinoamérica",Univision Tlnovelas
 http://m3u.tvcluboficial.com/free/ReachBot/Kip/1013.m3u8
+#EXTINF:-1 tvg-id="uno" tvg-logo="" group-title="Latinoamérica",Uno
+http://m3u.tvcluboficial.com/free/ReachBot/Kip/1014.m3u8
 #EXTINF:-1 tvg-id="ur-latina-tv" tvg-logo="" group-title="Latinoamérica",UR Latina TV
 http://m3u.tvcluboficial.com/free/ReachBot/Kip/609.m3u8
 #EXTINF:-1 tvg-id="vh-1" tvg-logo="" group-title="Latinoamérica",VH 1
@@ -22805,7 +22699,7 @@ http://m3u.tvcluboficial.com/free/ReachBot/Kip/264.m3u8
 http://m3u.tvcluboficial.com/free/ReachBot/Kip/266.m3u8
 #EXTINF:-1 tvg-id="disney-channel" tvg-logo="https://raw.githubusercontent.com/CINECITY2023/cinecity/refs/heads/cinecity.net/logos/infantil/CHdisneychannel.png" group-title="Latinoamérica",Disney Channel
 http://m3u.tvcluboficial.com/free/ReachBot/Kip/280.m3u8
-#EXTINF:-1 tvg-id="disney-junior" tvg-logo="https://static.wikia.nocookie.net/logopedia/images/4/48/DisneyJr3Dver.png" group-title="Latinoamérica",Disney Junior
+#EXTINF:-1 tvg-id="disney-junior" tvg-logo="" group-title="Latinoamérica",Disney Junior
 http://m3u.tvcluboficial.com/free/ReachBot/Kip/284.m3u8
 #EXTINF:-1 tvg-id="disney-junior-hd" tvg-logo="" group-title="Latinoamérica",Disney Junior HD
 http://m3u.tvcluboficial.com/free/ReachBot/Kip/287.m3u8
@@ -22963,20 +22857,10 @@ http://m3u.tvcluboficial.com/free/ReachBot/Kip/581.m3u8
 http://m3u.tvcluboficial.com/free/ReachBot/Kip/703.m3u8
 #EXTINF:-1 tvg-id="nat-geo-hd" tvg-logo="" group-title="Latinoamérica",Nat Geo HD
 http://m3u.tvcluboficial.com/free/ReachBot/Kip/706.m3u8
-#EXTINF:-1 tvg-id="nat-geo-wild" tvg-logo="" group-title="Latinoamérica",Nat Geo Wild
+#EXTINF:-1 tvg-id="nat-geo-wild" tvg-logo="https://logo.m3uassets.com/natgeowild.png" group-title="Latinoamérica",Nat Geo Wild
 http://m3u.tvcluboficial.com/free/ReachBot/Kip/709.m3u8
 #EXTINF:-1 tvg-id="ewtn" tvg-logo="" group-title="Latinoamérica",EWTN
 http://m3u.tvcluboficial.com/free/ReachBot/Kip/1093.m3u8
-#EXTINF:-1 tvg-id="espn-1-mexico" tvg-logo="" group-title="México",ESPN 1 (México)
-http://m3u.tvcluboficial.com/free/ReachBot/Kip/401.m3u8
-#EXTINF:-1 tvg-id="espn-2-mexico" tvg-logo="" group-title="México",ESPN 2 (México)
-http://m3u.tvcluboficial.com/free/ReachBot/Kip/378.m3u8
-#EXTINF:-1 tvg-id="espn-3-mexico" tvg-logo="" group-title="México",ESPN 3 (México)
-http://m3u.tvcluboficial.com/free/ReachBot/Kip/1110.m3u8
-#EXTINF:-1 tvg-id="fox-sports-1-mexico" tvg-logo="" group-title="México",FOX Sports 1 (México)
-http://m3u.tvcluboficial.com/free/ReachBot/Kip/456.m3u8
-#EXTINF:-1 tvg-id="fox-sports-2-mexico" tvg-logo="" group-title="México",FOX Sports 2 (México)
-http://m3u.tvcluboficial.com/free/ReachBot/Kip/441.m3u8
 #EXTINF:-1 tvg-id="itv-deportes" tvg-logo="https://iili.io/J1kV1Bn.png" group-title="México",ITV Deportes
 https://thm-it-roku.otteravision.com/thm/it/it.m3u8
 #EXTINF:-1 tvg-id="itv-deportes-senal-2" tvg-logo="https://iili.io/J1kV1Bn.png" group-title="México",ITV Deportes · señal 2
@@ -23037,8 +22921,6 @@ http://iptvgo.cc/live/Will1/Will1/716767.m3u8
 http://iptvgo.cc/live/Will1/Will1/716588.m3u8
 #EXTINF:-1 tvg-id="estrella-news" tvg-logo="https://i.imgur.com/HRrkhLq.png" group-title="México",Estrella News
 https://estrella-news-oando.amagi.tv/playlist.m3u8
-#EXTINF:-1 tvg-id="foro-tv" tvg-logo="https://logo.m3uassets.com/forotv.png" group-title="México",Foro TV
-http://m3u.tvcluboficial.com/free/ReachBot/Kip/429.m3u8
 #EXTINF:-1 tvg-id="bbc-world-news" tvg-logo="https://logo.m3uassets.com/bbcworldnews.png" group-title="México",BBC World News
 http://iptvgo.cc/live/Will1/Will1/716637.m3u8
 #EXTINF:-1 tvg-id="canal-14-noticias-hd" tvg-logo="https://logo.m3uassets.com/247canaldenoticias.png" group-title="México",CANAL 14 Noticias HD
@@ -23057,22 +22939,14 @@ http://iptvgo.cc/live/Will1/Will1/7819.m3u8
 http://iptvgo.cc/live/Will1/Will1/716763.m3u8
 #EXTINF:-1 tvg-id="8ntv" tvg-logo="https://i.imgur.com/7ecgGIG.png" group-title="México",8NTV
 https://60417ddeaf0d9.streamlock.net/ntv/videontv/playlist.m3u8
-#EXTINF:-1 tvg-id="adn-40" tvg-logo="https://logo.m3uassets.com/adn40.png" group-title="México",ADN 40
-http://m3u.tvcluboficial.com/free/ReachBot/Kip/20.m3u8
 #EXTINF:-1 tvg-id="adn40" tvg-logo="https://raw.githubusercontent.com/CINECITY2023/cinecity/refs/heads/cinecity.net/logos/canales-internacionales/CHadn40mexico.png" group-title="México",ADN40
 https://mdstrm.com/live-stream-playlist/60b578b060947317de7b57ac.m3u8
 #EXTINF:-1 tvg-id="alcance-tv" tvg-logo="https://i.imgur.com/5nYjRlb.png" group-title="México",Alcance TV
 https://5bf8041cb3fed.streamlock.net/AlcanceTV/AlcanceTV/playlist.m3u8
 #EXTINF:-1 tvg-id="antena-tv" tvg-logo="https://i.imgur.com/1sAgSME.png" group-title="México",Antena TV
 https://5ca9af4645e15.streamlock.net/grd/videogrd/playlist.m3u8
-#EXTINF:-1 tvg-id="azteca-1-hd" tvg-logo="" group-title="México",Azteca 1 HD
-http://m3u.tvcluboficial.com/free/ReachBot/Kip/78.m3u8
-#EXTINF:-1 tvg-id="azteca-13" tvg-logo="" group-title="México",Azteca 13
-http://m3u.tvcluboficial.com/free/ReachBot/Kip/76.m3u8
 #EXTINF:-1 tvg-id="azteca-7" tvg-logo="https://i.imgur.com/UtFXjIn.png" group-title="México",Azteca 7
 http://187.245.231.226:8000/play/a0uz/index.m3u8
-#EXTINF:-1 tvg-id="azteca-7-senal-2" tvg-logo="https://i.imgur.com/UtFXjIn.png" group-title="México",Azteca 7 · señal 2
-http://m3u.tvcluboficial.com/free/ReachBot/Kip/71.m3u8
 #EXTINF:-1 tvg-id="azteca-internacional" tvg-logo="https://raw.githubusercontent.com/CINECITY2023/cinecity/refs/heads/cinecity.net/logos/canales-internacionales/CHaztecalnternacionalmexico.png" group-title="México",Azteca Internacional
 https://azt-mun.otteravision.com/azt/mun/mun_360p.m3u8
 #EXTINF:-1 tvg-id="azteca-internacional-senal-2" tvg-logo="https://raw.githubusercontent.com/CINECITY2023/cinecity/refs/heads/cinecity.net/logos/canales-internacionales/CHaztecalnternacionalmexico.png" group-title="México",Azteca Internacional · señal 2
@@ -23087,14 +22961,8 @@ https://s5.mexside.net:1936/envio2/envio2/playlist.m3u8
 https://5fe2654d6127d.streamlock.net/telemetrika3/_definst_/videotelemetrika3/playlist.m3u8
 #EXTINF:-1 tvg-id="canal-33-tijuana" tvg-logo="https://iili.io/JCt1Nbn.png" group-title="México",Canal 33 Tijuana
 https://5f2c1b0d880e5.streamlock.net/canal33tijuana/videocanal33tijuana/playlist.m3u8
-#EXTINF:-1 tvg-id="canal-5" tvg-logo="https://logo.m3uassets.com/canal5.png" group-title="México",Canal 5
-http://m3u.tvcluboficial.com/free/ReachBot/Kip/106.m3u8
 #EXTINF:-1 tvg-id="canal-5-mexico-xet-tdt" tvg-logo="https://i.imgur.com/cBC2Jre.png" group-title="México",Canal 5 (Mexico) XET-TDT
 http://45.5.118.152:8000/play/a03i/index.m3u8
-#EXTINF:-1 tvg-id="canal-5-hd" tvg-logo="https://logo.m3uassets.com/canal5.png" group-title="México",Canal 5 HD
-http://m3u.tvcluboficial.com/free/ReachBot/Kip/108.m3u8
-#EXTINF:-1 tvg-id="canal-5-hd-senal-2" tvg-logo="https://logo.m3uassets.com/canal5.png" group-title="México",Canal 5 HD · señal 2
-http://iptvgo.cc/live/Will1/Will1/716869.m3u8
 #EXTINF:-1 tvg-id="canal-5-tv-cozumel" tvg-logo="https://i.imgur.com/0nzNMuP.jpeg" group-title="México",Canal 5 TV Cozumel
 https://video0.rogohosting.com:19360/tvcozumel/tvcozumel.m3u8
 #EXTINF:-1 tvg-id="canal-del-congreso-45-1" tvg-logo="https://i.imgur.com/xAC6gQO.png" group-title="México",Canal del Congreso 45.1
@@ -23131,8 +22999,6 @@ https://igd-it-runtime.otteravision.com/igd/it/it.m3u8
 https://video0.rogohosting.com:19360/sisjalisciense/sisjalisciense.m3u8
 #EXTINF:-1 tvg-id="las-estrellas" tvg-logo="https://i.imgur.com/g5ShxZ7.png" group-title="México",Las Estrellas
 http://m3u.tvcluboficial.com/free/ReachBot/Kip/118.m3u8
-#EXTINF:-1 tvg-id="las-estrellas-senal-2" tvg-logo="https://i.imgur.com/g5ShxZ7.png" group-title="México",Las Estrellas · señal 2
-http://m3u.tvcluboficial.com/free/ReachBot/Kip/114.m3u8
 #EXTINF:-1 tvg-id="lobo-tv" tvg-logo="https://i.imgur.com/3fA50RJ.png" group-title="México",Lobo TV
 https://5ca3e84a76d30.streamlock.net/tvlobo/videotvlobo/playlist.m3u8
 #EXTINF:-1 tvg-id="mc" tvg-logo="https://i.imgur.com/TAjbaml.png" group-title="México",MC
@@ -23143,10 +23009,6 @@ https://5fe2654d6127d.streamlock.net/mexiquense/videomexiquense/playlist.m3u8?wm
 https://5e50264bd6766.streamlock.net/mexiquense/videomexiquense/playlist.m3u8
 #EXTINF:-1 tvg-id="monte-maria" tvg-logo="https://i.imgur.com/0rMHbbM.png" group-title="México",Monte Maria
 https://5ca9af4645e15.streamlock.net/montemaria/videomontemaria/playlist.m3u8
-#EXTINF:-1 tvg-id="multimedios" tvg-logo="https://logo.m3uassets.com/multimedios.png" group-title="México",Multimedios
-http://m3u.tvcluboficial.com/free/ReachBot/Kip/690.m3u8
-#EXTINF:-1 tvg-id="multimedios-monterrey" tvg-logo="" group-title="México",Multimedios Monterrey
-http://m3u.tvcluboficial.com/free/ReachBot/Kip/691.m3u8
 #EXTINF:-1 tvg-id="multipremier" tvg-logo="https://i.imgur.com/H3PzGZW.png" group-title="México",MultiPremier
 http://168.196.127.137:6001/play/a08n/index.m3u8
 #EXTINF:-1 tvg-id="national-geographic" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/Natgeologo.svg/960px-Natgeologo.svg.png" group-title="México",National Geographic
@@ -23193,12 +23055,6 @@ https://s5.mexside.net:1936/tvmigrante/tvmigrante/playlist.m3u8
 https://5e50264bd6766.streamlock.net/tvunam/videotvunam/chunklist_w1404092117_DVR.m3u8
 #EXTINF:-1 tvg-id="uaa-tv" tvg-logo="https://i.imgur.com/brCSiGh.png" group-title="México",UAA TV
 https://5fe2654d6127d.streamlock.net/uaa2/videouaa2/playlist.m3u8
-#EXTINF:-1 tvg-id="unicable" tvg-logo="https://logo.m3uassets.com/unicable.png" group-title="México",Unicable
-http://m3u.tvcluboficial.com/free/ReachBot/Kip/978.m3u8
-#EXTINF:-1 tvg-id="unicable-hd" tvg-logo="https://logo.m3uassets.com/unicable.png" group-title="México",Unicable HD
-http://m3u.tvcluboficial.com/free/ReachBot/Kip/981.m3u8
-#EXTINF:-1 tvg-id="unicable-hd-senal-2" tvg-logo="https://logo.m3uassets.com/unicable.png" group-title="México",Unicable HD · señal 2
-http://iptvgo.cc/live/Will1/Will1/716851.m3u8
 #EXTINF:-1 tvg-id="vb-media-tv" tvg-logo="https://i.imgur.com/5qlVblr.png" group-title="México",VB Media TV
 https://capomo01-enitv.eninetworks.com/locales_vbmedia_publico/index.m3u8
 #EXTINF:-1 tvg-id="vision-television" tvg-logo="https://i.imgur.com/HV5tgcM.png" group-title="México",Vision Television
@@ -23257,6 +23113,8 @@ http://iptvgo.cc/live/Will1/Will1/716822.m3u8
 http://iptvgo.cc/live/Will1/Will1/716820.m3u8
 #EXTINF:-1 tvg-id="canal-4-televisa-myt-uhd" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/1/1b/Canal_4_TCS.png" group-title="México",CANAL 4 Televisa Myt UHD
 http://iptvgo.cc/live/Will1/Will1/716870.m3u8
+#EXTINF:-1 tvg-id="canal-5-hd" tvg-logo="https://logo.m3uassets.com/canal5.png" group-title="México",Canal 5 HD
+http://iptvgo.cc/live/Will1/Will1/716869.m3u8
 #EXTINF:-1 tvg-id="canal-5-uhd" tvg-logo="https://logo.m3uassets.com/canal5.png" group-title="México",Canal 5 UHD
 http://iptvgo.cc/live/Will1/Will1/716868.m3u8
 #EXTINF:-1 tvg-id="canal-6-cdmx-fhd" tvg-logo="https://logo.iptveditor.com/canal6.png" group-title="México",Canal 6 CDMX (FHD)
@@ -23427,10 +23285,6 @@ http://iptvgo.cc/live/Will1/Will1/716628.m3u8
 http://168.196.127.137:6001/play/a08o/index.m3u8
 #EXTINF:-1 tvg-id="claro-cinema" tvg-logo="https://i.imgur.com/SOLGQxQ.jpg" group-title="México",Claro Cinema
 http://45.171.64.30:6060/play/a039/index.m3u8
-#EXTINF:-1 tvg-id="distrito-comedia" tvg-logo="https://logo.m3uassets.com/distritocomedia.png" group-title="México",Distrito Comedia
-http://m3u.tvcluboficial.com/free/ReachBot/Kip/293.m3u8
-#EXTINF:-1 tvg-id="distrito-comedia-senal-2" tvg-logo="https://logo.m3uassets.com/distritocomedia.png" group-title="México",Distrito Comedia · señal 2
-http://iptvgo.cc/live/Will1/Will1/716714.m3u8
 #EXTINF:-1 tvg-id="golden-plus" tvg-logo="https://i.imgur.com/OOEkyM2.png" group-title="México",Golden Plus
 http://45.5.118.152:8000/play/a03p/index.m3u8
 #EXTINF:-1 tvg-id="lifetime-latin-america" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9c/Logo_Lifetime_2020.svg/960px-Logo_Lifetime_2020.svg.png" group-title="México",Lifetime Latin America
@@ -23701,8 +23555,6 @@ https://movil.ejeserver.com/live/mas23tv.m3u8
 https://movil.ejeserver.com/live/nextv.m3u8
 #EXTINF:-1 tvg-id="pindin-tv" tvg-logo="https://i.imgur.com/UaQC0l8.jpeg" group-title="Panamá",Pindin TV
 https://sistemastr.tropicalmoonmedia.com/live/7C452409423F57ADC960F6405635267F/7.m3u8
-#EXTINF:-1 tvg-id="rpc" tvg-logo="https://logo.m3uassets.com/rpc4.png" group-title="Panamá",RPC
-http://m3u.tvcluboficial.com/free/ReachBot/Kip/1158.m3u8
 #EXTINF:-1 tvg-id="super-q" tvg-logo="https://i.imgur.com/ocTnqi7.png" group-title="Panamá",Super Q
 https://vcp8.myplaytv.com:1936/superq/superq/playlist.m3u8
 #EXTINF:-1 tvg-id="telemetro" tvg-logo="https://i.imgur.com/vJJrGgV.png" group-title="Panamá",Telemetro
@@ -23921,8 +23773,6 @@ http://45.184.109.10/live/69393EAE6ADBC65A68F942022362A202/67.m3u8
 https://video.hostingcaaguazu.com:19360/uniradiotv/uniradiotv.m3u8
 #EXTINF:-1 tvg-id="villa-elisa-radio-tv" tvg-logo="https://i.imgur.com/ryzCsvy.jpg" group-title="Paraguay",Villa Elisa Radio TV
 https://copacogen.desdeparaguay.net/villaelisatv/villaelisatv/playlist.m3u8?admin=nacion
-#EXTINF:-1 tvg-id="liga-1-max-hd" tvg-logo="" group-title="Perú",Liga 1 Max HD
-http://m3u.tvcluboficial.com/free/ReachBot/Kip/1070.m3u8
 #EXTINF:-1 tvg-id="best-cable-sports-peru-hd" tvg-logo="https://logo.m3uassets.com/bestcablesportsperu.png" group-title="Perú",Best Cable Sports Perú HD
 http://iptvgo.cc/live/Will1/Will1/688371.m3u8
 #EXTINF:-1 tvg-id="contacto-deportivo-futbol-moyobamba" tvg-logo="https://logo.m3uassets.com/contactodeportivo.png" group-title="Perú",Contacto Deportivo Fútbol (Moyobamba)
@@ -23967,8 +23817,6 @@ https://live-evg8.tv360.bitel.com.pe/bitel/abctelevisionSRT/playlist.m3u8
 https://live-evg8.tv360.bitel.com.pe/bitel/agroSRT/playlist.m3u8
 #EXTINF:-1 tvg-id="amazonica-tv" tvg-logo="https://i.imgur.com/22ebHAX.jpeg" group-title="Perú",Amazonica TV
 https://live-evg8.tv360.bitel.com.pe/bitel/amazonicatvSRT/playlist.m3u8
-#EXTINF:-1 tvg-id="america" tvg-logo="" group-title="Perú",America
-http://m3u.tvcluboficial.com/free/ReachBot/Kip/35.m3u8
 #EXTINF:-1 tvg-id="america-internacional" tvg-logo="https://i.imgur.com/4ZTKAGd.png" group-title="Perú",America Internacional
 https://api-ott.americatv.com.pe/loggingmediaurlpassthrough/a.m3u8?ads.gdpr=0&ap=1&app_name=Whale+TV%2B&app_store=Browser&brand_name=&cb=&content_categories=IAB19-29%2CIAB12&content_custom_1_param=OTTera&content_custom_2_param=F%2CM&content_custom_3_param=18-20%2C21-24%2C25-29%2C30-34%2C35-39%2C40-44%2C45-49%2C50-54%2C55-59&content_episode=&content_genre=News&content_id=&content_livestream=1&content_producer_name=OTTera_AmericaTV_AmericaTelevision&content_season=&content_series=&content_title=&coppa=0&device_make=&device_model=&did=&dnt=&dur=&gdpr=1&gdpr_consent=&h=&ic=IAB1&id=10&ip=&language=&lmt=&max_dur=30&min_dur=5&mute=0&partner=whaletv&placement=1&rating=12%2B&skip=0&tag_id=139913&tv_language=&tv_model=&tv_vendor=&ua=&url=&us_privacy=1YNN&version=12&w=&wtv_channel_id=0470
 #EXTINF:-1 tvg-id="america-television" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4c/Am%C3%A9rica_Televisi%C3%B3n.svg/500px-Am%C3%A9rica_Televisi%C3%B3n.svg.png" group-title="Perú",America Television
@@ -23984,10 +23832,6 @@ http://190.93.224.42/ATV/index.m3u8
 http://45.171.108.253:8888/ATV/index.m3u8
 #EXTINF:-1 tvg-id="atv-senal-3" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/3/32/ATV_Peru_2025.svg/1920px-ATV_Peru_2025.svg.png" group-title="Perú",ATV · señal 3
 http://iptvgo.cc/live/Will1/Will1/688421.m3u8
-#EXTINF:-1 tvg-id="atv-hd" tvg-logo="https://logo.m3uassets.com/atv.png" group-title="Perú",ATV HD
-http://m3u.tvcluboficial.com/free/ReachBot/Kip/1063.m3u8
-#EXTINF:-1 tvg-id="atv-hd-senal-2" tvg-logo="https://logo.m3uassets.com/atv.png" group-title="Perú",ATV HD · señal 2
-http://iptvgo.cc/live/Will1/Will1/688422.m3u8
 #EXTINF:-1 tvg-id="atv-sur" tvg-logo="https://i.imgur.com/LnyVa5H.png" group-title="Perú",ATV Sur
 http://190.93.224.42/ATV-SUR/index.m3u8
 #EXTINF:-1 tvg-id="bella-abanquina-tv" tvg-logo="https://i.imgur.com/bORM4rt.png" group-title="Perú",Bella Abanquina TV
@@ -24054,8 +23898,6 @@ https://iptv.latremenda.pe/LaTremendaTv/tracks-v1a1/mono.m3u8
 #EXTINF:-1 tvg-id="latina" tvg-logo="https://i.imgur.com/MOsWriY.png" group-title="Perú",Latina
 http://190.93.224.42/LATINA/index.m3u8
 #EXTINF:-1 tvg-id="latina-senal-2" tvg-logo="https://i.imgur.com/MOsWriY.png" group-title="Perú",Latina · señal 2
-http://m3u.tvcluboficial.com/free/ReachBot/Kip/765.m3u8
-#EXTINF:-1 tvg-id="latina-senal-3" tvg-logo="https://i.imgur.com/MOsWriY.png" group-title="Perú",Latina · señal 3
 http://iptvgo.cc/live/Will1/Will1/688419.m3u8
 #EXTINF:-1 tvg-id="latina-clasicos" tvg-logo="https://raw.githubusercontent.com/CINECITY2023/cinecity/refs/heads/cinecity.net/logos/canales-internacionales/CHlatinaclasicosperu.png" group-title="Perú",Latina Clasicos
 https://jireh-1-hls-video-ar-isp.dps.live/hls-video/plus226/latina2/latina2.smil/latina2/livestream1/chunks.m3u8
@@ -24179,8 +24021,6 @@ https://play.agenciastreaming.com:8081/uniteltv/index.m3u8
 http://15.204.246.24:8080/UniversalHD/index.m3u8
 #EXTINF:-1 tvg-id="universitaria-tv" tvg-logo="https://i.imgur.com/OcDimHX.png" group-title="Perú",Universitaria TV
 https://live-evg11.tv360.bitel.com.pe/bitel/uraniotv/playlist.m3u8
-#EXTINF:-1 tvg-id="ur-latina-tv" tvg-logo="" group-title="Perú",UR Latina TV
-http://m3u.tvcluboficial.com/free/ReachBot/Kip/609.m3u8
 #EXTINF:-1 tvg-id="uranio-tv" tvg-logo="https://i.imgur.com/EeNpfIr.png" group-title="Perú",Uranio TV
 https://live-evg8.tv360.bitel.com.pe/bitel/uranioyurimaguasSRT/playlist.m3u8
 #EXTINF:-1 tvg-id="usil-tv" tvg-logo="https://i.imgur.com/9OXF9EK.png" group-title="Perú",Usil TV
@@ -24222,6 +24062,8 @@ http://iptvgo.cc/live/Will1/Will1/688423.m3u8
 http://iptvgo.cc/live/Will1/Will1/688259.m3u8
 #EXTINF:-1 tvg-id="asiritv-lima-hd" tvg-logo="https://logo.m3uassets.com/asiritv.png" group-title="Perú",AsiriTV (Lima) HD
 http://iptvgo.cc/live/Will1/Will1/688377.m3u8
+#EXTINF:-1 tvg-id="atv-hd" tvg-logo="https://logo.m3uassets.com/atv.png" group-title="Perú",ATV HD
+http://iptvgo.cc/live/Will1/Will1/688422.m3u8
 #EXTINF:-1 tvg-id="atv-sdt" tvg-logo="https://logo.m3uassets.com/atv.png" group-title="Perú",ATV SDT
 http://iptvgo.cc/live/Will1/Will1/688376.m3u8
 #EXTINF:-1 tvg-id="atv-sur-peru-hd" tvg-logo="https://logo.m3uassets.com/atvsur.png" group-title="Perú",ATV SUR (Perú) HD

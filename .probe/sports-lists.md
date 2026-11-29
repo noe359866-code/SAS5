@@ -1,45 +1,45 @@
 # Sonda 11: canales de deportes en listas públicas (iptv-org)
 
-Fecha: 2026-11-26T00:58:19.506Z
+Fecha: 2026-11-28T22:15:36.631Z
 
-lista categories/sports.m3u: HTTP 200 · 134268 B
-lista countries/ar.m3u: HTTP 200 · 53406 B
-lista countries/mx.m3u: HTTP 200 · 37395 B
-lista countries/co.m3u: HTTP 200 · 36380 B
-lista countries/cl.m3u: HTTP 200 · 44725 B
-lista countries/pe.m3u: HTTP 200 · 47591 B
-lista countries/es.m3u: HTTP 200 · 74365 B
-lista countries/uy.m3u: HTTP 200 · 16352 B
-lista countries/ve.m3u: HTTP 200 · 22737 B
-lista countries/do.m3u: HTTP 200 · 56260 B
-lista countries/ec.m3u: HTTP 200 · 25795 B
-lista countries/us.m3u: HTTP 200 · 343898 B
+lista categories/sports.m3u: HTTP 200 · 135721 B
+lista countries/ar.m3u: HTTP 200 · 53516 B
+lista countries/mx.m3u: HTTP 200 · 37444 B
+lista countries/co.m3u: HTTP 200 · 36301 B
+lista countries/cl.m3u: HTTP 200 · 44833 B
+lista countries/pe.m3u: HTTP 200 · 47984 B
+lista countries/es.m3u: HTTP 200 · 75649 B
+lista countries/uy.m3u: HTTP 200 · 16446 B
+lista countries/ve.m3u: HTTP 200 · 23220 B
+lista countries/do.m3u: HTTP 200 · 56561 B
+lista countries/ec.m3u: HTTP 200 · 26383 B
+lista countries/us.m3u: HTTP 200 · 339806 B
 
-canales que coinciden: 161 de 3917 entradas
+canales que coinciden: 160 de 3918 entradas
 
 | Canal | Lista | Grupo | URL | Verificación |
 |---|---|---|---|---|
-| beIN Sports 1 Turk (1080p) | categories/sports.m3u | Sports | vuvuu-geil-m3u8.yaskar661.workers.dev/?(71 B) | HLS VÁLIDO · 801 ms |
-| Claro Sports (1080p) | categories/sports.m3u | Sports | 45.171.64.30/play/a00w/index.m3u8 | HLS VÁLIDO 1v · 112 ms |
-| DAZN Combat (684p) | categories/sports.m3u | Sports | jmp2.uk/plu-64d626ac9b414d000820e2fc.m3u8 | HLS VÁLIDO · 428 ms |
-| DAZN Darts x Pluto TV | categories/sports.m3u | Sports | jmp2.uk/plu-64b67f0424ade50008a3be17.m3u8 | HLS VÁLIDO · 238 ms |
-| DAZN Heldinnen x Pluto TV | categories/sports.m3u | Sports | jmp2.uk/plu-64afe50c5dc16600087f3227.m3u8 | HLS VÁLIDO · 181 ms |
-| ESPN 2 Latin America Colombia (1080p) | categories/sports.m3u | Sports | 38.211.118.56/play/a0fa/index.m3u8 | HLS VÁLIDO 1v · 167 ms |
-| ESPN 4 (Brazil) (1080p) | categories/sports.m3u | Sports | 181.78.197.59/play/a07n/index.m3u8 | HLS VÁLIDO 1v · 171 ms |
-| ESPN (Brazil) (1080p) | categories/sports.m3u | Sports | 181.78.197.59/play/a07z/index.m3u8 | HLS VÁLIDO 1v · 194 ms |
-| ESPN Latin America Colombia (1080p) | categories/sports.m3u | Sports | 181.78.211.244/play/a08q/index.m3u8 | HLS VÁLIDO 1v · 164 ms |
-| Fox Deportes (720p) | categories/sports.m3u | Sports | live-manifest.production-public.tubi.io/live/d906efca-1302-4e29-b0d9-9a1d7a305d69/playlist.m3u | HLS VÁLIDO 1v · 641 ms |
-| Fox Sports HD | categories/sports.m3u | Sports | 45.184.109.10/live/69393EAE6ADBC65A68F942022362A202/1552.m3u8 | HLS VÁLIDO · 540 ms |
-| Fox Sports News (1080p) | categories/sports.m3u | News;Sports | skynewsau-live-premium.akamaized.net/hls/live/2105307/foxsportsnews/live_1080p.m3u8 | HLS VÁLIDO · 533 ms |
-| Pluto TV Deportes | categories/sports.m3u | Sports | jmp2.uk/plu-5dcde07af1c85b0009b18651.m3u8 | HLS VÁLIDO · 218 ms |
-| Teledeporte (720p) [Geo-blocked] | categories/sports.m3u | Sports | rtvelivestream.rtve.es/rtvesec/tdp/tdp_main.m3u8 | HLS VÁLIDO · 386 ms |
-| TNT Sports (Argentina) | categories/sports.m3u | Sports | 45.184.109.10/live/69393EAE6ADBC65A68F942022362A202/86.m3u8 | HLS VÁLIDO · 412 ms |
-| TNT Sports (Chile) (480p) | categories/sports.m3u | Sports | 205.235.6.29/play/a0xa/index.m3u8 | HLS VÁLIDO 1v · 227 ms |
-| TyC Sports (1080p) | categories/sports.m3u | Sports | amg26268-amg26268c14-freelivesports-emea-10267.playouts.now.amagi.tv/ts-us-e2-n2/playlist/amg26268-sportsstudio-tycsports-f | HLS VÁLIDO 1v · 141 ms |
-| TyC Sports USA | categories/sports.m3u | Sports | 45.170.130.224/play/a020/index.m3u8 | HLS VÁLIDO 1v · 273 ms |
+| Claro Sports (1080p) | categories/sports.m3u | Sports | 45.171.64.30/play/a00w/index.m3u8 | HLS VÁLIDO 1v · 195 ms |
+| DAZN Combat (684p) | categories/sports.m3u | Sports | jmp2.uk/plu-64d626ac9b414d000820e2fc.m3u8 | HLS VÁLIDO · 330 ms |
+| DAZN Darts x Pluto TV | categories/sports.m3u | Sports | jmp2.uk/plu-64b67f0424ade50008a3be17.m3u8 | HLS VÁLIDO · 120 ms |
+| DAZN Heldinnen x Pluto TV | categories/sports.m3u | Sports | jmp2.uk/plu-64afe50c5dc16600087f3227.m3u8 | HLS VÁLIDO · 176 ms |
+| ESPN 2 Latin America Colombia (1080p) | categories/sports.m3u | Sports | 38.211.118.56/play/a0fa/index.m3u8 | HLS VÁLIDO 1v · 257 ms |
+| ESPN 4 (Brazil) (1080p) | categories/sports.m3u | Sports | 181.78.197.59/play/a07n/index.m3u8 | HLS VÁLIDO 1v · 268 ms |
+| ESPN 5 Latin America (1080p) | categories/sports.m3u | Sports | 181.78.12.119/play/ch19/index.m3u8 | HLS VÁLIDO 1v · 265 ms |
+| ESPN (Brazil) (1080p) | categories/sports.m3u | Sports | 181.78.197.59/play/a07z/index.m3u8 | HLS VÁLIDO 1v · 290 ms |
+| ESPN Latin America Colombia (1080p) | categories/sports.m3u | Sports | 181.78.211.244/play/a08q/index.m3u8 | HLS VÁLIDO 1v · 257 ms |
+| Fox Deportes (720p) | categories/sports.m3u | Sports | live-manifest.production-public.tubi.io/live/d906efca-1302-4e29-b0d9-9a1d7a305d69/playlist.m3u | HLS VÁLIDO 1v · 268 ms |
+| Fox Sports HD | categories/sports.m3u | Sports | 45.184.109.10/live/69393EAE6ADBC65A68F942022362A202/1552.m3u8 | HLS VÁLIDO · 800 ms |
+| Fox Sports News (1080p) | categories/sports.m3u | News;Sports | skynewsau-live-premium.akamaized.net/hls/live/2105307/foxsportsnews/live_1080p.m3u8 | HLS VÁLIDO · 382 ms |
+| Pluto TV Deportes | categories/sports.m3u | Sports | jmp2.uk/plu-5dcde07af1c85b0009b18651.m3u8 | HLS VÁLIDO · 191 ms |
+| Teledeporte (720p) [Geo-blocked] | categories/sports.m3u | Sports | rtvelivestream.rtve.es/rtvesec/tdp/tdp_main.m3u8 | HLS VÁLIDO · 539 ms |
+| TNT Sports (Argentina) | categories/sports.m3u | Sports | 45.184.109.10/live/69393EAE6ADBC65A68F942022362A202/86.m3u8 | HLS VÁLIDO · 601 ms |
+| TNT Sports (Chile) (480p) | categories/sports.m3u | Sports | 205.235.6.29/play/a0xa/index.m3u8 | HLS VÁLIDO 1v · 275 ms |
+| TyC Sports (1080p) | categories/sports.m3u | Sports | amg26268-amg26268c14-freelivesports-emea-10267.playouts.now.amagi.tv/ts-us-e2-n2/playlist/amg26268-sportsstudio-tycsports-f | HLS VÁLIDO 1v · 228 ms |
+| TyC Sports USA | categories/sports.m3u | Sports | 45.170.130.224/play/a020/index.m3u8 | HLS VÁLIDO 1v · 400 ms |
 | Azteca Deportes Network (720p) | categories/sports.m3u | Sports | 38.194.226.190/play/a02r/index.m3u8 | HTTP 0 TypeError:ECONNREFUSED · — |
-| beIN Sports 1 | categories/sports.m3u | Sports | vg162.adcdsd123321.shop/7.m3u8 | HTTP 403 · <!DOCTYPE html>
-<html class="no-js" lang |
+| beIN Sports 1 Turk (1080p) | categories/sports.m3u | Sports | vuvuu-geil-m3u8.yaskar661.workers.dev/?(71 B) | HTTP 429 · <!DOCTYPE html>
+<!--[if lt IE 7]> <html  |
 | beIN Sports USA (576p) | categories/sports.m3u | Sports | tvsen6.aynaott.com/beinsports/index.m3u8 | HTTP 404 · not found
  |
 | beIN SPORTS XTRA (1080p) | categories/sports.m3u | Sports | bein-xtra-bein.amagi.tv/playlist.m3u8 | HTTP 206 · #EXTM3U
@@ -57,10 +57,11 @@ canales que coinciden: 161 de 3917 entradas
 | DAZN 2 Germany | categories/sports.m3u | Sports | 45.142.104.86/stream/15/index.m3u8 | HTTP 0 TypeError:UND_ERR_CONNECT_TIMEOUT · — |
 | DAZN 3 Portugal (720p) | categories/sports.m3u | Sports | 23.237.104.106/DAZN_3/index.m3u8 | HTTP 206 · #EXTM3U
 #EXT-X-STREAM-INF:CLOSED-CAPTION |
-| DAZN F1 | categories/sports.m3u | Sports | tvorb.net/ZTV/6918-live.m3u8 | HTTP 0 TypeError:ENOTFOUND · — |
+| DAZN F1 (1080p) | categories/sports.m3u | Sports | 45.134.141.161/ARG/Formula_1_HD/index.m3u8 | HTTP 206 · #EXTM3U
+#EXT-X-STREAM-INF:AVERAGE-BANDWI |
 | DeporTV (1080p) | categories/sports.m3u | Sports | 158.172.155.130/play/a09y/index.m3u8 | HTTP 0 TypeError:UND_ERR_CONNECT_TIMEOUT · — |
 | DSports 2 | categories/sports.m3u | Sports | 45.134.141.161/ARG/DTV_SP2/tracks-v1a1/mono.m3u8 | HTTP 206 · #EXTM3U
-#EXT-X-TARGETDURATION:6
+#EXT-X-TARGETDURATION:5
 #EXT-X-V |
 | DSports (1080p) | categories/sports.m3u | Sports | 38.187.7.252/play/a03d/index.m3u8 | HTTP 0 TypeError:ECONNREFUSED · — |
 | ESPN 2 (Netherlands) (360p) | categories/sports.m3u | Sports | lb.iptvnetwork.net/ls28/10042/playlist.m3u8 | HTTP 0 TypeError:ENOTFOUND · — |
@@ -76,8 +77,6 @@ canales que coinciden: 161 de 3917 entradas
 | ESPN 3 Latin America Argentina | categories/sports.m3u | Sports | bantel-cdn1.iptvperu.tv/btnscrtn/espn3-mux/playlist.m3u8 | HTTP 403 · <html><head><title>Forbidden</title></he |
 | ESPN 4 (Netherlands) | categories/sports.m3u | Sports | lb.iptvnetwork.net/ls28/10044/playlist.m3u8 | HTTP 0 TypeError:ENOTFOUND · — |
 | ESPN 4 Latin America (1080p) | categories/sports.m3u | Sports | barinaslive1.boldmss.com/ESPN_4/ESPN_4.isml/ESPN_4.m3u8 | HTTP 403 · <html>
-<head><title>403 Forbidden</titl |
-| ESPN 5 Latin America (1080p) | categories/sports.m3u | Sports | barinaslive1.boldmss.com/ESPN_5/ESPN_5.isml/ESPN_5.m3u8 | HTTP 403 · <html>
 <head><title>403 Forbidden</titl |
 | ESPN 6 Latin America (1080p) | categories/sports.m3u | Sports | barinaslive1.boldmss.com/ESPN_6/ESPN_6.isml/ESPN_6.m3u8 | HTTP 403 · <html>
 <head><title>403 Forbidden</titl |

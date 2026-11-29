@@ -55,7 +55,9 @@ test('la ficha y reproducción de un canal salen de la misma entrada M3U', async
   assert.equal(meta.meta.id, channel.id);
   assert.equal(meta.meta.name, channel.name);
   const streams = await core.handleStream('tv', channel.id);
-  assert.equal(streams.streams.length, 1);
+  const rawChannel = playlist.playlistChannelById(channel.id);
+  assert.ok(streams.streams.length >= 1);
+  assert.equal(streams.streams.length, Math.min(8, rawChannel.urls.length));
   assert.equal(streams.streams[0].name, channel.name);
   assert.match(streams.streams[0].url, /^https?:\/\//);
 });

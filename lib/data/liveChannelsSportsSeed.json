@@ -1,0 +1,202 @@
+[
+ {
+  "name": "ESPN",
+  "slug": "espn",
+  "topic": "deportes",
+  "country": "",
+  "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/ESPN_wordmark.svg/960px-ESPN_wordmark.svg.png",
+  "url": "http://181.78.211.244:8005/play/a08q/index.m3u8",
+  "ref": "",
+  "unverified": false
+ },
+ {
+  "name": "ESPN 2",
+  "slug": "espn2",
+  "topic": "deportes",
+  "country": "",
+  "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bf/ESPN2_logo.svg/960px-ESPN2_logo.svg.png",
+  "url": "http://38.211.118.56:50002/play/a0fa/index.m3u8",
+  "ref": "",
+  "unverified": false
+ },
+ {
+  "name": "ESPN Premium",
+  "slug": "espn-premium",
+  "topic": "deportes",
+  "country": "",
+  "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a1/ESPN_Premium_logo.svg/960px-ESPN_Premium_logo.svg.png",
+  "url": "http://45.134.141.161:2200/ARG/ESPN_Premium_Argentina_HD/tracks-v1a1/mono.m3u8",
+  "ref": "",
+  "unverified": false
+ },
+ {
+  "name": "ESPN Premium",
+  "slug": "espn-premium",
+  "topic": "deportes",
+  "country": "",
+  "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a1/ESPN_Premium_logo.svg/960px-ESPN_Premium_logo.svg.png",
+  "url": "http://45.134.141.161/ARG/ESPN_Premium_Argentina_HD/tracks-v1a1/mono.m3u8",
+  "ref": "",
+  "unverified": false
+ },
+ {
+  "name": "Fox Sports",
+  "slug": "fox-sports",
+  "topic": "deportes",
+  "country": "",
+  "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0c/FOX_Sports_logo.svg/960px-FOX_Sports_logo.svg.png",
+  "url": "http://45.184.109.10/live/69393EAE6ADBC65A68F942022362A202/1552.m3u8",
+  "ref": "",
+  "unverified": false
+ },
+ {
+  "name": "Fox Sports 1",
+  "slug": "fox-sports-1",
+  "topic": "deportes",
+  "country": "",
+  "logo": "https://i.imgur.com/O9BapV9.png",
+  "url": "http://85.237.89.160:9590/usa-s/FOX-SPORTS-1/index.m3u8",
+  "ref": "",
+  "unverified": false
+ },
+ {
+  "name": "Fox Deportes",
+  "slug": "fox-deportes",
+  "topic": "deportes",
+  "country": "",
+  "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3b/FOX_Deportes_logo.png/960px-FOX_Deportes_logo.png",
+  "url": "https://live-manifest.production-public.tubi.io/live/d906efca-1302-4e29-b0d9-9a1d7a305d69/playlist.m3u8",
+  "ref": "",
+  "unverified": false
+ },
+ {
+  "name": "DSports 2 (DGO)",
+  "slug": "dsports2",
+  "topic": "deportes",
+  "country": "",
+  "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/10/DIRECTV_Sports_2_Latin_America_%282018%29.svg/960px-DIRECTV_Sports_2_Latin_America_%282018%29.svg.png",
+  "url": "http://45.134.141.161:2200/ARG/DTV_SP2/tracks-v1a1/mono.m3u8",
+  "ref": "",
+  "unverified": false
+ },
+ {
+  "name": "DSports 2 (DGO)",
+  "slug": "dsports2",
+  "topic": "deportes",
+  "country": "",
+  "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/10/DIRECTV_Sports_2_Latin_America_%282018%29.svg/960px-DIRECTV_Sports_2_Latin_America_%282018%29.svg.png",
+  "url": "http://45.134.141.161/ARG/DTV_SP2/tracks-v1a1/mono.m3u8",
+  "ref": "",
+  "unverified": false
+ },
+ {
+  "name": "DAZN",
+  "slug": "dazn",
+  "topic": "deportes",
+  "country": "",
+  "logo": "https://i.imgur.com/2Z2EmZF.png",
+  "url": "https://jmp2.uk/plu-64d626ac9b414d000820e2fc.m3u8",
+  "ref": "",
+  "unverified": false
+ },
+ {
+  "name": "DAZN",
+  "slug": "dazn",
+  "topic": "deportes",
+  "country": "",
+  "logo": "https://i.imgur.com/2Z2EmZF.png",
+  "url": "https://jmp2.uk/plu-64b67f0424ade50008a3be17.m3u8",
+  "ref": "",
+  "unverified": false
+ },
+ {
+  "name": "DAZN",
+  "slug": "dazn",
+  "topic": "deportes",
+  "country": "",
+  "logo": "https://i.imgur.com/2Z2EmZF.png",
+  "url": "http://45.134.141.161:2200/ARG/Formula_1_HD/index.m3u8",
+  "ref": "",
+  "unverified": false
+ },
+ {
+  "name": "DAZN Combat",
+  "slug": "dazn-combat",
+  "topic": "deportes",
+  "country": "",
+  "logo": "https://i.postimg.cc/VsW3Jsrz/logo-DAZN-Combat.png",
+  "url": "https://jmp2.uk/plu-64d626ac9b414d000820e2fc.m3u8",
+  "ref": "",
+  "unverified": false
+ },
+ {
+  "name": "TNT Sports",
+  "slug": "tnt-sports",
+  "topic": "deportes",
+  "country": "",
+  "logo": "https://github.com/tv-logo/tv-logos/blob/main/countries/united-kingdom/tnt-sports-1-uk.png?raw=true",
+  "url": "http://45.184.109.10/live/69393EAE6ADBC65A68F942022362A202/86.m3u8",
+  "ref": "",
+  "unverified": false
+ },
+ {
+  "name": "TNT Sports",
+  "slug": "tnt-sports",
+  "topic": "deportes",
+  "country": "",
+  "logo": "https://github.com/tv-logo/tv-logos/blob/main/countries/united-kingdom/tnt-sports-1-uk.png?raw=true",
+  "url": "http://205.235.6.29:8000/play/a0xa/index.m3u8",
+  "ref": "",
+  "unverified": false
+ },
+ {
+  "name": "TyC Sports",
+  "slug": "tyc-sports",
+  "topic": "deportes",
+  "country": "",
+  "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/54/TyC_Sports_logo.svg/960px-TyC_Sports_logo.svg.png",
+  "url": "https://amg26268-amg26268c14-freelivesports-emea-10267.playouts.now.amagi.tv/ts-us-e2-n2/playlist/amg26268-sportsstudio-tycsports-freelivesportsemea/playlist.m3u8",
+  "ref": "",
+  "unverified": false
+ },
+ {
+  "name": "Win Sports",
+  "slug": "win-sports",
+  "topic": "deportes",
+  "country": "",
+  "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5c/Win_Sports_logo.svg/960px-Win_Sports_logo.svg.png",
+  "url": "http://138.121.15.230:9002/WIN-SPORT/index.m3u8",
+  "ref": "",
+  "unverified": false
+ },
+ {
+  "name": "Claro Sports",
+  "slug": "claro-sports",
+  "topic": "deportes",
+  "country": "",
+  "logo": "https://i.imgur.com/n0kd17r.png",
+  "url": "http://45.171.64.30:6060/play/a00w/index.m3u8",
+  "ref": "",
+  "unverified": false
+ },
+ {
+  "name": "beIN Sports XTRA en Español",
+  "slug": "bein-xtra-es",
+  "topic": "deportes",
+  "country": "",
+  "logo": "https://i.imgur.com/V562tpO.png",
+  "url": "https://dc1644a9jazgj.cloudfront.net/beIN_Sports_Xtra_Espanol.m3u8",
+  "ref": "",
+  "unverified": false
+ },
+ {
+  "name": "Pluto TV Deportes",
+  "slug": "pluto-deportes",
+  "topic": "deportes",
+  "country": "",
+  "logo": "https://images.pluto.tv/channels/5dcde07af1c85b0009b18651/colorLogoPNG_1766080575034.png",
+  "url": "https://jmp2.uk/plu-5dcde07af1c85b0009b18651.m3u8",
+  "ref": "",
+  "unverified": false
+ }
+]

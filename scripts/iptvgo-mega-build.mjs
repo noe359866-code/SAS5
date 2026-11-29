@@ -120,6 +120,7 @@ const PANEL_TOPIC = [
 ];
 
 const { cleanChannelName: cleanName } = require('../lib/liveChannelNames');
+const { badChannelReason } = require('../lib/liveChannelFilter');
 const { thematicCategoryOf } = require('../lib/liveTopics');
 
 const BANNER = /[☆▁▂▄▅▆▇█▀]|={3,}|\|{3,}|-{4,}/;
@@ -181,9 +182,18 @@ async function api(action = '') {
       const country = countryOfCategory(cat);
       let topic = '';
       for (const [re, t] of PANEL_TOPIC) if (re.test(cat)) { topic = t; break; }
-      const name = cleanName(ch.name, topic || undefined);
+      const name = cleanName(ch.name, country || topic || undefined);
       if (!topic) topic = thematicCategoryOf(name, '');
-      if (!name || (name.match(/[a-záéíóúñ]/gi) || []).length < 2) { skippedJunk += 1; continue; }
+      const url = `${BASE}/live/${qs.split('&')[0].split('=')[1]}/${qs.split('&')[1].split('=')[1]}/${ch.stream_id}.m3u8`;
+      const badReason = badChannelReason({
+        name,
+        rawName: ch.name,
+        category: cat,
+        url,
+        isAdult: ch.is_adult,
+        unverified: true,
+      });
+      if (badReason) { skippedJunk += 1; continue; }
 
       const key = `${country}|${slugOf(name)}`;
       if (seen.has(key)) continue; // un canal por país y nombre
@@ -194,7 +204,7 @@ async function api(action = '') {
         topic,
         country,
         logo: ch.stream_icon || '',
-        url: `${BASE}/live/${qs.split('&')[0].split('=')[1]}/${qs.split('&')[1].split('=')[1]}/${ch.stream_id}.m3u8`,
+        url,
       });
       byGroup.set(country, (byGroup.get(country) || 0) + 1);
     }
@@ -207,10 +217,10 @@ async function api(action = '') {
     say('');
     say(`total: ${picked.length} canales`);
 
-    // Guarda: no empeorar lo que hubiera (posible mal día del panel)
+    // Guarda contra caída completa del panel (sí permite descartar miles de canales malos/vencidos)
     let current = [];
     try { current = JSON.parse(fs.readFileSync(OUT_JSON, 'utf8')); } catch {}
-    const floor = current.length ? Math.floor(current.length * 0.8) : 1000;
+    const floor = 1000;
     if (picked.length >= floor) {
       fs.writeFileSync(OUT_JSON, JSON.stringify(picked, null, 1) + '\n');
       say(`mega-semilla escrita: ${current.length} -> ${picked.length}`);

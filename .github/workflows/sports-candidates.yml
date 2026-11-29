@@ -2,8 +2,6 @@ name: Candidatas de canales deportivos
 
 on:
   workflow_dispatch:
-  schedule:
-    - cron: '17 6 * * 1'
   push:
     branches: ['arena/**']
     paths:
@@ -13,23 +11,17 @@ on:
       - 'scripts/sports-decode-probe.mjs'
       - 'scripts/sports-chain-probe.mjs'
       - 'scripts/sports-lists-probe.mjs'
-      - 'scripts/live-lists-probe.mjs'
-      - 'scripts/tvclub-source-probe.mjs'
-      - 'scripts/iptvgo-source-probe.mjs'
-      - 'scripts/iptvgo-seed-build.mjs'
-      - 'scripts/iptvgo-mega-build.mjs'
-      - 'scripts/tvclub-seed-build.mjs'
-      - 'scripts/ent-probe.mjs'
-      - 'scripts/m3u-export.mjs'
-      - 'lib/liveChannelNames.js'
-      - 'lib/liveTopics.js'
-      - 'lib/livePlaylist.js'
+
+concurrency:
+  group: channels-update-${{ github.ref }}
+  cancel-in-progress: true
 
 permissions:
   contents: write
 
 jobs:
   probe:
+    if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:

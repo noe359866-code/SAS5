@@ -11,6 +11,17 @@
   "unverified": true
  },
  {
+  "name": "· FM",
+  "slug": "fm",
+  "category": "musica",
+  "country": "Honduras",
+  "logo": "https://logo.m3uassets.com/fm.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/688697.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true
+ },
+ {
   "name": "[US] 21 JUMP STREET HD [sTV+]",
   "slug": "us-21-jump-street-hd-stv",
   "category": "entretenimiento",
@@ -1672,17 +1683,6 @@
   "unverified": true
  },
  {
-  "name": "24 Horas CL",
-  "slug": "24-horas-cl",
-  "category": "noticias",
-  "country": "Chile",
-  "logo": "https://logo.m3uassets.com/24horas.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/688049.m3u8",
-  "ua": "",
-  "ref": "",
-  "unverified": true
- },
- {
   "name": "4DmásNoticias TV FHD",
   "slug": "4dmasnoticias-tv-fhd",
   "category": "noticias",
@@ -1749,8 +1749,8 @@
   "unverified": true
  },
  {
-  "name": "Adrenalina Sports Network MX UHD",
-  "slug": "adrenalina-sports-network-mx-uhd",
+  "name": "Adrenalina Sports Network UHD",
+  "slug": "adrenalina-sports-network-uhd",
   "category": "deportes",
   "country": "México",
   "logo": "https://logo.m3uassets.com/adrenalinasportsnetwork.png",
@@ -1826,8 +1826,8 @@
   "unverified": true
  },
  {
-  "name": "Aurora Movies GT",
-  "slug": "aurora-movies-gt",
+  "name": "Aurora Movies",
+  "slug": "aurora-movies",
   "category": "cine",
   "country": "Guatemala",
   "logo": "https://e7.pngegg.com/pngimages/16/998/png-clipart-logo-television-channel-aurora-community-channel-others-television-blue.png",
@@ -1870,23 +1870,12 @@
   "unverified": true
  },
  {
-  "name": "AYM Sports MX UHD",
-  "slug": "aym-sports-mx-uhd",
-  "category": "deportes",
-  "country": "México",
-  "logo": "https://logo.m3uassets.com/aymsports.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/716592.m3u8",
-  "ua": "",
-  "ref": "",
-  "unverified": true
- },
- {
-  "name": "Aym Sports UHD",
+  "name": "AYM Sports UHD",
   "slug": "aym-sports-uhd",
   "category": "deportes",
   "country": "México",
   "logo": "https://logo.m3uassets.com/aymsports.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/716841.m3u8",
+  "url": "http://iptvgo.cc/live/Will1/Will1/716592.m3u8",
   "ua": "",
   "ref": "",
   "unverified": true
@@ -1903,8 +1892,8 @@
   "unverified": true
  },
  {
-  "name": "Az Cinema MX UHD",
-  "slug": "az-cinema-mx-uhd",
+  "name": "Az Cinema UHD",
+  "slug": "az-cinema-uhd",
   "category": "cine",
   "country": "México",
   "logo": "https://logo.m3uassets.com/azcinema.png",
@@ -1925,8 +1914,8 @@
   "unverified": true
  },
  {
-  "name": "Bandamax MX",
-  "slug": "bandamax-mx",
+  "name": "Bandamax",
+  "slug": "bandamax",
   "category": "musica",
   "country": "México",
   "logo": "https://logo.m3uassets.com/bandamax.png",
@@ -1971,17 +1960,6 @@
  {
   "name": "BBC World News",
   "slug": "bbc-world-news",
-  "category": "noticias",
-  "country": "Puerto Rico",
-  "logo": "https://logo.m3uassets.com/bbcworldnews.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/303771.m3u8",
-  "ua": "",
-  "ref": "",
-  "unverified": true
- },
- {
-  "name": "BBC World News MX",
-  "slug": "bbc-world-news-mx",
   "category": "noticias",
   "country": "México",
   "logo": "https://logo.m3uassets.com/bbcworldnews.png",
@@ -2038,17 +2016,6 @@
   "name": "Bein Sports Xtra Ñ",
   "slug": "bein-sports-xtra-n",
   "category": "deportes",
-  "country": "",
-  "logo": "https://logo.m3uassets.com/beinsportsxtra.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/725318.m3u8",
-  "ua": "",
-  "ref": "",
-  "unverified": true
- },
- {
-  "name": "Bein Sports Xtra Ñ MX",
-  "slug": "bein-sports-xtra-n-mx",
-  "category": "deportes",
   "country": "México",
   "logo": "https://logo.m3uassets.com/beinsportsxtra.png",
   "url": "http://iptvgo.cc/live/Will1/Will1/716600.m3u8",
@@ -2079,23 +2046,12 @@
   "unverified": true
  },
  {
-  "name": "Bitme MX UHD",
-  "slug": "bitme-mx-uhd",
+  "name": "Bitme UHD",
+  "slug": "bitme-uhd",
   "category": "anime",
   "country": "México",
   "logo": "https://logo.m3uassets.com/bitme.png",
   "url": "http://iptvgo.cc/live/Will1/Will1/716830.m3u8",
-  "ua": "",
-  "ref": "",
-  "unverified": true
- },
- {
-  "name": "Bolivia Radio Televisión FHD",
-  "slug": "bolivia-radio-television-fhd",
-  "category": "musica",
-  "country": "Bolivia",
-  "logo": "https://i0.wp.com/univalletelevision.com/wp-content/uploads/2022/06/282564259_10158977843387405_6403480060241523290_n.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/688203.m3u8",
   "ua": "",
   "ref": "",
   "unverified": true
@@ -2332,8 +2288,8 @@
   "unverified": true
  },
  {
-  "name": "Cartoon Network MX UHD",
-  "slug": "cartoon-network-mx-uhd",
+  "name": "Cartoon Network UHD",
+  "slug": "cartoon-network-uhd",
   "category": "infantil",
   "country": "México",
   "logo": "https://logo.m3uassets.com/cartoonnetwork.png",
@@ -2354,8 +2310,8 @@
   "unverified": true
  },
  {
-  "name": "Cartoonito HD MX",
-  "slug": "cartoonito-hd-mx",
+  "name": "Cartoonito HD",
+  "slug": "cartoonito-hd",
   "category": "infantil",
   "country": "México",
   "logo": "https://logo.m3uassets.com/cartoonito.png",
@@ -2387,8 +2343,8 @@
   "unverified": true
  },
  {
-  "name": "CDN Deportes (DO)",
-  "slug": "cdn-deportes-do",
+  "name": "CDN Deportes",
+  "slug": "cdn-deportes",
   "category": "deportes",
   "country": "Rep. Dominicana",
   "logo": "https://tvonline.com.do/wp-content/uploads/2021/07/cdn-deportes-online-cdn-sportmax-en-vivo.jpg",
@@ -2530,8 +2486,8 @@
   "unverified": true
  },
  {
-  "name": "Claro SPORTS (La Liga) MX",
-  "slug": "claro-sports-la-liga-mx",
+  "name": "Claro SPORTS (La Liga)",
+  "slug": "claro-sports-la-liga",
   "category": "deportes",
   "country": "México",
   "logo": "https://logo.m3uassets.com/clarosports.png",
@@ -2554,17 +2510,6 @@
  {
   "name": "CNN",
   "slug": "cnn",
-  "category": "noticias",
-  "country": "Puerto Rico",
-  "logo": "https://logo.m3uassets.com/cnn.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/304015.m3u8",
-  "ua": "",
-  "ref": "",
-  "unverified": true
- },
- {
-  "name": "CNN Chile",
-  "slug": "cnn-chile",
   "category": "noticias",
   "country": "Chile",
   "logo": "https://logo.m3uassets.com/cnn.png",
@@ -2602,17 +2547,6 @@
   "country": "Argentina",
   "logo": "https://logo.m3uassets.com/cnnenespaol.png",
   "url": "http://iptvgo.cc/live/Will1/Will1/670962.m3u8",
-  "ua": "",
-  "ref": "",
-  "unverified": true
- },
- {
-  "name": "CNN Español Chile",
-  "slug": "cnn-espanol-chile",
-  "category": "noticias",
-  "country": "Chile",
-  "logo": "https://logo.m3uassets.com/cnnenespaol.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/688053.m3u8",
   "ua": "",
   "ref": "",
   "unverified": true
@@ -2772,8 +2706,8 @@
   "unverified": true
  },
  {
-  "name": "Deportes TIGO Liga Bolivia HD",
-  "slug": "deportes-tigo-liga-bolivia-hd",
+  "name": "Deportes TIGO Liga HD",
+  "slug": "deportes-tigo-liga-hd",
   "category": "deportes",
   "country": "Bolivia",
   "logo": "https://logo.m3uassets.com/mdeportes.png",
@@ -2981,17 +2915,6 @@
   "unverified": true
  },
  {
-  "name": "Discovery Channel (ARG)",
-  "slug": "discovery-channel-arg",
-  "category": "documentales",
-  "country": "Argentina",
-  "logo": "https://logo.m3uassets.com/discoverychannel.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/670979.m3u8",
-  "ua": "",
-  "ref": "",
-  "unverified": true
- },
- {
   "name": "Discovery Español",
   "slug": "discovery-espanol",
   "category": "documentales",
@@ -3047,8 +2970,8 @@
   "unverified": true
  },
  {
-  "name": "Discovery Kids HD ARG",
-  "slug": "discovery-kids-hd-arg",
+  "name": "Discovery Kids HD",
+  "slug": "discovery-kids-hd",
   "category": "infantil",
   "country": "Argentina",
   "logo": "https://logo.m3uassets.com/discoverykids.png",
@@ -3157,8 +3080,8 @@
   "unverified": true
  },
  {
-  "name": "Disney Channel MX HD",
-  "slug": "disney-channel-mx-hd",
+  "name": "Disney Channel HD",
+  "slug": "disney-channel-hd",
   "category": "infantil",
   "country": "México",
   "logo": "https://logo.m3uassets.com/disneychannel.png",
@@ -3179,8 +3102,8 @@
   "unverified": true
  },
  {
-  "name": "Disney XD MX",
-  "slug": "disney-xd-mx",
+  "name": "Disney XD",
+  "slug": "disney-xd",
   "category": "infantil",
   "country": "México",
   "logo": "https://logo.m3uassets.com/disneyxd.png",
@@ -3234,8 +3157,8 @@
   "unverified": true
  },
  {
-  "name": "DW Noticias MX",
-  "slug": "dw-noticias-mx",
+  "name": "DW Noticias",
+  "slug": "dw-noticias",
   "category": "noticias",
   "country": "México",
   "logo": "https://logo.m3uassets.com/c7noticias.png",
@@ -3256,8 +3179,8 @@
   "unverified": true
  },
  {
-  "name": "EL CANAL DEL FUTBOL Liga Ecuador HD",
-  "slug": "el-canal-del-futbol-liga-ecuador-hd",
+  "name": "EL CANAL DEL FUTBOL Liga HD",
+  "slug": "el-canal-del-futbol-liga-hd",
   "category": "deportes",
   "country": "Ecuador",
   "logo": "https://logo.m3uassets.com/elcanaldelfutbol.png",
@@ -3267,8 +3190,8 @@
   "unverified": true
  },
  {
-  "name": "Eliminatorias 2026 HD · Argentina",
-  "slug": "eliminatorias-2026-hd-argentina",
+  "name": "Eliminatorias 2026 HD ·",
+  "slug": "eliminatorias-2026-hd",
   "category": "deportes",
   "country": "Argentina",
   "logo": "https://png.pngtree.com/png-clipart/20191121/original/pngtree-argentina-icon-circle-png-image_5144342.jpg",
@@ -4191,8 +4114,8 @@
   "unverified": true
  },
  {
-  "name": "Foro TV MX UHD",
-  "slug": "foro-tv-mx-uhd",
+  "name": "Foro TV UHD",
+  "slug": "foro-tv-uhd",
   "category": "noticias",
   "country": "México",
   "logo": "https://logo.m3uassets.com/forotv.png",
@@ -4249,17 +4172,6 @@
   "name": "FOX Sports 1 HD",
   "slug": "fox-sports-1-hd",
   "category": "deportes",
-  "country": "Chile",
-  "logo": "https://logo.m3uassets.com/foxsports1.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/688066.m3u8",
-  "ua": "",
-  "ref": "",
-  "unverified": true
- },
- {
-  "name": "FOX Sports 1 HD ARG",
-  "slug": "fox-sports-1-hd-arg",
-  "category": "deportes",
   "country": "Argentina",
   "logo": "https://logo.m3uassets.com/foxsport1.png",
   "url": "http://iptvgo.cc/live/Will1/Will1/670968.m3u8",
@@ -4296,17 +4208,6 @@
   "country": "México",
   "logo": "https://logo.m3uassets.com/foxsports.png",
   "url": "http://iptvgo.cc/live/Will1/Will1/716738.m3u8",
-  "ua": "",
-  "ref": "",
-  "unverified": true
- },
- {
-  "name": "FOX Sports 2 HD ARG",
-  "slug": "fox-sports-2-hd-arg",
-  "category": "deportes",
-  "country": "Argentina",
-  "logo": "https://logo.m3uassets.com/foxsports2arg.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/670970.m3u8",
   "ua": "",
   "ref": "",
   "unverified": true
@@ -4362,17 +4263,6 @@
   "country": "México",
   "logo": "https://logo.m3uassets.com/foxsports.png",
   "url": "http://iptvgo.cc/live/Will1/Will1/716736.m3u8",
-  "ua": "",
-  "ref": "",
-  "unverified": true
- },
- {
-  "name": "FOX Sports 3 HD ARG",
-  "slug": "fox-sports-3-hd-arg",
-  "category": "deportes",
-  "country": "Argentina",
-  "logo": "https://logo.m3uassets.com/foxsports3arg.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/670969.m3u8",
   "ua": "",
   "ref": "",
   "unverified": true
@@ -4466,17 +4356,6 @@
   "unverified": true
  },
  {
-  "name": "FOX Sports Venezuela",
-  "slug": "fox-sports-venezuela",
-  "category": "deportes",
-  "country": "Venezuela",
-  "logo": "https://logo.m3uassets.com/foxsports.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/688484.m3u8",
-  "ua": "",
-  "ref": "",
-  "unverified": true
- },
- {
   "name": "Fútbol para FANS HD",
   "slug": "futbol-para-fans-hd",
   "category": "deportes",
@@ -4491,9 +4370,9 @@
   "name": "FX",
   "slug": "fx",
   "category": "cine",
-  "country": "Argentina",
-  "logo": "https://logo.m3uassets.com/fx.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/671055.m3u8",
+  "country": "México",
+  "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e7/FXM_Logo.svg/1280px-FXM_Logo.svg.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/716595.m3u8",
   "ua": "",
   "ref": "",
   "unverified": true
@@ -4505,17 +4384,6 @@
   "country": "México",
   "logo": "https://logo.m3uassets.com/fx.png",
   "url": "http://iptvgo.cc/live/Will1/Will1/716710.m3u8",
-  "ua": "",
-  "ref": "",
-  "unverified": true
- },
- {
-  "name": "FX MX",
-  "slug": "fx-mx",
-  "category": "cine",
-  "country": "México",
-  "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e7/FXM_Logo.svg/1280px-FXM_Logo.svg.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/716595.m3u8",
   "ua": "",
   "ref": "",
   "unverified": true
@@ -4648,6 +4516,72 @@
   "country": "Ecuador",
   "logo": "https://upload.wikimedia.org/wikipedia/commons/a/ad/GOLTV.png",
   "url": "http://iptvgo.cc/live/Will1/Will1/683447.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true
+ },
+ {
+  "name": "GolTV HD #2",
+  "slug": "goltv-hd-2",
+  "category": "deportes",
+  "country": "Ecuador",
+  "logo": "https://logo.m3uassets.com/goltv.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/683435.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true
+ },
+ {
+  "name": "GolTV HD Liga",
+  "slug": "goltv-hd-liga",
+  "category": "deportes",
+  "country": "Perú",
+  "logo": "https://logo.m3uassets.com/goltv.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/688441.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true
+ },
+ {
+  "name": "GolTV HD Primera",
+  "slug": "goltv-hd-primera",
+  "category": "deportes",
+  "country": "Uruguay",
+  "logo": "https://logo.m3uassets.com/goltv.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/688105.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true
+ },
+ {
+  "name": "GolTV Latinoamerica SD",
+  "slug": "goltv-latinoamerica-sd",
+  "category": "deportes",
+  "country": "",
+  "logo": "https://logo.m3uassets.com/goltv.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/725222.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true
+ },
+ {
+  "name": "GolTV Liga HD",
+  "slug": "goltv-liga-hd",
+  "category": "deportes",
+  "country": "Ecuador",
+  "logo": "https://logo.m3uassets.com/goltv.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/683419.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true
+ },
+ {
+  "name": "GolTV Liga HD #2",
+  "slug": "goltv-liga-hd-2",
+  "category": "deportes",
+  "country": "Ecuador",
+  "logo": "https://logo.m3uassets.com/goltv.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/683418.m3u8",
   "ua": "",
   "ref": "",
   "unverified": true
@@ -5225,19 +5159,8 @@
   "unverified": true
  },
  {
-  "name": "HISTORY Channel",
+  "name": "History Channel",
   "slug": "history-channel",
-  "category": "documentales",
-  "country": "Argentina",
-  "logo": "https://logo.m3uassets.com/historychannel.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/671040.m3u8",
-  "ua": "",
-  "ref": "",
-  "unverified": true
- },
- {
-  "name": "History Channel MX",
-  "slug": "history-channel-mx",
   "category": "documentales",
   "country": "México",
   "logo": "https://logo.m3uassets.com/historychannel.png",
@@ -5253,17 +5176,6 @@
   "country": "Honduras",
   "logo": "https://logo.m3uassets.com/4dmasnoticiastv.png",
   "url": "http://iptvgo.cc/live/Will1/Will1/688748.m3u8",
-  "ua": "",
-  "ref": "",
-  "unverified": true
- },
- {
-  "name": "Honduras · FM",
-  "slug": "honduras-fm",
-  "category": "musica",
-  "country": "Honduras",
-  "logo": "https://logo.m3uassets.com/fm.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/688697.m3u8",
   "ua": "",
   "ref": "",
   "unverified": true
@@ -5918,8 +5830,8 @@
   "unverified": true
  },
  {
-  "name": "Love Nature MX",
-  "slug": "love-nature-mx",
+  "name": "Love Nature",
+  "slug": "love-nature",
   "category": "documentales",
   "country": "México",
   "logo": "https://logo.m3uassets.com/lovenature.png",
@@ -5951,8 +5863,8 @@
   "unverified": true
  },
  {
-  "name": "Milenio Noticias MX",
-  "slug": "milenio-noticias-mx",
+  "name": "Milenio Noticias",
+  "slug": "milenio-noticias",
   "category": "noticias",
   "country": "México",
   "logo": "https://www.milenio.com/bundles/camusassets/images/milenio_monograma.jpg",
@@ -6072,8 +5984,8 @@
   "unverified": true
  },
  {
-  "name": "MyTime Movie Network MX HD",
-  "slug": "mytime-movie-network-mx-hd",
+  "name": "MyTime Movie Network HD",
+  "slug": "mytime-movie-network-hd",
   "category": "cine",
   "country": "México",
   "logo": "https://logo.m3uassets.com/mytimemovienetwork.png",
@@ -6270,17 +6182,6 @@
   "unverified": true
  },
  {
-  "name": "Netflix Premiere info",
-  "slug": "netflix-premiere-info",
-  "category": "cine",
-  "country": "EE. UU.",
-  "logo": "https://www.stc.com.sa/content/dam/stc/netflix%20logo.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/271179.m3u8",
-  "ua": "",
-  "ref": "",
-  "unverified": true
- },
- {
   "name": "News 18",
   "slug": "news-18",
   "category": "noticias",
@@ -6303,8 +6204,8 @@
   "unverified": true
  },
  {
-  "name": "Nick HD ARG",
-  "slug": "nick-hd-arg",
+  "name": "Nick HD",
+  "slug": "nick-hd",
   "category": "infantil",
   "country": "Argentina",
   "logo": "https://logo.m3uassets.com/nickat.png",
@@ -6336,23 +6237,12 @@
   "unverified": true
  },
  {
-  "name": "Noticias Paraguay HD",
-  "slug": "noticias-paraguay-hd",
+  "name": "Noticias HD",
+  "slug": "noticias-hd",
   "category": "noticias",
   "country": "Paraguay",
   "logo": "https://upload.wikimedia.org/wikipedia/commons/6/60/NPY_%28Noticias_Paraguay%29.png",
   "url": "http://iptvgo.cc/live/Will1/Will1/688141.m3u8",
-  "ua": "",
-  "ref": "",
-  "unverified": true
- },
- {
-  "name": "Noticias PY HD",
-  "slug": "noticias-py-hd",
-  "category": "noticias",
-  "country": "Paraguay",
-  "logo": "https://w7.pngwing.com/pngs/1004/152/png-transparent-flag-of-paraguay-asuncion-paraguay-flag-love-miscellaneous-flag.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/688125.m3u8",
   "ua": "",
   "ref": "",
   "unverified": true
@@ -6694,6 +6584,17 @@
   "country": "Puerto Rico",
   "logo": "",
   "url": "http://iptvgo.cc/live/Will1/Will1/303958.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true
+ },
+ {
+  "name": "Radio Televisión FHD",
+  "slug": "radio-television-fhd",
+  "category": "musica",
+  "country": "Bolivia",
+  "logo": "https://i0.wp.com/univalletelevision.com/wp-content/uploads/2022/06/282564259_10158977843387405_6403480060241523290_n.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/688203.m3u8",
   "ua": "",
   "ref": "",
   "unverified": true
@@ -7139,17 +7040,6 @@
   "unverified": true
  },
  {
-  "name": "Todo Noticias HD ARG",
-  "slug": "todo-noticias-hd-arg",
-  "category": "noticias",
-  "country": "Argentina",
-  "logo": "https://logo.m3uassets.com/todonoticias.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/670961.m3u8",
-  "ua": "",
-  "ref": "",
-  "unverified": true
- },
- {
   "name": "Tooncast",
   "slug": "tooncast",
   "category": "infantil",
@@ -7161,8 +7051,8 @@
   "unverified": true
  },
  {
-  "name": "Tooncast HD MX",
-  "slug": "tooncast-hd-mx",
+  "name": "Tooncast HD",
+  "slug": "tooncast-hd",
   "category": "infantil",
   "country": "México",
   "logo": "https://logo.m3uassets.com/tooncast.png",

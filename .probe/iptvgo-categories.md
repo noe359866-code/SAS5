@@ -1,6 +1,6 @@
 # Categorías del panel iptvgo.cc (player_api)
 
-Fecha: 2026-11-26T01:08:14.175Z
+Fecha: 2026-11-28T23:40:19.102Z
 
 | Categoría | Canales | ¿Entra al filtro? |
 |---|---|---|
@@ -9,19 +9,19 @@ Fecha: 2026-11-26T01:08:14.175Z
 | 24/7 | ACTION & ADVENTURE | 132 | no |
 | 24/7 | Arabic | 399 | no |
 | 24/7 | CARTOON | 108 | no |
-| 24/7 | CLASSIC SHOWS | 112 | no |
-| 24/7 | COMEDY | 511 | no |
+| 24/7 | CLASSIC SHOWS | 122 | no |
+| 24/7 | COMEDY | 519 | no |
 | 24/7 | COOKING | 11 | no |
-| 24/7 | CRIME | 131 | no |
-| 24/7 | DRAMA | 475 | no |
+| 24/7 | CRIME | 136 | no |
+| 24/7 | DRAMA | 529 | no |
 | 24/7 | FAMILY | 42 | no |
-| 24/7 | KIDS | 60 | no |
-| 24/7 | MOVIES | 217 | no |
+| 24/7 | KIDS | 68 | no |
+| 24/7 | MOVIES | 262 | no |
 | 24/7 | MUSIC | 27 | no |
 | 24/7 | Mystery | 45 | no |
-| 24/7 | REALITY | 203 | no |
-| 24/7 | Sci-Fi | 87 | no |
-| 24/7 | SHOWS | 740 | no |
+| 24/7 | REALITY | 212 | no |
+| 24/7 | Sci-Fi | 95 | no |
+| 24/7 | SHOWS | 773 | no |
 | 24/7 | TALK | 13 | no |
 | Africa | General | 229 | no |
 | Africa | Locals | 300 | no |
@@ -300,6 +300,7 @@ Fecha: 2026-11-26T01:08:14.175Z
 | USA | Flo Football | 60 | no |
 | USA | Flo Hockey | 300 | no |
 | USA | Flo Hoops | 50 | no |
+| USA | Flo Lacrosse | 50 | no |
 | USA | Flo Racing | 50 | no |
 | USA | Flo Wrestling | 200 | no |
 | USA | Fox One Sports | 50 | no |

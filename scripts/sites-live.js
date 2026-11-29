@@ -27,6 +27,9 @@ const sites = {
   pelisjuanita: require('../lib/sites/pelisjuanita'),
   allpeliculas: require('../lib/sites/allpeliculas'),
   lamovie: require('../lib/sites/lamovie'),
+  // Portugués brasileño: contesta por TMDB, así que solo se mide en los
+  // controles que declaran `tmdb`.
+  pomfy: require('../lib/sites/pomfy'),
 };
 
 const CONTROLS = [
@@ -54,6 +57,10 @@ const CONTROLS = [
   // propio «episodio 1», sin número que pedir.
   { type: 'movie', title: 'One Piece Film: Red', fallback: { title: 'One Piece Film: Red', year: '2022' } },
   { type: 'movie', title: 'Jujutsu Kaisen 0', fallback: { title: 'Jujutsu Kaisen 0', year: '2021' } },
+  // Controles con ficha comprobada en Pomfy (`.probe/br-probe7.md`): doblaje
+  // brasileño por TMDB, uno de película y uno de serie.
+  { type: 'movie', id: 'tt0133093', tmdb: 603, fallback: { title: 'Matrix', year: '1999' } },
+  { type: 'series', id: 'tt4574334:1:1', tmdb: 66732, fallback: { title: 'Stranger Things', year: '2016', season: 1, episode: 1 } },
 ];
 
 // ── Diagnóstico: qué URLs probó cada adaptador y qué devolvió la última ──
@@ -136,6 +143,7 @@ const SEARCHERS = {
   pelisjuanita: (resolved) => sites.pelisjuanita.searchPelisJuanita(null, resolved, resolved.title, 9000),
   allpeliculas: (resolved) => sites.allpeliculas.searchAllpeliculas(null, resolved, resolved.title, 9000),
   lamovie: (resolved) => sites.lamovie.searchLamovie(null, resolved, resolved.title, 9000),
+  pomfy: (resolved) => sites.pomfy.searchPomfy(null, resolved, resolved.title, 9000),
 };
 
 // Proveedores del registro que no son «sitios»: se miden con el mismo control

@@ -1,0 +1,37 @@
+name: Sonda Brasil 9 (PT-BR)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: ['arena/**']
+    paths:
+      - '.github/workflows/br-probe9.yml'
+      - 'scripts/br-probe9.mjs'
+
+permissions:
+  contents: write
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - name:  Numeración de episodios en AnimesDigital
+        run: node scripts/br-probe9.mjs
+      - name: Devolver el resultado a la rama
+        if: always()
+        run: |
+          test -s .probe/br-probe9.md || exit 0
+          git config user.name "sonda"
+          git config user.email "sonda@users.noreply.github.com"
+          git add -f .probe/br-probe9.md
+          git diff --cached --quiet || git commit -m "sonda: candidatas PT-BR 6 $(date -u +%FT%TZ) [skip ci]"
+          git fetch origin || true
+          git rebase -X theirs origin/${{ github.ref_name }} || git rebase --abort || true
+          git push origin HEAD:refs/heads/${{ github.ref_name }} || true

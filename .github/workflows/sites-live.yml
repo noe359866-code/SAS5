@@ -14,6 +14,7 @@ on:
       - 'lib/sites/**'
       - 'lib/extractors.js'
       - 'lib/mediaParse.js'
+      - 'lib/bysePow.js'
 permissions:
   contents: write
 jobs:

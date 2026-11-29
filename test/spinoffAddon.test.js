@@ -39,7 +39,7 @@ function withMockFetch(routes, fn) {
     .finally(() => { globalThis.fetch = originalFetch; });
 }
 
-const FORBIDDEN_PROVIDER_RE = /spinflix|spinoff|vimeus|vimeos|videoapi|videoapp|pelisjuanita|allpel[ií]culas|allcalidad|cuevana|hackstore|cinehax|pelispedia|lamovie|mega1080|seriesyonkis|fanpelis|fuegocine|ultrapelishd|ultrapelis|moviemaster|doodstream|lacartoons|animeav1|otakustv|animeflv|mp4upload|ok\.ru|mycdn|zilla-networks/i;
+const FORBIDDEN_PROVIDER_RE = /spinflix|spinoff|vimeus|vimeos|videoapi|videoapp|pelisjuanita|allpel[ií]culas|allcalidad|cuevana|hackstore|cinehax|pelispedia|lamovie|mega1080|seriesyonkis|fanpelis|fuegocine|ultrapelishd|ultrapelis|moviemaster|pomfy|animesdigital|doodstream|lacartoons|animeav1|otakustv|animeflv|mp4upload|ok\.ru|mycdn|zilla-networks/i;
 
 function assertNoProviderLeak(stream) {
   assert.doesNotMatch(stream.name || '', FORBIDDEN_PROVIDER_RE);

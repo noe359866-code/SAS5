@@ -8,30 +8,31 @@ const { manifestCatalogs, resolveCatalog } = require('../lib/catalogs');
 
 const manifest = core.buildManifest();
 
-test('el manifest publica únicamente TV en vivo y catálogos de canales', () => {
+test('el manifest publica catálogos de películas, series y anime (SpinFlix) junto con los canales M3U', () => {
   assert.equal(manifest.id, 'net.ramdonlatam.catalogos');
-  assert.equal(manifest.version, '2.2.0');
-  assert.deepEqual(manifest.types, ['tv']);
-  assert.deepEqual(manifest.idPrefixes, ['rlch:m3u:', 'rlch:']);
-  assert.ok(manifest.catalogs.length > 0);
-  assert.ok(manifest.catalogs.every((catalog) => catalog.type === 'tv'));
+  assert.equal(manifest.version, '2.3.0');
+  assert.deepEqual(manifest.types, ['movie', 'series', 'tv']);
+  assert.deepEqual(manifest.idPrefixes, ['rlch:m3u:', 'rlch:', 'spfx:', 'tt', 'kitsu:', 'tmdb:']);
+  assert.ok(manifest.catalogs.length > 3);
+  const tvCatalogs = manifest.catalogs.filter((catalog) => catalog.type === 'tv');
+  const vodCatalogs = manifest.catalogs.filter((catalog) => catalog.type !== 'tv');
+  assert.deepEqual(vodCatalogs.map((c) => c.id), ['spfx_peliculas', 'spfx_series', 'spfx_animes']);
   assert.ok(manifest.catalogs.every((catalog) => Array.isArray(catalog.extra) && catalog.extra.some((e) => e.name === 'skip')));
   const groups = require('../lib/livePlaylist').playlistGroups();
-  assert.deepEqual(manifest.catalogs.map((catalog) => catalog.name), groups.map((group) => group.name));
-  assert.ok(manifest.catalogs.some((catalog) => catalog.id === 'tv_m3u_nicaragua'));
-  assert.ok(manifest.catalogs.some((catalog) => catalog.id === 'tv_m3u_ent'));
+  assert.deepEqual(tvCatalogs.map((catalog) => catalog.name), groups.map((group) => group.name));
+  assert.ok(tvCatalogs.some((catalog) => catalog.id === 'tv_m3u_nicaragua'));
+  assert.ok(tvCatalogs.some((catalog) => catalog.id === 'tv_m3u_ent'));
   assert.ok(!manifest.behaviorHints.configurable);
 });
 
-test('los handlers no sirven películas, series ni catálogos anteriores', async () => {
+test('los catálogos eliminados anteriores devuelven vacío y meta no invade IDs tt*', async () => {
   assert.deepEqual(await core.handleCatalog('movie', 'cine_tendencias'), { metas: [], cacheMaxAge: 0 });
   assert.deepEqual(await core.handleCatalog('series', 'tv_netflix'), { metas: [], cacheMaxAge: 0 });
   assert.deepEqual(await resolveCatalog('movie', 'cine_tendencias', null), []);
   assert.deepEqual(await resolveCatalog('series', 'tv_anime', null), []);
   assert.deepEqual(await resolveCatalog('tv', 'tv_anime', null), []);
-  assert.equal((await core.handleMeta('movie', 'tt0133093')).meta.name, 'Canal no disponible');
-  assert.deepEqual(await core.handleStream('movie', 'tt0133093'), { streams: [], cacheMaxAge: 0 });
-  assert.deepEqual(await core.handleStream('series', 'tt0903747:1:1'), { streams: [], cacheMaxAge: 0 });
+  assert.equal((await core.handleMeta('movie', 'tt0133093')).meta, null);
+  assert.deepEqual(await core.handleStream('tv', 'tt0133093'), { streams: [], cacheMaxAge: 0 });
 });
 
 test('cada group-title de la M3U es un catálogo paginado de canales tv', async () => {

@@ -70,7 +70,8 @@ app.get('/healthz', (_req, res) => res.json({
   addon: addonInterface.manifest.id,
   version: addonInterface.manifest.version,
   catalogs: addonInterface.manifest.catalogs.length,
-  channelsOnly: true,
+  channelsOnly: false,
+  providers: core.STREAM_PROVIDERS_LIST,
   configurable: false,
   m3uProxyConfigured: Boolean(process.env.M3U_PROXY_SECRET),
 }));

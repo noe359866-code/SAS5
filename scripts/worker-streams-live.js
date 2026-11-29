@@ -86,7 +86,7 @@ async function checkHls(fetcher, url) {
 async function audit(fetcher = fetch) {
   const manifest = await read(fetcher, `${BASE}/manifest.json`, 'application/json');
   const resources = decodeJson(manifest)?.resources;
-  const declaresStream = Array.isArray(resources) && resources.includes('stream');
+  const declaresStream = Array.isArray(resources) && resources.some((r) => r === 'stream' || r?.name === 'stream');
   const rows = [];
   for (const [title, type, id] of controls) {
     const { list, direct, relayed, status, cors } = await listStreams(fetcher, BASE, type, id);

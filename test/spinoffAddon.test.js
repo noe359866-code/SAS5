@@ -122,26 +122,14 @@ describe('SpinFlix (spinoff.link/pelis/): películas, series y anime', () => {
         qualities: [{ resolution: '854x480', url: hlsUrl }],
       },
     }, async () => {
-      // 1. Catálogo de series
+      // 1. El addon no expone catálogos ni fichas /meta de webs VOD en Stremio
       const cat = await core.handleCatalog('series', 'spfx_series', null, {});
-      assert.equal(cat.metas.length, 1);
-      assert.equal(cat.metas[0].id, 'spfx:serie:power-rangers-1993');
-      assert.equal(cat.metas[0].name, 'Power Rangers');
+      assert.deepEqual(cat, { metas: [], cacheMaxAge: 0 });
 
-      // 2. Pegar la URL directa de spinoff.link/pelis/#/ver/serie/power-rangers-1993 en búsqueda
-      const urlSearch = await core.handleCatalog('series', 'spfx_series', null, {
-        search: 'https://spinoff.link/pelis/#/ver/serie/power-rangers-1993',
-      });
-      assert.equal(urlSearch.metas.length, 1);
-      assert.equal(urlSearch.metas[0].id, 'spfx:serie:power-rangers-1993');
-
-      // 3. Ficha /meta con episodios
       const metaRes = await core.handleMeta('series', 'spfx:serie:power-rangers-1993');
-      assert.equal(metaRes.meta.id, 'spfx:serie:power-rangers-1993');
-      assert.equal(metaRes.meta.videos.length, 1);
-      assert.equal(metaRes.meta.videos[0].id, 'spfx:serie:power-rangers-1993:1:1');
+      assert.equal(metaRes.meta, null);
 
-      // 4. Stream directo desde el episodio spfx:serie:power-rangers-1993:1:1
+      // 2. Sí resuelve el stream directo (/stream) de películas, series y anime
       const streamRes = await core.handleStream('series', 'spfx:serie:power-rangers-1993:1:1');
       assert.ok(streamRes.streams.length >= 1);
       assert.equal(streamRes.streams[0].url, hlsUrl);

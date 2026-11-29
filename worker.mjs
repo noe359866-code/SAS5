@@ -84,9 +84,10 @@ async function route(request, env, ctx) {
     return json({
       ok: true,
       addon: 'net.ramdonlatam.catalogos',
-      version: '2.2.0',
+      version: core.VERSION,
       runtime: 'cloudflare-workers',
-      channelsOnly: true,
+      channelsOnly: false,
+      providers: core.STREAM_PROVIDERS_LIST,
       configurable: false,
       catalogs: core.CATALOGS.length,
       m3uProxyConfigured: Boolean(env?.M3U_PROXY_SECRET),
@@ -134,7 +135,8 @@ async function route(request, env, ctx) {
     const id = safeDecode(streamMatch[2]);
     if (!type || !id) return json({ error: 'invalid_id' }, 400);
     const result = await streamResult(type, id, request, env, ctx);
-    return json(result, 200, 0, request.method);
+    const cacheSecs = id.startsWith('rlch:') && env?.M3U_PROXY_SECRET ? 0 : (result.cacheMaxAge || 0);
+    return json(result, 200, cacheSecs, request.method);
   }
 
   return json({ error: 'not_found' }, 404, 0, request.method);

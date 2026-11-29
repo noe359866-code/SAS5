@@ -32,7 +32,10 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: |
           if [ -n "${CLOUDFLARE_API_TOKEN:-}" ]; then
-            npx wrangler deploy
+            npx wrangler deploy || {
+              echo "Token API sin permisos de deploy directo; Cloudflare Workers Builds despliega desde Git. Validando bundle con --dry-run..."
+              CLOUDFLARE_API_TOKEN="" npx wrangler deploy --dry-run
+            }
           else
             echo "CLOUDFLARE_API_TOKEN no definido; Cloudflare Workers Builds despliega desde Git. Validando bundle con --dry-run..."
             npx wrangler deploy --dry-run

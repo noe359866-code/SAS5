@@ -1,14 +1,14 @@
 {
   "name": "stremio-addon-canales",
-  "version": "2.2.0",
-  "description": "Addon de Stremio con listas de canales de TV en vivo organizadas por categoría.",
+  "version": "2.3.0",
+  "description": "Addon de Stremio con películas, series y anime en español (SpinFlix) y listas de canales de TV en vivo.",
   "main": "api/index.js",
   "scripts": {
     "start": "node server.js",
     "dev": "nodemon server.js",
     "dev:worker": "wrangler dev",
     "deploy": "wrangler deploy",
-    "test": "node --test test/channel-addon.test.js test/deploy.test.js test/liveChannelFilter.test.js test/livePlaylist.test.js",
+    "test": "node --test test/channel-addon.test.js test/spinoffAddon.test.js test/deploy.test.js test/liveChannelFilter.test.js test/livePlaylist.test.js",
     "m3u:export": "node scripts/m3u-export.mjs"
   },
   "keywords": [

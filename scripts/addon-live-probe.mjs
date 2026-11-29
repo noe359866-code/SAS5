@@ -176,6 +176,33 @@ function redactUrl(u) {
       say('');
     }
   }
+
+  // 4. Si el Worker desplegado ya publica movie/series (v2.3.0+), probar SpinFlix en vivo
+  if (Array.isArray(mj?.types) && mj.types.includes('movie') && mj.types.includes('series')) {
+    say('## 4. SpinFlix en producción (`movie`, `series`, `anime`)');
+    for (const [label, path] of [
+      ['Catálogo Películas', '/catalog/movie/spfx_peliculas.json'],
+      ['Catálogo Series', '/catalog/series/spfx_series.json'],
+      ['Catálogo Anime', '/catalog/series/spfx_animes.json'],
+      ['Meta Power Rangers', '/meta/series/spfx:serie:power-rangers-1993.json'],
+      ['Stream Power Rangers (directo)', '/stream/series/spfx:serie:power-rangers-1993:1:1.json'],
+      ['Stream Power Rangers (IMDb tt0106064:1:1)', '/stream/series/tt0106064:1:1.json'],
+      ['Stream Película (IMDb tt6263850)', '/stream/movie/tt6263850.json'],
+      ['Stream Anime (Kitsu kitsu:13569:1)', '/stream/series/kitsu:13569:1.json'],
+    ]) {
+      const r = await get(`${BASE}${path}`);
+      const j = tryJson(r.text);
+      const summary = Array.isArray(j?.metas)
+        ? `metas=${j.metas.length} (1º=${j.metas[0]?.name || '—'})`
+        : j?.meta
+          ? `meta=${j.meta.name} (videos=${j.meta.videos?.length ?? 0})`
+          : Array.isArray(j?.streams)
+            ? `streams=${j.streams.length}${j.streams[0] ? ` (${j.streams[0].name} → ${redactUrl(j.streams[0].url)})` : ''}`
+            : '—';
+      say(`- **${label}** (\`${path}\`): HTTP **${r.status}** (${r.ms} ms) · ${summary}`);
+    }
+    say('');
+  }
 })().catch((err) => {
   say(`ERROR FATAL: ${err.message}`);
   process.exitCode = 1;

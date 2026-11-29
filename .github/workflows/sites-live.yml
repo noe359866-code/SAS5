@@ -31,7 +31,10 @@ jobs:
       - name: Pruebas de los adaptadores (sin red)
         run: node --test test/siteExtractors.test.js test/mediaParse.test.js
       - name: Adaptadores contra los sitios reales
-        run: node scripts/sites-live.js ${{ inputs.providers }}
+        # `--json` escribe también `.probe/sites-live.{json,md}`, que es lo que
+        # devuelve a la rama el paso siguiente: sin él la medición solo queda en
+        # el log del runner y se pierde en cuanto caduca.
+        run: node scripts/sites-live.js ${{ inputs.providers }} --json
       - name: Alcance de episodios (One Piece hasta el último cap)
         run: node scripts/anime-reach-probe.mjs || true
       - name: Buscador crudo de películas (títulos que no aparecen)

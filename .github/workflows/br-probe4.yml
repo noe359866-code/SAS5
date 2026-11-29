@@ -1,0 +1,51 @@
+name: Sonda Brasil 4 (PT-BR)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: ['arena/**']
+    paths:
+      - '.github/workflows/br-probe4.yml'
+      - 'scripts/br-probe4.mjs'
+      - 'scripts/br-worker-probe.mjs'
+      - 'scripts/br-worker.toml'
+
+permissions:
+  contents: write
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - name: Cuarta tanda desde el runner
+        run: node scripts/br-probe4.mjs
+      - name: Las mismas cadenas dentro de workerd
+        run: |
+          mkdir -p .probe
+          npx wrangler dev --config scripts/br-worker.toml --port 8799 > "$RUNNER_TEMP/br-worker.log" 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true' EXIT
+          for attempt in {1..40}; do
+            if curl --silent --fail --max-time 150 http://127.0.0.1:8799/ -o .probe/br-worker.md; then break; fi
+            sleep 2
+          done
+          if ! test -s .probe/br-worker.md; then cat "$RUNNER_TEMP/br-worker.log"; exit 1; fi
+          cat .probe/br-worker.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Devolver los resultados a la rama
+        if: always()
+        run: |
+          { test -s .probe/br-probe4.md || test -s .probe/br-worker.md; } || exit 0
+          git config user.name "sonda"
+          git config user.email "sonda@users.noreply.github.com"
+          git add -f .probe/br-probe4.md .probe/br-worker.md
+          git diff --cached --quiet || git commit -m "sonda: candidatas PT-BR 4 $(date -u +%FT%TZ) [skip ci]"
+          git fetch origin || true
+          git rebase -X theirs origin/${{ github.ref_name }} || git rebase --abort || true
+          git push origin HEAD:refs/heads/${{ github.ref_name }} || true

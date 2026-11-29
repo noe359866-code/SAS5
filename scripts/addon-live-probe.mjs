@@ -112,13 +112,20 @@ function redactUrl(u) {
   }
   say('');
 
-  // 3. /catalog -> /meta -> /stream
+  // 3. /catalog -> /meta -> /stream (incluye ENT, Deportes, Entretenimiento, Nicaragua + paginación + rutas legacy /<cfg>/)
+  const legacyCfg = await get(`${BASE}/eyJsYW5nIjoiZXMifQ/manifest.json`);
+  say('## 2b. Ruta legacy con prefijo de configuración (`/<cfg>/manifest.json`)');
+  say(`- HTTP: **${legacyCfg.status}** (${legacyCfg.ms} ms) · cuerpo: \`${legacyCfg.text.slice(0, 160)}\``);
+  say('');
+
   const catalogs = Array.isArray(mj.catalogs) ? mj.catalogs : [];
   const chosenCatalogs = [];
-  const nic = catalogs.find((c) => /nicaragua/i.test(c.id || c.name || ''));
-  if (nic) chosenCatalogs.push(nic);
+  for (const rx of [/^tv_m3u_ent$/i, /nicaragua/i, /deportes/i, /entretenimiento/i]) {
+    const found = catalogs.find((c) => rx.test(c.id || '') || rx.test(c.name || ''));
+    if (found && !chosenCatalogs.includes(found)) chosenCatalogs.push(found);
+  }
   for (const c of catalogs) {
-    if (chosenCatalogs.length >= 2) break;
+    if (chosenCatalogs.length >= 4) break;
     if (!chosenCatalogs.includes(c)) chosenCatalogs.push(c);
   }
 
@@ -140,14 +147,15 @@ function redactUrl(u) {
       const encId = encodeURIComponent(item.id);
       const metaUrl = `${BASE}/meta/${encodeURIComponent(item.type)}/${encId}.json`;
       const streamUrl = `${BASE}/stream/${encodeURIComponent(item.type)}/${encId}.json`;
-      const [mr, sr] = await Promise.all([get(metaUrl), get(streamUrl)]);
+      const rawStreamUrl = `${BASE}/stream/${item.type}/${item.id}.json`;
+      const [mr, sr, srRaw] = await Promise.all([get(metaUrl), get(streamUrl), get(rawStreamUrl)]);
       const mjItem = tryJson(mr.text);
       const sjItem = tryJson(sr.text);
       const streams = Array.isArray(sjItem?.streams) ? sjItem.streams : [];
 
       say(`### Canal: ${item.name} (\`${item.id}\`)`);
       say(`- \`/meta\`: HTTP **${mr.status}** (${mr.ms} ms) · name=\`${mjItem?.meta?.name || '—'}\` · id=\`${mjItem?.meta?.id || '—'}\``);
-      say(`- \`/stream\`: HTTP **${sr.status}** (${sr.ms} ms) · streams=**${streams.length}** · flags=${JSON.stringify({
+      say(`- \`/stream\` (%3A): HTTP **${sr.status}** (${sr.ms} ms) · (\`:\` sin codificar): HTTP **${srRaw.status}** · streams=**${streams.length}** · flags=${JSON.stringify({
         proxySecretRequired: sjItem?.proxySecretRequired ?? null,
         cacheMaxAge: sjItem?.cacheMaxAge ?? null,
         error: sjItem?.error ?? null,
@@ -159,10 +167,10 @@ function redactUrl(u) {
         say('```');
       } else {
         const s0 = streams[0];
-        say(`- Primer stream: name=\`${s0.name || '—'}\` · title=\`${s0.title || '—'}\` · url=\`${redactUrl(s0.url)}\``);
+        say(`- Primer stream: scheme=\`${String(s0.url || '').split(':')[0]}\` · name=\`${s0.name || '—'}\` · title=\`${s0.title || '—'}\` · hints=\`${JSON.stringify(s0.behaviorHints || {})}\` · url=\`${redactUrl(s0.url)}\``);
         if (s0.url && /^https?:\/\//i.test(s0.url)) {
           const play = await get(s0.url, { headers: { Range: 'bytes=0-2048' }, timeoutMs: 10_000 });
-          say(`- Prueba de reproducción directa del primer stream: HTTP **${play.status}** (${play.ms} ms) · Content-Type=\`${play.contentType || '—'}\` · #EXTM3U=${/#EXTM3U/.test(play.text) ? 'sí' : 'no'} · bytes=${play.text.length}`);
+          say(`- Prueba de reproducción directa del primer stream: HTTP **${play.status}** (${play.ms} ms) · Content-Type=\`${play.contentType || '—'}\` · #EXTM3U=${/#EXTM3U/.test(play.text) ? 'sí' : 'no'} · bytes=${play.text.length} · muestra=\`${play.text.slice(0, 120).replace(/\s+/g, ' ')}\``);
         }
       }
       say('');

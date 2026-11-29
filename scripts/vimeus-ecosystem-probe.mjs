@@ -48,8 +48,10 @@ function parseVimeusData(html) {
 async function probePeelinkForViewKeys() {
   const out = { foundUrls: [], viewKeys: [], searchTest: null };
   const pages = [
+    'https://www.peelink2.com/',
     'https://www.peelink2.com/2012/11/pagina-2-estrenos.html',
     'https://www.peelink2.com/?s=Breaking+Bad',
+    'https://www.peelink2.com/?s=Stranger+Things',
     'https://www.peelink2.com/?s=Deadpool',
     'https://www.peelink2.com/inicio',
   ];

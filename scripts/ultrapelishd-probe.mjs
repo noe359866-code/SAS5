@@ -90,7 +90,7 @@ async function rawFetch(url, opts = {}) {
   const setCookies = typeof res.headers.getSetCookie === 'function' ? res.headers.getSetCookie() : [];
   mergeSetCookies(setCookies);
   const text = await res.text();
-  return { status: res.status, location: res.headers.get('location') || '', ct: res.headers.get('content-type') || '', text };
+  return { status: res.status, location: res.headers.get('location') || '', ct: res.headers.get('content-type') || '', text, setCookies };
 }
 async function smartFetch(url, opts = {}) {
   let cur = url;
@@ -109,38 +109,21 @@ async function smartFetch(url, opts = {}) {
 }
 
 (async () => {
-  log('# Sonda 6: Estructura exacta de `#watch` / `[data-uph-watch]` y `/api/play/*`');
+  log('# Sonda 7: `/account/register` y `/account/login`');
   log('');
-
-  for (const p of ['/movie/la-odisea-2026', '/movie/deadpool-wolverine-2024', '/series/breaking-bad/season/1/episode/1']) {
+  for (const p of ['/account/register', '/account/login']) {
     const r = await smartFetch(`${BASE}${p}`);
-    const watchIdx = r.text.indexOf('id="watch"');
-    const uphIdx = r.text.indexOf('data-uph-watch');
-    log(`## ${p} (watchIdx=${watchIdx}, uphIdx=${uphIdx})`);
-    if (watchIdx >= 0) {
-      log('```html');
-      log(r.text.slice(Math.max(0, watchIdx - 100), watchIdx + 4500));
-      log('```');
-    } else if (uphIdx >= 0) {
-      log('```html');
-      log(r.text.slice(Math.max(0, uphIdx - 300), uphIdx + 4000));
-      log('```');
-    }
-    const gateUrl = /data-uph-watch="([^"]+)"/.exec(r.text)?.[1];
-    if (gateUrl) {
-      const g = await smartFetch(`${BASE}${gateUrl}`, { headers: { Accept: 'application/json', Referer: `${BASE}${p}` } });
-      log(`- GET \`${gateUrl}\` (sin sesión): status=${g.status} body=\`${g.text.slice(0, 300)}\``);
-    }
-  }
-
-  for (const id of ['95', '101', '96']) {
-    const r = await smartFetch(`${BASE}/api/play/${id}`, {
-      headers: { Accept: 'application/json', Referer: `${BASE}/movie/la-odisea-2026` },
-    });
-    log(`## GET /api/play/${id} (sin sesión): status=${r.status} ct=${r.ct}`);
-    log('```json');
-    log(r.text.slice(0, 1000));
+    log(`## ${p} (status=${r.status}, len=${r.text.length}, cookies=${[...jar.keys()].join(',')})`);
+    const mainMatch = /<main[\s\S]*?<\/main>/i.exec(r.text);
+    log('```html');
+    log(mainMatch ? mainMatch[0] : r.text.slice(0, 8000));
     log('```');
+    const scripts = [...r.text.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)];
+    for (const s of scripts) {
+      if (/register|login|account|csrf|turnstile|captcha|member/i.test(s[1] + s[2])) {
+        log(`- Script \`${s[1]}\`: \`${s[2].trim().slice(0, 600)}\``);
+      }
+    }
   }
 })().catch((err) => {
   log(`FATAL: ${err?.stack || err?.message}`);

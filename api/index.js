@@ -19,10 +19,20 @@ app.use((req, res, next) => {
   next();
 });
 
-// Vercel puede enviar la ruta real en x-matched-path.
+// Vercel puede enviar la ruta real en x-matched-path; normaliza también rutas legacy /<cfg>/.
 app.use((req, _res, next) => {
   const matchedPath = req.headers['x-matched-path'];
   if (matchedPath && (req.url === '/api' || req.url.startsWith('/api?'))) req.url = matchedPath;
+  const qIndex = req.url.indexOf('?');
+  const rawPath = qIndex >= 0 ? req.url.slice(0, qIndex) : req.url;
+  const search = qIndex >= 0 ? req.url.slice(qIndex) : '';
+  const trimmed = rawPath.replace(/\/+$/, '') || '/';
+  if (trimmed === '/configure' || /^\/[^/]+\/configure$/.test(trimmed)) {
+    req.url = `/${search}`;
+    return next();
+  }
+  const legacy = /^\/(?!catalog\/|meta\/|stream\/|assets\/|__channel\/)[^/]+(\/(?:manifest\.json|catalog\/.+|meta\/.+|stream\/.+))$/.exec(trimmed);
+  if (legacy) req.url = `${legacy[1]}${search}`;
   next();
 });
 
@@ -41,7 +51,7 @@ function sendProxyResponse(res, response) {
 
 async function streamResult(type, id, req) {
   const result = await core.handleStream(type, id, null);
-  if (!id.startsWith('rlch:m3u:')) return result;
+  if (!id.startsWith('rlch:')) return result;
   const secret = process.env.M3U_PROXY_SECRET;
   if (!secret || String(secret).length < 24) {
     return result;
@@ -77,7 +87,12 @@ async function catalogRoute(req, res) {
   const type = req.params.type;
   const id = req.params.id;
   const extra = { ...req.query };
-  if (req.params.extra) Object.assign(extra, Object.fromEntries(new URLSearchParams(req.params.extra)));
+  if (req.params.extra) {
+    const rawExtra = req.params.extra.includes('=')
+      ? req.params.extra
+      : (() => { try { return decodeURIComponent(req.params.extra); } catch { return req.params.extra; } })();
+    Object.assign(extra, Object.fromEntries(new URLSearchParams(rawExtra)));
+  }
   const result = await core.handleCatalog(type, id, null, extra);
   res.setHeader('Cache-Control', `public, max-age=${result.cacheMaxAge || 60}`);
   res.json(result);

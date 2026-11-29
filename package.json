@@ -1,6 +1,6 @@
 {
   "name": "stremio-addon-canales",
-  "version": "2.1.0",
+  "version": "2.2.0",
   "description": "Addon de Stremio con listas de canales de TV en vivo organizadas por categoría.",
   "main": "api/index.js",
   "scripts": {

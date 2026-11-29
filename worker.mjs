@@ -32,6 +32,13 @@ function safeDecode(value) {
   try { return decodeURIComponent(value); } catch { return null; }
 }
 
+/** Acepta también rutas heredadas `/<cfg>/manifest.json`, `/<cfg>/catalog/...` y `/configure`. */
+function normalizeAddonPath(pathname) {
+  if (pathname === '/configure' || /^\/[^/]+\/configure$/.test(pathname)) return '/';
+  const legacy = /^\/(?!catalog\/|meta\/|stream\/|assets\/|__channel\/)[^/]+(\/(?:manifest\.json|catalog\/.+|meta\/.+|stream\/.+))$/.exec(pathname);
+  return legacy ? legacy[1] : pathname;
+}
+
 function workerRuntime(ctx) {
   return ctx && typeof ctx.waitUntil === 'function'
     ? { waitUntil: (promise) => ctx.waitUntil(promise) }
@@ -40,7 +47,7 @@ function workerRuntime(ctx) {
 
 async function streamResult(type, id, request, env, ctx) {
   const result = await core.handleStream(type, id, null, workerRuntime(ctx));
-  if (!id.startsWith('rlch:m3u:')) return result;
+  if (!id.startsWith('rlch:')) return result;
   const secret = env?.M3U_PROXY_SECRET;
   if (!secret || String(secret).length < 24) {
     return result;
@@ -59,15 +66,16 @@ async function streamResult(type, id, request, env, ctx) {
 async function route(request, env, ctx) {
   try { config.reload(env || {}); } catch (error) { console.error('[Worker config]', error?.message); }
   const url = new URL(request.url);
-  const pathname = url.pathname.replace(/\/+$/, '') || '/';
+  const rawPathname = url.pathname.replace(/\/+$/, '') || '/';
   if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: headers() });
   if (!['GET', 'HEAD'].includes(request.method)) return json({ error: 'method_not_allowed' }, 405);
   const origin = url.origin;
 
-  const token = m3uProxy.tokenFromPath(pathname);
+  const token = m3uProxy.tokenFromPath(rawPathname);
   if (token) {
     return m3uProxy.proxyRequest(request, token, { secret: env?.M3U_PROXY_SECRET, origin });
   }
+  const pathname = normalizeAddonPath(rawPathname);
 
   if (pathname === '/' || pathname === '/api') {
     return new Response(null, { status: 302, headers: headers({ Location: `${origin}/manifest.json` }) });
@@ -76,7 +84,7 @@ async function route(request, env, ctx) {
     return json({
       ok: true,
       addon: 'net.ramdonlatam.catalogos',
-      version: '2.1.0',
+      version: '2.2.0',
       runtime: 'cloudflare-workers',
       channelsOnly: true,
       configurable: false,
@@ -101,7 +109,12 @@ async function route(request, env, ctx) {
     const id = safeDecode(catalogMatch[2]);
     if (!type || !id) return json({ error: 'invalid_id' }, 400);
     const extra = Object.fromEntries(url.searchParams);
-    if (catalogMatch[3]) Object.assign(extra, Object.fromEntries(new URLSearchParams(catalogMatch[3])));
+    if (catalogMatch[3]) {
+      const rawExtra = catalogMatch[3].includes('=')
+        ? catalogMatch[3]
+        : (safeDecode(catalogMatch[3]) || catalogMatch[3]);
+      Object.assign(extra, Object.fromEntries(new URLSearchParams(rawExtra)));
+    }
     const result = await core.handleCatalog(type, id, null, extra);
     return json(result, 200, result.cacheMaxAge || 60, request.method);
   }

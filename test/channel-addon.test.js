@@ -10,14 +10,16 @@ const manifest = core.buildManifest();
 
 test('el manifest publica únicamente TV en vivo y catálogos de canales', () => {
   assert.equal(manifest.id, 'net.ramdonlatam.catalogos');
-  assert.equal(manifest.version, '2.1.0');
+  assert.equal(manifest.version, '2.2.0');
   assert.deepEqual(manifest.types, ['tv']);
-  assert.deepEqual(manifest.idPrefixes, ['rlch:m3u:']);
+  assert.deepEqual(manifest.idPrefixes, ['rlch:m3u:', 'rlch:']);
   assert.ok(manifest.catalogs.length > 0);
   assert.ok(manifest.catalogs.every((catalog) => catalog.type === 'tv'));
+  assert.ok(manifest.catalogs.every((catalog) => Array.isArray(catalog.extra) && catalog.extra.some((e) => e.name === 'skip')));
   const groups = require('../lib/livePlaylist').playlistGroups();
   assert.deepEqual(manifest.catalogs.map((catalog) => catalog.name), groups.map((group) => group.name));
   assert.ok(manifest.catalogs.some((catalog) => catalog.id === 'tv_m3u_nicaragua'));
+  assert.ok(manifest.catalogs.some((catalog) => catalog.id === 'tv_m3u_ent'));
   assert.ok(!manifest.behaviorHints.configurable);
 });
 
@@ -123,12 +125,13 @@ test('Worker /stream devuelve opciones directas sin M3U_PROXY_SECRET y cifradas 
   assert.ok(channel);
   const reqUrl = `https://ramdonlatam.noe359866.workers.dev/stream/tv/${encodeURIComponent(channel.id)}.json`;
 
-  // Sin M3U_PROXY_SECRET: entrega señales directas (nunca vacío)
+  // Sin M3U_PROXY_SECRET: entrega señales directas con notWebReady: true (nunca vacío)
   const directRes = await worker.fetch(new Request(reqUrl), {}, { waitUntil() {} });
   assert.equal(directRes.status, 200);
   const directJson = await directRes.json();
   assert.ok(directJson.streams.length >= 1, 'sin secreto debe entregar señales directas');
   assert.match(directJson.streams[0].url, /^https?:\/\//);
+  assert.equal(directJson.streams[0].behaviorHints?.notWebReady, true, 'todo stream HLS debe llevar notWebReady: true');
   assert.ok(!directJson.proxySecretRequired);
 
   // Con M3U_PROXY_SECRET válido: entrega señales cifradas vía /__channel/
@@ -138,4 +141,17 @@ test('Worker /stream devuelve opciones directas sin M3U_PROXY_SECRET y cifradas 
   const proxiedJson = await proxiedRes.json();
   assert.ok(proxiedJson.streams.length >= 1);
   assert.match(proxiedJson.streams[0].url, /^https:\/\/ramdonlatam\.noe359866\.workers\.dev\/__channel\//);
+
+  // Rutas heredadas /<cfg>/manifest.json, /<cfg>/catalog/... y paginación codificada skip%3D100
+  const legacyManifest = await worker.fetch(new Request('https://ramdonlatam.noe359866.workers.dev/eyJsYW5nIjoiZXMifQ/manifest.json'), {}, {});
+  assert.equal(legacyManifest.status, 200);
+  assert.equal((await legacyManifest.json()).id, 'net.ramdonlatam.catalogos');
+
+  const legacyCat = await worker.fetch(new Request('https://ramdonlatam.noe359866.workers.dev/eyJsYW5nIjoiZXMifQ/catalog/tv/tv_m3u_ent/search=ENT.json'), {}, {});
+  assert.equal(legacyCat.status, 200);
+  assert.ok((await legacyCat.json()).metas.length >= 5);
+
+  const encSkip = await worker.fetch(new Request('https://ramdonlatam.noe359866.workers.dev/catalog/tv/tv_m3u_deportes/skip%3D100.json'), {}, {});
+  assert.equal(encSkip.status, 200);
+  assert.ok((await encSkip.json()).metas.length >= 1);
 });

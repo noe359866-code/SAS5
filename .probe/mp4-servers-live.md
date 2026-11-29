@@ -1,19 +1,15 @@
-# Sonda de fuentes MP4 adicionales para películas y series
-Fecha: 2026-11-29T02:23:53.534Z
-
-- **Cuevana.biz buscar deadpool** (`https://cuevana.biz/search?q=deadpool`): ERR `The operation was aborted due to timeout`
-- **Cuevana.is buscar deadpool** (`https://cuevana.is/search?q=deadpool`): ERR `fetch failed`
-- **Cuevana3.ch buscar deadpool** (`https://ww3.cuevana3.to/?s=deadpool`): ERR `fetch failed`
-- **PelisPlusHD buscar deadpool** (`https://pelisplushd.bz/search?s=deadpool`): HTTP **200** (627ms, 31085B) · mp4=0 · hosts=[]
-- **PelisForte buscar deadpool** (`https://pelisforte.se/?s=deadpool`): ERR `The operation was aborted due to timeout`
-- **SeriesLan buscar power rangers** (`https://serieslan.com/b.php?s=power+rangers`): ERR `The operation was aborted due to timeout`
-- **LaCartoons buscar power rangers** (`https://www.lacartoons.com/?utf8=%E2%9C%93&Titulo=power+rangers`): HTTP **200** (1068ms, 59120B) · mp4=0 · hosts=[]
-- **PeliculasFlix buscar deadpool** (`https://peliculasflix.co/?s=deadpool`): ERR `The operation was aborted due to timeout`
-- **CineCalidad buscar deadpool** (`https://www.cinecalidad.gg/?s=deadpool`): ERR `The operation was aborted due to timeout`
-- **VerPeliculasUltra buscar deadpool** (`https://verpeliculasultra.com/?s=deadpool`): ERR `The operation was aborted due to timeout`
-- **SoloLatino buscar deadpool** (`https://sololatino.net/?s=deadpool`): ERR `The operation was aborted due to timeout`
-- **SeriesRetro buscar power rangers** (`https://seriesretro.com/?s=power+rangers`): ERR `The operation was aborted due to timeout`
-
-## Detalle HTML de `lamovie.org` y `seriesretro.com`
-- **lamovie.org pelicula deadpool** (`https://lamovie.org/peliculas/deadpool-wolverine-2024/`): HTTP **200** (2959ms, 47357B) · mp4=0 · hosts=["fonts.googleapis.com"]
-- **seriesretro power rangers** (`https://seriesretro.com/series/power-rangers/`): HTTP **404** (612ms, 29399B) · mp4=0 · hosts=[]
+## 1. PelisPlusHD (`pelisplushd.bz`)
+- Search HTTP 200 · fichas=["https://pelisplushd.bz/pelicula/deadpool-y-lobezno","https://pelisplushd.bz/pelicula/erase-una-vez-deadpool","https://pelisplushd.bz/pelicula/deadpool-2","https://pelisplushd.bz/pelicula/deadpool"]
+- Ficha `https://pelisplushd.bz/pelicula/deadpool-y-lobezno` HTTP 200 (33089B)
+  - video[i]: ["https://embed69.org/f/tt6263850/"]
+  - data-*: []
+  - iframes: ["https://embed69.org/f/tt6263850/"]
+## 2. LaCartoons (`lacartoons.com`)
+- Search HTTP 200 · series=["https://www.lacartoons.com/serie/68","https://www.lacartoons.com/serie/70","https://www.lacartoons.com/serie/69","https://www.lacartoons.com/serie/72","https://www.lacartoons.com/serie/465"]
+- Serie `https://www.lacartoons.com/serie/68` HTTP 200 · caps=["https://www.lacartoons.com/serie/capitulo/4622?t=1","https://www.lacartoons.com/serie/capitulo/4623?t=1","https://www.lacartoons.com/serie/capitulo/4624?t=1","https://www.lacartoons.com/serie/capitulo/4625?t=1","https://www.lacartoons.com/serie/capitulo/4626?t=1"]
+- Capítulo `https://www.lacartoons.com/serie/capitulo/4622?t=1` HTTP 200
+  - iframes: ["https://ok.ru/videoembed/1366205270601"]
+  - urls externas: ["https://github.com/newrelic/newrelic-browser-agent/blob/main/docs/warning-codes.md#","https://js-agent.newrelic.com/","http://custom.transaction","https://www.googletagmanager.com/gtag/js?id=UA-123750673-1","https://pl15606228.profitablecpmratenetwork.com/5c/1e/a0/5c1ea031a03a8ed48e96ec50cfd65f26.js","https://ok.ru/videoembed/1366205270601","https://pl15541632.profitablecpmratenetwork.com/92d29fda4c7ec1a7988b987caf548b77/invoke.js","https://www.paypal.com/cgi-bin/webscr","https://www.paypalobjects.com/en_US/i/btn/btn_donateCC_LG.gif","https://www.paypal.com/en_DO/i/scr/pixel.gif","https://bit.ly/2SWUKin","https://bit.ly/2StPyn4","https://pl15561240.profitablecpmratenetwork.com/5d/23/84/5d23845a305fdbee6e9a0ecc44bd768c.js"]
+  - Embed `https://ok.ru/videoembed/1366205270601` → HTTP 200 (41361B) · mp4=[]
+  - Embed `https://github.com/newrelic/newrelic-browser-agent/blob/main/docs/warning-codes.` → HTTP 429 (1474B) · mp4=[]
+  - Embed `https://js-agent.newrelic.com/` → HTTP 403 (243B) · mp4=[]

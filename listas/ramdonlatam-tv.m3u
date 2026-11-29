@@ -1,6 +1,6 @@
 #EXTM3U
 # Generada por scripts/m3u-export.mjs — no editar a mano
-# Fecha: 2026-11-29T01:16:02.282Z
+# Fecha: 2026-11-29T01:22:17.494Z
 #EXTINF:-1 tvg-id="espn-1" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/ESPN_wordmark.svg/960px-ESPN_wordmark.svg.png" group-title="Argentina",ESPN 1
 http://m3u.tvcluboficial.com/free/ReachBot/Kip/1111.m3u8
 #EXTINF:-1 tvg-id="espn-1-senal-2" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/ESPN_wordmark.svg/960px-ESPN_wordmark.svg.png" group-title="Argentina",ESPN 1 · señal 2
@@ -83,9 +83,9 @@ https://stream.arcast.com.ar/canal4esquel/canal4esquel/playlist.m3u8
 #EXTINF:-1 tvg-id="canal-4-cordoba" tvg-logo="https://raw.githubusercontent.com/CINECITY2023/cinecity/refs/heads/cinecity.net/logos/provincias/CHcanal4cordoba.png" group-title="Argentina",Canal 4 (Cordoba)
 http://204.199.3.2/.m3u8
 #EXTINF:-1 tvg-id="canal-4-posadas" tvg-logo="https://i.imgur.com/tElJr3e.png" group-title="Argentina",Canal 4 Posadas
-http://iptv.ixfo.com.ar:8081/live/C4POS/playlist.m3u8
-#EXTINF:-1 tvg-id="canal-4-posadas-senal-2" tvg-logo="https://i.imgur.com/tElJr3e.png" group-title="Argentina",Canal 4 Posadas · señal 2
 https://iptv.ixfo.com.ar:30443/live-HD/C4POS/playlist.m3u8
+#EXTINF:-1 tvg-id="canal-4-posadas-senal-2" tvg-logo="https://i.imgur.com/tElJr3e.png" group-title="Argentina",Canal 4 Posadas · señal 2
+http://iptv.ixfo.com.ar:8081/live/C4POS/playlist.m3u8
 #EXTINF:-1 tvg-id="canal-4-teleaire" tvg-logo="https://i.imgur.com/XyiNvbY.png" group-title="Argentina",Canal 4 Teleaire
 https://stmvideo6.livecastv.com/canal4/canal4/playlist.m3u8
 #EXTINF:-1 tvg-id="canal-5-santa-fe" tvg-logo="https://raw.githubusercontent.com/CINECITY2023/cinecity/refs/heads/cinecity.net/logos/provincias/CHcanal5santafe.png" group-title="Argentina",Canal 5 (Santa Fe)
@@ -127,10 +127,10 @@ https://stream.arcast.com.ar/ecotv/ngrp:ecotv_all/playlist.m3u8
 #EXTINF:-1 tvg-id="el-nueve-9" tvg-logo="https://i.imgur.com/cJHP7bU.png" group-title="Argentina",El Nueve (9)
 http://m3u.tvcluboficial.com/free/ReachBot/Kip/353.m3u8
 #EXTINF:-1 tvg-id="el-trece" tvg-logo="https://i.imgur.com/TrgBAdA.png" group-title="Argentina",El Trece
-http://m3u.tvcluboficial.com/free/ReachBot/Kip/362.m3u8
-#EXTINF:-1 tvg-id="el-trece-senal-2" tvg-logo="https://i.imgur.com/TrgBAdA.png" group-title="Argentina",El Trece · señal 2
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 8.0.0; Pixel 2 XL Build/OPD1.170816.004) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/93.0.4577.82 Mobile Safari/537.36
 https://livetrx01.vodgc.net/eltrecetv/index.m3u8
+#EXTINF:-1 tvg-id="el-trece-senal-2" tvg-logo="https://i.imgur.com/TrgBAdA.png" group-title="Argentina",El Trece · señal 2
+http://m3u.tvcluboficial.com/free/ReachBot/Kip/362.m3u8
 #EXTINF:-1 tvg-id="el-trece-sd" tvg-logo="https://i.imgur.com/s1sdjuh.png" group-title="Argentina",El Trece SD
 http://190.108.83.69:8000/play/a01d/index.m3u8
 #EXTINF:-1 tvg-id="el-trece-sd-senal-2" tvg-logo="https://i.imgur.com/s1sdjuh.png" group-title="Argentina",El Trece SD · señal 2
@@ -158,9 +158,9 @@ https://tv.streamcasthd.com:3031/live/neoxtvlive.m3u8
 #EXTINF:-1 tvg-id="net-tv" tvg-logo="https://raw.githubusercontent.com/CINECITY2023/cinecity/refs/heads/cinecity.net/logos/buenos-aires/CHnettv.png" group-title="Argentina",Net TV
 https://unlimited1-saopaulo.dps.live/nettv/nettv.smil/playlist.m3u8
 #EXTINF:-1 tvg-id="net-tv-hd-buenos-aires-no-24-7" tvg-logo="https://i.imgur.com/IhJ0BjF.png" group-title="Argentina",Net TV HD (Buenos Aires) No 24/7]
-http://45.134.141.161:2200/ARG/Net_TV/index.m3u8
-#EXTINF:-1 tvg-id="net-tv-hd-buenos-aires-no-24-7-senal-2" tvg-logo="https://i.imgur.com/IhJ0BjF.png" group-title="Argentina",Net TV HD (Buenos Aires) No 24/7] · señal 2
 https://unlimited1-us.dps.live/nettv/nettv.smil/playlist.m3u8
+#EXTINF:-1 tvg-id="net-tv-hd-buenos-aires-no-24-7-senal-2" tvg-logo="https://i.imgur.com/IhJ0BjF.png" group-title="Argentina",Net TV HD (Buenos Aires) No 24/7] · señal 2
+http://45.134.141.161:2200/ARG/Net_TV/index.m3u8
 #EXTINF:-1 tvg-id="power-tv" tvg-logo="https://www.radiopower.com.ar/powerhd/webroot/img/logoPwrHD_small.png" group-title="Argentina",Power TV
 https://live2.tensila.com/1-1-1.power-tv/hls/master.m3u8
 #EXTINF:-1 tvg-id="power-tv-senal-2" tvg-logo="https://www.radiopower.com.ar/powerhd/webroot/img/logoPwrHD_small.png" group-title="Argentina",Power TV · señal 2
@@ -2804,15 +2804,15 @@ http://38.134.250.110:8000/play/a012/index.m3u8
 #EXTINF:-1 tvg-id="telebolivar" tvg-logo="https://raw.githubusercontent.com/luiski90/luiskitv/refs/heads/main/logos/TeleBolivar.png" group-title="Colombia",TeleBolívar
 https://tvstreaming.albpo.com/memfs/18dd99fc-d98e-41ad-b5e8-03f2d7f98bdb.m3u8
 #EXTINF:-1 tvg-id="teleislas" tvg-logo="https://i.imgur.com/aKHGRyk.png" group-title="Colombia",Teleislas
-http://191.97.13.26:9003/play/a010/index.m3u8
-#EXTINF:-1 tvg-id="teleislas-senal-2" tvg-logo="https://i.imgur.com/aKHGRyk.png" group-title="Colombia",Teleislas · señal 2
 https://5ab772334c39c.streamlock.net/live-teleislas/teleislas/playlist.m3u8
+#EXTINF:-1 tvg-id="teleislas-senal-2" tvg-logo="https://i.imgur.com/aKHGRyk.png" group-title="Colombia",Teleislas · señal 2
+http://191.97.13.26:9003/play/a010/index.m3u8
 #EXTINF:-1 tvg-id="telenostalgia-opc-2" tvg-logo="https://raw.githubusercontent.com/luiski90/luiskitv/refs/heads/main/logos/TeleNostalgia.png" group-title="Colombia",TeleNostalgia (Opc-2)
 http://38.134.250.110:8000/play/a01q/index.m3u8
 #EXTINF:-1 tvg-id="telepacifico" tvg-logo="https://e7.pngegg.com/pngimages/380/727/png-clipart-telepacifico-television-channel-logo-colombia-enterprises-album-television-text.png" group-title="Colombia",Telepacifico
-http://181.143.237.211:85/tsfile/live/1089_1.m3u8?key=txiptv&playlive=1&authid=0
-#EXTINF:-1 tvg-id="telepacifico-senal-2" tvg-logo="https://e7.pngegg.com/pngimages/380/727/png-clipart-telepacifico-television-channel-logo-colombia-enterprises-album-television-text.png" group-title="Colombia",Telepacifico · señal 2
 https://play.cdn.enetres.net/6E5C615AA5FF4123ACAF0DAB57B7B8DC021/022/playlist.m3u8
+#EXTINF:-1 tvg-id="telepacifico-senal-2" tvg-logo="https://e7.pngegg.com/pngimages/380/727/png-clipart-telepacifico-television-channel-logo-colombia-enterprises-album-television-text.png" group-title="Colombia",Telepacifico · señal 2
+http://181.143.237.211:85/tsfile/live/1089_1.m3u8?key=txiptv&playlive=1&authid=0
 #EXTINF:-1 tvg-id="televilla-television" tvg-logo="https://raw.githubusercontent.com/luiski90/luiskitv/refs/heads/main/logos/TeleVillaTV.png" group-title="Colombia",TeleVilla Televisión
 https://streaming5.globalhostla.com/rtplive/televillatv/playlist.m3u8
 #EXTINF:-1 tvg-id="tevecolombia" tvg-logo="https://raw.githubusercontent.com/luiski90/luiskitv/refs/heads/main/logos/TeveColombia.png" group-title="Colombia",TeveColombia
@@ -2989,9 +2989,9 @@ https://stream.giostreaming.app/rtvcanal57/rtvcanal57.m3u8
 #EXTINF:-1 tvg-id="san-vito-tv" tvg-logo="https://www.sanvito-television.com/assets/images/main/common/logo-dark.svg" group-title="Costa Rica",San Vito TV
 https://stream.lamegatv.com/hls/sanvitotelevision/index.m3u8
 #EXTINF:-1 tvg-id="sarapiqui-tv" tvg-logo="https://i.imgur.com/obTnd32.png" group-title="Costa Rica",Sarapiqui TV
-http://tiquiciatv.com:1935/stv/envivo/playlist.m3u8
-#EXTINF:-1 tvg-id="sarapiqui-tv-senal-2" tvg-logo="https://i.imgur.com/obTnd32.png" group-title="Costa Rica",Sarapiqui TV · señal 2
 https://tiquiciatv.com/hls/stv.m3u8
+#EXTINF:-1 tvg-id="sarapiqui-tv-senal-2" tvg-logo="https://i.imgur.com/obTnd32.png" group-title="Costa Rica",Sarapiqui TV · señal 2
+http://tiquiciatv.com:1935/stv/envivo/playlist.m3u8
 #EXTINF:-1 tvg-id="sinart-canal-13" tvg-logo="https://sinartdigital.com/images/miscelaneo/senales/canal_13_.png" group-title="Costa Rica",Sinart Canal 13
 http://45.163.139.42:8000/play/a02r/index.m3u8
 #EXTINF:-1 tvg-id="stay-tv" tvg-logo="https://staytv.cr/wp-content/uploads/Staytv.png" group-title="Costa Rica",Stay TV
@@ -15875,9 +15875,9 @@ https://tv.mitvparaguay.com/hls?id=americatv
 #EXTINF:-1 tvg-id="c9n" tvg-logo="https://raw.githubusercontent.com/luiski90/luiskitv/refs/heads/main/logos/C9N.png" group-title="Paraguay",C9N
 https://ddycmnicl95kp.cloudfront.net/live/qnxsy62odjyb/master.m3u8
 #EXTINF:-1 tvg-id="c9n-hd" tvg-logo="https://i.imgur.com/iXkwP31.png" group-title="Paraguay",C9N HD
-http://181.79.87.130:8000/play/a0c1/index.m3u8
-#EXTINF:-1 tvg-id="c9n-hd-senal-2" tvg-logo="https://i.imgur.com/iXkwP31.png" group-title="Paraguay",C9N HD · señal 2
 https://tv.mitvparaguay.com/hls?id=c9n
+#EXTINF:-1 tvg-id="c9n-hd-senal-2" tvg-logo="https://i.imgur.com/iXkwP31.png" group-title="Paraguay",C9N HD · señal 2
+http://181.79.87.130:8000/play/a0c1/index.m3u8
 #EXTINF:-1 tvg-id="canal-40-tv-concepcion" tvg-logo="https://raw.githubusercontent.com/luiski90/luiskitv/refs/heads/main/logos/Canal40TVConcepcion.png" group-title="Paraguay",Canal 40 TV Concepción
 https://cloudtv.streaming.com.py/concepciontv/concepciontv/playlist.m3u8
 #EXTINF:-1 tvg-id="canal-guapa" tvg-logo="https://raw.githubusercontent.com/luiski90/luiskitv/refs/heads/main/logos/CanalGuapa.png" group-title="Paraguay",Canal Guapa
@@ -16629,9 +16629,9 @@ http://146.19.49.197:81/live/loco_hi/index.m3u8
 #EXTINF:-1 tvg-id="max-anime-america-latina" tvg-logo="https://neotv.energeek.cl/assets/img/channels/max-anime-3-c.png" group-title="Anime",Max Anime (América Latina)
 https://cdnlive.klicgo.net/maxanime/live/playlist_dvr.m3u8
 #EXTINF:-1 tvg-id="naruto" tvg-logo="https://i.imgur.com/M8X3Kvc.png" group-title="Anime",Naruto
-http://m3u.tvcluboficial.com/free/ReachBot/Kip/702.m3u8
-#EXTINF:-1 tvg-id="naruto-senal-2" tvg-logo="https://i.imgur.com/M8X3Kvc.png" group-title="Anime",Naruto · señal 2
 https://jmp2.uk/plu-5ee92e72fb286e0007285fec.m3u8
+#EXTINF:-1 tvg-id="naruto-senal-2" tvg-logo="https://i.imgur.com/M8X3Kvc.png" group-title="Anime",Naruto · señal 2
+http://m3u.tvcluboficial.com/free/ReachBot/Kip/702.m3u8
 #EXTINF:-1 tvg-id="naruto-peliculas-america-latina" tvg-logo="https://i.ibb.co/8Djdmdqn/Dragon-Ball-Super-TV.png" group-title="Anime",Naruto (Peliculas) (América Latina)
 https://183.giatvcdn.com/giatvplayout7/giatv-211970/playlist.m3u8
 #EXTINF:-1 tvg-id="one-piece" tvg-logo="https://raw.githubusercontent.com/CINECITY2023/cinecity/refs/heads/cinecity.net/logos/animacion/CHonepiece.png" group-title="Anime",One Piece
@@ -17597,9 +17597,9 @@ https://rmtv.akamaized.net/hls/live/2043153/rmtv-es-web/master.m3u8
 #EXTINF:-1 tvg-id="red-bull-tv" tvg-logo="https://raw.githubusercontent.com/CINECITY2023/cinecity/refs/heads/cinecity.net/logos/deportes/CHredbulltv.png" group-title="Deportes",Red Bull TV
 https://e115ca7eea9f45628f59ee2d3b8cbba4.mediatailor.us-west-2.amazonaws.com/v1/master/ba62fe743df0fe93366eba3a257d792884136c7f/LINEAR-957-WORBLATAMESFAST-LG_AR/957/hls/master/playlist.m3u8
 #EXTINF:-1 tvg-id="red-bull-tv-senal-2" tvg-logo="https://raw.githubusercontent.com/CINECITY2023/cinecity/refs/heads/cinecity.net/logos/deportes/CHredbulltv.png" group-title="Deportes",Red Bull TV · señal 2
-http://rbmn-live.akamaized.net/hls/live/590964/BoRB-AT/master_3360.m3u8
-#EXTINF:-1 tvg-id="red-bull-tv-senal-3" tvg-logo="https://raw.githubusercontent.com/CINECITY2023/cinecity/refs/heads/cinecity.net/logos/deportes/CHredbulltv.png" group-title="Deportes",Red Bull TV · señal 3
 https://rbmn-live.akamaized.net/hls/live/590964/BoRB-AT/master_6660.m3u8
+#EXTINF:-1 tvg-id="red-bull-tv-senal-3" tvg-logo="https://raw.githubusercontent.com/CINECITY2023/cinecity/refs/heads/cinecity.net/logos/deportes/CHredbulltv.png" group-title="Deportes",Red Bull TV · señal 3
+http://rbmn-live.akamaized.net/hls/live/590964/BoRB-AT/master_3360.m3u8
 #EXTINF:-1 tvg-id="red-bull-tv-es-internacional" tvg-logo="https://i.postimg.cc/PJ5vX5Fx/redbulltv.png" group-title="Deportes",Red Bull TV (ES) (Internacional)
 https://73554b8d.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/UmFrdXRlblRWLWVzX1JlZEJ1bGxUVl9ITFM/playlist.m3u8
 #EXTINF:-1 tvg-id="redbull-tv-ee-uu-en" tvg-logo="https://i.postimg.cc/PJ5vX5Fx/redbulltv.png" group-title="Deportes",RedBull TV (EE.UU.) [EN]
@@ -17671,13 +17671,13 @@ http://186.33.1.71:8000/play/a0bx/index.m3u8
 #EXTINF:-1 tvg-id="turf-movil-chile" tvg-logo="https://i.imgur.com/TwIe4lK.png" group-title="Deportes",Turf Móvil (Chile)
 https://tvturf4.janus.cl/playlist/stream.m3u8
 #EXTINF:-1 tvg-id="tyc-sports" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/5/54/TyC_Sports_logo.svg/960px-TyC_Sports_logo.svg.png" group-title="Deportes",TyC Sports
-http://m3u.tvcluboficial.com/free/ReachBot/Kip/974.m3u8
-#EXTINF:-1 tvg-id="tyc-sports-senal-2" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/5/54/TyC_Sports_logo.svg/960px-TyC_Sports_logo.svg.png" group-title="Deportes",TyC Sports · señal 2
-http://45.186.254.75:8000/play/a08n/index.m3u8
-#EXTINF:-1 tvg-id="tyc-sports-senal-3" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/5/54/TyC_Sports_logo.svg/960px-TyC_Sports_logo.svg.png" group-title="Deportes",TyC Sports · señal 3
-http://181.79.87.130:8000/play/a0ck/index.m3u8
-#EXTINF:-1 tvg-id="tyc-sports-senal-4" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/5/54/TyC_Sports_logo.svg/960px-TyC_Sports_logo.svg.png" group-title="Deportes",TyC Sports · señal 4
 https://amg26268-amg26268c14-freelivesports-emea-10267.playouts.now.amagi.tv/ts-us-e2-n2/playlist/amg26268-sportsstudio-tycsports-freelivesportsemea/playlist.m3u8
+#EXTINF:-1 tvg-id="tyc-sports-senal-2" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/5/54/TyC_Sports_logo.svg/960px-TyC_Sports_logo.svg.png" group-title="Deportes",TyC Sports · señal 2
+http://m3u.tvcluboficial.com/free/ReachBot/Kip/974.m3u8
+#EXTINF:-1 tvg-id="tyc-sports-senal-3" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/5/54/TyC_Sports_logo.svg/960px-TyC_Sports_logo.svg.png" group-title="Deportes",TyC Sports · señal 3
+http://45.186.254.75:8000/play/a08n/index.m3u8
+#EXTINF:-1 tvg-id="tyc-sports-senal-4" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/5/54/TyC_Sports_logo.svg/960px-TyC_Sports_logo.svg.png" group-title="Deportes",TyC Sports · señal 4
+http://181.79.87.130:8000/play/a0ck/index.m3u8
 #EXTINF:-1 tvg-id="tyc-sports-internacional" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/5/54/TyC_Sports_logo.svg/960px-TyC_Sports_logo.svg.png" group-title="Deportes",TyC Sports (Internacional)
 https://amg26268-amg26268c14-freelivesports-emea-10267.playouts.now.amagi.tv/ts-us-e2-n2/playlist/amg26268-sportsstudio-tycsports-freelivesportsemea/playlist.m3u8
 #EXTINF:-1 tvg-id="tyc-sports-hd" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/5/54/TyC_Sports_logo.svg/960px-TyC_Sports_logo.svg.png" group-title="Deportes",TyC Sports HD
@@ -18030,9 +18030,9 @@ http://186.33.1.71:8000/play/a05w/index.m3u8
 #EXTINF:-1 tvg-id="caracol-internacional-sd-senal-3" tvg-logo="https://i.imgur.com/h7LWbt5.png" group-title="Entretenimiento",Caracol Internacional SD · señal 3
 http://138.59.177.78:9999/play/a0a8/index.m3u8
 #EXTINF:-1 tvg-id="caso-cerrado" tvg-logo="https://raw.githubusercontent.com/CINECITY2023/cinecity/refs/heads/cinecity.net/logos/reality/CHcasocerrado.png" group-title="Entretenimiento",Caso Cerrado
-http://m3u.tvcluboficial.com/free/ReachBot/Kip/138.m3u8
-#EXTINF:-1 tvg-id="caso-cerrado-senal-2" tvg-logo="https://raw.githubusercontent.com/CINECITY2023/cinecity/refs/heads/cinecity.net/logos/reality/CHcasocerrado.png" group-title="Entretenimiento",Caso Cerrado · señal 2
 https://jmp2.uk/plu-60d393e5579a420007ee553c.m3u8
+#EXTINF:-1 tvg-id="caso-cerrado-senal-2" tvg-logo="https://raw.githubusercontent.com/CINECITY2023/cinecity/refs/heads/cinecity.net/logos/reality/CHcasocerrado.png" group-title="Entretenimiento",Caso Cerrado · señal 2
+http://m3u.tvcluboficial.com/free/ReachBot/Kip/138.m3u8
 #EXTINF:-1 tvg-id="cazasubastas" tvg-logo="" group-title="Entretenimiento",Cazasubastas
 https://jmp2.uk/plu-6335a6b6e6f7a600076e589e.m3u8
 #EXTINF:-1 tvg-id="ceacom-tv-not-24-7-yacuiba-tarija" tvg-logo="https://i.imgur.com/hutdRfk.png" group-title="Entretenimiento",Ceacom TV (Not 24/7) (Yacuiba - Tarija)
@@ -19173,9 +19173,9 @@ https://183.giatvcdn.com/ssh101/ssh101/retromagicocnl/playlist.m3u8
 #EXTINF:-1 tvg-id="retrotoons" tvg-logo="" group-title="Infantil",Retrotoons
 https://183.giatvcdn.com/giatv/giatv-Retrotoonstv/Retrotoonstv/playlist.m3u8
 #EXTINF:-1 tvg-id="rugrats" tvg-logo="https://images.pluto.tv/channels/5ea7215005d66d0007e8128a/colorLogoPNG.png" group-title="Infantil",Rugrats
-http://m3u.tvcluboficial.com/free/ReachBot/Kip/797.m3u8
-#EXTINF:-1 tvg-id="rugrats-senal-2" tvg-logo="https://images.pluto.tv/channels/5ea7215005d66d0007e8128a/colorLogoPNG.png" group-title="Infantil",Rugrats · señal 2
 https://jmp2.uk/plu-5ea7215005d66d0007e8128a.m3u8
+#EXTINF:-1 tvg-id="rugrats-senal-2" tvg-logo="https://images.pluto.tv/channels/5ea7215005d66d0007e8128a/colorLogoPNG.png" group-title="Infantil",Rugrats · señal 2
+http://m3u.tvcluboficial.com/free/ReachBot/Kip/797.m3u8
 #EXTINF:-1 tvg-id="rugrats-crecidos" tvg-logo="" group-title="Infantil",Rugrats Crecidos
 http://m3u.tvcluboficial.com/free/ReachBot/Kip/798.m3u8
 #EXTINF:-1 tvg-id="scooby-doo" tvg-logo="" group-title="Infantil",Scooby-Doo
@@ -19532,9 +19532,9 @@ https://d3e0llp20n59j5.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68
 #EXTINF:-1 tvg-id="vevo-retro-internacional" tvg-logo="https://i.imgur.com/H1Aap4E.png" group-title="Música",VEVO Retro (Internacional)
 https://dh732bpen9wqx.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-xpcm3pisx9sj8/VevoRetro_ES.m3u8
 #EXTINF:-1 tvg-id="video-tour-channel" tvg-logo="https://cdn.m3u.cl/logo/22_Video_Tour_Channel.png" group-title="Música",Video Tour Channel
-http://k4.usastreams.com/videotour/videotour/playlist.m3u8
-#EXTINF:-1 tvg-id="video-tour-channel-senal-2" tvg-logo="https://cdn.m3u.cl/logo/22_Video_Tour_Channel.png" group-title="Música",Video Tour Channel · señal 2
 https://59ef525c24caa.streamlock.net/videotour/videotour/playlist.m3u8
+#EXTINF:-1 tvg-id="video-tour-channel-senal-2" tvg-logo="https://cdn.m3u.cl/logo/22_Video_Tour_Channel.png" group-title="Música",Video Tour Channel · señal 2
+http://k4.usastreams.com/videotour/videotour/playlist.m3u8
 #EXTINF:-1 tvg-id="vintage-music-costa-rica" tvg-logo="https://i.imgur.com/KImqYnN.jpeg" group-title="Música",Vintage Music (Costa Rica)
 https://59ef525c24caa.streamlock.net/vmtv/tvvintage/playlist.m3u8
 #EXTINF:-1 tvg-id="vision-musica-tv" tvg-logo="https://cdn.m3u.cl/logo/876_Vision_Musica_TV.png" group-title="Música",Vision Musica TV

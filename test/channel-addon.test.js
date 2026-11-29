@@ -10,7 +10,7 @@ const manifest = core.buildManifest();
 
 test('el manifest publica catálogos de películas, series y anime (SpinFlix) junto con los canales M3U', () => {
   assert.equal(manifest.id, 'net.ramdonlatam.catalogos');
-  assert.equal(manifest.version, '2.4.0');
+  assert.equal(manifest.version, '2.5.0');
   assert.deepEqual(manifest.types, ['movie', 'series', 'tv']);
   assert.deepEqual(manifest.idPrefixes, ['rlch:m3u:', 'rlch:', 'spfx:', 'tt', 'kitsu:', 'tmdb:']);
   assert.ok(manifest.catalogs.length > 3);

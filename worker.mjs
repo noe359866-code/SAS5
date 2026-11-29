@@ -3,9 +3,11 @@ import core from './lib/core.js';
 import cache from './lib/cache.js';
 import logoData from './lib/logoData.js';
 import m3uProxy from './lib/m3uProxy.js';
+import requestScope from './lib/requestScope.js';
 
 const LOGO_BYTES = Uint8Array.from(atob(logoData.base64), (char) => char.charCodeAt(0));
 const RUNTIME_HEADER = 'X-Catalogos-Runtime';
+const WORKER_MAX_SUBREQUESTS = 45;
 
 function headers(extra = {}) {
   return {
@@ -144,7 +146,10 @@ async function route(request, env, ctx) {
 
 export default {
   fetch(request, env, ctx) {
-    return route(request, env, ctx).catch((error) => {
+    return requestScope.run(
+      () => route(request, env, ctx),
+      { maxSubrequests: WORKER_MAX_SUBREQUESTS },
+    ).catch((error) => {
       console.error('[Worker request]', error?.message);
       return json({ error: 'internal_error' }, 500);
     });

@@ -28,6 +28,8 @@ jobs:
       - name: Hacer fetch al addon en vivo
         run: |
           node scripts/vimeus-ecosystem-probe.mjs
+          node scripts/addon-live-probe.mjs
+          node scripts/mp4-servers-probe.mjs
       - name: Guardar diagnóstico en la rama
         if: always()
         run: |

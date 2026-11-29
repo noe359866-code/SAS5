@@ -230,6 +230,24 @@
   "topic": "entretenimiento",
   "country": "ENT",
   "logo": "https://arc.cms.elektamedia.com/media/uploads/channel/a3505eb4-dd18-4e9a-a06f-121c6317dc80/channel-icon/2026/03/08/1773008328214-m22o95-tlmas_santa_ana.png",
+  "url": "https://cdn.40mediagroup.com/live/c7eds/TLMasSV_SantaAna/SA_LIVE_hls_enc/master.m3u8",
+  "unverified": false
+ },
+ {
+  "name": "TL+ Santa Ana",
+  "slug": "tl-santa-ana",
+  "topic": "entretenimiento",
+  "country": "ENT",
+  "logo": "https://arc.cms.elektamedia.com/media/uploads/channel/a3505eb4-dd18-4e9a-a06f-121c6317dc80/channel-icon/2026/03/08/1773008328214-m22o95-tlmas_santa_ana.png",
+  "url": "https://cdn.global.elektamedia.com/live/c7eds/TLMasSV_SantaAna/SA_LIVE_hls_enc/master.m3u8",
+  "unverified": false
+ },
+ {
+  "name": "TL+ Santa Ana",
+  "slug": "tl-santa-ana",
+  "topic": "entretenimiento",
+  "country": "ENT",
+  "logo": "https://arc.cms.elektamedia.com/media/uploads/channel/a3505eb4-dd18-4e9a-a06f-121c6317dc80/channel-icon/2026/03/08/1773008328214-m22o95-tlmas_santa_ana.png",
   "url": "https://stream.elektamedia.com/live/c7eds/TLMasSV_SantaAna/SA_LIVE_hls_enc/master.m3u8",
   "unverified": false
  },
@@ -519,6 +537,15 @@
   "country": "ENT",
   "logo": "https://neotv.energeek.cl/assets/img/channels/parentesis-tv-2.png",
   "url": "https://freya.mivideo.pro/parentesistv/index.m3u8",
+  "unverified": false
+ },
+ {
+  "name": "Canal 5 del Pueblo",
+  "slug": "canal-5-del-pueblo",
+  "topic": "entretenimiento",
+  "country": "ENT",
+  "logo": "https://neotv.energeek.cl/assets/img/channels/canal-5-arg.png",
+  "url": "https://stmv4.voxtvhd.com.br/canal5pueblo/canal5pueblo/playlist.m3u8",
   "unverified": false
  },
  {

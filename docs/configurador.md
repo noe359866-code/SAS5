@@ -43,7 +43,7 @@ las claves que cambian algo, y de cada lista se publica la variante más corta:
 | `sort` | `default` \| `name` \| `verified` | orden dentro de cada estante |
 | `perPage` | 24 \| 50 \| 100 \| 200 | canales por página (`skip` sigue paginando) |
 | `signals` | 1–8 | señales alternativas por canal |
-| `audio` | `all` \| `lat` \| `cast` \| `sub` | idioma preferido en VOD (reordena, no descarta) |
+| `audio` | `all` \| `lat` \| `cast` \| `sub` \| `pt` | idioma preferido en VOD (reordena, no descarta). `pt` es el doblaje brasileño, desde el 29-11-2026 ([pomfy.md](pomfy.md)) |
 | `quality` | `all` \| `1080p` \| `720p` \| `480p` | tope de calidad en VOD (con respaldo) |
 | `providers` / `omitProviders` | claves de `VOD_PROVIDERS` | webs VOD consultadas para `tt…`, `tmdb:…`, `kitsu:…`, `spfx:…` |
 

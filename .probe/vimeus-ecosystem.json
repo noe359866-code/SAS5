@@ -1,0 +1,315 @@
+{
+  "timestamp": "2026-11-29T03:25:03.242Z",
+  "peelink": {
+    "foundUrls": [],
+    "viewKeys": [],
+    "searchTest": {
+      "status": 200,
+      "len": 66889,
+      "links": [
+        "https://www.peelink2.com/2026/07/ver-spider-man-un-nuevo-dia-2026-online.html",
+        "https://www.peelink2.com/2026/05/ver-el-diablo-viste-a-la-moda-2-2026-online.html",
+        "https://www.peelink2.com/2026/10/todo-dragon-ball-super-beerus.html",
+        "https://www.peelink2.com/2026/07/ver-la-odisea-2026-online.html",
+        "https://www.peelink2.com/2026/07/ver-la-leyenda-de-aang-el-ultimo-airbender-2026-en-linea.html"
+      ]
+    }
+  },
+  "vimeus": [
+    {
+      "key": "KUDU-EYQ76rb...(43)",
+      "fullKey": "KUDU-EYQ76rbZwNu7hun16C4HX0K6qy77hZw4CaveiI",
+      "movie": {
+        "status": 200,
+        "bytes": 212,
+        "title": null,
+        "embeds": [],
+        "snippet": "<!DOCTYPE html><html><head><script>window.onload=function(){window.location.href=\"/lander?oref=https%3A%2F%2Fcinesrc.st%2F&tmdb=533535&view_key=KUDU-EYQ76rbZwNu7hun16C4HX0K6qy77hZw"
+      },
+      "serie": {
+        "status": 200,
+        "bytes": 220,
+        "title": null,
+        "embedsCount": 0,
+        "servers": []
+      },
+      "anime": {
+        "status": 200,
+        "bytes": 221,
+        "title": null,
+        "embedsCount": 0,
+        "servers": []
+      },
+      "vimeosResolved": null
+    },
+    {
+      "key": "ttapaNFkp2Yb...(43)",
+      "fullKey": "ttapaNFkp2YbIFMawxmnqCPcs0pRVzbjrI5r1-da5M4",
+      "movie": {
+        "status": 200,
+        "bytes": 212,
+        "title": null,
+        "embeds": [],
+        "snippet": "<!DOCTYPE html><html><head><script>window.onload=function(){window.location.href=\"/lander?oref=https%3A%2F%2Fcinesrc.st%2F&tmdb=533535&view_key=ttapaNFkp2YbIFMawxmnqCPcs0pRVzbjrI5r"
+      },
+      "serie": {
+        "status": 200,
+        "bytes": 220,
+        "title": null,
+        "embedsCount": 0,
+        "servers": []
+      },
+      "anime": {
+        "status": 200,
+        "bytes": 221,
+        "title": null,
+        "embedsCount": 0,
+        "servers": []
+      },
+      "vimeosResolved": null
+    },
+    {
+      "key": "(empty)",
+      "fullKey": "",
+      "movie": {
+        "status": 200,
+        "bytes": 159,
+        "title": null,
+        "embeds": [],
+        "snippet": "<!DOCTYPE html><html><head><script>window.onload=function(){window.location.href=\"/lander?oref=https%3A%2F%2Fcinesrc.st%2F&tmdb=533535\"}</script></head></html>"
+      },
+      "serie": {
+        "status": 200,
+        "bytes": 167,
+        "title": null,
+        "embedsCount": 0,
+        "servers": []
+      },
+      "anime": {
+        "status": 200,
+        "bytes": 168,
+        "title": null,
+        "embedsCount": 0,
+        "servers": []
+      },
+      "vimeosResolved": null
+    }
+  ],
+  "hubs": [
+    {
+      "label": "videoapi.la movie",
+      "status": 200,
+      "bytes": 22906,
+      "iframes": [
+        "https://vimeos.net/embed-tmbjqufb955w.html?cf=eyJhbGciOiJIUzI1NiIsImtpZCI6I"
+      ],
+      "subDub": null,
+      "vimeosOk": true
+    },
+    {
+      "label": "videoapi.la tv",
+      "status": 200,
+      "bytes": 22915,
+      "iframes": [
+        "https://vimeos.net/embed-ccjygcfxujhd.html?cf=eyJhbGciOiJIUzI1NiIsImtpZCI6I"
+      ],
+      "subDub": null,
+      "vimeosOk": true
+    },
+    {
+      "label": "videoapi.la anime (95479 JJK)",
+      "status": 200,
+      "bytes": 902,
+      "iframes": [],
+      "subDub": null,
+      "vimeosOk": false
+    },
+    {
+      "label": "videoapi.la tv (95479 JJK)",
+      "status": 200,
+      "bytes": 902,
+      "iframes": [],
+      "subDub": null,
+      "vimeosOk": false
+    },
+    {
+      "label": "videoapp.mov movie (self ref)",
+      "status": 200,
+      "bytes": 22915,
+      "iframes": [
+        "https://vimeos.net/embed-tmbjqufb955w.html?cf=eyJhbGciOiJIUzI1NiIsImtpZCI6I"
+      ],
+      "subDub": null,
+      "vimeosOk": true
+    },
+    {
+      "label": "videoapp.mov tv (self ref)",
+      "status": 200,
+      "bytes": 22924,
+      "iframes": [
+        "https://vimeos.net/embed-ccjygcfxujhd.html?cf=eyJhbGciOiJIUzI1NiIsImtpZCI6I"
+      ],
+      "subDub": null,
+      "vimeosOk": true
+    },
+    {
+      "label": "videoapp.mov anime (95479)",
+      "status": 200,
+      "bytes": 902,
+      "iframes": [],
+      "subDub": null,
+      "vimeosOk": false
+    },
+    {
+      "label": "videoapp.zip movie",
+      "status": 200,
+      "bytes": 22919,
+      "iframes": [
+        "https://vimeos.net/embed-tmbjqufb955w.html?cf=eyJhbGciOiJIUzI1NiIsImtpZCI6I"
+      ],
+      "subDub": null,
+      "vimeosOk": true
+    },
+    {
+      "label": "cinesrc.st movie",
+      "status": 200,
+      "bytes": 19714,
+      "iframes": [],
+      "subDub": null,
+      "vimeosOk": false
+    }
+  ],
+  "poprSites": [
+    {
+      "base": "https://pelisjuanita.org",
+      "searchStatus": 200,
+      "itemsCount": 3,
+      "firstSlug": "deadpool-2016",
+      "firstTmdb": 293660,
+      "playerUrl": null,
+      "frame": null,
+      "vimeosOk": false
+    },
+    {
+      "base": "https://allcalidad.cc",
+      "searchStatus": 200,
+      "itemsCount": 3,
+      "firstSlug": "deadpool-2016",
+      "firstTmdb": 293660,
+      "playerUrl": null,
+      "frame": null,
+      "vimeosOk": false
+    },
+    {
+      "base": "https://cinehax.org",
+      "searchStatus": 200,
+      "itemsCount": 3,
+      "firstSlug": "deadpool-2016",
+      "firstTmdb": 293660,
+      "playerUrl": null,
+      "frame": null,
+      "vimeosOk": false
+    },
+    {
+      "base": "https://cuevana3.fi",
+      "searchStatus": 200,
+      "itemsCount": 3,
+      "firstSlug": "deadpool-2016",
+      "firstTmdb": 293660,
+      "playerUrl": null,
+      "frame": null,
+      "vimeosOk": false
+    },
+    {
+      "base": "https://pelispedia.nl",
+      "searchStatus": 200,
+      "itemsCount": 3,
+      "firstSlug": "deadpool-2016",
+      "firstTmdb": 293660,
+      "playerUrl": null,
+      "frame": null,
+      "vimeosOk": false
+    }
+  ],
+  "jsonSites": {
+    "providerResults": [
+      {
+        "name": "lamovie.org (movie)",
+        "error": "searchLaMovie is not a function"
+      },
+      {
+        "name": "lamovie.org (series)",
+        "error": "searchLaMovie is not a function"
+      },
+      {
+        "name": "allcalidad.re (movie)",
+        "hits": 2,
+        "reason": null,
+        "notes": null,
+        "sample": {
+          "url": "https://s8.vimeos.net/hls2/02/00008/tmbjqufb955w_,n,h,.urlset/master.m",
+          "audio": "Latino",
+          "quality": "HLS"
+        }
+      },
+      {
+        "name": "allcalidad.re (series)",
+        "hits": 2,
+        "reason": null,
+        "notes": null,
+        "sample": {
+          "url": "https://s9.vimeos.net/hls2/02/00005/ccjygcfxujhd_,n,h,.urlset/master.m",
+          "audio": "Latino",
+          "quality": "HLS"
+        }
+      },
+      {
+        "name": "fanpelis.to (movie)",
+        "hits": 0,
+        "reason": "no-match",
+        "notes": null,
+        "sample": null
+      },
+      {
+        "name": "fanpelis.to (series)",
+        "hits": 1,
+        "reason": null,
+        "notes": null,
+        "sample": {
+          "url": "https://s9.vimeos.net/hls2/02/00005/ccjygcfxujhd_,n,h,.urlset/master.m",
+          "audio": "Latino",
+          "quality": "HLS"
+        }
+      },
+      {
+        "name": "mega1080.me (movie)",
+        "hits": 2,
+        "reason": null,
+        "notes": null,
+        "sample": {
+          "url": "https://p3.vimeos.zip/hls2/02/00008/tmbjqufb955w_,n,h,.urlset/master.m",
+          "audio": "Latino",
+          "quality": "HLS"
+        }
+      }
+    ],
+    "rawStatuses": [
+      {
+        "site": "mega1080.me search",
+        "status": 200,
+        "snippet": "{\"error\":false,\"message\":\"\",\"data\":{\"posts\":[{\"_id\":30907,\"title\":\"Deadpool &amp; Wolverine (2024)\",\"overview\":\"Un Wade Wilson ap\\u00e1tico se esfuerza en la vida civil. Sus d\\u00e",
+        "playerSample": "{\"error\":false,\"message\":\"ok\",\"data\":{\"embeds\":[{\"lang\":\"latino\",\"quality\":\"Full HD\",\"url\":\"https:\\/\\/vimeos.net\\/embed-tmbjqufb955w.html\"},{\"lang\":\"latino\",\"quality\":\"Full HD\",\"url\":\"https:\\/\\/videoapp.zip\\/e\\/movie\\/533535\"}],\"downloads\":[{\"format\":\"MKV\",\"language\":\"Latino E-AC3 7.1 - Ingles E-AC3 5.1\",\"legacyLanguageLabel\":\"latino e-ac3 7.1 - in"
+      },
+      {
+        "site": "seriesyonkis.cx wp-api",
+        "status": 200,
+        "snippet": "{\"error\":false,\"message\":\"\",\"tcp\":false,\"time\":\"0.119s\",\"data\":{\"posts\":[{\"_id\":28520,\"title\":\"Breaking Bad (2008)\",\"overview\":\"Un profesor de Qu\\u00edmica de secundaria con c\\u00e"
+      },
+      {
+        "site": "fanpelis.to listing",
+        "status": 200,
+        "snippet": "{\"error\":false,\"message\":\"\",\"data\":{\"posts\":[{\"_id\":74888,\"title\":\"El Dictador (2012)\",\"overview\":\"El Almirante Haffaz Aladeen (Baron Cohen), un dictador antioccidental, arriesga s"
+      }
+    ]
+  }
+}

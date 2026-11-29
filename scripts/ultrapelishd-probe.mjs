@@ -26,7 +26,7 @@ async function req(url, opts = {}) {
     });
     const text = await res.text();
     const setCookies = typeof res.headers.getSetCookie === 'function'
-      ? res.headers.getSetCookie().map((c) => c.split(';')[0].replace(/=.*/, '=<redacted>'))
+      ? res.headers.getSetCookie()
       : [];
     return {
       ok: res.ok,
@@ -34,193 +34,132 @@ async function req(url, opts = {}) {
       finalUrl: res.url,
       ms: Date.now() - t0,
       ct: res.headers.get('content-type') || '',
-      server: res.headers.get('server') || '',
-      cfRay: res.headers.get('cf-ray') || '',
       setCookies,
       text,
     };
   } catch (err) {
-    return { ok: false, status: 0, ms: Date.now() - t0, error: `${err?.name}: ${err?.message}`, text: '' };
+    return { ok: false, status: 0, ms: Date.now() - t0, error: `${err?.name}: ${err?.message}`, text: '', setCookies: [] };
   } finally {
     clearTimeout(timer);
   }
 }
 
-function summarizeHtml(label, r) {
-  log(`## ${label}`);
-  log(`- status: **${r.status}** · finalUrl: \`${r.finalUrl || '—'}\` · ms: ${r.ms} · ct: \`${r.ct}\` · server: \`${r.server}\` · cf-ray: \`${r.cfRay}\``);
-  if (r.error) log(`- error: \`${r.error}\``);
-  if (r.setCookies?.length) log(`- set-cookie: \`${JSON.stringify(r.setCookies)}\``);
-  const html = r.text || '';
-  log(`- length: ${html.length} chars`);
-  const title = /<title[^>]*>([\s\S]*?)<\/title>/i.exec(html)?.[1]?.replace(/\s+/g, ' ').trim();
-  const gen = /<meta[^>]+name=["']generator["'][^>]+content=["']([^"']+)["']/i.exec(html)?.[1];
-  log(`- title: \`${title || '—'}\` · generator: \`${gen || '—'}\``);
-
-  const scripts = [...html.matchAll(/<script[^>]+src=["']([^"']+)["']/gi)].map((m) => m[1]).slice(0, 25);
-  log(`- external scripts (${scripts.length}): ${scripts.map((s) => `\`${s}\``).join(', ')}`);
-
-  const hrefs = [...new Set([...html.matchAll(/<a[^>]+href=["']([^"']+)["']/gi)].map((m) => m[1]))]
-    .filter((h) => h.startsWith('/') || h.includes('ultrapelis'))
-    .slice(0, 40);
-  log(`- sample internal hrefs (${hrefs.length}):`);
-  for (const h of hrefs.slice(0, 25)) log(`  - \`${h}\``);
-
-  const mmMatches = [...html.matchAll(/.{0,60}\bmm_[a-z0-9_]+.{0,80}/gi)].map((m) => m[0].replace(/\s+/g, ' ').trim()).slice(0, 15);
-  if (mmMatches.length) {
-    log(`- mm_* references in HTML:`);
-    for (const m of mmMatches) log(`  - \`${m}\``);
-  }
-  log('');
-}
-
 (async () => {
-  log('# Sonda en vivo de https://ultrapelishd.com/');
+  log('# Sonda 2: Anatomía de player.js, APIs y episodios de ultrapelishd.com');
   log(`- Fecha: ${new Date().toISOString()}`);
   log('');
 
-  // 1. Portada sin cookies y con cookies sintéticas mmz_g_other=1; mm_in=1
+  // 1. Leer main.js completo para ver de dónde carga player.js y search.js
   const home = await req(`${BASE}/`);
-  summarizeHtml('1. Portada (GET / sin cookies)', home);
+  const mainJsPath = /src=["']([^"']*\/theme\/main\.js[^"']*)["']/i.exec(home.text)?.[1] || '/content/cache/assets/theme/main.js';
+  const mainUrl = new URL(mainJsPath, BASE).href;
+  const mainJs = await req(mainUrl, { accept: '*/*' });
+  log(`## 1. main.js (\`${mainUrl}\` · ${mainJs.status} · ${mainJs.text.length}c)`);
+  log('```js');
+  log(mainJs.text);
+  log('```');
+  log('');
 
-  const effectiveOrigin = home.finalUrl ? new URL(home.finalUrl).origin : BASE;
-
-  // Buscar referencias mm_* en scripts propios del sitio
-  const ownScripts = [...(home.text || '').matchAll(/<script[^>]+src=["']([^"']+)["']/gi)]
-    .map((m) => {
-      try { return new URL(m[1], effectiveOrigin).href; } catch { return null; }
-    })
-    .filter((u) => u && u.startsWith(effectiveOrigin))
-    .slice(0, 8);
-
-  for (const sUrl of ownScripts) {
-    const sr = await req(sUrl, { accept: '*/*' });
-    const hits = [...(sr.text || '').matchAll(/.{0,60}(?:mm_member|mm_mk|mm_in|mmz_g_other|dooplay|admin-ajax|embed|player|api\/).{0,90}/gi)]
-      .map((m) => m[0].replace(/\s+/g, ' ').trim())
-      .slice(0, 15);
-    if (hits.length) {
-      log(`### Script \`${sUrl}\` (${sr.status}, ${sr.text.length}c)`);
-      for (const h of hits) log(`- \`${h}\``);
-      log('');
-    }
-  }
-
-  // 2. Probar rutas de búsqueda comunes
-  for (const path of [
-    '/?s=Deadpool',
-    '/search?q=Deadpool',
-    '/search?s=Deadpool',
-    '/buscar?q=Deadpool',
-    '/api/search?q=Deadpool',
-    '/wp-json/dooplay/search/?keyword=Deadpool',
-    '/?s=Breaking+Bad',
-  ]) {
-    const sr = await req(`${effectiveOrigin}${path}`);
-    log(`## 2. Búsqueda \`${path}\``);
-    log(`- status: **${sr.status}** · finalUrl: \`${sr.finalUrl || '—'}\` · ct: \`${sr.ct}\` · len: ${sr.text.length}`);
-    if (sr.ct.includes('json') || sr.text.trim().startsWith('{') || sr.text.trim().startsWith('[')) {
-      log('```json');
-      log(sr.text.slice(0, 1500));
-      log('```');
-    } else {
-      const links = [...new Set([...sr.text.matchAll(/<a[^>]+href=["']([^"']+)["']/gi)].map((m) => m[1]))]
-        .filter((h) => /pelicula|movie|serie|tv|watch|ver|film|\d{4}/i.test(h))
-        .slice(0, 15);
-      log(`- candidate result links: ${links.map((l) => `\`${l}\``).join(', ')}`);
-      // Dump snippet around first search result
-      const articleMatch = /<(?:article|div)[^>]+class=["'][^"']*(?:result|item|post|movie|card|film)[^"']*["'][\s\S]{0,1200}/i.exec(sr.text);
-      if (articleMatch) {
-        log('```html');
-        log(articleMatch[0].slice(0, 1000));
-        log('```');
-      }
-    }
-    log('');
-  }
-
-  // 3. Abrir primera película y primera serie detectadas en portada o búsqueda
-  const allLinks = [
-    ...[...(home.text || '').matchAll(/<a[^>]+href=["']([^"']+)["']/gi)].map((m) => m[1]),
-  ].map((u) => {
-    try { return new URL(u, effectiveOrigin).href; } catch { return null; }
-  }).filter((u) => u && u.startsWith(effectiveOrigin));
-
-  const samplePages = [];
-  for (const rx of [/\/pelicula[s]?\//i, /\/movie[s]?\//i, /\/serie[s]?\//i, /\/tv\//i, /\/ver[-/]/i]) {
-    const found = allLinks.find((u) => rx.test(new URL(u).pathname) && new URL(u).pathname.split('/').filter(Boolean).length >= 2);
-    if (found && !samplePages.includes(found)) samplePages.push(found);
-  }
-  if (!samplePages.length) {
-    for (const u of allLinks) {
-      const p = new URL(u).pathname;
-      if (p.length > 8 && !/^\/(?:category|genre|tag|page|login|register|wp-|assets|static)\b/i.test(p) && !samplePages.includes(u)) {
-        samplePages.push(u);
-        if (samplePages.length >= 3) break;
-      }
-    }
-  }
-
-  for (const pageUrl of samplePages.slice(0, 4)) {
-    const pr = await req(pageUrl);
-    log(`## 3. Ficha \`${pageUrl}\``);
-    log(`- status: **${pr.status}** · len: ${pr.text.length}`);
-    const iframes = [...pr.text.matchAll(/<iframe\b[^>]*>/gi)].map((m) => m[0]);
-    log(`- iframes (${iframes.length}):`);
-    for (const f of iframes.slice(0, 10)) log(`  - \`${f}\``);
-
-    const dataAttrs = [...pr.text.matchAll(/<(?:li|div|button|a)\b[^>]*(?:data-(?:post|nume|type|embed|src|url|video|player|id|server)|dooplay_player_option)[^>]*>/gi)]
-      .map((m) => m[0].replace(/\s+/g, ' ').trim());
-    log(`- player option elements (${dataAttrs.length}):`);
-    for (const d of dataAttrs.slice(0, 15)) log(`  - \`${d}\``);
-
-    const inlineScripts = [...pr.text.matchAll(/<script(?![^>]*src=)[^>]*>([\s\S]*?)<\/script>/gi)]
-      .map((m) => m[1].trim())
-      .filter(Boolean);
-    log(`- inline scripts (${inlineScripts.length}):`);
-    for (const sc of inlineScripts.slice(0, 8)) {
-      if (/player|embed|video|stream|iframe|ajax|dtAjax|doo|mm_|token|source|m3u8|mp4/i.test(sc)) {
+  // Derivar directorio base de módulos del tema
+  const themeDir = mainUrl.replace(/\/main\.js(?:\?.*)?$/, '');
+  // También buscar rutas /content/themes/.../player.js o /content/cache/assets/theme/player.js
+  for (const modName of ['player.js', 'search.js', 'lists.js']) {
+    for (const candidate of [
+      `${themeDir}/${modName}`,
+      `${BASE}/content/themes/uph-custom/assets/${modName}`,
+      `${BASE}/content/themes/default/assets/${modName}`,
+    ]) {
+      const mr = await req(candidate, { accept: '*/*' });
+      if (mr.status === 200 && mr.text.length > 20 && !mr.text.trim().startsWith('<!DOCTYPE')) {
+        log(`## Módulo \`${candidate}\` (${mr.status} · ${mr.text.length}c)`);
         log('```js');
-        log(sc.slice(0, 1200));
+        log(mr.text.slice(0, 28000));
         log('```');
+        log('');
+        break;
       }
     }
+  }
 
-    // Si es DooPlay (data-post + data-nume + data-type), probar AJAX y REST player!
-    const optMatch = /data-post=["'](\d+)["'][^>]*data-nume=["']([^"']+)["'][^>]*data-type=["']([^"']+)["']/i.exec(pr.text)
-      || /data-type=["']([^"']+)["'][^>]*data-post=["'](\d+)["'][^>]*data-nume=["']([^"']+)["']/i.exec(pr.text);
-    if (optMatch) {
-      const dataPost = /data-post=["'](\d+)["']/i.exec(optMatch[0])?.[1];
-      const dataNume = /data-nume=["']([^"']+)["']/i.exec(optMatch[0])?.[1];
-      const dataType = /data-type=["']([^"']+)["']/i.exec(optMatch[0])?.[1];
-      if (dataPost && dataNume) {
-        const restPlayer = await req(`${effectiveOrigin}/wp-json/dooplay/player/?post=${dataPost}&nume=${encodeURIComponent(dataNume)}&type=${encodeURIComponent(dataType || 'movie')}`, {
-          headers: { Referer: pageUrl },
-        });
-        log(`- DooPlay REST player: HTTP **${restPlayer.status}** -> \`${restPlayer.text.slice(0, 500)}\``);
+  // 2. Probar /api/suggest
+  for (const q of ['Deadpool', 'Breaking Bad', 'Jujutsu Kaisen']) {
+    const sug = await req(`${BASE}/api/suggest?q=${encodeURIComponent(q)}`, { accept: 'application/json' });
+    log(`## 2. /api/suggest?q=${q} (${sug.status} · ct=${sug.ct})`);
+    log('```json');
+    log(sug.text.slice(0, 2500));
+    log('```');
+    log('');
+  }
 
-        const ajaxPlayer = await req(`${effectiveOrigin}/wp-admin/admin-ajax.php`, {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8',
-            Referer: pageUrl,
-            Origin: effectiveOrigin,
-            'X-Requested-With': 'XMLHttpRequest',
-          },
-          body: new URLSearchParams({ action: 'doo_player_ajax', post: dataPost, nume: dataNume, type: dataType || 'movie' }).toString(),
-        });
-        log(`- DooPlay admin-ajax: HTTP **${ajaxPlayer.status}** -> \`${ajaxPlayer.text.slice(0, 500)}\``);
-      }
-    }
-
-    // Si no hubo iframes ni dooplay, volcar fragmento central del body para ver la estructura real
-    if (!iframes.length && !dataAttrs.length) {
-      const bodyMatch = /<body[^>]*>([\s\S]*?)<\/body>/i.exec(pr.text)?.[1] || pr.text;
-      log('### Body snippet:');
+  // 3. Inspeccionar HTML completo del bloque .player + templates en /movie/deadpool-wolverine-2024
+  const movie = await req(`${BASE}/movie/deadpool-wolverine-2024`);
+  log(`## 3. /movie/deadpool-wolverine-2024 (${movie.status} · len=${movie.text.length} · setCookies=${JSON.stringify(movie.setCookies)})`);
+  const playerIdx = movie.text.indexOf('data-player');
+  if (playerIdx >= 0) {
+    log('### Bloque alrededor de `data-player` (10 000 chars):');
+    log('```html');
+    log(movie.text.slice(Math.max(0, playerIdx - 500), playerIdx + 10000));
+    log('```');
+  }
+  const templates = [...movie.text.matchAll(/<template\b[^>]*>[\s\S]*?<\/template>/gi)].map((m) => m[0]);
+  log(`### <template> tags en movie (${templates.length}):`);
+  for (const t of templates.slice(0, 12)) {
+    log('```html');
+    log(t.slice(0, 1500));
+    log('```');
+  }
+  const allScriptsMovie = [...movie.text.matchAll(/<script[^>]*>([\s\S]*?)<\/script>/gi)].map((m) => m[0]);
+  log(`### Scripts en movie (${allScriptsMovie.length}):`);
+  for (const sc of allScriptsMovie) {
+    if (/watch-|source|player|embed|episode|season|stream|mpAds|token|csrf|mm_mk|mm_member/i.test(sc)) {
       log('```html');
-      log(bodyMatch.replace(/\s+/g, ' ').slice(0, 2500));
+      log(sc.slice(0, 2500));
       log('```');
     }
-    log('');
+  }
+  log('');
+
+  // 4. Inspeccionar /series/breaking-bad (temporadas, episodios y reproducción de episodio)
+  const serie = await req(`${BASE}/series/breaking-bad`);
+  log(`## 4. /series/breaking-bad (${serie.status} · len=${serie.text.length})`);
+  const epHrefs = [...new Set([...serie.text.matchAll(/href=["']([^"']*breaking-bad[^"']*)["']/gi)].map((m) => m[1]))];
+  log(`- hrefs de breaking-bad (${epHrefs.length}): ${epHrefs.slice(0, 30).map((h) => `\`${h}\``).join(', ')}`);
+  const seasonAttrs = [...serie.text.matchAll(/<(?:section|div|button|a|select|option|li)\b[^>]*(?:season|episode|ep-|temporada|capitulo|data-ep|data-season|watch)[^>]*>/gi)]
+    .map((m) => m[0]);
+  log(`- elementos season/episode (${seasonAttrs.length}):`);
+  for (const el of seasonAttrs.slice(0, 25)) log(`  - \`${el}\``);
+
+  // Volcar sección de episodios en /series/breaking-bad
+  const epIdx = serie.text.search(/temporada|episodio|season|episode/i);
+  if (epIdx >= 0) {
+    log('### Fragmento de temporadas/episodios en /series/breaking-bad (6000 chars):');
+    log('```html');
+    log(serie.text.slice(Math.max(0, epIdx - 200), epIdx + 6000));
+    log('```');
+  }
+
+  // Si hay un enlace directo a 1x1, abrirlo también
+  const ep1Url = epHrefs.find((h) => /1x1|s1e1|temporada-1|season-1|episode-1|\/1\/1\b/i.test(h));
+  if (ep1Url) {
+    const fullEpUrl = new URL(ep1Url, BASE).href;
+    const epPage = await req(fullEpUrl);
+    log(`## 4b. Episodio \`${fullEpUrl}\` (${epPage.status} · len=${epPage.text.length})`);
+    const epPIdx = epPage.text.indexOf('data-player');
+    if (epPIdx >= 0) {
+      log('```html');
+      log(epPage.text.slice(Math.max(0, epPIdx - 300), epPIdx + 6000));
+      log('```');
+    }
+  }
+
+  // 5. Ver también members.js por si explica mm_member / mm_mk
+  const memJsPath = /import\(["']([^"']*members\.js[^"']*)["']\)/i.exec(home.text)?.[1];
+  if (memJsPath) {
+    const memJs = await req(new URL(memJsPath, BASE).href, { accept: '*/*' });
+    log(`## 5. members.js (${memJs.status} · ${memJs.text.length}c)`);
+    log('```js');
+    log(memJs.text.slice(0, 8000));
+    log('```');
   }
 })().catch((err) => {
   log(`FATAL: ${err?.stack || err?.message}`);

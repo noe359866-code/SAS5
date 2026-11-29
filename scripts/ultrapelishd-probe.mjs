@@ -109,31 +109,39 @@ async function smartFetch(url, opts = {}) {
 }
 
 (async () => {
-  log('# Sonda 5: member-watch.js + money-player/player.js + api-player.js');
+  log('# Sonda 6: Estructura exacta de `#watch` / `[data-uph-watch]` y `/api/play/*`');
   log('');
 
-  for (const path of [
-    '/content/cache/assets/plugin/uph-member-watch/member-watch.js?v=1794416150',
-    '/content/cache/assets/plugin/money-player/player.js?v=1794993362',
-    '/content/cache/assets/plugin/money-player/api-player.js?v=1795196106',
-    '/content/cache/assets/plugin/uph-title-details/details.js?v=1794433506',
-  ]) {
-    const r = await smartFetch(`${BASE}${path}`);
-    log(`## \`${path}\` (${r.status} · ${r.text.length}c)`);
-    log('```js');
-    log(r.text);
-    log('```');
-    log('');
+  for (const p of ['/movie/la-odisea-2026', '/movie/deadpool-wolverine-2024', '/series/breaking-bad/season/1/episode/1']) {
+    const r = await smartFetch(`${BASE}${p}`);
+    const watchIdx = r.text.indexOf('id="watch"');
+    const uphIdx = r.text.indexOf('data-uph-watch');
+    log(`## ${p} (watchIdx=${watchIdx}, uphIdx=${uphIdx})`);
+    if (watchIdx >= 0) {
+      log('```html');
+      log(r.text.slice(Math.max(0, watchIdx - 100), watchIdx + 4500));
+      log('```');
+    } else if (uphIdx >= 0) {
+      log('```html');
+      log(r.text.slice(Math.max(0, uphIdx - 300), uphIdx + 4000));
+      log('```');
+    }
+    const gateUrl = /data-uph-watch="([^"]+)"/.exec(r.text)?.[1];
+    if (gateUrl) {
+      const g = await smartFetch(`${BASE}${gateUrl}`, { headers: { Accept: 'application/json', Referer: `${BASE}${p}` } });
+      log(`- GET \`${gateUrl}\` (sin sesión): status=${g.status} body=\`${g.text.slice(0, 300)}\``);
+    }
   }
 
-  // Probar también /api/player-pass sin cookies de miembro para ver qué responde
-  const passRes = await smartFetch(`${BASE}/api/player-pass`, {
-    headers: { Accept: 'application/json', Referer: `${BASE}/movie/deadpool-wolverine-2024` },
-  });
-  log(`## /api/player-pass (sin mm_member): status=${passRes.status} ct=${passRes.ct}`);
-  log('```json');
-  log(passRes.text.slice(0, 1000));
-  log('```');
+  for (const id of ['95', '101', '96']) {
+    const r = await smartFetch(`${BASE}/api/play/${id}`, {
+      headers: { Accept: 'application/json', Referer: `${BASE}/movie/la-odisea-2026` },
+    });
+    log(`## GET /api/play/${id} (sin sesión): status=${r.status} ct=${r.ct}`);
+    log('```json');
+    log(r.text.slice(0, 1000));
+    log('```');
+  }
 })().catch((err) => {
   log(`FATAL: ${err?.stack || err?.message}`);
   process.exitCode = 1;

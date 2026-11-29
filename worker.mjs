@@ -36,15 +36,27 @@ function safeDecode(value) {
 
 /** Extrae ruta normalizada y cookies opcionales en `/<cfg>/manifest.json` o `/<cfg>/stream/...`. */
 function extractAddonRoute(pathname) {
-  if (pathname === '/configure' || /^\/[^/]+\/configure$/.test(pathname)) {
-    return { pathname: '/', ultrapelishdCookies: null };
+  if (pathname === '/configure') {
+    return { pathname: '/', cfgPrefix: '', ultrapelishdCookies: null };
+  }
+  const cfgConfigMatch = /^\/(?!catalog$|meta$|stream$|assets$|__channel$|api$|healthz$|manifest\.json$)([^/]+)(?:\/configure)?$/.exec(pathname);
+  if (cfgConfigMatch) {
+    const rawSeg = safeDecode(cfgConfigMatch[1]) || cfgConfigMatch[1];
+    const parsed = config.parseUltrapelishdCookies(rawSeg);
+    if (Object.keys(parsed).length) {
+      return { pathname: '/', cfgPrefix: `/${cfgConfigMatch[1]}`, ultrapelishdCookies: parsed };
+    }
+    if (pathname.endsWith('/configure')) {
+      return { pathname: '/', cfgPrefix: '', ultrapelishdCookies: null };
+    }
   }
   const legacy = /^\/(?!catalog\/|meta\/|stream\/|assets\/|__channel\/)([^/]+)(\/(?:manifest\.json|healthz|catalog\/.+|meta\/.+|stream\/.+))$/.exec(pathname);
-  if (!legacy) return { pathname, ultrapelishdCookies: null };
+  if (!legacy) return { pathname, cfgPrefix: '', ultrapelishdCookies: null };
   const rawSegment = safeDecode(legacy[1]) || legacy[1];
   const parsedCookies = config.parseUltrapelishdCookies(rawSegment);
   return {
     pathname: legacy[2],
+    cfgPrefix: Object.keys(parsedCookies).length ? `/${legacy[1]}` : '',
     ultrapelishdCookies: Object.keys(parsedCookies).length ? parsedCookies : null,
   };
 }
@@ -87,7 +99,8 @@ async function route(request, env, ctx, parsedRoute) {
   const pathname = rawPathname;
 
   if (pathname === '/' || pathname === '/api') {
-    return new Response(null, { status: 302, headers: headers({ Location: `${origin}/manifest.json` }) });
+    const prefix = parsedRoute.cfgPrefix || '';
+    return new Response(null, { status: 302, headers: headers({ Location: `${origin}${prefix}/manifest.json` }) });
   }
   if (pathname === '/healthz') {
     return json({

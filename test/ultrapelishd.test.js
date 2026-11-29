@@ -302,6 +302,14 @@ describe('Adaptador UltraPelisHD (ultrapelishd.com)', () => {
     };
 
     const seg = `uph_${Buffer.from('mm_member=worker_cfg_member; mm_mk=worker_cfg_mk').toString('base64url')}`;
+    const rootRedirect = await worker.fetch(
+      new Request(`https://ramdonlatam.noe359866.workers.dev/${seg}`),
+      {},
+      {},
+    );
+    assert.equal(rootRedirect.status, 302);
+    assert.equal(rootRedirect.headers.get('location'), `https://ramdonlatam.noe359866.workers.dev/${seg}/manifest.json`);
+
     const healthRes = await worker.fetch(
       new Request(`https://ramdonlatam.noe359866.workers.dev/${seg}/healthz`),
       {},
@@ -324,7 +332,14 @@ describe('Adaptador UltraPelisHD (ultrapelishd.com)', () => {
     assert.ok(!FORBIDDEN_PROVIDER_RE.test(body.streams[0].title));
   });
 
-  it('sin cookies de miembro degrada limpiamente con login-required sin lanzar excepción', async () => {
+  it('sin cookies de miembro degrada limpiamente con login-required incluso cuando la página solo sirve el gate sin [data-player]', async () => {
+    const gateOnlyHtml = `<!doctype html><html><head>
+<script>window.MMZ={c:{"p":"player"},q:[],t:{"id":533535,"k":"movie","n":"Deadpool \\u0026 Wolverine"}};(function(){})()</script>
+</head><body>
+<section id="watch"><section id="uph-watch-return" class="uph-watch-gate" data-uph-watch="/api/uph-member-watch/movie/366"></section></section>
+<script id="mp-config" type="application/json">{"hosts":[],"api":"/api/play/","papi":"https://api-encrypted.moviemaster.lat","pass":"/api/player-pass"}</script>
+</body></html>`;
+
     global.fetch = async (input) => {
       const url = typeof input === 'string' ? input : input.url;
       if (url.startsWith('https://ultrapelishd.com/api/suggest')) {
@@ -333,7 +348,7 @@ describe('Adaptador UltraPelisHD (ultrapelishd.com)', () => {
         }), { status: 200 });
       }
       if (url === 'https://ultrapelishd.com/movie/deadpool-wolverine-2024') {
-        return new Response(buildMoviePageHtml({ tmdbId: 533535, gateId: 366 }), { status: 200 });
+        return new Response(gateOnlyHtml, { status: 200 });
       }
       return new Response('Not found', { status: 404 });
     };

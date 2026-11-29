@@ -1,447 +1,210 @@
 {
-  "timestamp": "2026-11-29T03:28:30.793Z",
-  "vimeusNet": {
-    "keyTests": [
-      {
-        "name": "miColita-selfRef",
-        "status": 200,
-        "bytes": 7087,
-        "hasData": true,
-        "title": "Deadpool y Wolverine",
-        "embeds": [
-          {
-            "server": "Online",
-            "url": "https://vimeos.net/embed-tmbjqufb955w.html"
-          }
-        ]
-      },
-      {
-        "name": "piru-piruRef",
-        "status": 200,
-        "bytes": 7087,
-        "hasData": true,
-        "title": "Deadpool y Wolverine",
-        "embeds": [
-          {
-            "server": "Online",
-            "url": "https://vimeos.net/embed-tmbjqufb955w.html"
-          }
-        ]
-      },
-      {
-        "name": "piru-selfRef",
-        "status": 200,
-        "bytes": 7087,
-        "hasData": true,
-        "title": "Deadpool y Wolverine",
-        "embeds": [
-          {
-            "server": "Online",
-            "url": "https://vimeos.net/embed-tmbjqufb955w.html"
-          }
-        ]
-      },
-      {
-        "name": "canal-canalRef",
-        "status": 200,
-        "bytes": 7087,
-        "hasData": true,
-        "title": "Deadpool y Wolverine",
-        "embeds": [
-          {
-            "server": "Online",
-            "url": "https://vimeos.net/embed-tmbjqufb955w.html"
-          }
-        ]
-      },
-      {
-        "name": "canal-selfRef",
-        "status": 200,
-        "bytes": 7087,
-        "hasData": true,
-        "title": "Deadpool y Wolverine",
-        "embeds": [
-          {
-            "server": "Online",
-            "url": "https://vimeos.net/embed-tmbjqufb955w.html"
-          }
-        ]
-      },
-      {
-        "name": "lolapp-selfRef",
-        "status": 200,
-        "bytes": 7087,
-        "hasData": true,
-        "title": "Deadpool y Wolverine",
-        "embeds": [
-          {
-            "server": "Online",
-            "url": "https://vimeos.net/embed-tmbjqufb955w.html"
-          }
-        ]
-      },
-      {
-        "name": "juampi-selfRef",
-        "status": 200,
-        "bytes": 7087,
-        "hasData": true,
-        "title": "Deadpool y Wolverine",
-        "embeds": [
-          {
-            "server": "Online",
-            "url": "https://vimeos.net/embed-tmbjqufb955w.html"
-          }
-        ]
-      }
-    ],
-    "winnerName": "miColita-selfRef",
-    "endpoints": {
-      "movieTmdb": {
-        "status": 200,
-        "dataKeys": [
-          "backdrop",
-          "embeds",
-          "episode",
-          "poster",
-          "season",
-          "title",
-          "tmdb_id",
-          "type"
-        ],
-        "title": "Deadpool y Wolverine",
-        "embedsRaw": [
-          {
-            "format": null,
-            "lang": "Latino",
-            "quality": "Full HD",
-            "resolution": null,
-            "sala_id": 6,
-            "server": "Online",
-            "size": null,
-            "subtitle": 0,
-            "url": "https://vimeos.net/embed-tmbjqufb955w.html"
-          }
-        ],
-        "resolvedEmbeds": [
-          {
-            "server": "Online",
-            "url": "https://vimeos.net/embed-tmbjqufb955w.html",
-            "ok": true,
-            "master": "https://vimeos.zip/hls2/02/00008/tmbjqufb955w_,n,h,.urlset/master.m3u8?t=DE",
-            "subs": 0
-          }
-        ]
-      },
-      "movieImdb": {
-        "status": 200,
-        "dataKeys": [
-          "backdrop",
-          "embeds",
-          "episode",
-          "poster",
-          "season",
-          "title",
-          "tmdb_id",
-          "type"
-        ],
-        "title": "Deadpool y Wolverine",
-        "embedsRaw": [
-          {
-            "format": null,
-            "lang": "Latino",
-            "quality": "Full HD",
-            "resolution": null,
-            "sala_id": 6,
-            "server": "Online",
-            "size": null,
-            "subtitle": 0,
-            "url": "https://vimeos.net/embed-tmbjqufb955w.html"
-          }
-        ],
-        "resolvedEmbeds": [
-          {
-            "server": "Online",
-            "url": "https://vimeos.net/embed-tmbjqufb955w.html",
-            "ok": true,
-            "master": "https://s8.vimeos.net/hls2/02/00008/tmbjqufb955w_,n,h,.urlset/master.m3u8?t",
-            "subs": 0
-          }
-        ]
-      },
-      "serieTmdb": {
-        "status": 200,
-        "dataKeys": [
-          "backdrop",
-          "embeds",
-          "episode",
-          "poster",
-          "season",
-          "title",
-          "tmdb_id",
-          "type"
-        ],
-        "title": "Breaking Bad",
-        "embedsRaw": [
-          {
-            "format": null,
-            "lang": "Latino",
-            "quality": "Full HD",
-            "resolution": null,
-            "sala_id": 6,
-            "server": "Online",
-            "size": null,
-            "subtitle": 0,
-            "url": "https://vimeos.net/embed-ccjygcfxujhd.html"
-          }
-        ],
-        "resolvedEmbeds": [
-          {
-            "server": "Online",
-            "url": "https://vimeos.net/embed-ccjygcfxujhd.html",
-            "ok": true,
-            "master": "https://p2.vimeos.zip/hls2/02/00005/ccjygcfxujhd_,n,h,.urlset/master.m3u8?t",
-            "subs": 0
-          }
-        ]
-      },
-      "serieImdb": {
-        "status": 200,
-        "dataKeys": [
-          "backdrop",
-          "embeds",
-          "episode",
-          "poster",
-          "season",
-          "title",
-          "tmdb_id",
-          "type"
-        ],
-        "title": "Breaking Bad",
-        "embedsRaw": [
-          {
-            "format": null,
-            "lang": "Latino",
-            "quality": "Full HD",
-            "resolution": null,
-            "sala_id": 6,
-            "server": "Online",
-            "size": null,
-            "subtitle": 0,
-            "url": "https://vimeos.net/embed-ccjygcfxujhd.html"
-          }
-        ],
-        "resolvedEmbeds": [
-          {
-            "server": "Online",
-            "url": "https://vimeos.net/embed-ccjygcfxujhd.html",
-            "ok": true,
-            "master": "https://s9.vimeos.net/hls2/02/00005/ccjygcfxujhd_,n,h,.urlset/master.m3u8?t",
-            "subs": 0
-          }
-        ]
-      },
-      "animeTmdb": {
-        "status": 404,
-        "dataKeys": null,
-        "title": null,
-        "embedsRaw": [],
-        "resolvedEmbeds": []
-      },
-      "animeImdb": {
-        "status": 404,
-        "dataKeys": null,
-        "title": null,
-        "embedsRaw": [],
-        "resolvedEmbeds": []
-      },
-      "animeOnSerieTmdb": {
-        "status": 404,
-        "dataKeys": null,
-        "title": null,
-        "embedsRaw": [],
-        "resolvedEmbeds": []
-      },
-      "missing404": {
-        "status": 404,
-        "dataKeys": null,
-        "title": null,
-        "embedsRaw": [],
-        "resolvedEmbeds": []
-      }
-    }
-  },
-  "others": {
-    "siteResults": [
-      {
-        "label": "lamovie:movie",
-        "hits": 2,
-        "reason": null,
-        "sample": [
-          {
-            "url": "https://vimeos.zip/hls2/02/00008/tmbjqufb955w_,n,h,.urlset/master.m3u8?t=DE",
-            "audio": "Latino",
-            "quality": "HLS"
-          },
-          {
-            "url": "https://p2.vimeos.zip/hls2/02/00008/tmbjqufb955w_,n,h,.urlset/master.m3u8?t",
-            "audio": "Latino",
-            "quality": "HLS"
-          }
-        ]
-      },
-      {
-        "label": "lamovie:serie",
-        "hits": 2,
-        "reason": null,
-        "sample": [
-          {
-            "url": "https://s9.vimeos.net/hls2/02/00005/ccjygcfxujhd_,n,h,.urlset/master.m3u8?t",
-            "audio": "Latino",
-            "quality": "HLS"
-          },
-          {
-            "url": "https://vimeos.zip/hls2/02/00005/ccjygcfxujhd_,n,h,.urlset/master.m3u8?t=m0",
-            "audio": "Latino",
-            "quality": "HLS"
-          }
-        ]
-      },
-      {
-        "label": "lamovie:anime",
-        "hits": 0,
-        "reason": "no-match",
-        "sample": []
-      },
-      {
-        "label": "allcalidad.re:movie",
-        "hits": 2,
-        "reason": null,
-        "sample": [
-          {
-            "url": "https://vimeos.zip/hls2/02/00008/tmbjqufb955w_,n,h,.urlset/master.m3u8?t=t7",
-            "audio": "Latino",
-            "quality": "HLS"
-          },
-          {
-            "url": "https://s8.vimeos.net/hls2/02/00008/tmbjqufb955w_,n,h,.urlset/master.m3u8?t",
-            "audio": "Latino",
-            "quality": "HLS"
-          }
-        ]
-      },
-      {
-        "label": "allcalidad.re:serie",
-        "hits": 2,
-        "reason": null,
-        "sample": [
-          {
-            "url": "https://s9.vimeos.net/hls2/02/00005/ccjygcfxujhd_,n,h,.urlset/master.m3u8?t",
-            "audio": "Latino",
-            "quality": "HLS"
-          },
-          {
-            "url": "https://s9.vimeos.net/hls2/02/00005/ccjygcfxujhd_,n,h,.urlset/master.m3u8?t",
-            "audio": "Latino",
-            "quality": "HLS"
-          }
-        ]
-      },
-      {
-        "label": "mega1080:movie",
-        "hits": 2,
-        "reason": null,
-        "sample": [
-          {
-            "url": "https://p2.vimeos.zip/hls2/02/00008/tmbjqufb955w_,n,h,.urlset/master.m3u8?t",
-            "audio": "Latino",
-            "quality": "HLS"
-          },
-          {
-            "url": "https://s8.vimeos.net/hls2/02/00008/tmbjqufb955w_,n,h,.urlset/master.m3u8?t",
-            "audio": "Latino",
-            "quality": "HLS"
-          }
-        ]
-      },
-      {
-        "label": "mega1080:serie",
-        "hits": 2,
-        "reason": null,
-        "sample": [
-          {
-            "url": "https://s9.vimeos.net/hls2/02/00005/ccjygcfxujhd_,n,h,.urlset/master.m3u8?t",
-            "audio": "Latino",
-            "quality": "HLS"
-          },
-          {
-            "url": "https://s9.vimeos.net/hls2/02/00005/ccjygcfxujhd_,n,h,.urlset/master.m3u8?t",
-            "audio": "Latino",
-            "quality": "HLS"
-          }
-        ]
-      },
-      {
-        "label": "seriesyonkis:movie",
-        "hits": 2,
-        "reason": null,
-        "sample": [
-          {
-            "url": "https://s8.vimeos.net/hls2/02/00008/tmbjqufb955w_,n,h,.urlset/master.m3u8?t",
-            "audio": "Latino",
-            "quality": "HLS"
-          },
-          {
-            "url": "https://p2.vimeos.zip/hls2/02/00008/tmbjqufb955w_,n,h,.urlset/master.m3u8?t",
-            "audio": "Latino",
-            "quality": "HLS"
-          }
-        ]
-      },
-      {
-        "label": "seriesyonkis:serie",
-        "hits": 2,
-        "reason": null,
-        "sample": [
-          {
-            "url": "https://vimeos.zip/hls2/02/00005/ccjygcfxujhd_,n,h,.urlset/master.m3u8?t=m0",
-            "audio": "Latino",
-            "quality": "HLS"
-          },
-          {
-            "url": "https://vimeos.zip/hls2/02/00005/ccjygcfxujhd_,n,h,.urlset/master.m3u8?t=m0",
-            "audio": "Latino",
-            "quality": "HLS"
-          }
-        ]
-      },
-      {
-        "label": "fanpelis:inception",
-        "hits": 0,
-        "reason": "no-match",
-        "sample": []
-      },
-      {
-        "label": "fanpelis:serie",
-        "hits": 1,
-        "reason": null,
-        "sample": [
-          {
-            "url": "https://s9.vimeos.net/hls2/02/00005/ccjygcfxujhd_,n,h,.urlset/master.m3u8?t",
-            "audio": "Latino",
-            "quality": "HLS"
-          }
-        ]
-      }
-    ],
-    "pelisjuanitaCom": {
-      "status": 403,
-      "bytes": 5631,
-      "vimeusMatches": [],
-      "title": "Just a moment..."
-    },
-    "seriesyonkisRawPlayer": {
+  "timestamp": "2026-11-29T03:42:08.179Z",
+  "results": [
+    {
+      "label": "Movie IMDb (Deadpool & Wolverine)",
       "status": 200,
-      "snippet": "{\"error\":false,\"message\":\"ok\",\"data\":{\"error\":true,\"message\":\"Invalid post type\"}}"
+      "elapsedMs": 5207,
+      "coldSubrequests": 37,
+      "underCloudflare50Limit": true,
+      "streamCount": 10,
+      "streamNames": [
+        "SpinFlix · Lat",
+        "Vimeus · Lat",
+        "VideoApp · Lat",
+        "VideoAPI · Sub",
+        "PelisJuanita · Sub",
+        "SpinFlix · P2P · Lat",
+        "SpinFlix · P2P · Lat",
+        "SpinFlix · P2P · Lat",
+        "SpinFlix · P2P · Lat",
+        "SpinFlix · P2P · Lat"
+      ],
+      "hosts": {
+        "v3-cinemeta.strem.io": 1,
+        "lamoviebot.tvymas.workers.dev": 3,
+        "lamovie.org": 1,
+        "vimeus.net": 1,
+        "videoapi.la": 1,
+        "pelisjuanita.org": 1,
+        "allpeliculas.la": 4,
+        "cuevanas3.pro": 6,
+        "hackstore.mx": 4,
+        "allcalidad.re": 4,
+        "fuegocine.com": 1,
+        "videoapp.zip": 1,
+        "vimeos.net": 8,
+        "videoapp.mov": 1
+      }
+    },
+    {
+      "label": "Movie TMDB direct without API key (Matrix)",
+      "status": 200,
+      "elapsedMs": 5840,
+      "coldSubrequests": 40,
+      "underCloudflare50Limit": true,
+      "streamCount": 7,
+      "streamNames": [
+        "SpinFlix · Lat",
+        "SpinFlix · MP4 · Latino",
+        "Vimeus · Lat",
+        "AllCalidad · Lat",
+        "VideoAPI · Sub",
+        "SpinFlix · P2P · Lat",
+        "SpinFlix · P2P · Cast"
+      ],
+      "hosts": {
+        "vimeus.net": 1,
+        "vimeos.net": 12,
+        "lamoviebot.tvymas.workers.dev": 3,
+        "lamovie.org": 3,
+        "videoapi.la": 1,
+        "pelisjuanita.org": 1,
+        "allpeliculas.la": 2,
+        "cuevanas3.pro": 4,
+        "hackstore.mx": 2,
+        "allcalidad.re": 2,
+        "fuegocine.com": 1,
+        "videoapp.zip": 1,
+        "videoapp.mov": 1,
+        "mega1080.me": 2,
+        "seriesyonkis.cx": 2,
+        "fanpelis.to": 2
+      }
+    },
+    {
+      "label": "Series IMDb (Breaking Bad S1E1)",
+      "status": 200,
+      "elapsedMs": 4222,
+      "coldSubrequests": 37,
+      "underCloudflare50Limit": true,
+      "streamCount": 6,
+      "streamNames": [
+        "SpinFlix · Lat",
+        "Vimeus · Lat",
+        "Cuevana 3 · Lat",
+        "VideoAPI · Sub",
+        "SpinFlix · P2P · Lat",
+        "SpinFlix · P2P · Lat"
+      ],
+      "hosts": {
+        "v3-cinemeta.strem.io": 1,
+        "lamoviebot.tvymas.workers.dev": 4,
+        "lamovie.org": 1,
+        "vimeus.net": 1,
+        "videoapi.la": 1,
+        "www.lacartoons.com": 1,
+        "pelisjuanita.org": 3,
+        "allpeliculas.la": 3,
+        "cuevanas3.pro": 5,
+        "hackstore.mx": 3,
+        "allcalidad.re": 3,
+        "fuegocine.com": 1,
+        "videoapp.zip": 1,
+        "vimeos.net": 8,
+        "videoapp.mov": 1
+      }
+    },
+    {
+      "label": "Series TMDB direct without API key (Breaking Bad S1E1)",
+      "status": 200,
+      "elapsedMs": 4707,
+      "coldSubrequests": 36,
+      "underCloudflare50Limit": true,
+      "streamCount": 6,
+      "streamNames": [
+        "SpinFlix · Lat",
+        "Vimeus · Lat",
+        "AllPelículas · Lat",
+        "VideoAPI · Sub",
+        "SpinFlix · P2P · Lat",
+        "SpinFlix · P2P · Lat"
+      ],
+      "hosts": {
+        "vimeus.net": 1,
+        "vimeos.net": 8,
+        "lamoviebot.tvymas.workers.dev": 4,
+        "lamovie.org": 1,
+        "videoapi.la": 1,
+        "www.lacartoons.com": 1,
+        "pelisjuanita.org": 3,
+        "allpeliculas.la": 3,
+        "cuevanas3.pro": 5,
+        "hackstore.mx": 3,
+        "allcalidad.re": 3,
+        "fuegocine.com": 1,
+        "videoapp.zip": 1,
+        "videoapp.mov": 1
+      }
+    },
+    {
+      "label": "Series SpinFlix (Power Rangers S1E1)",
+      "status": 200,
+      "elapsedMs": 6305,
+      "coldSubrequests": 44,
+      "underCloudflare50Limit": true,
+      "streamCount": 7,
+      "streamNames": [
+        "SpinFlix · Lat",
+        "LaCartoons · MP4 · Lat",
+        "LaCartoons · MP4 · Lat",
+        "SeriesYonkis · Lat",
+        "LaMovie · Lat",
+        "VideoAPI · Sub",
+        "SpinFlix · P2P · Lat"
+      ],
+      "hosts": {
+        "lamoviebot.tvymas.workers.dev": 3,
+        "lamovie.org": 4,
+        "vimeus.net": 1,
+        "videoapi.la": 1,
+        "www.lacartoons.com": 3,
+        "pelisjuanita.org": 3,
+        "allpeliculas.la": 3,
+        "cuevanas3.pro": 3,
+        "hackstore.mx": 3,
+        "allcalidad.re": 3,
+        "fuegocine.com": 1,
+        "videoapp.zip": 1,
+        "vimeos.net": 6,
+        "videoapp.mov": 1,
+        "ok.ru": 1,
+        "mega1080.me": 3,
+        "seriesyonkis.cx": 3,
+        "fanpelis.to": 1
+      }
+    },
+    {
+      "label": "Anime Kitsu (Jujutsu Kaisen E1)",
+      "status": 200,
+      "elapsedMs": 5575,
+      "coldSubrequests": 44,
+      "underCloudflare50Limit": true,
+      "streamCount": 5,
+      "streamNames": [
+        "AnimeAV1 · MP4 · Lat",
+        "AnimeAV1 · MP4 · Sub",
+        "AnimeAV1 · Lat",
+        "AnimeAV1 · Lat",
+        "AnimeAV1 · Sub"
+      ],
+      "hosts": {
+        "kitsu.io": 1,
+        "lamoviebot.tvymas.workers.dev": 2,
+        "animeav1.com": 6,
+        "otakustv2.com": 3,
+        "animeflv.or.at": 3,
+        "cuevanas3.pro": 4,
+        "pelisjuanita.org": 2,
+        "www.lacartoons.com": 2,
+        "player.zilla-networks.com": 2,
+        "www.mp4upload.com": 2,
+        "byselapuix.com": 1,
+        "allcalidad.re": 4,
+        "lamovie.org": 4,
+        "hackstore.mx": 4,
+        "mega1080.me": 4
+      }
     }
-  }
+  ]
 }

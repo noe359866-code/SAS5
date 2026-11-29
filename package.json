@@ -8,7 +8,7 @@
     "dev": "nodemon server.js",
     "dev:worker": "wrangler dev",
     "deploy": "wrangler deploy",
-    "test": "node --test test/channel-addon.test.js test/spinoffAddon.test.js test/vimeusEcosystem.test.js test/deploy.test.js test/liveChannelFilter.test.js test/livePlaylist.test.js",
+    "test": "node --test test/channel-addon.test.js test/spinoffAddon.test.js test/vimeusEcosystem.test.js test/ultrapelishd.test.js test/deploy.test.js test/liveChannelFilter.test.js test/livePlaylist.test.js",
     "m3u:export": "node scripts/m3u-export.mjs"
   },
   "keywords": [

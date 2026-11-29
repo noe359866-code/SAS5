@@ -8,6 +8,7 @@ const addonInterface = require('../addon');
 const core = require('../lib/core');
 const m3uProxy = require('../lib/m3uProxy');
 const config = require('../lib/config');
+const requestScope = require('../lib/requestScope');
 
 const app = express();
 app.use((req, res, next) => {
@@ -31,8 +32,17 @@ app.use((req, _res, next) => {
     req.url = `/${search}`;
     return next();
   }
-  const legacy = /^\/(?!catalog\/|meta\/|stream\/|assets\/|__channel\/)[^/]+(\/(?:manifest\.json|catalog\/.+|meta\/.+|stream\/.+))$/.exec(trimmed);
-  if (legacy) req.url = `${legacy[1]}${search}`;
+  const legacy = /^\/(?!catalog\/|meta\/|stream\/|assets\/|__channel\/)([^/]+)(\/(?:manifest\.json|healthz|catalog\/.+|meta\/.+|stream\/.+))$/.exec(trimmed);
+  if (legacy) {
+    let rawSegment = legacy[1];
+    try { rawSegment = decodeURIComponent(rawSegment); } catch { /* conservar */ }
+    const parsedCookies = config.parseUltrapelishdCookies(rawSegment);
+    req.url = `${legacy[2]}${search}`;
+    if (Object.keys(parsedCookies).length) {
+      req.ultrapelishdCookies = parsedCookies;
+      return requestScope.run(() => next(), { ultrapelishdCookies: parsedCookies });
+    }
+  }
   next();
 });
 
@@ -74,6 +84,9 @@ app.get('/healthz', (_req, res) => res.json({
   providers: core.STREAM_PROVIDERS_LIST,
   configurable: false,
   m3uProxyConfigured: Boolean(process.env.M3U_PROXY_SECRET),
+  ultrapelishdSessionConfigured: Boolean(
+    config.ultrapelishdCookies?.mm_member || _req.ultrapelishdCookies?.mm_member,
+  ),
 }));
 app.get('/assets/logo.png', (_req, res) => {
   res.setHeader('Cache-Control', 'public, max-age=86400');

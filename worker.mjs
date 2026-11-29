@@ -34,11 +34,19 @@ function safeDecode(value) {
   try { return decodeURIComponent(value); } catch { return null; }
 }
 
-/** Acepta también rutas heredadas `/<cfg>/manifest.json`, `/<cfg>/catalog/...` y `/configure`. */
-function normalizeAddonPath(pathname) {
-  if (pathname === '/configure' || /^\/[^/]+\/configure$/.test(pathname)) return '/';
-  const legacy = /^\/(?!catalog\/|meta\/|stream\/|assets\/|__channel\/)[^/]+(\/(?:manifest\.json|catalog\/.+|meta\/.+|stream\/.+))$/.exec(pathname);
-  return legacy ? legacy[1] : pathname;
+/** Extrae ruta normalizada y cookies opcionales en `/<cfg>/manifest.json` o `/<cfg>/stream/...`. */
+function extractAddonRoute(pathname) {
+  if (pathname === '/configure' || /^\/[^/]+\/configure$/.test(pathname)) {
+    return { pathname: '/', ultrapelishdCookies: null };
+  }
+  const legacy = /^\/(?!catalog\/|meta\/|stream\/|assets\/|__channel\/)([^/]+)(\/(?:manifest\.json|healthz|catalog\/.+|meta\/.+|stream\/.+))$/.exec(pathname);
+  if (!legacy) return { pathname, ultrapelishdCookies: null };
+  const rawSegment = safeDecode(legacy[1]) || legacy[1];
+  const parsedCookies = config.parseUltrapelishdCookies(rawSegment);
+  return {
+    pathname: legacy[2],
+    ultrapelishdCookies: Object.keys(parsedCookies).length ? parsedCookies : null,
+  };
 }
 
 function workerRuntime(ctx) {
@@ -65,19 +73,18 @@ async function streamResult(type, id, request, env, ctx) {
   return result;
 }
 
-async function route(request, env, ctx) {
-  try { config.reload(env || {}); } catch (error) { console.error('[Worker config]', error?.message); }
+async function route(request, env, ctx, parsedRoute) {
   const url = new URL(request.url);
-  const rawPathname = url.pathname.replace(/\/+$/, '') || '/';
+  const rawPathname = parsedRoute.pathname;
   if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: headers() });
   if (!['GET', 'HEAD'].includes(request.method)) return json({ error: 'method_not_allowed' }, 405);
   const origin = url.origin;
 
-  const token = m3uProxy.tokenFromPath(rawPathname);
+  const token = m3uProxy.tokenFromPath(parsedRoute.rawPathname);
   if (token) {
     return m3uProxy.proxyRequest(request, token, { secret: env?.M3U_PROXY_SECRET, origin });
   }
-  const pathname = normalizeAddonPath(rawPathname);
+  const pathname = rawPathname;
 
   if (pathname === '/' || pathname === '/api') {
     return new Response(null, { status: 302, headers: headers({ Location: `${origin}/manifest.json` }) });
@@ -93,6 +100,9 @@ async function route(request, env, ctx) {
       configurable: false,
       catalogs: core.CATALOGS.length,
       m3uProxyConfigured: Boolean(env?.M3U_PROXY_SECRET),
+      ultrapelishdSessionConfigured: Boolean(
+        config.ultrapelishdCookies?.mm_member || parsedRoute.ultrapelishdCookies?.mm_member,
+      ),
       cache: cache.stats(),
     }, 200, 0, request.method);
   }
@@ -146,9 +156,16 @@ async function route(request, env, ctx) {
 
 export default {
   fetch(request, env, ctx) {
+    try { config.reload(env || {}); } catch (error) { console.error('[Worker config]', error?.message); }
+    const url = new URL(request.url);
+    const rawPathname = url.pathname.replace(/\/+$/, '') || '/';
+    const extracted = extractAddonRoute(rawPathname);
     return requestScope.run(
-      () => route(request, env, ctx),
-      { maxSubrequests: WORKER_MAX_SUBREQUESTS },
+      () => route(request, env, ctx, { ...extracted, rawPathname }),
+      {
+        maxSubrequests: WORKER_MAX_SUBREQUESTS,
+        ultrapelishdCookies: extracted.ultrapelishdCookies,
+      },
     ).catch((error) => {
       console.error('[Worker request]', error?.message);
       return json({ error: 'internal_error' }, 500);

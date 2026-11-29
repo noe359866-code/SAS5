@@ -1,6 +1,12 @@
 'use strict';
 
-/** API mínima de Stremio: manifest, catálogos, fichas, streams y proxy M3U. */
+/**
+ * API de Stremio: configurador, manifest, catálogos, fichas, streams y proxy M3U.
+ *
+ * Todas las rutas aceptan el prefijo de configuración personal
+ * (`/<segmento>/manifest.json`, `/<segmento>/catalog/…`, `/<segmento>/configure`):
+ * `lib/addonRoute.js` lo interpreta y `lib/userConfig.js` lo aplica.
+ */
 const path = require('node:path');
 const { Readable } = require('node:stream');
 const express = require('express');
@@ -9,60 +15,59 @@ const core = require('../lib/core');
 const m3uProxy = require('../lib/m3uProxy');
 const config = require('../lib/config');
 const requestScope = require('../lib/requestScope');
+const { parseAddonPath } = require('../lib/addonRoute');
+const configurePage = require('../lib/configurePage');
 
 const app = express();
+app.disable('x-powered-by');
+
 app.use((req, res, next) => {
   res.setHeader('Access-Control-Allow-Origin', '*');
   res.setHeader('Access-Control-Allow-Headers', '*');
   res.setHeader('Access-Control-Allow-Methods', 'GET, HEAD, OPTIONS');
   res.setHeader('Access-Control-Max-Age', '86400');
   if (req.method === 'OPTIONS') return res.status(204).end();
-  next();
-});
-
-// Vercel puede enviar la ruta real en x-matched-path; normaliza también rutas legacy /<cfg>/.
-app.use((req, _res, next) => {
-  const matchedPath = req.headers['x-matched-path'];
-  if (matchedPath && (req.url === '/api' || req.url.startsWith('/api?'))) req.url = matchedPath;
-  const qIndex = req.url.indexOf('?');
-  const rawPath = qIndex >= 0 ? req.url.slice(0, qIndex) : req.url;
-  const search = qIndex >= 0 ? req.url.slice(qIndex) : '';
-  const trimmed = rawPath.replace(/\/+$/, '') || '/';
-  if (trimmed === '/configure') {
-    req.url = `/${search}`;
-    return next();
-  }
-  const cfgOnly = /^\/(?!catalog$|meta$|stream$|assets$|__channel$|api$|healthz$|manifest\.json$)([^/]+)(?:\/configure)?$/.exec(trimmed);
-  if (cfgOnly) {
-    let rawSeg = cfgOnly[1];
-    try { rawSeg = decodeURIComponent(rawSeg); } catch { /* conservar */ }
-    const parsed = config.parseUltrapelishdCookies(rawSeg);
-    if (Object.keys(parsed).length) {
-      return _res.redirect(302, `/${cfgOnly[1]}/manifest.json`);
-    }
-    if (trimmed.endsWith('/configure')) {
-      req.url = `/${search}`;
-      return next();
-    }
-  }
-  const legacy = /^\/(?!catalog\/|meta\/|stream\/|assets\/|__channel\/)([^/]+)(\/(?:manifest\.json|healthz|catalog\/.+|meta\/.+|stream\/.+))$/.exec(trimmed);
-  if (legacy) {
-    let rawSegment = legacy[1];
-    try { rawSegment = decodeURIComponent(rawSegment); } catch { /* conservar */ }
-    const parsedCookies = config.parseUltrapelishdCookies(rawSegment);
-    req.url = `${legacy[2]}${search}`;
-    if (Object.keys(parsedCookies).length) {
-      req.ultrapelishdCookies = parsedCookies;
-      return requestScope.run(() => next(), { ultrapelishdCookies: parsedCookies });
-    }
-  }
-  next();
+  return next();
 });
 
 function requestOrigin(req) {
   const host = req.headers['x-forwarded-host'] || req.headers.host || `localhost:${config.port}`;
   const proto = req.headers['x-forwarded-proto'] || (req.secure ? 'https' : 'http');
   return `${proto}://${host}`;
+}
+
+function wantsHtml(req) {
+  return /(?:^|[\s,;])text\/html/i.test(String(req.headers.accept || ''));
+}
+
+// Vercel puede enviar la ruta real en x-matched-path; además toda petición puede
+// llegar con el prefijo de configuración (o de sesión) que Stremio guardó.
+app.use((req, res, next) => {
+  const matchedPath = req.headers['x-matched-path'];
+  if (matchedPath && (req.url === '/api' || req.url.startsWith('/api?'))) req.url = matchedPath;
+  const qIndex = req.url.indexOf('?');
+  const rawPath = qIndex >= 0 ? req.url.slice(0, qIndex) : req.url;
+  const search = qIndex >= 0 ? req.url.slice(qIndex) : '';
+
+  const route = parseAddonPath(rawPath);
+  req.addonRoute = route;
+
+  if (route.redirectTo) return res.redirect(302, `${route.redirectTo}${search}`);
+  if (route.invalidConfig) {
+    return res.status(404).json({
+      error: 'invalid_config',
+      hint: 'El enlace de configuración está roto. Abre /configure para generar uno nuevo.',
+    });
+  }
+  if (route.pathname !== rawPath) req.url = `${route.pathname}${search}`;
+  if (route.cookies) {
+    return requestScope.run(() => next(), { ultrapelishdCookies: route.cookies });
+  }
+  return next();
+});
+
+function currentConfig(req) {
+  return req.addonRoute?.cfg || null;
 }
 
 function sendProxyResponse(res, response) {
@@ -72,8 +77,8 @@ function sendProxyResponse(res, response) {
   return Readable.fromWeb(response.body).pipe(res);
 }
 
-async function streamResult(type, id, req) {
-  const result = await core.handleStream(type, id, null);
+async function streamResult(type, id, req, cfg) {
+  const result = await core.handleStream(type, id, cfg);
   if (!id.startsWith('rlch:')) return result;
   const secret = process.env.M3U_PROXY_SECRET;
   if (!secret || String(secret).length < 24) {
@@ -87,27 +92,52 @@ async function streamResult(type, id, req) {
   return result;
 }
 
-app.get('/', (_req, res) => res.redirect(302, '/manifest.json'));
-app.get('/healthz', (_req, res) => res.json({
+/** Página de configuración: la misma en `/configure` y `/<cfg>/configure`. */
+function configureResponse(req, res) {
+  const html = configurePage.renderConfigurePage({
+    origin: requestOrigin(req),
+    cfg: currentConfig(req),
+    version: addonInterface.manifest.version,
+    addonName: config.addonName,
+  });
+  res.setHeader('Content-Type', 'text/html; charset=utf-8');
+  res.setHeader('Cache-Control', 'public, max-age=300');
+  res.setHeader('X-Frame-Options', 'SAMEORIGIN');
+  res.setHeader('Referrer-Policy', 'no-referrer');
+  return res.send(html);
+}
+
+app.get('/configure', configureResponse);
+
+app.get('/', (req, res) => {
+  if (wantsHtml(req)) return configureResponse(req, res);
+  return res.redirect(302, `${req.addonRoute?.prefix || ''}/manifest.json`);
+});
+
+app.get('/healthz', (req, res) => res.json({
   ok: true,
   addon: addonInterface.manifest.id,
   version: addonInterface.manifest.version,
-  catalogs: addonInterface.manifest.catalogs.length,
+  catalogs: core.buildManifest(null, currentConfig(req)).catalogs.length,
   channelsOnly: false,
   providers: core.STREAM_PROVIDERS_LIST,
-  configurable: false,
+  configurable: true,
+  configure: '/configure',
+  config: currentConfig(req) ? core.userConfig.compact(currentConfig(req)) : null,
   m3uProxyConfigured: Boolean(process.env.M3U_PROXY_SECRET),
   ultrapelishdSessionConfigured: Boolean(
-    config.ultrapelishdCookies?.mm_member || _req.ultrapelishdCookies?.mm_member,
+    config.ultrapelishdCookies?.mm_member || req.addonRoute?.cookies?.mm_member,
   ),
 }));
+
 app.get('/assets/logo.png', (_req, res) => {
   res.setHeader('Cache-Control', 'public, max-age=86400');
   res.sendFile(path.join(__dirname, '..', 'assets', 'logo.png'));
 });
+
 app.get(['/manifest.json', '/api/manifest.json'], (req, res) => {
   res.setHeader('Cache-Control', 'public, max-age=300');
-  res.json(core.buildManifest(`${requestOrigin(req)}/assets/logo.png`));
+  res.json(core.buildManifest(`${requestOrigin(req)}/assets/logo.png`, currentConfig(req)));
 });
 
 async function catalogRoute(req, res) {
@@ -120,7 +150,7 @@ async function catalogRoute(req, res) {
       : (() => { try { return decodeURIComponent(req.params.extra); } catch { return req.params.extra; } })();
     Object.assign(extra, Object.fromEntries(new URLSearchParams(rawExtra)));
   }
-  const result = await core.handleCatalog(type, id, null, extra);
+  const result = await core.handleCatalog(type, id, currentConfig(req), extra);
   res.setHeader('Cache-Control', `public, max-age=${result.cacheMaxAge || 60}`);
   res.json(result);
 }
@@ -131,7 +161,7 @@ app.get('/meta/:type/:id.json', async (req, res) => {
   res.json(await core.handleMeta(req.params.type, req.params.id));
 });
 app.get('/stream/:type/:id.json', async (req, res) => {
-  const result = await streamResult(req.params.type, req.params.id, req);
+  const result = await streamResult(req.params.type, req.params.id, req, currentConfig(req));
   res.setHeader('Cache-Control', core.streamCacheControl(result.cacheMaxAge));
   res.json(result);
 });

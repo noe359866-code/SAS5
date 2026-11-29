@@ -1,10 +1,35 @@
 # RamdonLatam Canales
 
-Addon gratuito para Stremio dedicado únicamente a canales de TV en vivo. Ya no publica catálogos, fichas ni streams de películas o series.
+Addon gratuito para Stremio dedicado a canales de TV en vivo: sus catálogos y fichas son solo de TV (nada de estantes de películas o series), aunque sigue resolviendo enlaces de películas y series para las fichas que vienen de otros addons (Cinemeta, TMDB, Kitsu). Es configurable desde [`/configure`](#configurador-configure).
 
 ## Catálogos del addon
 
 Los catálogos de Stremio reproducen los `group-title` de la M3U: países (Nicaragua, México, EE. UU., España…), además de grupos temáticos y especiales como Deportes, Cine, Música y 24/7. Cada grupo es paginado y entrega los mismos nombres, logos y señales que la lista. El addon incluye fichas y resolución de streams para canales `tv`.
+
+## Configurador (`/configure`)
+
+El addon es **configurable**: cada instalación puede llevar su propia selección codificada en la URL (`https://<host>/<segmento>/manifest.json`, donde `<segmento>` es base64url de un JSON compacto). No hace falta cuenta ni base de datos: Stremio guarda la URL y la configuración viaja en cada petición.
+
+Abre `/configure` (o pulsa **Configurar** en Stremio) para elegir:
+
+| Ajuste | Qué cambia en el addon |
+| --- | --- |
+| País o región principal | Ese estante va primero y el manifest se llama `RamdonLatam · <país>` |
+| Estantes del addon | Solo los `group-title` marcados se publican como catálogos |
+| Orden de los canales | Recomendado, alfabético o verificados primero |
+| Canales por página | 24, 50, 100 (defecto) o 200 por estante |
+| Señales por canal | Cuántas opciones alternativas (1–8) aparecen al reproducir |
+| Solo señales verificadas | Oculta canales cuya emisión no se comprobó en CI |
+| Idioma preferido | Latino, castellano o subtitulado primero en películas y series |
+| Calidad máxima | Tope 1080p/720p/480p en películas y series |
+| Fuentes activas | Qué webs VOD se consultan para `tt…`, `tmdb:…`, `kitsu:…` y `spfx:…` |
+
+Detalles de implementación:
+
+- `lib/userConfig.js` normaliza, codifica y decodifica la selección; ignora claves desconocidas (los enlaces antiguos siguen funcionando) y serializa siempre la lista más corta (`groups` u `omit`) para que la URL sea compartible.
+- `lib/addonRoute.js` interpreta el prefijo `/<segmento>/…` con las mismas reglas en Node/Vercel y en el Worker: configuración personal, sesión heredada de UltraPelisHD, ruta normal o JSON roto (`404 invalid_config`).
+- `lib/configurePage.js` genera la página; la sirven `/configure`, `/<segmento>/configure` y `/` cuando el cliente pide HTML. `/` sigue redirigiendo al manifest para Stremio.
+- Ningún filtro puede dejar al usuario sin reproducción: si el tope de calidad no lo cumple ningún enlace, se ofrecen los disponibles.
 
 ## Enmascaramiento de enlaces en Cloudflare Worker
 
@@ -34,7 +59,13 @@ npm install
 npm start
 ```
 
-El servidor solo expone las rutas del addon; `/` redirige al manifest y no hay páginas web ni configurador. Para desarrollar/desplegar en Cloudflare Workers:
+El servidor expone las rutas del addon más el configurador:
+
+- `http://localhost:7000/configure` — página de configuración (también en `/<segmento>/configure`).
+- `http://localhost:7000/` — la página si la abre un navegador; redirige al manifest para Stremio.
+- `http://localhost:7000/manifest.json`, `/catalog/…`, `/meta/…`, `/stream/…`, `/healthz`.
+
+Para desarrollar/desplegar en Cloudflare Workers:
 
 ```sh
 npm run dev:worker
@@ -50,7 +81,7 @@ npm test
 npm run m3u:export
 ```
 
-Los tests comprueban que el manifest solo declara `tv`, que sus catálogos corresponden a los grupos de la M3U y que los enlaces del proxy ocultan los orígenes.
+Los tests comprueban que el manifest solo declara catálogos `tv`, que sus catálogos corresponden a los grupos de la M3U, que los enlaces del proxy ocultan los orígenes y —en `test/configure.test.js`— que el configurador funciona de punta a punta: codificación de la URL, manifest/catálogos/streams filtrados, rutas en Node y en el Worker, y la página ejecutada en un navegador simulado con jsdom.
 
 ## Fuentes y actualización de listas
 

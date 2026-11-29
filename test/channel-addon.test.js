@@ -24,7 +24,9 @@ test('el manifest publica únicamente catálogos de canales M3U (sin catálogos 
   assert.deepEqual(manifest.catalogs.map((catalog) => catalog.name), groups.map((group) => group.name));
   assert.ok(manifest.catalogs.some((catalog) => catalog.id === 'tv_m3u_nicaragua'));
   assert.ok(manifest.catalogs.some((catalog) => catalog.id === 'tv_m3u_ent'));
-  assert.ok(!manifest.behaviorHints.configurable);
+  // El addon es configurable: Stremio muestra el botón que abre /configure.
+  assert.equal(manifest.behaviorHints.configurable, true);
+  assert.equal(manifest.behaviorHints.configurationRequired, false, 'debe instalarse sin configurar');
 });
 
 test('los catálogos de webs VOD devuelven vacío y meta no invade IDs de películas/series', async () => {

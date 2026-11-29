@@ -323,7 +323,8 @@ test('pomfy: la prueba de trabajo tiene techo y no se enquista', async () => {
     assert.equal(out.notes.difficulty, 24);
     assert.equal(mock.solution(), null, 'no se llegó a verificar nada');
   } finally { mock.restore(); }
-  assert.ok(POW_BUDGET_MS >= 1800, 'el techo cubre la cola medida (1758 ms)');
+  // La cola medida es 1758 ms y en vivo se vio un `pow-budget` con 2500 ms.
+  assert.ok(POW_BUDGET_MS >= 4000, 'el techo debe cubrir de sobra la cola medida');
 });
 
 test('pomfy: una prueba rechazada o un sello ausente se anotan con su motivo', async () => {

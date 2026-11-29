@@ -90,9 +90,12 @@ la misma señal que ya usa `lib/sites/ultrapelishd.js`. En el Worker devuelve
 `{ hits: [], reason: 'pow-cpu-limit' }` sin gastar ni una petición; en Node
 (Express/Vercel) y en las pruebas, resuelve.
 
-El techo propio es `POW_BUDGET_MS = 2500`, que cubre la cola medida (1 758 ms).
-Si el sitio subiera la dificultad a 18 (2⁸ veces más trabajo), el resultado
-sería `pow-budget` en vez de bloquear la respuesta.
+El techo propio es `POW_BUDGET_MS = 6000`. Empezó en 2 500 ms y la validación en
+vivo lo subió: con ese techo, una de cada cuatro obras se quedó sin enlace
+(`pow-budget {"difficulty":16}` en *Intensa-Mente 2*,
+`.probe/sites-live.md`), porque la distribución tiene cola larga. Si el sitio
+subiera la dificultad a 18 (2⁸ veces más trabajo), el resultado sería
+`pow-budget` en vez de bloquear la respuesta.
 
 ## Alcance medido
 
@@ -109,9 +112,33 @@ Es cine y serie de imagen real; el anime no está (lo cubre AnimesDigital, ver
 fuente `flyfile`, que no se resuelve: el visor Byse es el único que publica un
 medio reproducible.
 
+## Medición en vivo
+
+[Run 46313871964](https://github.com/noe359866-code/SAS5/actions/runs/46313871964)
+(`Adaptadores de sitios en vivo`, 29-11-2026): la sonda llama al adaptador real
+(`scripts/sites-live.js` → `searchPomfy`), no a `curl`. De los siete controles con
+TMDB, cinco publicaron un HLS doblado y el enlace se comprobó después con un GET
+sin cabeceras: 200 `application/vnd.apple.mpegurl`.
+
+| Control | Resultado | ms |
+|---|---|---:|
+| *Matrix* | 1 hit HLS, **Dublado / Latino** | 2 021 |
+| *Spider-Man: Un nuevo día* | 1 hit HLS, Dublado | 1 827 |
+| *Breaking Bad* T1E1 | 1 hit HLS, Dublado | 2 330 |
+| *Deadpool & Wolverine* | 1 hit HLS, Dublado | 3 043 |
+| *Stranger Things* T1E1 | 1 hit HLS, Dublado | 2 604 |
+| *Alien: Romulus* | `no-match` (fuera del catálogo) | 100 |
+| *Intensa-Mente 2* | `pow-budget {difficulty:16}` con el techo de 2 500 ms | 2 851 |
+
+Ese último fallo es el que subió `POW_BUDGET_MS` a 6 000: la prueba tiene cola
+larga y con 2,5 s se perdía una obra de cada cuatro. Los controles sin TMDB
+(*Naruto*, *La Odisea*, *Ao Ashi*…) dan `no-tmdb-id`, que es lo esperado: esta
+fuente no busca por título.
+
 ## Presupuesto
 
 Cinco peticiones por título (fuentes, desafío, verificación, sello y maestro) y
-de 43 ms a 1,8 s de CPU. La respuesta se cachea hasta ~14,5 minutos
+de 43 ms a 1,8 s de CPU; en la validación en vivo, 1,8-3,0 s de extremo a
+extremo por obra resuelta. La respuesta se cachea hasta ~14,5 minutos
 (`computeStreamTtl` con el `expiresAt` del sello), así que la prueba de trabajo
 no se repite en cada petición de la misma obra.

@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Configurar · RamdonLatam</title>
+  <style>
+    :root {
+      --bg: #000000;
+      --glass: rgba(28, 28, 30, 0.72);
+      --glass-hover: rgba(44, 44, 46, 0.85);
+      --border: rgba(255, 255, 255, 0.12);
+      --text: #f5f5f7;
+      --muted: #86868b;
+      --ok: #30d158;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", sans-serif;
+      background:
+        radial-gradient(ellipse 80% 50% at 50% -10%, rgba(120, 120, 140, 0.22), transparent),
+        radial-gradient(ellipse 60% 40% at 80% 100%, rgba(60, 80, 120, 0.16), transparent),
+        var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 32px 16px;
+      -webkit-font-smoothing: antialiased;
+    }
+    .tv-panel {
+      width: 100%;
+      max-width: 680px;
+      background: var(--glass);
+      backdrop-filter: blur(32px) saturate(180%);
+      -webkit-backdrop-filter: blur(32px) saturate(180%);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      padding: 36px;
+      box-shadow: 0 32px 80px rgba(0, 0, 0, 0.75);
+    }
+    .header {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      margin-bottom: 30px;
+    }
+    .header img {
+      width: 60px;
+      height: 60px;
+      border-radius: 16px;
+      object-fit: cover;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+    }
+    h1 {
+      margin: 0;
+      font-size: 1.65rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .subtitle {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    .section {
+      margin-bottom: 24px;
+    }
+    .section-label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+    select {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text);
+      font-size: 0.96rem;
+      font-weight: 500;
+      outline: none;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+    select:focus, select:hover {
+      border-color: rgba(255, 255, 255, 0.35);
+      background: rgba(255, 255, 255, 0.1);
+    }
+    select option {
+      background: #1c1c1e;
+      color: var(--text);
+    }
+    .tv-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 10px;
+    }
+    .tv-tile {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.05);
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.18s cubic-bezier(0.2, 0.8, 0.2, 1), background 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+    .tv-tile:hover {
+      transform: scale(1.03);
+      background: var(--glass-hover);
+      border-color: rgba(255, 255, 255, 0.35);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+    }
+    .tv-tile input[type="checkbox"] {
+      accent-color: #ffffff;
+      width: 16px;
+      height: 16px;
+      cursor: pointer;
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 28px;
+    }
+    .btn {
+      flex: 1;
+      min-width: 190px;
+      padding: 14px 20px;
+      border: none;
+      border-radius: 980px;
+      font-size: 0.96rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+      text-decoration: none;
+      transition: transform 0.18s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.18s ease, background 0.18s ease;
+    }
+    .btn:hover {
+      transform: scale(1.025);
+    }
+    .btn-primary {
+      background: #ffffff;
+      color: #000000;
+    }
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.12);
+      color: var(--text);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.18);
+    }
+    .url-box {
+      margin-top: 18px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: rgba(0, 0, 0, 0.45);
+      border: 1px solid var(--border);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.78rem;
+      color: var(--muted);
+      word-break: break-all;
+    }
+    .status {
+      margin-top: 8px;
+      font-size: 0.82rem;
+      color: var(--ok);
+      min-height: 18px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <main class="tv-panel">
+    <div class="header">
+      <img src="/assets/logo.png" alt="RamdonLatam" onerror="this.style.display='none'">
+      <div>
+        <h1>RamdonLatam</h1>
+        <p class="subtitle">Personaliza idioma, calidad y fuentes para Stremio.</p>
+      </div>
+    </div>
+
+    <div class="section">
+      <label class="section-label" for="audioPref">Idioma preferido</label>
+      <select id="audioPref">
+        <option value="all">Todos (Latino, Castellano, Subtitulado)</option>
+        <option value="latino">Español Latino</option>
+        <option value="castellano">Castellano</option>
+        <option value="subtitulado">Subtitulado</option>
+      </select>
+    </div>
+
+    <div class="section">
+      <label class="section-label" for="qualityPref">Calidad máxima</label>
+      <select id="qualityPref">
+        <option value="all">Sin límite (4K / 1080p / 720p)</option>
+        <option value="1080p">Hasta 1080p Full HD</option>
+        <option value="720p">Hasta 720p HD</option>
+      </select>
+    </div>
+
+    <div class="section">
+      <span class="section-label">Canales en vivo (TV)</span>
+      <div class="tv-grid" id="tvGrid">
+        <label class="tv-tile"><input type="checkbox" value="deportes" checked> Deportes</label>
+        <label class="tv-tile"><input type="checkbox" value="noticias" checked> Noticias</label>
+        <label class="tv-tile"><input type="checkbox" value="cine" checked> Cine</label>
+        <label class="tv-tile"><input type="checkbox" value="entretenimiento" checked> Entretenimiento</label>
+        <label class="tv-tile"><input type="checkbox" value="infantil" checked> Infantil</label>
+        <label class="tv-tile"><input type="checkbox" value="musica" checked> Música</label>
+        <label class="tv-tile"><input type="checkbox" value="documentales" checked> Documentales</label>
+        <label class="tv-tile"><input type="checkbox" value="24-7" checked> 24/7</label>
+        <label class="tv-tile"><input type="checkbox" value="mexico" checked> México</label>
+        <label class="tv-tile"><input type="checkbox" value="colombia" checked> Colombia</label>
+        <label class="tv-tile"><input type="checkbox" value="argentina" checked> Argentina</label>
+        <label class="tv-tile"><input type="checkbox" value="espana" checked> España</label>
+      </div>
+    </div>
+
+    <div class="section">
+      <span class="section-label">Fuentes activas</span>
+      <div class="tv-grid" id="providersGrid">
+        <label class="tv-tile"><input type="checkbox" value="moviemaster" checked> MovieMaster</label>
+        <label class="tv-tile"><input type="checkbox" value="spinflix" checked> SpinFlix</label>
+        <label class="tv-tile"><input type="checkbox" value="vimeus" checked> Vimeus</label>
+        <label class="tv-tile"><input type="checkbox" value="vidapi" checked> VidAPI</label>
+        <label class="tv-tile"><input type="checkbox" value="cuevanas3" checked> Cuevanas3</label>
+        <label class="tv-tile"><input type="checkbox" value="fuegocine" checked> FuegoCine</label>
+        <label class="tv-tile"><input type="checkbox" value="anime" checked> Anime</label>
+      </div>
+    </div>
+
+    <div class="actions">
+      <a id="installBtn" class="btn btn-primary" href="#">Instalar en Stremio</a>
+      <button id="copyBtn" class="btn btn-secondary" type="button">Copiar URL</button>
+    </div>
+
+    <div id="manifestPreview" class="url-box"></div>
+    <div id="copyStatus" class="status"></div>
+  </main>
+
+  <script>
+    (function () {
+      const audioEl = document.getElementById('audioPref');
+      const qualityEl = document.getElementById('qualityPref');
+      const providersEl = document.getElementById('providersGrid');
+      const installBtn = document.getElementById('installBtn');
+      const copyBtn = document.getElementById('copyBtn');
+      const previewEl = document.getElementById('manifestPreview');
+      const statusEl = document.getElementById('copyStatus');
+
+      function encodeConfig(obj) {
+        const json = JSON.stringify(obj);
+        const bytes = new TextEncoder().encode(json);
+        let bin = '';
+        for (const b of bytes) bin += String.fromCharCode(b);
+        return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+      }
+
+      function buildManifestUrl() {
+        const origin = window.location.origin;
+        const cfg = {};
+        if (audioEl.value !== 'all') cfg.audio = audioEl.value;
+        if (qualityEl.value !== 'all') cfg.quality = qualityEl.value;
+
+        const checked = [...providersEl.querySelectorAll('input[type="checkbox"]:checked')].map((i) => i.value);
+        const total = providersEl.querySelectorAll('input[type="checkbox"]').length;
+        if (checked.length > 0 && checked.length < total) {
+          cfg.providers = checked;
+        }
+
+        const hasKeys = Object.keys(cfg).length > 0;
+        const path = hasKeys ? `/${encodeConfig(cfg)}/manifest.json` : '/manifest.json';
+        return `${origin}${path}`;
+      }
+
+      function refresh() {
+        const url = buildManifestUrl();
+        previewEl.textContent = url;
+        installBtn.href = url.replace(/^https?:\/\//i, 'stremio://');
+      }
+
+      [audioEl, qualityEl, typesEl, platformsEl, genresEl, providersEl].forEach((el) => {
+        el.addEventListener('input', refresh);
+        el.addEventListener('change', refresh);
+      });
+
+      copyBtn.addEventListener('click', async () => {
+        const url = buildManifestUrl();
+        try {
+          await navigator.clipboard.writeText(url);
+          statusEl.textContent = 'URL copiada al portapapeles.';
+        } catch {
+          statusEl.textContent = 'Copia la URL manualmente desde el recuadro.';
+        }
+        setTimeout(() => { statusEl.textContent = ''; }, 3000);
+      });
+
+      refresh();
+    })();
+  </script>
+</body>
+</html>

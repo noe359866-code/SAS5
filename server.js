@@ -7,9 +7,10 @@ const config = require('./lib/config');
 
 const server = app.listen(config.port, '0.0.0.0', () => {
   console.log(`\n🚀 ${config.addonName} escuchando en http://localhost:${config.port}`);
-  console.log(`   Manifest:  http://localhost:${config.port}/manifest.json`);
-  console.log(`   Health:    http://localhost:${config.port}/healthz`);
-  console.log(`\n   Addon exclusivo de canales de TV en vivo.\n`);
+  console.log(`   Configurar: http://localhost:${config.port}/configure`);
+  console.log(`   Manifest:   http://localhost:${config.port}/manifest.json`);
+  console.log(`   Health:     http://localhost:${config.port}/healthz`);
+  console.log(`\n   Addon de canales de TV en vivo, configurable por URL.\n`);
 });
 
 server.on('error', (err) => {

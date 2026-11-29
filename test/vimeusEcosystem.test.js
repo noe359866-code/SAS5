@@ -370,4 +370,56 @@ describe('Ecosistema Vimeus y webs Vimeos', () => {
     assert.ok(core.STREAM_PROVIDERS_LIST.includes('mega1080'));
     assert.ok(core.STREAM_PROVIDERS_LIST.includes('seriesyonkis'));
   });
+  test('Worker E2E: las fuentes elegidas en /configure filtran los enlaces y no comparten caché', async () => {
+    const worker = (await import('../worker.mjs')).default;
+    const userConfig = require('../lib/userConfig');
+    const base = 'https://ramdonlatam.noe359866.workers.dev';
+    const vimeusMaster = 'https://vimeos.zip/hls2/02/00008/matrixvimeus_,n,h,.urlset/master.m3u8';
+    const allcalidadMaster = 'https://s8.vimeos.net/hls2/02/00008/matrixallcal_,n,h,.urlset/master.m3u8';
+
+    await withStubFetch((url) => {
+      if (url.startsWith('https://vimeus.net/e/movie?tmdb=603')) {
+        return htmlRes(vimeusHtml({
+          type: 'movie',
+          title: 'Matrix',
+          tmdb_id: 603,
+          embeds: [{ server: 'Online', lang: 'Latino', quality: 'Full HD', url: 'https://vimeos.net/embed-matrixvimeus.html' }],
+        }));
+      }
+      if (url === 'https://vimeos.net/embed-matrixvimeus.html') return htmlRes(packedVimeosEmbed(vimeusMaster));
+      if (url.startsWith('https://allcalidad.re/api/rest/search')) {
+        return jsonRes({ data: { posts: [{ _id: 901, title: 'Matrix (1999)', release_date: '1999-03-31' }] } });
+      }
+      if (url.startsWith('https://allcalidad.re/api/rest/player?post_id=901')) {
+        return jsonRes({ data: { embeds: [{ lang: 'latino', url: 'https://vimeos.net/embed-matrixallcal.html' }] } });
+      }
+      if (url === 'https://vimeos.net/embed-matrixallcal.html') return htmlRes(packedVimeosEmbed(allcalidadMaster));
+      return null;
+    }, async () => {
+      const send = (cfg) => {
+        const segment = cfg ? `/${userConfig.encodeConfig(userConfig.normalize(cfg))}` : '';
+        return worker.fetch(
+          new Request(`${base}${segment}/stream/movie/tmdb%3Amovie%3A603.json`),
+          {},
+          { waitUntil() {} },
+        ).then(async (res) => ({ status: res.status, body: await res.json() }));
+      };
+      const urls = (out) => out.body.streams.map((stream) => stream.url).sort();
+
+      const full = await send(null);
+      assert.equal(full.status, 200);
+      assert.deepEqual(urls(full), [allcalidadMaster, vimeusMaster].sort(), 'sin config salen todas las fuentes');
+
+      const onlyAllcalidad = await send({ providers: ['allcalidad'] });
+      assert.deepEqual(urls(onlyAllcalidad), [allcalidadMaster]);
+
+      const onlyVimeus = await send({ providers: ['vimeus'] });
+      assert.deepEqual(urls(onlyVimeus), [vimeusMaster], 'la caché no mezcla configuraciones');
+
+      const none = await send({ providers: ['otakustv'] });
+      assert.deepEqual(none.body.streams, [], 'una fuente sin enlaces no inventa resultados');
+
+      assert.deepEqual(urls(await send(null)), [allcalidadMaster, vimeusMaster].sort());
+    });
+  });
 });

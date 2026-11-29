@@ -95,6 +95,22 @@ function redactUrl(u) {
   }
   say('');
 
+  // 1b. /configure (la página que genera los enlaces de instalación)
+  const conf = await get(`${BASE}/configure`, { headers: { Accept: 'text/html' } });
+  say('## 1b. `/configure`');
+  say(`- HTTP: **${conf.status}** (${conf.ms} ms) · Content-Type: \`${conf.contentType}\``);
+  say(`- Tamaño: **${conf.text.length} bytes** · trae datos del addon: \`${conf.text.includes('rl-configure-data')}\``
+    + ` · estantes en la página: \`${(conf.text.match(/name="groups"/g) || []).length}\``);
+  if (conf.status !== 200 || !conf.text.includes('rl-configure-data')) {
+    say(`- ERROR: el configurador no se sirve correctamente: \`${conf.text.slice(0, 300)}\``);
+  }
+  // La configuración personal debe aplicarse de verdad: manifest con 1 estante.
+  const oneShelf = Buffer.from(JSON.stringify({ groups: ['deportes'] })).toString('base64url');
+  const personal = await get(`${BASE}/${oneShelf}/manifest.json`);
+  const pj = tryJson(personal.text);
+  say(`- Manifest personal \`/${oneShelf}/manifest.json\`: HTTP **${personal.status}** · catálogos **${Array.isArray(pj?.catalogs) ? pj.catalogs.length : '—'}** · nombre \`${pj?.name || '—'}\``);
+  say('');
+
   // 2. /manifest.json
   const m = await get(`${BASE}/manifest.json`);
   const mj = tryJson(m.text);

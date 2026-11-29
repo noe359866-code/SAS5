@@ -388,3 +388,40 @@ test('pomfy: con varias fuentes selladas se publica la de mayor altura', async (
     assert.deepEqual(out.hits[0].subtitles, [{ url: 'https://cdn/pt.vtt', lang: 'pt', title: 'Português' }]);
   } finally { mock.restore(); }
 });
+
+test('pomfy de punta a punta: la fila de Stremio anuncia el doblaje brasileño', async () => {
+  const core = require('../lib/core');
+  const cache = require('../lib/cache');
+  const mock = mockByse({ languages: [['pt', 'Português']] });
+  const byseFetch = global.fetch;
+  // Identidad por IMDb (Cinemeta) para que la búsqueda llegue con TMDB 603.
+  global.fetch = async (url, init) => {
+    const href = String(url);
+    if (href.startsWith('https://v3-cinemeta.strem.io/meta/movie/tt0133093.json')) {
+      return {
+        ok: true, status: 200, url: href,
+        headers: new Headers({ 'content-type': 'application/json' }),
+        text: async () => JSON.stringify({ meta: { id: 'tt0133093', type: 'movie', name: 'Matrix', year: '1999', moviedb_id: 603 } }),
+        json: async () => ({ meta: { id: 'tt0133093', type: 'movie', name: 'Matrix', year: '1999', moviedb_id: 603 } }),
+      };
+    }
+    return byseFetch(href, init);
+  };
+  cache.deletePrefix('');
+  try {
+    const out = await core.handleStream('movie', 'tt0133093', require('../lib/userConfig').normalize({ audio: 'pt' }));
+    const row = out.streams.find((stream) => stream.url === MASTER);
+    assert.ok(row, `no salió la fila de Pomfy: ${JSON.stringify(out.streams.map((s) => s.url))}`);
+    assert.match(row.name, /1080p FHD/, 'la calidad declarada por el sello llega a la fila');
+    assert.match(row.name, /PT/, 'el audio se anuncia como portugués');
+    assert.match(row.title, /🇧🇷 Portugués \(dublado\)/);
+    assert.match(row.title, /🎬 Matrix/, 'la fila nombra la obra');
+    assert.doesNotMatch(`${row.name}${row.title}${row.behaviorHints?.bingeGroup}`, /pomfy/i, 'el proveedor no se muestra');
+    assert.equal(row.behaviorHints.notWebReady, true);
+    assert.equal(row.behaviorHints.proxyHeaders.request.Referer, `${BASE}/`);
+    assert.ok(out.cacheMaxAge > 0 && out.cacheMaxAge <= 900, `la caché no sobrevive al sello (${out.cacheMaxAge})`);
+  } finally {
+    mock.restore();
+    cache.deletePrefix('');
+  }
+});

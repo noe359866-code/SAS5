@@ -39,6 +39,14 @@ function withMockFetch(routes, fn) {
     .finally(() => { globalThis.fetch = originalFetch; });
 }
 
+const FORBIDDEN_PROVIDER_RE = /spinflix|spinoff|vimeus|vimeos|videoapi|videoapp|pelisjuanita|allpel[ií]culas|allcalidad|cuevana|hackstore|cinehax|pelispedia|lamovie|mega1080|seriesyonkis|fanpelis|fuegocine|lacartoons|animeav1|otakustv|animeflv|mp4upload|ok\.ru|mycdn|zilla-networks/i;
+
+function assertNoProviderLeak(stream) {
+  assert.doesNotMatch(stream.name || '', FORBIDDEN_PROVIDER_RE);
+  assert.doesNotMatch(stream.title || '', FORBIDDEN_PROVIDER_RE);
+  assert.doesNotMatch(stream.behaviorHints?.bingeGroup || '', FORBIDDEN_PROVIDER_RE);
+}
+
 describe('SpinFlix (spinoff.link/pelis/): películas, series y anime', () => {
   beforeEach(() => {
     cache.deletePrefix('');
@@ -129,11 +137,15 @@ describe('SpinFlix (spinoff.link/pelis/): películas, series y anime', () => {
       const metaRes = await core.handleMeta('series', 'spfx:serie:power-rangers-1993');
       assert.equal(metaRes.meta, null);
 
-      // 2. Sí resuelve el stream directo (/stream) de películas, series y anime
+      // 2. Sí resuelve el stream directo (/stream) de películas, series y anime sin mostrar proveedor
       const streamRes = await core.handleStream('series', 'spfx:serie:power-rangers-1993:1:1');
       assert.ok(streamRes.streams.length >= 1);
       assert.equal(streamRes.streams[0].url, hlsUrl);
-      assert.equal(streamRes.streams[0].name, 'SpinFlix · Lat');
+      assert.equal(streamRes.streams[0].name, '480p SD\n▶ HLS · Lat');
+      assert.match(streamRes.streams[0].title, /📺 Power Rangers · T1 · Ep\. 1/);
+      assert.match(streamRes.streams[0].title, /SD 480p · HLS Streaming/);
+      assert.match(streamRes.streams[0].title, /Español Latino/);
+      assertNoProviderLeak(streamRes.streams[0]);
       assert.equal(streamRes.streams[0].behaviorHints.notWebReady, true);
       assert.equal(streamRes.streams[0].behaviorHints.proxyHeaders.request.Referer, 'https://vimeos.net/');
     });
@@ -195,7 +207,9 @@ describe('SpinFlix (spinoff.link/pelis/): películas, series y anime', () => {
       const res = await core.handleStream('series', 'tt0106064:1:1');
       assert.equal(res.streams.length, 1);
       assert.equal(res.streams[0].url, hlsUrl);
-      assert.match(res.streams[0].name, /SpinFlix/);
+      assert.equal(res.streams[0].name, '480p SD\n▶ HLS · Lat');
+      assert.match(res.streams[0].title, /📺 Mighty Morphin Power Rangers · T1 · Ep\. 1/);
+      assertNoProviderLeak(res.streams[0]);
     });
   });
 
@@ -291,12 +305,19 @@ describe('SpinFlix (spinoff.link/pelis/): películas, series y anime', () => {
       const movieRes = await core.handleStream('movie', 'tt6263850');
       assert.equal(movieRes.streams.length, 1);
       assert.equal(movieRes.streams[0].url, movieHls);
-      assert.equal(movieRes.streams[0].name, 'SpinFlix · Lat');
+      assert.equal(movieRes.streams[0].name, '1080p FHD\n▶ HLS · Lat');
+      assert.match(movieRes.streams[0].title, /🎬 Deadpool & Wolverine \(2024\)/);
+      assert.match(movieRes.streams[0].title, /Full HD 1080p · HLS Streaming/);
+      assertNoProviderLeak(movieRes.streams[0]);
 
       const animeRes = await core.handleStream('series', 'kitsu:13569:1');
       assert.equal(animeRes.streams.length, 1);
       assert.equal(animeRes.streams[0].url, animeHls);
-      assert.equal(animeRes.streams[0].name, 'SpinFlix · Japonés + Subtitulado');
+      assert.equal(animeRes.streams[0].name, '720p HD\n▶ HLS · Sub');
+      assert.match(animeRes.streams[0].title, /⛩️ Boruto: Naruto Next Generations · T1 · Ep\. 1/);
+      assert.match(animeRes.streams[0].title, /HD 720p · HLS Streaming/);
+      assert.match(animeRes.streams[0].title, /Japonés · Sub Esp/);
+      assertNoProviderLeak(animeRes.streams[0]);
 
       // También a través del Cloudflare Worker (worker.mjs)
       const workerUrl = pathToFileURL(path.join(__dirname, '..', 'worker.mjs')).href;
@@ -456,14 +477,18 @@ describe('SpinFlix (spinoff.link/pelis/): películas, series y anime', () => {
     }, async () => {
       const serieRes = await core.handleStream('series', 'spfx:serie:power-rangers-1993:1:1');
       assert.ok(serieRes.streams.length >= 4, `streams=${JSON.stringify(serieRes.streams.map((s) => s.name))}`);
-      assert.equal(serieRes.streams[0].name, 'SpinFlix · Lat');
-      assert.ok(serieRes.streams.some((s) => s.name === 'LaCartoons · MP4 · Lat' && s.url === okMp4));
-      assert.ok(serieRes.streams.some((s) => s.name === 'VideoAPI · Sub' && /master\.m3u8/.test(s.url)));
-      assert.ok(serieRes.streams.some((s) => s.infoHash === btHash && s.name.includes('P2P')));
+      for (const s of serieRes.streams) assertNoProviderLeak(s);
+      assert.equal(serieRes.streams[0].name, '720p HD\n▶ HLS · Lat');
+      assert.match(serieRes.streams[0].title, /📺 Power Rangers · T1 · Ep\. 1/);
+      assert.match(serieRes.streams[0].title, /Opción 1/);
+      assert.ok(serieRes.streams.some((s) => s.name === '720p HD\n⚡ MP4 · Lat' && s.url === okMp4 && /MP4 Directo/.test(s.title)));
+      assert.ok(serieRes.streams.some((s) => s.name === 'HD\n▶ HLS · Sub' && /master\.m3u8/.test(s.url)));
+      assert.ok(serieRes.streams.some((s) => s.infoHash === btHash && s.name === '1080p FHD\n🧲 P2P · Dual' && /Torrent P2P/.test(s.title)));
 
       const animeRes = await core.handleStream('series', 'spfx:anime:solo-leveling-2024:1:1');
-      assert.ok(animeRes.streams.some((s) => s.name === 'AnimeAV1 · MP4 · Lat' && s.url === mp4UploadVideo));
-      assert.ok(animeRes.streams.some((s) => s.name === 'AnimeAV1 · Lat' && s.url === zillaHls));
+      for (const s of animeRes.streams) assertNoProviderLeak(s);
+      assert.ok(animeRes.streams.some((s) => s.name === 'HD\n⚡ MP4 · Lat' && s.url === mp4UploadVideo && /⛩️ Solo Leveling · T1 · Ep\. 1/.test(s.title)));
+      assert.ok(animeRes.streams.some((s) => s.name === 'HD\n▶ HLS · Lat' && s.url === zillaHls && /HLS Streaming/.test(s.title)));
     });
   });
 });

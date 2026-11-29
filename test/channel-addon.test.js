@@ -11,6 +11,7 @@ const manifest = core.buildManifest();
 test('el manifest publica únicamente catálogos de canales M3U (sin catálogos de webs VOD) y resuelve streams de movie, series y tv', () => {
   assert.equal(manifest.id, 'net.ramdonlatam.catalogos');
   assert.equal(manifest.version, '2.5.0');
+  assert.doesNotMatch(manifest.description, /spinflix|vimeus|vimeos|videoapi|cuevana|allcalidad/i);
   assert.deepEqual(manifest.types, ['movie', 'series', 'tv']);
   assert.deepEqual(manifest.idPrefixes, ['rlch:m3u:', 'rlch:', 'tt', 'kitsu:', 'tmdb:', 'spfx:']);
   assert.ok(manifest.catalogs.length > 0);

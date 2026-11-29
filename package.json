@@ -1,7 +1,7 @@
 {
   "name": "stremio-addon-canales",
-  "version": "2.3.0",
-  "description": "Addon de Stremio con películas, series y anime en español (SpinFlix) y listas de canales de TV en vivo.",
+  "version": "2.4.0",
+  "description": "Addon de Stremio con películas, series y anime en español (SpinFlix + multi-servidor MP4/HLS/P2P) y listas de canales de TV en vivo.",
   "main": "api/index.js",
   "scripts": {
     "start": "node server.js",

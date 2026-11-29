@@ -332,7 +332,26 @@ describe('Adaptador UltraPelisHD (ultrapelishd.com)', () => {
     assert.ok(!FORBIDDEN_PROVIDER_RE.test(body.streams[0].title));
   });
 
-  it('sin cookies de miembro degrada limpiamente con login-required incluso cuando la página solo sirve el gate sin [data-player]', async () => {
+  it('incluye sesión pública por defecto sin configurar en /manifest.json y /stream/...', async () => {
+    config.reload({});
+    assert.ok(config.ultrapelishdCookies?.mm_member, 'Debe traer mm_member activo por defecto sin variables de entorno');
+    assert.ok(config.ultrapelishdCookies?.mm_mk, 'Debe traer mm_mk activo por defecto sin variables de entorno');
+    assert.equal(config.ultrapelishdCookies?.mm_in, '1');
+    assert.equal(config.ultrapelishdCookies?.mmz_g_other, '1');
+
+    const workerMod = await import('../worker.mjs');
+    const worker = workerMod.default;
+    const publicHealth = await worker.fetch(
+      new Request('https://ramdonlatam.noe359866.workers.dev/healthz'),
+      {},
+      {},
+    );
+    const publicHealthBody = await publicHealth.json();
+    assert.equal(publicHealthBody.ultrapelishdSessionConfigured, true);
+  });
+
+  it('sin cookies de miembro (ULTRAPELISHD_COOKIES=none) degrada limpiamente con login-required', async () => {
+    config.reload({ ULTRAPELISHD_COOKIES: 'none' });
     const gateOnlyHtml = `<!doctype html><html><head>
 <script>window.MMZ={c:{"p":"player"},q:[],t:{"id":533535,"k":"movie","n":"Deadpool \\u0026 Wolverine"}};(function(){})()</script>
 </head><body>

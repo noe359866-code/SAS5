@@ -339,9 +339,16 @@ describe('Ecosistema Vimeus y webs Vimeos', () => {
       assert.equal(res.status, 200);
       const body = await res.json();
       assert.ok(Array.isArray(body.streams));
-      assert.ok(body.streams.some((s) => s.name === 'Vimeus · Lat' && s.url === vimeusMaster), `streams=${JSON.stringify(body.streams)}`);
-      assert.ok(body.streams.some((s) => s.name === 'AllCalidad · Lat' && s.url === allcalidadMaster));
-      assert.ok(body.streams.some((s) => s.name === 'CineHax · Lat' && s.url === cinehaxMaster));
+      const providerLeakRe = /spinflix|vimeus|vimeos|videoapi|videoapp|pelisjuanita|allcalidad|cinehax|cuevana|hackstore|lamovie|mega1080|seriesyonkis|fanpelis/i;
+      for (const s of body.streams) {
+        assert.doesNotMatch(s.name || '', providerLeakRe);
+        assert.doesNotMatch(s.title || '', providerLeakRe);
+        assert.doesNotMatch(s.behaviorHints?.bingeGroup || '', providerLeakRe);
+        assert.match(s.title, /🎬 Matrix/);
+      }
+      assert.ok(body.streams.some((s) => s.name === '1080p FHD\n▶ HLS · Lat' && s.url === vimeusMaster && /Opción 1/.test(s.title)), `streams=${JSON.stringify(body.streams)}`);
+      assert.ok(body.streams.some((s) => s.name === 'HD\n▶ HLS · Lat' && s.url === allcalidadMaster));
+      assert.ok(body.streams.some((s) => s.name === 'HD\n▶ HLS · Lat' && s.url === cinehaxMaster));
       assert.ok(calls.length <= 45, `El Worker nunca debe superar 45 subpeticiones (usó ${calls.length})`);
     });
 

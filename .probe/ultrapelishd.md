@@ -1,159 +1,186 @@
-# Sonda en vivo de https://ultrapelishd.com/
-- Fecha: 2026-11-29T04:46:22.055Z
+# Sonda 2: Anatomía de player.js, APIs y episodios de ultrapelishd.com
+- Fecha: 2026-11-29T04:48:06.961Z
 
-## 1. Portada (GET / sin cookies)
-- status: **200** · finalUrl: `https://ultrapelishd.com/` · ms: 540 · ct: `text/html; charset=UTF-8` · server: `LiteSpeed` · cf-ray: ``
-- length: 187067 chars
-- title: `UltraPelisHD — Películas y series online en HD` · generator: `—`
-- external scripts (4): `https://www.googletagmanager.com/gtag/js?id=G-7G5SPQLMMZ`, `/content/cache/assets/plugin/master-monetizer/mmz.js?v=1794993362`, `/content/cache/assets/theme/main.js?v=1795011868`, `/content/themes/uph-custom/assets/nav-active.js`
-- sample internal hrefs (40):
-  - `/`
-  - `/movies`
-  - `/series`
-  - `/genres`
-  - `/people`
-  - `/my-list`
-  - `/account/login`
-  - `/animes`
-  - `/doramas`
-  - `/listas`
-  - `/peticiones`
-  - `/series/game-of-thrones#watch`
-  - `/series/game-of-thrones`
-  - `/series/el-mentalista#watch`
-  - `/series/el-mentalista`
-  - `/movie/la-odisea-2026#watch`
-  - `/movie/la-odisea-2026`
-  - `/series/sin-senos-no-hay-paraiso#watch`
-  - `/series/sin-senos-no-hay-paraiso`
-  - `/series/el-joven-sheldon#watch`
-  - `/series/el-joven-sheldon`
-  - `/series/dragon-ball-super-beerus#watch`
-  - `/series/dragon-ball-super-beerus`
-  - `/series/los-protectores`
-  - `/series/smallville`
-- mm_* references in HTML:
-  - `ument.documentElement;try{var L=localStorage;if((L.getItem('mm_recent')||'').length>9)d.classList.add('has-recent');if((L.getItem('mm_list')||'').len`
-  - `a-in="Mi cuenta">Entrar</a><script>(function(a){if(/(?:^|; )mm_in=1/.test(document.cookie)){a.dataset.out=a.textContent;a.textContent=a.dataset.i`
-  - `l":"Comunidad"}))</script><script type="module">if(/(?:^|; )mm_in=1/.test(document.cookie))import("/content/cache/assets/plugin/members/members.j`
-  - `nt":"/account"}))</script><script type="module">if(/(?:^|; )mm_in=1/.test(document.cookie))import("/content/cache/assets/plugin/collections/socia`
-  - `nt":"/account"}))</script><script type="module">if(/(?:^|; )mm_in=1/.test(document.cookie))import("/content/cache/assets/plugin/collections/socia`
-  - `ashboard/diary"};</script><script type="module">if(/(?:^|; )mm_in=1/.test(document.cookie))import("/content/cache/assets/plugin/member-profile-ex`
-  - `"enabled":true}))</script><script type="module">if(/(?:^|; )mm_in=1/.test(document.cookie))import("/content/cache/assets/plugin/message-reports/m`
+## 1. main.js (`https://ultrapelishd.com/content/cache/assets/theme/main.js` · 200 · 12143c)
+```js
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <script nonce="udBoPmJB1nR0DiZ3QCHTSA==">
+      (function(){
+          setTimeout(function(){
+              window.location.reload();
+          }, 5000);
+      }())
+  </script>
+  <link rel="icon" href="data:,">
+  <title>Un momento…</title>
+  <style nonce="udBoPmJB1nR0DiZ3QCHTSA==">
+.spinner {
+    -webkit-animation: spin 1s ease-out;
+    animation: spin 1s ease-out;
+}
+@keyframes spin {
+    0% {
+        -webkit-transform: rotate(0deg);
+        -moz-transform: rotate(0deg);
+        -ms-transform: rotate(0deg);
+        -o-transform: rotate(0deg);
+        transform: rotate(0deg);
+    }
+    100% {
+        -webkit-transform: rotate(360deg);
+        -moz-transform: rotate(360deg);
+        -ms-transform: rotate(360deg);
+        -o-transform: rotate(360deg);
+        transform: rotate(360deg);
+    }
+}
+#outer-container {
+    text-align: center;
+}
+#container {
+        display: inline-block;
+        height: 100px;
+    }
+#text {
+    float: left;
+    height: 100px;
+    line-height: 100px;
+    font-size: 3rem;
+    font-family: "Montserrat", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: 400;
+    font-style: normal;
+    padding: 0 .4em 0 .2em;
+    letter-spacing: 0.06em;
+    color: rgba(38, 122, 72, 0.86);
+}
+@media (min-height: 180px) {
+    #outer-container {
+        margin-top: 0;
+    }
+}
+@media (min-height: 360px) {
+    #outer-container {
+        margin-top: 5%;
+    }
+}
+@media (min-height: 540px) {
+    #outer-container {
+        margin-top: 10%;
+    }
+}
+@media (min-height: 720px) {
+    #outer-container {
+        margin-top: 20%;
+    }
+}
+@media (min-width: 1450px) {
+    .throbber {
+        width: 90px;
+        height: 90px;
+        float: left;
+        padding: 5px 0 5px 5px;
+        opacity: 0.86;
+    }
+    #container {
+        display: inline-block;
+        border: 3px solid rgb(38, 122, 72, 0.86);
+        border-radius: 51px;
+        height: 100px;
+    }
+}
 
-### Script `https://ultrapelishd.com/content/cache/assets/plugin/master-monetizer/mmz.js?v=1794993362` (200, 9372c)
-- `r — what the cached page shows to this visitor, decided by /api/mmz/decide (country from Cloudflare).`
-- `Scripts de publicidad): written by the page when the mmz_g_<player|other> cookie says so (1 on, 0 off; one`
-- `/ per kind of page, since a campaign may target only the player pages);`
-- `// · Pre-rolls: window.mpAds.plan(n, cfg) answers Money Player's break (campaigns + its own list, per the policy).`
-- `0, ADR-090): window.mpAds.mid(kind, cfg) says whether Money Player ≥ 2.9 may play its own list again`
-- `// · Statistics: Money Player's mp:ad events, mm:play, page views and pops, sent in batches (sendBeacon).`
-- `// Pre-rolls: Money Player asks for every break (n = this visitor's play number)`
-- `witched off) → the site as it is without this plugin: Money Player's own mid-roll.`
-- `// Money Player's own list (id 0, own 1, cr = its place 1…20) → campaign 0 with creative cr for the pre-r`
-- `= !!e.target.closest?.('.facade-play, .facade-poster, [data-player]');`
+  </style>
+</head>
+<body>
+  <div id="outer-container">
+    <div id="container">
+<div class="throbber">
+    <svg class="spinner" width="90px" height="90px" viewBox="0 0 47 47"
+         version="1.1"
+         xmlns="http://www.w3.org/2000/svg"
+         xmlns:xlink="http://www.w3.org/1999/xlink">
+        <title>Loader</title>
+        <defs>
+            <polygon id="path-1"
+                     points="0 0.375484146 0 15.7255695 15.7013244 15.7255695 15.7013244 0.375484146 0 0.375484146"></polygon>
+        </defs>
+        <g id="Page-1" stroke="none" stroke-width="1" fill="none"
+           fill-rule="evenodd">
+            <g id="Logo" transform="translate(-5.000000, -2.000000)">
+                <g id="Group-2" transform="translate(5.000000, 2.000000)">
+                    <path d="M22.6150244,4.52988293 C23.1538049,3.06256585 23.6031707,1.59582195 24.231939,0.158882927 C25.1902805,2.22459024 25.8190488,4.43989512 26.7768171,6.47579756 C29.1417195,7.40376098 31.7164024,7.7929439 34.1116829,8.69110244 C28.9623171,11.2663585 23.7229634,13.7510537 18.4836098,16.176139 C19.7709512,12.2545049 21.2382683,8.4217122 22.6150244,4.52988293 L22.6150244,4.52988293 Z"
+                          id="Fill-1" fill="#467C45"></path>
+                    <path d="M13.7718598,8.94461585 C16.1424939,7.68077439 18.4500793,6.28968902 20.8207134,5.02527439 C18.9240915,10.8412378 16.7747012,16.5614817 14.8465549,22.3774451 C12.7292622,18.3950549 10.895689,14.2544695 8.9044939,10.2090305 C8.27228659,8.85004268 7.5455061,7.55353049 7.00844512,6.16359146 C9.31545732,6.95342073 11.4648476,8.24935976 13.7718598,8.94461585"
+                          id="Fill-3" fill="#467C45"></path>
+                    <path d="M24.2134256,15.0745049 C29.4602305,12.4969561 34.7379866,9.91940732 40.0157427,7.4031878 C39.1565598,9.61276098 38.1747183,11.7300537 37.2232549,13.9086756 C38.4504134,16.2099561 39.9544134,18.388578 41.0898646,20.7511878 C35.4435598,18.9405415 29.8287793,17.0381878 24.2134256,15.0745049"
+                          id="Fill-5" fill="#467C45"></path>
+                    <g id="Group-9"
+                       transform="translate(0.000000, 11.919659)">
+                        <mask id="mask-2" fill="white">
+                            <use xlink:href="#path-1"></use>
+                        </mask>
+                        <g id="Clip-8"></g>
+                        <path d="M8.34869024,0.375484146 C9.93064146,3.33419146 11.2781659,6.43963049 12.7426171,9.45622805 C13.7387878,11.5362646 14.793422,13.5876427 15.7013244,15.7255695 C10.4579585,13.9091915 5.21401951,12.03435 -0.000114634146,10.0718134 C2.05069024,9.1341061 4.21842195,8.4898622 6.29845854,7.61119146 C6.97193415,5.17980122 7.67521463,2.77706951 8.34869024,0.375484146"
+                              id="Fill-7" fill="#467C45"
+                              mask="url(#mask-2)"></path>
+                    </g>
+                    <path d="M29.1793195,18.0496049 C33.5600634,19.4670561 37.9081366,21.0776659 42.2888805,22.5593122 C43.6742341,23.0745927 45.1558805,23.4609098 46.5085634,24.1372512 C44.2216122,25.039422 41.9025634,25.9100683 39.6477098,26.8110927 C38.8103073,29.4195927 38.2302585,32.1261049 37.3607585,34.7346049 C35.5890878,31.4497634 34.0432463,28.0353854 32.3684415,24.6852024 C31.3052098,22.4945439 30.1456854,20.3044585 29.1793195,18.0496049"
+                          id="Fill-10" fill="#467C45"></path>
+                    <path d="M28.9972232,29.3489207 C29.5789915,27.69475 30.0684793,26.0113476 30.7419549,24.3887012 C31.538089,25.7660305 32.1811866,27.2356402 32.9154183,28.6444939 C34.7220524,32.4709817 36.68115,36.205189 38.4568329,40.0316768 C36.2827963,39.1449817 34.1402841,38.1654329 31.9364427,37.2460671 C29.6403207,38.4709329 27.4662841,39.9405427 25.1094061,41.1035061 C26.3033207,37.1549329 27.7419793,33.2671159 28.9972232,29.3489207"
+                          id="Fill-12" fill="#467C45"></path>
+                    <path d="M4.97133902,25.64555 C9.93385122,27.1873793 14.7737049,29.036428 19.6748878,30.6705378 C20.4148512,30.9170012 21.1542415,31.1944159 21.8328756,31.5337329 C16.5304732,33.9685622 11.3214976,36.6498549 5.95776585,38.99355 C6.82096098,36.8355622 7.89966829,34.7698549 8.7319122,32.581489 C7.68358293,30.1764646 6.11194878,28.01905 4.97133902,25.64555"
+                          id="Fill-14" fill="#467C45"></path>
+                    <path d="M15.4549183,35.8770488 C19.4671134,33.9317073 23.4483573,31.8952317 27.4915037,30.0433171 C26.4110768,33.6542927 25.0222841,37.203939 23.8186256,40.8143415 C23.1090402,42.7275854 22.5530646,44.7033049 21.7511988,46.5855976 C20.7630524,44.4866463 20.0534671,42.2650366 19.1277963,40.1351341 C16.6276256,39.2094634 14.0042232,38.684439 11.4736744,37.9748537 C12.6773329,37.0801341 14.1584061,36.586061 15.4549183,35.8770488"
+                          id="Fill-16" fill="#467C45"></path>
+                </g>
+            </g>
+        </g>
+    </svg>
+</div>
+      <div id="text">
+        Espere mientras se verifica su solicitud…
+      </div>
+    </div>
+  </div>
+  <div id="pdo7y5s8fvl3"></div>
+  <script nonce="udBoPmJB1nR0DiZ3QCHTSA==">
+var a0u=a0a;(function(O,m){var a0h={O:0x157,m:0x15d,V:0x154,a:0x16e,r:0x16c},x=a0a,V=O();while(!![]){try{var a=parseInt(x(a0h.O))/0x1+-parseInt(x(0x16b))/0x2*(parseInt(x(a0h.m))/0x3)+parseInt(x(a0h.V))/0x4*(-parseInt(x(a0h.a))/0x5)+parseInt(x(0x16a))/0x6+parseInt(x(0x179))/0x7*(parseInt(x(0x16f))/0x8)+parseInt(x(0x17a))/0x9+parseInt(x(0x169))/0xa*(-parseInt(x(a0h.r))/0xb);if(a===m)break;else V['push'](V['shift']());}catch(r){V['push'](V['shift']());}}}(a0V,0xbbc4c));function a0V(){var b=['appendChil','filter','append','prototype','map','attachEven','ById','navigator','hidden','outerWidth','220eULmGS','2356026ALQSaT','2782tFrwYf','296626GZHCaI','(((.+)+)+)','6050810AMbGSd','1334264VwhmcX','document','ent','addEventLi','value','method','languages','cttl','onreadysta','length','35LhMbpl','11525967JIvuTN','search','GET','1b41b08f12','d49030b349','DOMContent','stener','display:no','__proto__','a6105c0a61','7fa3b767c4','forEach','style','createElem','plugins','send','test','type','ne;','input','name','userAgent','mimeTypes','open','4holpKa','constructo','toString','682869JJcHTi','action','webdriver','apply','submit','getElement','1332DKeGmA','form'];a0V=function(){return b;};return a0V();}function a0a(O,m){var V=a0V();return a0a=function(a,r){a=a-0x143;var Z=V[a];return Z;},a0a(O,m);}var a0r=window[a0u(0x166)],a0Z={'webdriverCheck':function(){var a0t={O:0x159},A=a0u;return A(a0t.O)in window||!!a0r['webdriver'];},'userAgentCheck':function(){var a0s={O:0x14c},k=a0u;return/headless|bytespider/i[k(a0s.O)](a0r[k(0x151)]);},'appVersionCheck':function(){return/headless/i['test'](a0r['appVersion']);},'pluginArraySpoofing':function(){var a0X={O:0x162,m:0x162,V:0x144},J=a0u;let O=PluginArray[J(a0X.O)]===a0r[J(0x14a)][J(0x144)];if(a0r[J(0x14a)][J(0x178)]>0x0)O&=Plugin[J(a0X.m)]===a0r[J(0x14a)][0x0][J(a0X.V)];return!O;},'mimeTypeArraySpoofing':function(){var a0W={O:0x162,m:0x144},p=a0u;let O=MimeTypeArray[p(0x162)]===a0r[p(0x152)]['__proto__'];if(a0r['mimeTypes'][p(0x178)]>0x0)O&=MimeType[p(a0W.O)]===a0r[p(0x152)][0x0][p(a0W.m)];return!O;},'noLanguage':function(){var a0F={O:0x178},N=a0u;return!a0r['language']||a0r[N(0x175)][N(a0F.O)]===0x0;},'zeroOuterDimensions':function(){var f=a0u;return window['outerHeigh'+'t']===0x0&&window[f(0x168)]===0x0;}},a0G=function(V,a){var a0S={O:0x170,m:0x180,V:0x164,a:0x177},a0o={O:0x17b,m:0x16d,V:0x155,a:0x17b},C=a0u,r=(function(){var a0i={O:0x15a},G=!![];return function(w,I){var M=G?function(){var g=a0a;if(I){var P=I[g(a0i.O)](w,arguments);return I=null,P;}}:function(){};return G=![],M;};}()),Z=r(this,function(){var z=a0a;return Z[z(0x156)]()[z(a0o.O)](z(a0o.m)+'+$')[z(0x156)]()[z(a0o.V)+'r'](Z)[z(a0o.a)](z(a0o.m)+'+$');});Z(),window[C(0x172)+C(0x180)]?window[C(a0S.O)]['addEventLi'+C(a0S.m)](C(0x17f)+'Loaded',V,a):window['document'][C(a0S.V)+'t'](C(a0S.a)+'techange',V);};a0G(function(){var a0d={O:0x15c,m:0x170,V:0x149,a:0x171,r:0x170,Z:0x14f,G:0x161,w:0x176,I:0x147,M:0x14b,P:0x148,Q:0x174,R:0x158,l:0x167,q:0x150,y:0x146,B:0x17e,L:0x14d,H:0x173,T:0x15f,E:0x15f};setTimeout(function(){var e=a0a,O=window['document'][e(a0d.O)+e(0x165)]('pdo7y5s8fvl3'),m=+((+!+[]+!![]+!![])+(+!+[]+!![]+!![]+!![]+[])+(+!+[]+!![]+!![])+(+!+[]+!![]+!![]+[])+(+!+[]+!![]+!![]+!![]+!![])+(+!+[]+!![]+[])+(+!+[]+!![]+!![]+!![]+!![]+!![])),V=window[e(a0d.m)][e(a0d.V)+e(a0d.a)](e(0x15e)),a=window[e(a0d.m)]['createElem'+'ent'](e(0x14f)),r=window[e(0x170)]['createElem'+'ent'](e(0x14f)),Z=window[e(a0d.r)][e(0x149)+'ent'](e(0x14f)),G=window['document'][e(0x149)+e(a0d.a)](e(a0d.Z)),w=window[e(0x170)]['createElem'+e(a0d.a)](e(0x14f)),I=+((+!+[]+!![]+!![]+!![]+!![]+!![])+(+!+[]+!![]+!![]+!![]+!![]+[])+(+!+[]+!![]+!![]+!![]+!![]+!![])+(+!+[]+!![]+!![]+!![]+!![]+!![]+!![]+[])+(+![])+(+![]+[])+(+!+[]+!![]+!![]+!![]+!![]+!![]+!![]+!![]+!![])),M='wsidchk',P='pdata',Q='https%3A%2F%2Fultrapelishd.com%2Fcontent%2Fcache%2Fassets%2Ftheme%2Fmain.js',R='/z0f76a1d14fd21a8fb5fd0d03e0fdc3d3cedae52f',l='failedChecks',q=Object['entries'](a0Z)[e(0x163)](([H,T])=>{try{return T()?H:null;}catch(E){return null;}})[e(0x160)](H=>H!==null),y=q[e(0x178)]>0x0;if(y){var B=new URLSearchParams();B[e(a0d.G)]('id',e(0x145)+e(0x17d)+'0950635027'+'9e'),B['append']('ts','1795927686'),B[e(a0d.G)](M,m+I),B['append'](P,Q),B[e(a0d.G)](e(a0d.w),'0'),q[e(a0d.I)](H=>B['append'](l,H));var L=new XMLHttpRequest();L[e(0x153)](e(0x17c),R+'?'+B[e(0x156)]()),L[e(a0d.M)](null);}else V['id']='pdo7y5s8fvl3',V[e(a0d.P)]=e(0x143)+e(0x14e),V[e(a0d.Q)]=e(0x17c),V[e(a0d.R)]=R,a['id']='s9hfbdt00dfv',a['name']=M,a[e(0x173)]=m+I,a[e(0x14d)]=e(a0d.l),Z[e(a0d.q)]='id',Z[e(0x173)]=e(a0d.y)+'60b54a2be4'+e(a0d.B)+'c7',Z[e(0x14d)]=e(a0d.l),G['name']='ts',G[e(0x173)]='1795927686',G[e(a0d.L)]=e(0x167),r['id']='qkjykjub32xf',r[e(0x150)]=P,r[e(0x173)]=Q,r['type']='hidden',w['name']='cttl',w[e(a0d.H)]='0',w[e(0x14d)]=e(0x167),V[e(0x15f)+'d'](a),V[e(0x15f)+'d'](r),V[e(a0d.T)+'d'](Z),V[e(0x15f)+'d'](G),V[e(a0d.E)+'d'](w),O['appendChil'+'d'](V),V[e(0x15b)]();},0x3e8);},![]);
+  </script>
+</body>
+</html>
 
-### Script `https://ultrapelishd.com/content/cache/assets/theme/main.js?v=1795011868` (200, 3485c)
-- `ES module (deferred). Budget 5 KB; features load on demand (player.js, lists.js, search.js). */`
-- `if ($('.facade')) load('player.js');`
-- `const u = sw.replace(/sw(\.js)?$/, 'api/pwa/' + k + '/' + (L['mm-pwa'] ||= crypto.randomUUID().replace(/-/g, '')));`
+```
 
-## 2. Búsqueda `/?s=Deadpool`
-- status: **200** · finalUrl: `https://ultrapelishd.com/search?q=Deadpool` · ct: `text/html; charset=UTF-8` · len: 63978
-- candidate result links: `/movies`, `/series`, `/movie/deadpool-wolverine-2024`, `/movie/deadpool-2-2018`, `/movie/deadpool-2016`, `/movie/habia-una-vez-un-deadpool-2018`, `/movies?sort=trending`, `/movies?sort=rating`, `/series?sort=release`, `/p/donde-ver-peliculas-online-gratis`, `/p/donde-ver-series-online-gratis`, `/p/donde-ver-anime-online`, `/p/donde-ver-doramas-online`, `/p/ver-peliculas-online`, `/p/ver-series-online`
-
-## 2. Búsqueda `/search?q=Deadpool`
-- status: **200** · finalUrl: `https://ultrapelishd.com/search?q=Deadpool` · ct: `text/html; charset=UTF-8` · len: 63978
-- candidate result links: `/movies`, `/series`, `/movie/deadpool-wolverine-2024`, `/movie/deadpool-2-2018`, `/movie/deadpool-2016`, `/movie/habia-una-vez-un-deadpool-2018`, `/movies?sort=trending`, `/movies?sort=rating`, `/series?sort=release`, `/p/donde-ver-peliculas-online-gratis`, `/p/donde-ver-series-online-gratis`, `/p/donde-ver-anime-online`, `/p/donde-ver-doramas-online`, `/p/ver-peliculas-online`, `/p/ver-series-online`
-
-## 2. Búsqueda `/search?s=Deadpool`
-- status: **200** · finalUrl: `https://ultrapelishd.com/search?s=Deadpool` · ct: `text/html; charset=UTF-8` · len: 60230
-- candidate result links: `/movies`, `/series`, `/movies?sort=trending`, `/movies?sort=rating`, `/series?sort=release`, `/p/donde-ver-peliculas-online-gratis`, `/p/donde-ver-series-online-gratis`, `/p/donde-ver-anime-online`, `/p/donde-ver-doramas-online`, `/p/ver-peliculas-online`, `/p/ver-series-online`, `/p/ver-anime-online`
-
-## 2. Búsqueda `/buscar?q=Deadpool`
-- status: **404** · finalUrl: `https://ultrapelishd.com/buscar?q=Deadpool` · ct: `application/json; charset=UTF-8` · len: 34
+## 2. /api/suggest?q=Deadpool (403 · ct=application/json)
 ```json
-{"error":"Not Found","status":404}
+{
+	"message": "Access denied by Imunify360 bot-protection. IPs used for automation should be whitelisted"
+}
 ```
 
-## 2. Búsqueda `/api/search?q=Deadpool`
-- status: **404** · finalUrl: `https://ultrapelishd.com/api/search?q=Deadpool` · ct: `application/json; charset=UTF-8` · len: 34
+## 2. /api/suggest?q=Breaking Bad (403 · ct=application/json)
 ```json
-{"error":"Not Found","status":404}
+{
+	"message": "Access denied by Imunify360 bot-protection. IPs used for automation should be whitelisted"
+}
 ```
 
-## 2. Búsqueda `/wp-json/dooplay/search/?keyword=Deadpool`
-- status: **404** · finalUrl: `https://ultrapelishd.com/wp-json/dooplay/search?keyword=Deadpool` · ct: `application/json; charset=UTF-8` · len: 34
+## 2. /api/suggest?q=Jujutsu Kaisen (403 · ct=application/json)
 ```json
-{"error":"Not Found","status":404}
+{
+	"message": "Access denied by Imunify360 bot-protection. IPs used for automation should be whitelisted"
+}
 ```
 
-## 2. Búsqueda `/?s=Breaking+Bad`
-- status: **200** · finalUrl: `https://ultrapelishd.com/search?q=Breaking+Bad` · ct: `text/html; charset=UTF-8` · len: 63898
-- candidate result links: `/movies`, `/series`, `/series/breaking-bad`, `/movie/el-camino-una-pelicula-de-breaking-bad-2019`, `/series/better-call-saul`, `/movies?sort=trending`, `/movies?sort=rating`, `/series?sort=release`, `/p/donde-ver-peliculas-online-gratis`, `/p/donde-ver-series-online-gratis`, `/p/donde-ver-anime-online`, `/p/donde-ver-doramas-online`, `/p/ver-peliculas-online`, `/p/ver-series-online`, `/p/ver-anime-online`
+## 3. /movie/deadpool-wolverine-2024 (403 · len=107 · setCookies=[])
+### <template> tags en movie (0):
+### Scripts en movie (0):
 
-## 3. Ficha `https://ultrapelishd.com/movie/la-odisea-2026#watch`
-- status: **200** · len: 134352
-- iframes (0):
-- player option elements (9):
-  - `<div class="player" data-player data-credits="0" data-wait="8">`
-  - `<div class="facade" data-embed="watch-source-95" data-host="" data-source="95" data-kind="embed" data-beacon="/api/view/57" data-seg="/api/segments/57">`
-  - `<button type="button" class="dd-o srv" aria-pressed="true" data-embed="watch-source-95" data-host="" data-source="95" data-kind="embed">`
-  - `<button type="button" class="dd-o srv" aria-pressed="false" data-embed="watch-api-8382b57bf3739ad6689401dc5ad2c2c0ee86f7431cc90975df55e74bd17dfad7" data-host="" data-source="0" data-kind="embed">`
-  - `<button type="button" class="dd-o srv" aria-pressed="true" data-embed="watch-source-101" data-host="" data-source="101" data-kind="embed">`
-  - `<button type="button" class="dd-o srv" aria-pressed="false" data-embed="watch-api-6ea1f9b501bb29b4f8c336f0f049dc5f22af0a93b3eacf93f4f4e31d1d1ab9e2" data-host="" data-source="0" data-kind="embed">`
-  - `<button type="button" class="dd-o srv" aria-pressed="true" data-embed="watch-source-96" data-host="" data-source="96" data-kind="embed">`
-  - `<button type="button" class="dd-o srv" aria-pressed="false" data-embed="watch-api-3a462b8b0b5eb75b927ac72fee68aa88d7de045a524a0ae3b5dbc5336d121b50" data-host="" data-source="0" data-kind="embed">`
-  - `<div class="facade trailer" data-embed="&lt;iframe src=&quot;https://www.youtube-nocookie.com/embed/X9nUrOnHlz0?autoplay=1&amp;rel=0&quot; title=&quot;La Odisea — tráiler oficial&quot; allow=&quot;autoplay; encrypted-media; picture-in-picture; fullscreen&quot; allowfullscreen referrerpolicy=&quot;strict-origin-when-cross-origin&quot;&gt;&lt;/iframe&gt;" data-host="www.youtube-nocookie.com">`
-- inline scripts (28):
-```js
-(function(){var d=document.documentElement;try{var L=localStorage;if((L.getItem('mm_recent')||'').length>9)d.classList.add('has-recent');if((L.getItem('mm_list')||'').length>9)d.classList.add('has-list')}catch(e){}})();
-```
-```js
-{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://ultrapelishd.com/#website","url":"https://ultrapelishd.com/","name":"UltraPelisHD","description":"Ver películas, series, anime y doramas online en HD, latino, castellano y subtitulado. Gratis en UltraPelisHD.","inLanguage":"es","publisher":{"@id":"https://ultrapelishd.com/#organization"},"potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://ultrapelishd.com/search?q={search_term_string}"},"query-input":"required name=search_term_string"}},{"@type":"Organization","@id":"https://ultrapelishd.com/#organization","url":"https://ultrapelishd.com/","name":"UltraPelisHD","logo":{"@type":"ImageObject","url":"https://ultrapelishd.com/content/uploads/2026/10/84dd6c73355738ff-400.png","width":376,"height":102}},{"@type":"BreadcrumbList","@id":"https://ultrapelishd.com/movie/la-odisea-2026#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://ultrapelishd.com/"},{"@type":"ListItem","position":2,"name":"Películas","item":"https://ultrapelishd.com/movies"},{"@type":"ListItem","position":3,"name":"Acción","item":"https://ultrapelishd.com/g
-```
-```js
-window.MMZ={c:{"d":"/api/mmz/decide","e":"/api/mmz/ev","w":"/api/mmz/where","f":"/content/cache/assets/plugin/master-monetizer/mmz-fmt.js?v=1794993554","p":"player"},q:[],t:{"id":1368337,"k":"movie","n":"La Odisea"}};(function(M,c){try{var b=JSON.parse(localStorage.getItem("mmz_b")),h=JSON.parse(sessionStorage.getItem("mmz_d_"+c.p));if(typeof b!=="number"||!(b>=0&&b<100))localStorage.setItem("mmz_b",b=Math.floor(Math.random()*100));if(h&&Date.now()-h.t<3e5&&h.b===b)return;var m=/Mobi|Android|iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&/Mac/.test(navigator.platform));M.r={b:b,f:fetch(c.d+"?p="+c.p+"&m="+(m?1:0)+"&b="+b,{credentials:"same-origin"}).catch(function(){})}}catch(e){}})(window.MMZ,window.MMZ.c)
-```
-```js
-(function(a){if(/(?:^|; )mm_in=1/.test(document.cookie)){a.dataset.out=a.textContent;a.textContent=a.dataset.in;a.href=a.dataset.accountUrl}})(document.currentScript.previousElementSibling)
-```
-
-## 3. Ficha `https://ultrapelishd.com/series/game-of-thrones#watch`
-- status: **200** · len: 136222
-- iframes (0):
-- player option elements (1):
-  - `<div class="facade trailer" data-embed="&lt;iframe src=&quot;https://www.youtube-nocookie.com/embed/KPLWWIOCOOQ?autoplay=1&amp;rel=0&quot; title=&quot;Game of Thrones — tráiler oficial&quot; allow=&quot;autoplay; encrypted-media; picture-in-picture; fullscreen&quot; allowfullscreen referrerpolicy=&quot;strict-origin-when-cross-origin&quot;&gt;&lt;/iframe&gt;" data-host="www.youtube-nocookie.com">`
-- inline scripts (28):
-```js
-(function(){var d=document.documentElement;try{var L=localStorage;if((L.getItem('mm_recent')||'').length>9)d.classList.add('has-recent');if((L.getItem('mm_list')||'').length>9)d.classList.add('has-list')}catch(e){}})();
-```
-```js
-{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://ultrapelishd.com/#website","url":"https://ultrapelishd.com/","name":"UltraPelisHD","description":"Ver películas, series, anime y doramas online en HD, latino, castellano y subtitulado. Gratis en UltraPelisHD.","inLanguage":"es","publisher":{"@id":"https://ultrapelishd.com/#organization"},"potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://ultrapelishd.com/search?q={search_term_string}"},"query-input":"required name=search_term_string"}},{"@type":"Organization","@id":"https://ultrapelishd.com/#organization","url":"https://ultrapelishd.com/","name":"UltraPelisHD","logo":{"@type":"ImageObject","url":"https://ultrapelishd.com/content/uploads/2026/10/84dd6c73355738ff-400.png","width":376,"height":102}},{"@type":"BreadcrumbList","@id":"https://ultrapelishd.com/series/game-of-thrones#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://ultrapelishd.com/"},{"@type":"ListItem","position":2,"name":"Series","item":"https://ultrapelishd.com/series"},{"@type":"ListItem","position":3,"name":"Drama","item":"https://ultrapelishd.com/gen
-```
-```js
-window.MMZ={c:{"d":"/api/mmz/decide","e":"/api/mmz/ev","w":"/api/mmz/where","f":"/content/cache/assets/plugin/master-monetizer/mmz-fmt.js?v=1794993554","p":"player"},q:[],t:{"id":1399,"k":"tv","n":"Game of Thrones"}};(function(M,c){try{var b=JSON.parse(localStorage.getItem("mmz_b")),h=JSON.parse(sessionStorage.getItem("mmz_d_"+c.p));if(typeof b!=="number"||!(b>=0&&b<100))localStorage.setItem("mmz_b",b=Math.floor(Math.random()*100));if(h&&Date.now()-h.t<3e5&&h.b===b)return;var m=/Mobi|Android|iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&/Mac/.test(navigator.platform));M.r={b:b,f:fetch(c.d+"?p="+c.p+"&m="+(m?1:0)+"&b="+b,{credentials:"same-origin"}).catch(function(){})}}catch(e){}})(window.MMZ,window.MMZ.c)
-```
-```js
-(function(a){if(/(?:^|; )mm_in=1/.test(document.cookie)){a.dataset.out=a.textContent;a.textContent=a.dataset.in;a.href=a.dataset.accountUrl}})(document.currentScript.previousElementSibling)
-```
-
-## 3. Ficha `https://ultrapelishd.com/p/ver-peliculas-online`
-- status: **200** · len: 61236
-- iframes (0):
-- player option elements (0):
-- inline scripts (18):
-```js
-(function(){var d=document.documentElement;try{var L=localStorage;if((L.getItem('mm_recent')||'').length>9)d.classList.add('has-recent');if((L.getItem('mm_list')||'').length>9)d.classList.add('has-list')}catch(e){}})();
-```
-```js
-(function(a){if(/(?:^|; )mm_in=1/.test(document.cookie)){a.dataset.out=a.textContent;a.textContent=a.dataset.in;a.href=a.dataset.accountUrl}})(document.currentScript.previousElementSibling)
-```
-```js
-if(/(?:^|; )mm_in=1/.test(document.cookie))import("/content/cache/assets/plugin/members/members.js?v=1793923022").then(m=>m.default({"me":"/api/members/me","sync":"/api/members/sync","login":"/account/login","account":"/account"}))
-```
-### Body snippet:
-```html
- <a class="skip" href="#main">Saltar al contenido</a> <header class="hdr"> <div class="hdr-in"> <a class="brand" href="/" aria-label="UltraPelisHD"> <picture class="logo"><source type="image/avif" srcset="https://ultrapelishd.com/content/uploads/2026/10/184d20092d1416c6-200.avif 200w, https://ultrapelishd.com/content/uploads/2026/10/184d20092d1416c6-400.avif 400w" sizes="200px"><source type="image/webp" srcset="https://ultrapelishd.com/content/uploads/2026/10/184d20092d1416c6-200.webp 200w, https://ultrapelishd.com/content/uploads/2026/10/184d20092d1416c6-400.webp 400w" sizes="200px"><img src="https://ultrapelishd.com/content/uploads/2026/10/184d20092d1416c6-400.png" width="376" height="102" alt="UltraPelisHD" decoding="async" fetchpriority="high"></picture> </a> <form class="search" action="/search" method="get" role="search" data-suggest="/api/suggest"> <label class="sr" for="q">Buscar</label> <input id="q" type="search" name="q" placeholder="Busca películas, series, actores…" value="" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="suggest" aria-autocomplete="list"> <button type="submit" aria-label="Buscar"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button> <div id="suggest" class="suggest" role="listbox" hidden></div> </form> <nav id="nav" class="nav" aria-label="Navegación principal"> <a href="/">Inicio</a> <a href="/movies">Películas</a> <a href="/series">Series</a> <a href="/genres">Géneros</a> <a href="/people">Personas</a> <a href="/my-list">Mi lista</a> <a href="/account/login" rel="nofollow" data-account data-account-url="/account" data-in="Mi cuenta">Entrar</a><script>(function(a){if(/(?:^|; )mm_in=1/.test(document.cookie)){a.dataset.out=a.textContent;a.textContent=a.dataset.in;a.href=a.dataset.accountUrl}})(document.currentScript.previousElementSibling)</script><a data-catalog-nav="animes" href="/animes">Anime</a><a data-catalog-nav="doramas" href="/doramas">Doramas</a><a data-community-nav="lists" href="/listas">Listas</a><a data-community-nav="requests" href="/peticiones">Peticiones</a> </nav> <div class="tools"> <button class="ibtn burger" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menú" data-nav-toggle><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 7h16M4 12h16M
-```
-
+## 4. /series/breaking-bad (403 · len=107)
+- hrefs de breaking-bad (0): 
+- elementos season/episode (0):

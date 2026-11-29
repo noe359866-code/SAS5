@@ -26,8 +26,14 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Deploy Worker
+      - name: Deploy Worker (o validar bundle si despliega Cloudflare Git)
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-        run: npx wrangler deploy
+        run: |
+          if [ -n "${CLOUDFLARE_API_TOKEN:-}" ]; then
+            npx wrangler deploy
+          else
+            echo "CLOUDFLARE_API_TOKEN no definido; Cloudflare Workers Builds despliega desde Git. Validando bundle con --dry-run..."
+            npx wrangler deploy --dry-run
+          fi

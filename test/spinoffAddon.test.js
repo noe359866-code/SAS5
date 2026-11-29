@@ -28,6 +28,7 @@ function withMockFetch(routes, fn) {
       });
     }
     const result = typeof handler === 'function' ? await handler(url) : handler;
+    if (result instanceof Response) return result;
     return new Response(JSON.stringify(result), {
       status: 200,
       headers: { 'content-type': 'application/json' },
@@ -321,6 +322,160 @@ describe('SpinFlix (spinoff.link/pelis/): películas, series y anime', () => {
       const workerJson = await workerStream.json();
       assert.equal(workerJson.streams.length, 1);
       assert.equal(workerJson.streams[0].url, movieHls);
+    });
+  });
+
+  test('extractores MP4 directos: MP4Upload (.mp4) y OK.ru (mycdn.me MP4)', async () => {
+    const { extractEmbed, extractorFor } = require('../lib/extractors');
+    assert.equal(extractorFor('https://www.mp4upload.com/embed-w0q0ii7iqe9o.html'), 'mp4upload');
+    assert.equal(extractorFor('https://ok.ru/videoembed/1366205270601'), 'okru');
+
+    const mp4Url = 'https://a3.mp4upload.com:183/d/xsxuvfvpz3b4quuo6crq2ysrc/video.mp4';
+    const okMp4 = 'https://vd284.mycdn.me/?expires=1799999999000&srcIp=1.2.3.4&pr=40&ct=0&type=3';
+    const metadataJson = JSON.stringify({
+      videos: [
+        { name: 'sd', url: 'https://vd284.mycdn.me/?expires=1799999999000&type=1', disallowed: false },
+        { name: 'hd', url: okMp4, disallowed: false },
+      ],
+    });
+    const optionsAttr = JSON.stringify({ flashvars: { metadata: metadataJson } }).replace(/"/g, '&quot;');
+
+    await withMockFetch({
+      'https://www.mp4upload.com/embed-w0q0ii7iqe9o.html': () => new Response(
+        `<html><body><script>player.src({ type: "video/mp4", src: "${mp4Url}" });</script></body></html>`,
+        { status: 200, headers: { 'content-type': 'text/html' } },
+      ),
+      'https://ok.ru/videoembed/1366205270601': () => new Response(
+        `<html><body><div data-module="OKVideo" data-options="${optionsAttr}"></div></body></html>`,
+        { status: 200, headers: { 'content-type': 'text/html' } },
+      ),
+    }, async () => {
+      const mp4Res = await extractEmbed('https://www.mp4upload.com/embed-w0q0ii7iqe9o.html');
+      assert.equal(mp4Res.ok, true);
+      assert.equal(mp4Res.sources[0].kind, 'mp4');
+      assert.equal(mp4Res.sources[0].url, mp4Url);
+
+      const okRes = await extractEmbed('https://ok.ru/videoembed/1366205270601');
+      assert.equal(okRes.ok, true);
+      assert.equal(okRes.sources[0].kind, 'mp4');
+      assert.equal(okRes.sources[0].url, okMp4);
+      assert.equal(okRes.sources[0].label, '720p');
+    });
+  });
+
+  test('agrega MP4 directo + múltiples servidores + P2P junto al HLS de SpinFlix', async () => {
+    const spinHls = `https://s12.vimeos.net/hls2/02/00015/4ogasa29n4hf_n/master.m3u8?t=tok&e=${futureExp()}`;
+    const videoApiHls = `https://p5.vimeos.zip/hls2/09/99999/altcode12345_h/master.m3u8?t=tok2&e=${futureExp()}`;
+    const okMp4 = 'https://vd301.mycdn.me/?expires=1799999999000&srcIp=1.1.1.1&ct=0&type=2';
+    const mp4UploadVideo = 'https://a3.mp4upload.com:183/d/tokenlatino1234567890/video.mp4';
+    const zillaHls = 'https://player.zilla-networks.com/m3u8/9ede96bdd0a7a106f9d59a5d22679b3f';
+    const btHash = '5a222f72078f6ed82ad5a49789c92ffc681223e5';
+
+    const fs = require('node:fs');
+    const playerHtml = fs.readFileSync(path.join(__dirname, 'fixtures', 'sites', 'pelisjuanita-player.html'), 'utf8');
+    const embedHtml = fs.readFileSync(path.join(__dirname, 'fixtures', 'sites', 'pelisjuanita-embed.html'), 'utf8')
+      .replace(/([?&]e=)\d+/g, `$1${futureExp()}`);
+    const okMeta = JSON.stringify({ videos: [{ name: 'hd', url: okMp4, disallowed: false }] });
+    const okOpts = JSON.stringify({ flashvars: { metadata: okMeta } }).replace(/"/g, '&quot;');
+
+    await withMockFetch({
+      // Serie: Power Rangers 1x1 (SpinFlix + LaMovie P2P + LaCartoons MP4 + VideoAPI HLS)
+      '/serie/power-rangers-1993': {
+        title: 'Power Rangers',
+        slug: 'power-rangers-1993',
+        year: '1993',
+        tmdb_id: 2328,
+        genres: ['Kids', 'Action & Adventure'],
+      },
+      '/serie/power-rangers-1993/1/1': {
+        post_id: 103302,
+        season: 1,
+        episode: 1,
+        embeds: {
+          video: [{ language: 'latino', quality: '720p', link: 'https://vimeos.net/embed-4ogasa29n4hf.html' }],
+        },
+      },
+      '/streamurl': {
+        videos: { hls: [spinHls] },
+        qualities: [{ resolution: '1280x720', url: spinHls }],
+      },
+      'https://lamovie.org/wp-api/v1/player': {
+        data: {
+          embeds: [],
+          downloads: [{
+            server: 'Torrent',
+            language: 'Latino',
+            quality: '1080p Dual',
+            url: `magnet:?xt=urn:btih:${btHash}&tr=udp://tracker.opentrackr.org:1337/announce`,
+          }],
+        },
+      },
+      'https://www.lacartoons.com/': () => new Response(
+        '<html><body><a href="/serie/68"><p class="nombre-serie">Power Rangers</p><span>1993</span></a></body></html>',
+        { status: 200, headers: { 'content-type': 'text/html' } },
+      ),
+      'https://www.lacartoons.com/serie/68': () => new Response(
+        '<html><body><a href="/serie/capitulo/4622?t=1">Capítulo 1 - El día del vertedero</a></body></html>',
+        { status: 200, headers: { 'content-type': 'text/html' } },
+      ),
+      'https://www.lacartoons.com/serie/capitulo/4622': () => new Response(
+        '<html><body><iframe src="https://ok.ru/videoembed/1366205270601"></iframe></body></html>',
+        { status: 200, headers: { 'content-type': 'text/html' } },
+      ),
+      'https://ok.ru/videoembed/1366205270601': () => new Response(
+        `<html><body><div data-options="${okOpts}"></div></body></html>`,
+        { status: 200, headers: { 'content-type': 'text/html' } },
+      ),
+      'https://videoapi.la/e/tv/2328/1/1': () => new Response(
+        playerHtml,
+        { status: 200, headers: { 'content-type': 'text/html' } },
+      ),
+      'https://vimeos.net/embed-2nulhg4mnuz7.html': () => new Response(
+        embedHtml,
+        { status: 200, headers: { 'content-type': 'text/html' } },
+      ),
+
+      // Anime: Solo Leveling 1x1 (AnimeAV1 MP4Upload .mp4 + AnimeAV1 Zilla HLS)
+      '/anime/solo-leveling-2024': {
+        title: 'Solo Leveling',
+        original_title: 'Ore dake Level Up na Ken',
+        slug: 'solo-leveling-2024',
+        year: '2024',
+        genres: ['Animation', 'Action'],
+      },
+      '/anime/solo-leveling-2024/1/1': {
+        season: 1,
+        episode: 1,
+        embeds: { video: [] },
+      },
+      'https://animeav1.com/catalogo': () => new Response(
+        '<html><body><article><a href="/media/solo-leveling"><img alt="Solo Leveling"></a><h3 class="line-clamp-2">Solo Leveling</h3></article></body></html>',
+        { status: 200, headers: { 'content-type': 'text/html' } },
+      ),
+      'https://animeav1.com/media/solo-leveling': () => new Response(
+        '<html><body><h1>Solo Leveling</h1><a href="/media/solo-leveling/1">Episodio 1</a></body></html>',
+        { status: 200, headers: { 'content-type': 'text/html' } },
+      ),
+      'https://animeav1.com/media/solo-leveling/1': () => new Response(
+        `<html><body><script>const data = { embeds: { DUB: [{ server: "HLS", url: "https://player.zilla-networks.com/play/9ede96bdd0a7a106f9d59a5d22679b3f" }, { server: "MP4Upload", url: "https://www.mp4upload.com/embed-w0q0ii7iqe9o.html" }] } };</script></body></html>`,
+        { status: 200, headers: { 'content-type': 'text/html' } },
+      ),
+      [zillaHls]: () => new Response('#EXTM3U\n#EXT-X-VERSION:3\n', { status: 200, headers: { 'content-type': 'application/x-mpegURL' } }),
+      'https://www.mp4upload.com/embed-w0q0ii7iqe9o.html': () => new Response(
+        `<html><body><script>player.src({ type: "video/mp4", src: "${mp4UploadVideo}" });</script></body></html>`,
+        { status: 200, headers: { 'content-type': 'text/html' } },
+      ),
+    }, async () => {
+      const serieRes = await core.handleStream('series', 'spfx:serie:power-rangers-1993:1:1');
+      assert.ok(serieRes.streams.length >= 4, `streams=${JSON.stringify(serieRes.streams.map((s) => s.name))}`);
+      assert.equal(serieRes.streams[0].name, 'SpinFlix · Lat');
+      assert.ok(serieRes.streams.some((s) => s.name === 'LaCartoons · MP4 · Lat' && s.url === okMp4));
+      assert.ok(serieRes.streams.some((s) => s.name === 'VideoAPI · Sub' && /master\.m3u8/.test(s.url)));
+      assert.ok(serieRes.streams.some((s) => s.infoHash === btHash && s.name.includes('P2P')));
+
+      const animeRes = await core.handleStream('series', 'spfx:anime:solo-leveling-2024:1:1');
+      assert.ok(animeRes.streams.some((s) => s.name === 'AnimeAV1 · MP4 · Lat' && s.url === mp4UploadVideo));
+      assert.ok(animeRes.streams.some((s) => s.name === 'AnimeAV1 · Lat' && s.url === zillaHls));
     });
   });
 });

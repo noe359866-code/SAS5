@@ -1,62 +1,91 @@
 #!/usr/bin/env node
+/**
+ * Verificación end-to-end en vivo del Worker `v2.4.0` (`worker.mjs`)
+ * midiendo subrequests reales (límite Cloudflare Free < 50), formatos
+ * entregados (MP4 / HLS / P2P) y respuesta HTTP Range en los enlaces MP4.
+ */
+
 import fs from 'node:fs';
+import worker from '../worker.mjs';
+import cache from '../lib/cache.js';
 
 const OUT = '.probe/mp4-servers-live.md';
 const lines = [];
 const say = (s = '') => { lines.push(s); console.log(s); };
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
 
-async function get(url, ref) {
-  const res = await fetch(url, {
-    redirect: 'follow',
-    headers: { 'User-Agent': UA, ...(ref ? { Referer: ref } : {}) },
-    signal: AbortSignal.timeout(9000),
-  });
-  return { status: res.status, text: await res.text() };
+const realFetch = globalThis.fetch;
+
+async function callWorkerCounted(pathname) {
+  cache.deletePrefix('');
+  let subrequests = 0;
+  globalThis.fetch = async (input, init) => {
+    subrequests += 1;
+    return realFetch(input, init);
+  };
+  const t0 = Date.now();
+  try {
+    const res = await worker.fetch(
+      new Request(`https://ramdonlatam.noe359866.workers.dev${pathname}`),
+      {},
+      { waitUntil() {} },
+    );
+    const data = await res.json();
+    return { status: res.status, ms: Date.now() - t0, subrequests, data };
+  } finally {
+    globalThis.fetch = realFetch;
+  }
+}
+
+async function verifyMp4Range(stream) {
+  const headers = {
+    'User-Agent': UA,
+    Range: 'bytes=0-1023',
+    ...(stream?.behaviorHints?.proxyHeaders?.request || {}),
+  };
+  try {
+    const res = await realFetch(stream.url, {
+      redirect: 'follow',
+      headers,
+      signal: AbortSignal.timeout(8000),
+    });
+    const ct = res.headers.get('content-type') || '';
+    const cr = res.headers.get('content-range') || '';
+    await res.body?.cancel?.();
+    return `HTTP ${res.status} ct="${ct}" cr="${cr}"`;
+  } catch (err) {
+    return `ERR ${err?.message || err}`;
+  }
 }
 
 (async () => {
-  // 1. PelisPlusHD: buscar deadpool -> abrir primera pelicula -> listar video[...] / data-video / iframes
-  say('## 1. PelisPlusHD (`pelisplushd.bz`)');
-  const s1 = await get('https://pelisplushd.bz/search?s=deadpool');
-  const links1 = [...new Set([...s1.text.matchAll(/href=["'](https?:\/\/pelisplushd\.bz\/(?:pelicula|serie|anime)\/[^"']+)["']/gi)].map((m) => m[1]))];
-  say(`- Search HTTP ${s1.status} · fichas=${JSON.stringify(links1.slice(0, 5))}`);
-  if (links1[0]) {
-    const p1 = await get(links1[0], 'https://pelisplushd.bz/');
-    const videoArr = [...p1.text.matchAll(/video\[\d+\]\s*=\s*['"]([^'"]+)['"]/gi)].map((m) => m[1]);
-    const dataVid = [...p1.text.matchAll(/data-(?:video|src|player|url)=['"]([^'"]+)['"]/gi)].map((m) => m[1]);
-    const iframes = [...p1.text.matchAll(/<iframe[^>]+src=['"]([^'"]+)['"]/gi)].map((m) => m[1]);
-    say(`- Ficha \`${links1[0]}\` HTTP ${p1.status} (${p1.text.length}B)`);
-    say(`  - video[i]: ${JSON.stringify(videoArr)}`);
-    say(`  - data-*: ${JSON.stringify(dataVid.slice(0, 12))}`);
-    say(`  - iframes: ${JSON.stringify(iframes)}`);
-  }
+  say('# Verificación en vivo de `worker.mjs` v2.4.0 (MP4 + Multi-Servidor + P2P)');
+  say(`Fecha: ${new Date().toISOString()}`);
+  say('');
 
-  // 2. LaCartoons: buscar power rangers -> abrir serie -> abrir episodio 1 -> listar iframes / reproductores
-  say('## 2. LaCartoons (`lacartoons.com`)');
-  const s2 = await get('https://www.lacartoons.com/?utf8=%E2%9C%93&Titulo=power+rangers');
-  const links2 = [...new Set([...s2.text.matchAll(/href=["'](\/serie\/[^"']+)["']/gi)].map((m) => `https://www.lacartoons.com${m[1]}`))];
-  say(`- Search HTTP ${s2.status} · series=${JSON.stringify(links2.slice(0, 5))}`);
-  if (links2[0]) {
-    const serie = await get(links2[0], 'https://www.lacartoons.com/');
-    const eps = [...new Set([...serie.text.matchAll(/href=["'](\/serie\/capitulo\/\d+[^"']*)["']/gi)].map((m) => `https://www.lacartoons.com${m[1]}`))];
-    say(`- Serie \`${links2[0]}\` HTTP ${serie.status} · caps=${JSON.stringify(eps.slice(0, 5))}`);
-    if (eps[0]) {
-      const cap = await get(eps[0], links2[0]);
-      const iframes = [...cap.text.matchAll(/<iframe[^>]+src=["']([^"']+)["']/gi)].map((m) => m[1]);
-      const allUrls = [...new Set([...cap.text.matchAll(/https?:\/\/[^\s"'<>\\]+/gi)].map((m) => m[0]).filter((u) => !/lacartoons|googleapis|gstatic|cloudflare|facebook|twitter|jquery|bootstrap/i.test(u)))];
-      say(`- Capítulo \`${eps[0]}\` HTTP ${cap.status}`);
-      say(`  - iframes: ${JSON.stringify(iframes)}`);
-      say(`  - urls externas: ${JSON.stringify(allUrls.slice(0, 15))}`);
-      // Si hay sendvid / ok.ru / uqload / mp4upload, probar extraer MP4!
-      for (const u of [...iframes, ...allUrls].slice(0, 4)) {
-        try {
-          const emb = await get(u.startsWith('//') ? `https:${u}` : u, 'https://www.lacartoons.com/');
-          const mp4 = [...emb.text.matchAll(/https?:\/\/[^\s"'<>\\]+\.mp4[^\s"'<>\\]*/gi)].map((m) => m[0].slice(0, 90));
-          say(`  - Embed \`${u.slice(0, 80)}\` → HTTP ${emb.status} (${emb.text.length}B) · mp4=${JSON.stringify(mp4.slice(0, 3))}`);
-        } catch {}
+  const cases = [
+    ['Película (SpinFlix ID): Deadpool & Wolverine', '/stream/movie/spfx:pelicula:deadpool-wolverine-2024.json'],
+    ['Serie (SpinFlix ID): Power Rangers 1x1', '/stream/series/spfx:serie:power-rangers-1993:1:1.json'],
+    ['Serie (IMDb ID): Power Rangers tt0106064:1:1', '/stream/series/tt0106064:1:1.json'],
+    ['Anime (IMDb ID): Naruto tt0409591:1:1', '/stream/series/tt0409591:1:1.json'],
+    ['Anime (Kitsu ID): Solo Leveling kitsu:46231:1', '/stream/series/kitsu:46231:1.json'],
+  ];
+
+  for (const [label, path] of cases) {
+    say(`## ${label} (\`${path}\`)`);
+    const out = await callWorkerCounted(path);
+    const streams = out.data?.streams || [];
+    say(`- HTTP **${out.status}** en **${out.ms} ms** · subrequests=**${out.subrequests}/50** · streams=**${streams.length}**`);
+    for (const s of streams) {
+      const host = s.url ? (() => { try { return new URL(s.url).hostname; } catch { return ''; } })() : `btih:${s.infoHash?.slice(0, 12)}…`;
+      const firstTitleLine = String(s.title || '').replace(/\n/g, ' | ');
+      let probeNote = '';
+      if (s.url && s.name.includes('MP4')) {
+        probeNote = ` → **[Range: ${await verifyMp4Range(s)}]**`;
       }
+      say(`  - \`${s.name}\` · \`${host}\` · ${firstTitleLine}${probeNote}`);
     }
+    say('');
   }
 })().finally(() => {
   fs.mkdirSync('.probe', { recursive: true });

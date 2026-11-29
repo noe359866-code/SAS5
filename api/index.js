@@ -28,9 +28,22 @@ app.use((req, _res, next) => {
   const rawPath = qIndex >= 0 ? req.url.slice(0, qIndex) : req.url;
   const search = qIndex >= 0 ? req.url.slice(qIndex) : '';
   const trimmed = rawPath.replace(/\/+$/, '') || '/';
-  if (trimmed === '/configure' || /^\/[^/]+\/configure$/.test(trimmed)) {
+  if (trimmed === '/configure') {
     req.url = `/${search}`;
     return next();
+  }
+  const cfgOnly = /^\/(?!catalog$|meta$|stream$|assets$|__channel$|api$|healthz$|manifest\.json$)([^/]+)(?:\/configure)?$/.exec(trimmed);
+  if (cfgOnly) {
+    let rawSeg = cfgOnly[1];
+    try { rawSeg = decodeURIComponent(rawSeg); } catch { /* conservar */ }
+    const parsed = config.parseUltrapelishdCookies(rawSeg);
+    if (Object.keys(parsed).length) {
+      return _res.redirect(302, `/${cfgOnly[1]}/manifest.json`);
+    }
+    if (trimmed.endsWith('/configure')) {
+      req.url = `/${search}`;
+      return next();
+    }
   }
   const legacy = /^\/(?!catalog\/|meta\/|stream\/|assets\/|__channel\/)([^/]+)(\/(?:manifest\.json|healthz|catalog\/.+|meta\/.+|stream\/.+))$/.exec(trimmed);
   if (legacy) {

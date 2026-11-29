@@ -3,7 +3,6 @@ import fs from 'node:fs';
 
 const BASE = 'https://ultrapelishd.com';
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
-
 const lines = [];
 const log = (s = '') => { lines.push(s); console.log(s); };
 
@@ -81,7 +80,7 @@ async function rawFetch(url, opts = {}) {
     redirect: 'manual',
     headers: {
       'User-Agent': UA,
-      Accept: opts.accept || 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
+      Accept: opts.accept || '*/*',
       'Accept-Language': 'es-MX,es;q=0.9,en;q=0.8',
       ...(ck ? { Cookie: ck } : {}),
       ...(opts.headers || {}),
@@ -110,57 +109,31 @@ async function smartFetch(url, opts = {}) {
 }
 
 (async () => {
-  log('# Sonda 4: Todos los scripts y mecanismo `watch-api-*` / `watch-source-*`');
+  log('# Sonda 5: member-watch.js + money-player/player.js + api-player.js');
   log('');
 
-  for (const pagePath of [
-    '/movie/la-odisea-2026',
-    '/movie/deadpool-wolverine-2024',
-    '/series/breaking-bad/season/1/episode/1',
+  for (const path of [
+    '/content/cache/assets/plugin/uph-member-watch/member-watch.js?v=1794416150',
+    '/content/cache/assets/plugin/money-player/player.js?v=1794993362',
+    '/content/cache/assets/plugin/money-player/api-player.js?v=1795196106',
+    '/content/cache/assets/plugin/uph-title-details/details.js?v=1794433506',
   ]) {
-    const p = await smartFetch(`${BASE}${pagePath}`);
-    log(`## Página \`${pagePath}\` (status=${p.status}, len=${p.text.length})`);
-
-    // 1. Todas las ocurrencias de watch-api o watch-source
-    const watchRefs = [...p.text.matchAll(/.{0,120}(?:watch-api|watch-source|data-embed|data-pass|\/api\/watch|\/api\/source|\/api\/embed|\/api\/player).{0,180}/gi)]
-      .map((m) => m[0].replace(/\s+/g, ' ').trim());
-    log(`### Referencias watch/embed (${watchRefs.length}):`);
-    for (const r of watchRefs.slice(0, 25)) log(`- \`${r}\``);
-
-    // 2. Todos los <script> (con src o inline) de la página!
-    const scripts = [...p.text.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)];
-    log(`### Todos los <script> (${scripts.length}):`);
-    for (let i = 0; i < scripts.length; i++) {
-      const attrs = scripts[i][1].trim();
-      const body = scripts[i][2].trim();
-      if (attrs.includes('application/ld+json')) continue;
-      log(`#### Script #${i} \`<script ${attrs}>\` (${body.length}c)`);
-      if (body) {
-        log('```js');
-        log(body.slice(0, 4000));
-        log('```');
-      }
-    }
-    log('');
-  }
-
-  // 3. Descargar todos los scripts externos propios referenciados en /movie/la-odisea-2026
-  const odisea = await smartFetch(`${BASE}/movie/la-odisea-2026`);
-  const extUrls = new Set();
-  for (const m of odisea.text.matchAll(/(?:src|import\s*\()\s*["']([^"']+\.js[^"']*)["']/gi)) {
-    const u = new URL(m[1], BASE).href;
-    if (u.startsWith(BASE) && !/main\.js|player\.js|search\.js|lists\.js|members\.js|mmz\.js/.test(u)) {
-      extUrls.add(u);
-    }
-  }
-  for (const u of extUrls) {
-    const jr = await smartFetch(u, { accept: '*/*' });
-    log(`## Script externo \`${u}\` (${jr.status} · ${jr.text.length}c)`);
+    const r = await smartFetch(`${BASE}${path}`);
+    log(`## \`${path}\` (${r.status} · ${r.text.length}c)`);
     log('```js');
-    log(jr.text.slice(0, 25000));
+    log(r.text);
     log('```');
     log('');
   }
+
+  // Probar también /api/player-pass sin cookies de miembro para ver qué responde
+  const passRes = await smartFetch(`${BASE}/api/player-pass`, {
+    headers: { Accept: 'application/json', Referer: `${BASE}/movie/deadpool-wolverine-2024` },
+  });
+  log(`## /api/player-pass (sin mm_member): status=${passRes.status} ct=${passRes.ct}`);
+  log('```json');
+  log(passRes.text.slice(0, 1000));
+  log('```');
 })().catch((err) => {
   log(`FATAL: ${err?.stack || err?.message}`);
   process.exitCode = 1;

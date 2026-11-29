@@ -188,7 +188,7 @@ function redactUrl(u) {
       ['Stream Power Rangers (directo)', '/stream/series/spfx:serie:power-rangers-1993:1:1.json'],
       ['Stream Power Rangers (IMDb tt0106064:1:1)', '/stream/series/tt0106064:1:1.json'],
       ['Stream Película (IMDb tt6263850)', '/stream/movie/tt6263850.json'],
-      ['Stream Anime (Kitsu kitsu:13569:1)', '/stream/series/kitsu:13569:1.json'],
+      ['Stream Anime (Kitsu kitsu:13051:1)', '/stream/series/kitsu:13051:1.json'],
     ]) {
       const r = await get(`${BASE}${path}`);
       const j = tryJson(r.text);

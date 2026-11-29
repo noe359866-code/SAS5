@@ -104,7 +104,7 @@ async function main(group) {
     let res;
     let errText = '';
     try {
-      res = await searchSpinFlix('', fixture, fixture.title, 10000);
+      res = await searchSpinFlix('', fixture, fixture.title, 15000);
     } catch (err) {
       errText = err?.message || 'error';
     }

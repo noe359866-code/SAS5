@@ -63,7 +63,7 @@ async function callWorker(pathname) {
     ['Serie vía Cinemeta IMDb (tt0106064:1:1 → Power Rangers)', '/stream/series/tt0106064:1:1.json'],
     ['Película vía Cinemeta IMDb (tt6263850 → Deadpool & Wolverine)', '/stream/movie/tt6263850.json'],
     ['Anime directo (Boruto 1x1)', '/stream/series/spfx:anime:boruto-naruto-next-generations-2017:1:1.json'],
-    ['Anime vía Kitsu (kitsu:13569:1 → Boruto 1x1)', '/stream/series/kitsu:13569:1.json'],
+    ['Anime vía Kitsu (kitsu:13051:1 → Boruto 1x1)', '/stream/series/kitsu:13051:1.json'],
   ];
 
   let failures = 0;

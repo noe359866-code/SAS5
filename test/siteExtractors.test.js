@@ -15,6 +15,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 
 const { extractorFor, sourcesFromHtml, extractEmbed, extractGeneric } = require('../lib/extractors');
+const { isDirectMedia } = require('../lib/directMedia');
 
 const fixture = (name) => fs.readFileSync(path.join(__dirname, 'fixtures', 'sites', name), 'utf8');
 
@@ -51,17 +52,12 @@ test('extractorFor reconoce los visores soportados y descarta los opacos', () =>
     'filelions.to', 'filelions.com', 'dhtpre.com', 'moflix-stream.click']) {
     assert.equal(extractorFor(`https://${host}/e/x`), 'vidhide', host);
   }
-  // El mismo reproductor de shell + `/main.js?v=1.1.9`: su embed mide 819 bytes
-  // sin medio dentro (`.probe/players-probe.json`), así que ni una petición.
-  for (const host of ['hglink.to', 'hgcloud.to', 'streamwish.to']) {
+  // Medidos con `npm run probe:opacos` (.probe/opacos.md, 30-11-2026): los tres
+  // primeros son un shell de 819 B con su main.js, Voe cifra el medio y PowVideo
+  // da un reto de Cloudflare. Ni una petición en ninguno.
+  for (const host of ['hglink.to', 'hgcloud.to', 'streamwish.to', 'voe.sx', 'powvideo.org']) {
     assert.equal(extractorFor(`https://${host}/e/x`), 'opaque', host);
   }
-  // Voe salió de la lista: lo único que había era un 404 con el enlace muerto.
-  assert.equal(extractorFor('https://voe.sx/e/x'), null);
-  // PowVideo NO está en `OPAQUE`: nunca se midió un embed suyo, solo se vio la
-  // URL en una ficha. `null` significa «sin extractor dedicado», y eso deja que
-  // `extractGeneric()` lo intente en vez de rechazarlo de entrada.
-  assert.equal(extractorFor('https://powvideo.org/embed-1.html'), null);
   assert.equal(extractorFor('https://example.com/e/x'), null);
   assert.equal(extractorFor('no-es-url'), null);
 });
@@ -166,18 +162,25 @@ test('extractEmbed: un visor desconocido no gasta peticiones', async () => {
   } finally { stub.restore(); }
 });
 
-test('voe: sin extractor dedicado, el escáner genérico también lo abre', async () => {
-  // La única «medida» que lo condenaba era un 404 con el embed caducado. Ahora
-  // se abre y se busca el medio como en cualquier 'generic'.
-  const page = `<html><body><script>
-    const player = { sources: [{ file: "https://cdn.voe.test/hls/abc/master.m3u8" }] };
-  </script></body></html>`;
-  const stub = stubFetch({ 'https://voe.sx/e/': page });
+test('un clip de muestra no cuenta como medio: es el relleno de Voe', async () => {
+  // Medido el 30-11-2026: el HTML de Voe trae `test-videos.co.uk/…/Big_Buck_Bunny…
+  // .mp4` mientras el vídeo real sigue cifrado. Ese `.mp4` responde 200 y es
+  // vídeo de verdad, así que sin este filtro el verificador lo aprobaría y en
+  // Stremio saldría un corto de 10 segundos en vez de la película. Un enlace
+  // rechazado se nota; servir relleno, no.
+  const demo = 'https://test-videos.co.uk/vids/bigbuckbunny/mp4/av1/1080/Big_Buck_Bunny_1080_10s_5MB.mp4';
+  assert.equal(isDirectMedia(demo), false);
+  assert.equal(isDirectMedia('https://sample-videos.com/video123/mp4/720/big_buck_bunny_720p_1mb.mp4'), false);
+  // Y lo bueno sigue pasando.
+  assert.equal(isDirectMedia('https://cdn.example.com/v/master.m3u8'), true);
+
+  const page = `<html><head><title>Ver 149_1_DUB.mp4 - VOE</title></head><body>
+    <script>jwplayer('v').setup({ file: '${demo}' });</script></body></html>`;
+  const stub = stubFetch({ 're:^https://[a-z]+\.test/e/': page });
   try {
-    const result = await extractGeneric('https://voe.sx/e/xgbyls7nylgd', { timeoutMs: 3000 });
-    assert.equal(result.ok, true);
-    assert.equal(result.sources[0].url, 'https://cdn.voe.test/hls/abc/master.m3u8');
-    assert.equal(stub.calls.length, 1);
+    const result = await extractGeneric('https://otro.test/e/abc12345', { timeoutMs: 3000 });
+    assert.deepEqual(result.sources, [], 'el relleno no puede salir como fuente');
+    assert.equal(result.ok, false);
   } finally { stub.restore(); }
 });
 
@@ -193,31 +196,14 @@ test('streamwish: sigue en la lista opaca y no gasta peticiones', async () => {
   } finally { stub.restore(); }
 });
 
-test('powvideo: sin extractor dedicado, el escáner genérico sí abre el visor', async () => {
-  // Antes salía 'opaque' y ni se pedía la página; el aporte se rechazaba en la
-  // base con `no-extractor`. Ahora es un visor sin extractor dedicado: una
-  // petición y a buscar el medio, que es lo que hacen los 'generic'.
-  const page = `<html><body><div id="player"></div><script>
-    jwplayer("player").setup({ sources: [{ file: "https://cdn.powvideo.net/v/abc/master.m3u8" }] });
-  </script></body></html>`;
-  const stub = stubFetch({ 'https://powvideo.org/embed-': page });
+test('powvideo: medido como opaco, el escáner genérico no gasta la petición', async () => {
+  // La sonda del 30-11-2026 vio un 403 de Cloudflare («Just a moment…») desde una
+  // IP de centro de datos, que es la misma situación del Worker.
+  const stub = stubFetch({});
   try {
     const result = await extractGeneric('https://powvideo.org/embed-99ess8o65y66-800x400.html', { timeoutMs: 3000 });
-    assert.equal(result.ok, true);
-    assert.equal(result.extractor, 'generic');
-    assert.equal(result.sources[0].url, 'https://cdn.powvideo.net/v/abc/master.m3u8');
-    assert.equal(result.sources[0].kind, 'hls');
-    assert.equal(stub.calls.length, 1, 'una petición, como el resto de genéricos');
-  } finally { stub.restore(); }
-});
-
-test('powvideo: si el visor no publica el medio, se dice que no hay fuente', async () => {
-  const stub = stubFetch({ 'https://powvideo.org/embed-': '<html><body><div id="player"></div></body></html>' });
-  try {
-    const result = await extractGeneric('https://powvideo.org/embed-1.html', { timeoutMs: 3000 });
-    assert.equal(result.ok, false);
-    assert.equal(result.reason, 'no-source');
-    assert.deepEqual(result.sources, []);
+    assert.equal(result.reason, 'opaque-player');
+    assert.equal(stub.calls.length, 0);
   } finally { stub.restore(); }
 });
 

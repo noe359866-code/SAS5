@@ -142,35 +142,29 @@ insert into public.video_hosts (host_code, name, base_url, extract_mode) values
   ('upnshare',    'UPNShare',      null,                     'generic'),    -- animeav1
   ('embed69',     'Embed69',       null,                     'generic'),    -- flixlatam-cuevana: mostró un desafío
   ('firestream',  'Firestream',    null,                     'generic'),    -- sin medir: no aparece en ninguna investigación del repo
-  -- PowVideo estaba en 'none' por una medida que **no existe** en el repo: lo
-  -- único documentado es que sus embeds aparecían en una ficha (`.probe/players-v6.json`),
-  -- nunca se abrió uno. Juzgarlo de no extraíble rechazaba aportes legítimos con
-  -- `no-extractor`. Como no hay medida, la clasificación honesta es 'generic':
-  -- se intenta y el verificador decide.
-  ('powvideo',    'PowVideo',      null,                     'generic'),    -- sin medir: antes se daba por opaco sin una sola petición
-  -- Voe salió por lo mismo: lo que había era un 404 de 118 KB con el embed ya
-  -- muerto (.probe/players-probe.json) y un 'opaque' de la tanda en la que siete
-  -- visores distintos devolvían la misma página anti-bots. Falta la medida, así
-  -- que se intenta y decide el verificador.
-  ('voe',         'Voe',           null,                     'generic'),    -- sin medir: su sonda era un enlace caducado
 
-  -- 'none': **medidos** como no extraíbles por el escáner de HTML (la lista
-  -- OPAQUE de lib/extractors.js). De estos solo se acepta un .m3u8 o .mp4
-  -- directo.
+  -- 'none': **medidos** como no extraíbles. De estos solo se acepta un .m3u8 o
+  -- .mp4 directo. La medida está en .probe/opacos.md (sonda del 30-11-2026,
+  -- `npm run probe:opacos`); no se siembra 'none' sin una sonda que lo respalde,
+  -- porque estar aquí rechaza aportes con `no-extractor`.
   --
-  -- Los tres son el mismo reproductor y la medida está en
-  -- .probe/players-probe.json: el embed responde 819 bytes, título «Loading…» y
-  -- un único script externo /main.js?v=1.1.9, sin medio, <iframe> ni script en
-  -- línea. El vídeo lo monta main.js, así que no hay nada que leer en el HTML.
-  --
-  -- Ojo con la medida vieja (.probe/poseidonhd2.md): siete visores distintos
-  -- respondieron con páginas de 10810-10823 bytes, todas a 13 bytes entre sí.
-  -- Eso era la misma página anti-bots repetida, no siete reproductores; la
-  -- familia VidHide salió por eso, y de ahí la regla: no se siembra 'none' sin
-  -- una sonda en .probe/ que lo respalde.
+  -- Los tres primeros son el mismo reproductor: embed de 819 B, título
+  -- «Loading…» y un único /main.js?v=1.1.9, sin medio ni <iframe> ni script en
+  -- línea. El vídeo lo monta ese main.js.
   ('streamwish',  'Streamwish',    null,                     'none'),       -- shell de 819 B + /main.js?v=1.1.9
-  ('hglink',      'HgLink',        null,                     'none'),       -- ídem
-  ('hgcloud',     'HgCloud',       null,                     'none')        -- ídem
+  -- Voe: la página carga (125 KB, sin Cloudflare), pero el medio va en un JSON
+  -- cifrado con rutina propia (`<script type="application/json">` con un
+  -- payload tipo "DROH!!nJjm#&…"). El único .mp4 del HTML es un clip de muestra
+  -- (Big Buck Bunny en test-videos.co.uk): servirlo sería peor que rechazar el
+  -- enlace, y por eso `isDirectMedia()` descarta esos clips.
+  ('voe',         'Voe',           null,                     'none'),       -- medio cifrado; el .mp4 del HTML es relleno
+  -- PowVideo: Cloudflare responde 403 «Just a moment…» desde una IP de centro de
+  -- datos (el runner de la sonda y el Worker son ambos). Sin resolver el reto no
+  -- se ve ni el HTML. Ojo: esto NO lo midió la nota original, que hablaba de un
+  -- «muro JS de 100 KB» sin haberlo abierto nunca.
+  ('powvideo',    'PowVideo',      null,                     'none'),       -- reto de Cloudflare (403)
+  ('hglink',      'HgLink',        null,                     'none'),       -- ídem Streamwish
+  ('hgcloud',     'HgCloud',       null,                     'none')        -- ídem Streamwish
 on conflict (host_code) do update
   set name = excluded.name,
       base_url = excluded.base_url,

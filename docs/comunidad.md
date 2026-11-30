@@ -213,8 +213,8 @@ Tres niveles, porque «tiene extractor» era un sí/no que no daba para la reali
 | `extract_mode` | Qué hace el addon | Cuáles |
 | --- | --- | --- |
 | `dedicated` | Extractor propio en `lib/extractors.js`, con su coste medido | Byse, Mixdrop, Mp4upload, Ok.ru, Streamtape, Videohel, VidHide, VidHide Pro, FileLions (+ `torrent`, que no es visor) |
-| `generic` | Abre la página y busca el medio en el HTML con `extractGeneric()` | Filemoon, Vihidrive, Vimeos, Videasy, Doodstream, Uqload, YourUpload, Dropload, Netu, DHC Play, DSVPlay, Luluvid, UPNShare, Embed69, Firestream, PowVideo, Voe |
-| `none` | Nada: está medido como no extraíble por el escáner de HTML. Solo se acepta un `.m3u8`/`.mp4` directo | Streamwish, HgLink, HgCloud |
+| `generic` | Abre la página y busca el medio en el HTML con `extractGeneric()` | Filemoon, Vihidrive, Vimeos, Videasy, Doodstream, Uqload, YourUpload, Dropload, Netu, DHC Play, DSVPlay, Luluvid, UPNShare, Embed69, Firestream |
+| `none` | Nada: está medido como no extraíble. Solo se acepta un `.m3u8`/`.mp4` directo | Streamwish, Voe, PowVideo, HgLink, HgCloud |
 
 VidHide, VidHide Pro y FileLions estaban en `none` y salieron: comparten
 reproductor y publican el medio dentro de un packer de Dean Edwards, bajo las
@@ -225,45 +225,53 @@ Aquí no hizo falta código nuevo de desempaquetado —`fromPacker()` ya vivía 
 `lib/mediaParse.js`—; lo que los bloqueaba era la lista `OPAQUE` de
 `lib/extractors.js`, que cortaba **antes** de hacer ninguna petición.
 
-**PowVideo y Voe salieron también, y por una razón más incómoda: nunca estuvieron
-medidos.** De PowVideo no hay una sola sonda en `.probe/`; lo único documentado es
-que sus embeds aparecían en una ficha (`.probe/players-v6.json`) y de ahí salió la
-nota «Cloudflare 403 o muro JS de 100 KB por petición», que nadie comprobó. De Voe
-lo que hay es peor: una página **404 de 118 KB** con el embed ya caducado
-(`.probe/players-probe.json`) y un `opaque` de la tanda en la que siete visores
-distintos devolvían la misma página anti-bots.
+**PowVideo y Voe salieron de la lista y volvieron, y el viaje valió la pena: ahora
+están medidos.** De PowVideo no había una sola sonda; lo único documentado era que
+sus embeds aparecían en una ficha (`.probe/players-v6.json`), y de ahí salió la nota
+«Cloudflare 403 o muro JS de 100 KB por petición», que nadie comprobó. De Voe había
+peor: un **404 de 118 KB** con el embed ya caducado, leído como «opaco».
 
-Estar en `OPAQUE` cuesta cero peticiones y cierra la puerta a todo lo que no sea un
-`.m3u8`/`.mp4` directo, así que una entrada inventada no protege: rechaza aportes
-buenos con `no-extractor`. **La regla, desde ahora, es una sonda en `.probe/`.** Sin
-ella la clasificación honesta es `generic`: se intenta y decide el verificador
-(`--dry-run` sobre un par de enlaces dirá si el anfitrión merece un extractor
-dedicado).
+Salieron a `generic` con el argumento de que, sin medida, la clasificación honesta
+era «no lo sé». La sonda del 30-11-2026 (`.probe/opacos.md`, `npm run probe:opacos`)
+dijo esto:
 
-Los tres que siguen en `none` sí están medidos, y son el mismo reproductor: su
-embed responde **819 bytes**, título «Loading…» y un único script externo
-`/main.js?v=1.1.9`, sin medio, `<iframe>` ni script en línea. El vídeo lo monta ese
-`main.js`, así que `extractGeneric()` no tendría nada que leer. Para volver a
-medirlos —o para ver si salen del pozo— está `npm run probe:opacos`, que abre el
-embed, busca su `main.js`, lo desempaqueta si puede y anota qué endpoints y medios
-aparecen:
+| Visor | Medida | Veredicto |
+| --- | --- | --- |
+| Streamwish / HgLink / HgCloud | 200 · 819 B · «Loading…» · 1 script `/main.js?v=1.1.9` | `opaco`: el vídeo lo monta ese `main.js`, no hay nada que leer |
+| Voe | 200 · 125 KB · salta a `caseyseemavoid.com` · medio en un JSON cifrado | `hay-api`: el medio existe, va cifrado con rutina propia |
+| PowVideo | 403 · «Just a moment…» · `cf-mitigated: challenge` | `sin-medida`: reto de Cloudflare desde IP de centro de datos |
+
+Así que los dos volvieron a `none`, pero ya no por una corazonada: por su medida. En
+el caso de Voe la sonda encontró además algo que cambió el addon: el único `.mp4` de
+su HTML es un **clip de muestra** (Big Buck Bunny en `test-videos.co.uk`). Ese archivo
+responde 200 y es vídeo de verdad, así que el verificador lo habría aprobado y en
+Stremio habría salido un corto de diez segundos en vez de la película. Un enlace
+rechazado se nota; servir relleno, no. Por eso `isDirectMedia()` descarta ahora los
+clips de muestra.
+
+**La regla, escrita:** no se siembra `none` sin una sonda en `.probe/` que lo
+respalde, y no se saca de `OPAQUE` sin otra que diga que sí. Para eso está
+`npm run probe:opacos`, que abre el embed, sigue su salto de HTML, desempaqueta su
+`main.js` y distingue medio real de relleno:
 
 ```sh
-npm run probe:opacos                 # los tres de la lista + Voe y PowVideo de control
+npm run probe:opacos                 # los cinco de la lista, con varios candidatos
 npm run probe:opacos -- <embed>…     # los enlaces que tú elijas
 ```
 
-Si el informe enseña un `.m3u8`/`.mp4` o una API clara (`/dl?op=…`, `/api/…`), toca
-escribir el extractor dedicado; si no, se queda en `none` con la medida a la vista.
+Y como el sandbox donde se programa no tiene salida a esos dominios, la sonda corre
+en GitHub Actions: el workflow `Sonda de visores opacos` la lanza al empujar el
+script y devuelve el informe a la rama, con el HTML medido en `.probe/html/`. Ahí se
+puede leer el payload cifrado de Voe sin volver a pedirlo.
 
 Vale la pena desconfiar de la medida que los había condenado: en
 `.probe/poseidonhd2.md` siete visores distintos (voesx, doodstream, streamwish,
 vidhide, vidara, filemoon, netu) respondieron con páginas de entre 10810 y
 10823 bytes —todas a menos de 13 bytes entre sí— y todos se anotaron como
 `opaque (JS / Cloudflare)`. Siete reproductores diferentes no sirven páginas del
-mismo tamaño; eso es una página anti-bots repetida siete veces. Los tres que
-siguen en `none` tienen ya su propia sonda (819 B y un `main.js`), que es la que
-vale; la de las páginas iguales no medía nada.
+mismo tamaño; eso es una página anti-bots repetida siete veces. Los cinco que
+siguen en `none` tienen ya su propia sonda, que es la que vale; la de las páginas
+iguales no medía nada.
 
 **El booleano `has_extractor` se deriva** con `update … set has_extractor =
 (extract_mode = 'dedicated')` al final del seed, no se escribe a mano. La versión
@@ -375,13 +383,15 @@ vigila `test/providerRegistry.test.js`.
 4. **Numeración absoluta.** Un pack de *Black Clover* puede venir numerado
    121-170 en vez de 2×01-2×50. Resolverlo exige TMDB vivo —ya lo está desde el
    arreglo de `lib/config.js`— y una tabla de equivalencias que aún no existe.
-5. **Los anfitriones `none` siguen sin aceptar embeds.** Streamwish, HgLink y
-   HgCloud son el mismo reproductor: embed de 819 B con un `/main.js?v=1.1.9` y
-   nada dentro, así que el escáner de HTML no tiene qué leer. De ellos solo se
-   acepta un `.m3u8` o `.mp4` directo, y la página lo dice en la propia opción.
-   No es un olvido: es la lista `OPAQUE` de `lib/extractors.js`. VidHide,
-   PowVideo y Voe estuvieron ahí sin merecerlo y ya salieron; el criterio para
-   seguir en la lista es una sonda en `.probe/`, no una corazonada.
+5. **Los anfitriones `none` siguen sin aceptar embeds, y ahora se sabe por qué.**
+   Streamwish, HgLink y HgCloud son el mismo reproductor: 819 B con un
+   `/main.js?v=1.1.9` y nada dentro. Voe cifra el medio con una rutina propia y
+   solo publica un clip de relleno. PowVideo devuelve un reto de Cloudflare a
+   cualquier IP de centro de datos (el runner y el Worker). De los cinco solo se
+   acepta un `.m3u8` o `.mp4` directo, y la página lo dice en la propia opción:
+   es la lista `OPAQUE` de `lib/extractors.js`. Lo que **no** vale es meter ahí
+   un anfitrión sin sonda —pasó con VidHide, y con PowVideo y Voe al revés—: el
+   criterio es `.probe/opacos.md`, no una corazonada.
 
    Ojo con la regla que aplica la base a estos tres: busca la extensión seguida
    de fin de cadena, `?` o `#` —antes solo los dos primeros, y un `.mp4#t=30`
@@ -420,4 +430,4 @@ vigila `test/providerRegistry.test.js`.
 - `test/providerRegistry.test.js` vigila que la fuente esté en las cuatro listas
   **y** enganchada en `lib/spinoffAddon.js` y en las dos rutas de `/aportar`.
 
-`npm test`: **224/224**.
+`npm test`: **223/223**.

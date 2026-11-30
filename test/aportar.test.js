@@ -355,12 +355,16 @@ test('un enlace que YA es directo y aun así se rechaza apunta a la base sin mig
   assert.match(outcome.result.message, /supabase\/comunidad\.sql/, 'dice qué hay que aplicar');
 });
 
-test('powvideo se ofrece como genérico: el formulario ya no lo manda a «solo directo»', () => {
-  const host = aportar.HOSTS_FALLBACK.find((candidate) => candidate.code === 'powvideo');
-  assert.equal(host.mode, 'generic');
+test('los cinco medidos en .probe/opacos.md avisan en el propio desplegable', () => {
+  // Estar en `none` rechaza el embed con `no-extractor`, así que la página tiene
+  // que decirlo ANTES de que el donante pegue el enlace: la opción lleva el aviso.
   const html = renderAportarPage({ origin: 'https://x.test', hosts: aportar.HOSTS_FALLBACK });
-  assert.match(html, /PowVideo · sin extractor dedicado/);
-  assert.doesNotMatch(html, /PowVideo · solo \.m3u8 o \.mp4 directo/);
+  for (const nombre of ['Streamwish', 'Voe', 'PowVideo', 'HgLink', 'HgCloud']) {
+    assert.match(html, new RegExp(`${nombre} · solo \\.m3u8 o \\.mp4 directo`), nombre);
+  }
+  // Y ninguno de los que sí se abren lleva ese aviso.
+  assert.doesNotMatch(html, /Mixdrop · solo/);
+  assert.doesNotMatch(html, /Filemoon · solo/);
 });
 
 test('sin Supabase configurado los aportes están cerrados y la página lo dice', async (t) => {

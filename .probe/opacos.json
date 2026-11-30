@@ -1,0 +1,116 @@
+[
+  {
+    "embed": "https://streamwish.to/e/bxv60pjdnzpx",
+    "page": {
+      "status": 200,
+      "bytes": 819,
+      "title": "Loading...",
+      "media": [],
+      "iframes": [],
+      "api": [],
+      "shell": true
+    },
+    "scripts": [
+      {
+        "url": "https://streamwish.to/main.js?v=1.1.9",
+        "status": 200,
+        "bytes": 71214,
+        "packed": false,
+        "media": [],
+        "api": []
+      }
+    ],
+    "verdict": "opaco",
+    "detail": "shell de 819 B sin medio ni endpoint en 1 script(s)"
+  },
+  {
+    "embed": "https://hglink.to/e/m10cltm3xblk",
+    "page": {
+      "status": 200,
+      "bytes": 819,
+      "title": "Loading...",
+      "media": [],
+      "iframes": [],
+      "api": [],
+      "shell": true
+    },
+    "scripts": [
+      {
+        "url": "https://hglink.to/main.js?v=1.1.9",
+        "status": 200,
+        "bytes": 71214,
+        "packed": false,
+        "media": [],
+        "api": []
+      }
+    ],
+    "verdict": "opaco",
+    "detail": "shell de 819 B sin medio ni endpoint en 1 script(s)"
+  },
+  {
+    "embed": "https://hgcloud.to/e/aiy9yqjwoul5",
+    "page": {
+      "status": 200,
+      "bytes": 819,
+      "title": "Loading...",
+      "media": [],
+      "iframes": [],
+      "api": [],
+      "shell": true
+    },
+    "scripts": [
+      {
+        "url": "https://hgcloud.to/main.js?v=1.1.9",
+        "status": 200,
+        "bytes": 71214,
+        "packed": false,
+        "media": [],
+        "api": []
+      }
+    ],
+    "verdict": "opaco",
+    "detail": "shell de 819 B sin medio ni endpoint en 1 script(s)"
+  },
+  {
+    "embed": "https://voe.sx/e/xgbyls7nylgd",
+    "page": {
+      "status": 404,
+      "bytes": 118974,
+      "title": "404 - No encontrado",
+      "media": [],
+      "iframes": [],
+      "api": [
+        "/ajax/libs/html5shiv/3.7.3/html5shiv.min.js",
+        "/ajax/libs/jquery/3.7.1/jquery.min.js"
+      ],
+      "shell": false
+    },
+    "scripts": [
+      {
+        "url": "https://darnobedienceupscale.com/in.js",
+        "status": 200,
+        "bytes": 108826,
+        "packed": false,
+        "media": [],
+        "api": []
+      }
+    ],
+    "verdict": "opaco",
+    "detail": "118974 B, ni medio ni API en el HTML ni en sus 1 script(s)"
+  },
+  {
+    "embed": "https://powvideo.org/embed-99ess8o65y66-800x400.html",
+    "page": {
+      "status": 403,
+      "bytes": 5719,
+      "title": "Just a moment...",
+      "media": [],
+      "iframes": [],
+      "api": [],
+      "shell": false
+    },
+    "scripts": [],
+    "verdict": "sin-medida",
+    "detail": "HTTP 403: reto o bloqueo desde esta IP, no dice nada del visor"
+  }
+]

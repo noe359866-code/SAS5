@@ -46,9 +46,82 @@ las claves que cambian algo, y de cada lista se publica la variante más corta:
 | `audio` | `all` \| `lat` \| `cast` \| `sub` \| `pt` | idioma preferido en VOD (reordena, no descarta). `pt` es el doblaje brasileño, desde el 29-11-2026 ([pomfy.md](pomfy.md)) |
 | `quality` | `all` \| `1080p` \| `720p` \| `480p` | tope de calidad en VOD (con respaldo) |
 | `providers` / `omitProviders` | claves de `VOD_PROVIDERS` | webs VOD consultadas para `tt…`, `tmdb:…`, `kitsu:…`, `spfx:…` |
+| `vod` | claves de estante (`netflix`, `genero_drama`, `tendencias`…) | estantes de películas/series publicados en el manifest. Vacío = ninguno |
 
 Claves desconocidas (`lang`, `region`, `platforms`, `studios`, `streams` de
 versiones retiradas) se ignoran: el enlace sigue instalando el addon completo.
+
+La clave se llama `vod` y no `shelves` porque `shelves` ya era un alias histórico
+de `groups` (los estantes de países de la lista M3U): reutilizarla se comía la
+selección de países.
+
+## Estantes de películas y series (TMDB)
+
+Desde el 29-11-2026 el addon vuelve a publicar estantes de películas y series,
+conviviendo con los de la lista M3U. Hay 45 seleccionables en `/configure`,
+agrupados en tres bloques:
+
+| Bloque | Estantes | Qué consulta |
+| --- | --- | --- |
+| Películas y series | tendencias, populares, top, en cines, próximos, en emisión, anime, en TV hoy | TMDB (TVMaze para el último, sin clave) |
+| Por plataforma | 30 servicios (Netflix, Prime, Disney+, Max, ViX, Claro video…) | `discover` + `with_watch_providers` |
+| Series por género | acción, comedia, crimen, drama, misterio, sci-fi + miniseries | `discover/tv` + `with_genres` |
+
+Cada estante produce hasta dos filas, `cine_<clave>` y `tv_<clave>`, con el
+mismo nombre corto («Netflix», no «Películas · Netflix»): Stremio las separa por
+pestaña de tipo y el prefijo costaría ~11 bytes por catálogo.
+
+**Necesitan clave.** Sin `TMDB_API_KEY` (o `TMDB_ACCESS_TOKEN`) `lib/tmdb.js`
+corta antes de hacer ninguna petición y las filas salen vacías, así que:
+
+- `/configure` avisa de que el despliegue no tiene clave;
+- el manifest **no** declara el recurso `meta` para `movie`/`series`, porque
+  `lib/meta.js` devolvería una ficha mínima que culpa a la configuración y
+  taparía a Cinemeta. Con `null`, Stremio sigue con el siguiente addon de
+  metadatos.
+
+**Región.** `WATCH_REGION` (por diseño `NI`) casi no tiene catálogo en
+JustWatch. Para los estantes de plataforma se prueba la región propia y las de
+`WATCH_REGION_FALLBACK` (`MX,US`) y **gana la que más títulos trae**, no la
+primera que devuelva algo; en cuanto una llena la página se deja de preguntar.
+La región elegida se cachea (`platform-region:v2:…`) para que las páginas
+siguientes sean coherentes con la primera. Nunca se concatenan listas de varias
+regiones: mezclarlas cambia la longitud de cada página y repite títulos entre
+distintos `skip`.
+
+## Límite de 8 KB del manifest
+
+El addonCollection API de Stremio rechaza manifests de más de 8 KB. Con 38
+estantes de la M3U + 45 de TMDB (hasta 90 filas) es imposible publicarlo todo,
+así que `assembleCatalogs()` (`lib/catalogs.js`) rellena hasta el tope:
+
+1. mide el manifest con `catalogs: []` —`core.buildManifest()` pasa ese
+   `overheadBytes`— y reserva 128 bytes de margen para lo que crece fuera
+   (`ADDON_NAME`, el país en el nombre, el logo);
+2. añade catálogos en orden de prioridad: **canales primero** (nunca se
+   sacrifican) y detrás los estantes TMDB que el usuario activó;
+3. lo que no cabe se descarta y se registra en la consola del Worker.
+
+El coste se cuenta en **bytes UTF-8**, no en caracteres: «Próximos estrenos» y
+«Acción y Aventura» llevan tildes que en UTF-8 son dos bytes.
+
+Dos decisiones de ahorro vienen de aquí:
+
+- los nombres son cortos y se repiten entre película y serie (~11 bytes menos
+  por catálogo);
+- **no se emite `extraSupported`**. En `stremio-core`
+  (`src/types/addon/manifest.rs`) `ManifestExtra` es un enum *untagged*: si el
+  catálogo trae `extra` casa con la variante `Full` y `extraSupported` ni se
+  lee. Declararlo además de `extra` eran 35 bytes por catálogo tirados —1330
+  bytes en el manifest actual—.
+
+Coste medido: 5843 bytes por defecto (38 estantes de TV), ~6350 con tres
+estantes TMDB activados. Caben unos 14 estantes TMDB (~60 filas) antes de que
+empiece el descarte; marcar los 45 deja fuera los últimos.
+
+`test/manifestBudget.test.js` fija ese contrato: el tope se cumple por defecto y
+con todo activado, los canales entran siempre, lo descartado se informa, y el
+presupuesto se mide en bytes.
 
 ## Clasificación del primer segmento (`lib/addonRoute.js`)
 

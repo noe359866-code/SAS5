@@ -2,6 +2,12 @@
 # Mantener el nombre estable: es el Worker del addon.
 # La clave de cifrado no va en este archivo: configura un secret con
 # `openssl rand -hex 32 | npx wrangler secret put M3U_PROXY_SECRET`.
+#
+# Las claves de metadatos tampoco van aquí (son secretas). Sin ellas el Worker
+# sirve solo los canales de la lista M3U; con ellas se pueden activar en
+# /configure los estantes de películas y series por plataforma y por género:
+#   npx wrangler secret put TMDB_API_KEY        # o TMDB_ACCESS_TOKEN
+#   npx wrangler secret put OMDB_API_KEY        # opcional
 
 name = "ramdonlatam"
 main = "worker.mjs"
@@ -11,6 +17,12 @@ compatibility_flags = ["nodejs_compat"]
 [vars]
 ADDON_NAME = "RamdonLatam Canales"
 CACHE_TTL_SECONDS = "21600"
+# Región de los estantes «por plataforma» y su cadena de respaldo. Nicaragua
+# casi no tiene catálogo en JustWatch: si una región no llena la página se
+# prueba la siguiente y gana la que más títulos trae.
+WATCH_REGION = "NI"
+WATCH_REGION_FALLBACK = "MX,US"
+TMDB_MIN_VOTE_COUNT = "500"
 
 # Solo se conserva el logo requerido por el manifest del addon.
 [assets]

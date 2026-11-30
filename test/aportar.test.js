@@ -524,3 +524,63 @@ test('el hueco nunca revela el valor de una variable, solo su nombre', () => {
   assert.doesNotMatch(html, /anon-super-secreta/);
   assert.doesNotMatch(JSON.stringify(config.comunidadGap), /anon-super-secreta/);
 });
+
+/* ------------------------------------------------------------------ *
+ * La lista de respaldo no debe disimular una base desactualizada
+ *
+ * Regresión real: una base con 10 anfitriones y sin la columna
+ * `extract_mode` hacía que la consulta de `video_hosts` fallara, y la página
+ * pintaba los 29 de `HOSTS_FALLBACK` con aspecto de estar bien. El donante
+ * elegía uno inexistente y se comía un `unknown-host` sin entender de dónde
+ * salía. El fallo tiene que verse.
+ * ------------------------------------------------------------------ */
+
+const AVISO = /No pude leer los anfitriones de la base de datos/;
+
+test('si la consulta de anfitriones falla, la página lo dice', async (t) => {
+  mockFetch(t, { hosts: null, hostsStatus: 500 });
+  configure();
+  const html = await aportar.renderPage({ origin: 'https://addon.example' });
+  assert.equal(aportar.hostsSource(), 'fallback');
+  assert.match(html, AVISO);
+  assert.match(html, /supabase\/comunidad\.sql/, 'y apunta al archivo que hay que aplicar');
+  assert.match(html, /unknown-host/, 'y al error que el donante va a ver');
+});
+
+test('si la base responde, no hay aviso de lista de respaldo', async (t) => {
+  mockFetch(t, {
+    hosts: [
+      { host_code: 'mixdrop', name: 'Mixdrop', has_extractor: true, extract_mode: 'dedicated' },
+      { host_code: 'firestream', name: 'Firestream', has_extractor: false, extract_mode: 'generic' },
+    ],
+  });
+  configure();
+  const html = await aportar.renderPage({ origin: 'https://addon.example' });
+  assert.equal(aportar.hostsSource(), 'db');
+  assert.doesNotMatch(html, AVISO);
+  assert.match(html, /Firestream/, 'y la lista sale de la base');
+});
+
+test('una base sin la columna extract_mode no rompe la página', async (t) => {
+  // El estado real del proyecto del usuario antes de aplicar la migración:
+  // la consulta pide `extract_mode`, PostgREST responde 400 y no hay columna.
+  mockFetch(t, { hosts: null, hostsStatus: 400 });
+  configure();
+  const html = await aportar.renderPage({ origin: 'https://addon.example' });
+  assert.equal(aportar.hostsSource(), 'fallback');
+  assert.match(html, AVISO);
+  assert.ok(ofreceHost(html, 'firestream'),
+    'la lista de respaldo sigue ofreciendo los 29; el aviso es lo que falta');
+});
+
+test('instalación cerrada: manda el aviso de cerrada, no el de respaldo', async () => {
+  config.reload({});
+  const html = await aportar.renderPage({ origin: 'https://addon.example' });
+  assert.match(html, /Los aportes están cerrados/);
+  assert.doesNotMatch(html, AVISO, 'cerrada ya es un aviso mayor; no se apilan');
+});
+
+/** ¿El desplegable ofrece este anfitrión? */
+function ofreceHost(html, code) {
+  return new RegExp(`<option value="${code}"`).test(html);
+}

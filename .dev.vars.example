@@ -4,5 +4,6 @@ CACHE_TTL_SECONDS=21600
 # Reemplaza por una clave privada aleatoria (mínimo 24 caracteres).
 M3U_PROXY_SECRET=replace-with-private-random-secret-minimum-24-characters
 
-SUPABASE_URL=https://gywgaravynkrrjuzeqso.supabase.co
-SUPABASE_PUBLISHABLE_KEY=sb_publishable_hAJOHHNbFn6DUKyoDHYcpQ_VrKKIhsp
+# Plantilla para `wrangler dev`: copia a `.dev.vars` (gitignored) y rellena.
+SUPABASE_URL=https://TU-PROYECTO.supabase.co
+SUPABASE_PUBLISHABLE_KEY=sb_publishable_xxxxxxxxxxxxxxxxxxxxxxxxxxxx

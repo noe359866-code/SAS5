@@ -31,12 +31,16 @@
 --  claro: un aporte que apunte a otra obra se publica igual; lo que se detecta
 --  es el enlace muerto.
 --
---  Regla única de verificación (la implementa el runtime, no el SQL):
---    medio directo (.m3u8/.mp4)  → approved
---    403 / 404 / timeout         → rejected, reason 'dead-embed'
---    200 sin medio               → rejected, reason 'no-media'
---    torrent sin semillas        → rejected, reason 'no-seeds'
---    hash que no son 40 hex      → rejected, reason 'bad-hash'
+--  Regla única de verificación. No la implementa el SQL sino
+--  scripts/verificar-aportes.mjs con lib/verificar.js:
+--    medio vivo (directo, o visor que se deja abrir) → approved
+--    401 / 403 / 404 / 410 / 451                     → rejected, 'dead-embed'
+--    responde pero no hay medio dentro               → rejected, 'no-media'
+--    torrent sin semillas                            → rejected, 'no-seeds'
+--    hash que no son 40 hexadecimales                → rejected, 'bad-hash'
+--    timeout / 429 / 5xx / red caída                 → sin veredicto: el aporte
+--      sigue pendiente y se reintenta en el próximo repaso. Rechazar por un fallo
+--      transitorio tiraría enlaces buenos, y un pending rechazado no vuelve solo.
 -- ═══════════════════════════════════════════════════════════════════════════
 
 
@@ -62,10 +66,20 @@ create table if not exists public.video_hosts (
   host_code     text        not null,
   name          text        null,
   base_url      text        null,
-  -- `lib/hostExtractors.js` sabe sacar el medio de este anfitrión. Es un dato
-  -- explícito y no se deduce de `base_url`: Byse no tiene base_url fija y sí
-  -- tiene extractor, así que deducirlo de ahí rechazaba aportes válidos.
+  -- Qué puede hacer el addon con un visor de este anfitrión:
+  --   'dedicated' → tiene extractor propio en `lib/extractors.js`
+  --   'generic'   → no lo tiene; se intenta con el escáner genérico de HTML
+  --   'none'      → medido como no extraíble (muro JS u ofuscado): solo se
+  --                 acepta un medio directo
+  -- Es un dato explícito y no se deduce de `base_url`: Byse no tiene base fija y
+  -- sí tiene extractor, así que deducirlo de ahí rechazaba aportes válidos.
+  extract_mode  text        not null default 'none',
+  -- Se deriva de `extract_mode` con un UPDATE al final del seed, nunca se escribe
+  -- a mano: la versión anterior decía que Filemoon, Vihidrive, Vimeos y Videasy
+  -- tenían extractor y `lib/extractors.js` no lo tiene, así que sus aportes se
+  -- aprobaban y luego no servían nada.
   has_extractor boolean     not null default false,
+  constraint chk_extract_mode check (extract_mode in ('dedicated', 'generic', 'none')),
   is_active     boolean     not null default true,
   created_at    timestamptz not null default now(),
   updated_at    timestamptz not null default now(),
@@ -73,28 +87,79 @@ create table if not exists public.video_hosts (
 );
 
 alter table public.video_hosts add column if not exists has_extractor boolean not null default false;
+alter table public.video_hosts add column if not exists extract_mode  text   not null default 'none';
 
-insert into public.video_hosts (host_code, name, base_url, has_extractor) values
-  ('mixdrop',     'Mixdrop',       'https://mixdrop.co',    true),
-  ('filemoon',    'Filemoon',      'https://filemoon.sx',   true),
-  ('vihidrive',   'Vihidrive',     'https://vihidrive.cc',  true),
-  ('streamtape',  'Streamtape',    'https://streamtape.com', true),
-  ('byse',        'Byse',          null,                    true),
-  ('vimeos',      'Vimeos',        'https://vimeos.net',    true),
-  ('videasy',     'Videasy',       'https://videasy.net',   true),
-  ('mp4upload',   'Mp4upload',     'https://mp4upload.com', true),
-  ('okru',        'Ok.ru',         'https://ok.ru',         true),
-  ('torrent',     'Torrent (P2P)', null,                    true)
+-- Una base que ya tenía filas: lo que estaba marcado como «tiene extractor» se
+-- trata de entrada como dedicado. El seed de abajo corrige las que mentían.
+update public.video_hosts set extract_mode = 'dedicated'
+ where has_extractor and extract_mode = 'none';
+
+-- ADD CONSTRAINT no tiene IF NOT EXISTS.
+do $hosts$
+begin
+  if not exists (select 1 from pg_constraint
+                  where conname = 'chk_extract_mode'
+                    and conrelid = 'public.video_hosts'::regclass) then
+    alter table public.video_hosts
+      add constraint chk_extract_mode
+      check (extract_mode in ('dedicated', 'generic', 'none'));
+  end if;
+end
+$hosts$;
+
+-- Seed de anfitriones. `base_url` se deja null cuando no hay una base canónica
+-- segura: ninguna lógica lo usa, y es mejor un hueco que una URL inventada.
+insert into public.video_hosts (host_code, name, base_url, extract_mode) values
+  -- 'dedicated': extractor propio en lib/extractors.js, con su coste medido.
+  ('byse',        'Byse',          null,                     'dedicated'),  -- API JSON + AES-256-GCM, 1 petición
+  ('mixdrop',     'Mixdrop',       'https://mixdrop.co',     'dedicated'),  -- packer -> MDCore.wurl, 1
+  ('mp4upload',   'Mp4upload',     'https://mp4upload.com',  'dedicated'),  -- src/file en el HTML, 1
+  ('okru',        'Ok.ru',         'https://ok.ru',          'dedicated'),  -- data-options, 1
+  ('streamtape',  'Streamtape',    'https://streamtape.com', 'dedicated'),  -- robotlink + /get_video, 2
+  ('videohel',    'Videohel',      null,                     'dedicated'),  -- vurl/sources + packer, 1
+  -- No es un visor: el addon emite el infoHash tal cual y Stremio descarga P2P.
+  ('torrent',     'Torrent (P2P)', null,                     'dedicated'),
+
+  -- 'generic': sin extractor dedicado. Se abre la página y se busca el medio con
+  -- el escáner genérico (extractGeneric); decide el verificador, no esta lista.
+  ('filemoon',    'Filemoon',      'https://filemoon.sx',    'generic'),
+  ('vihidrive',   'Vihidrive',     'https://vihidrive.cc',   'generic'),
+  ('vimeos',      'Vimeos',        'https://vimeos.net',     'generic'),
+  ('videasy',     'Videasy',       'https://videasy.net',    'generic'),
+  ('doodstream',  'Doodstream',    null,                     'generic'),    -- 403 de Cloudflare medido en poseidonhd2; desde otras webs puede responder
+  ('uqload',      'Uqload',        null,                     'generic'),    -- flixlatam-cuevana: «archivo caducado o eliminado»
+  ('yourupload',  'YourUpload',    null,                     'generic'),    -- animeav1
+  ('dropload',    'Dropload',      null,                     'generic'),    -- pelisplus
+  ('netu',        'Netu',          null,                     'generic'),    -- pelisplus
+  ('dhcplay',     'DHC Play',      null,                     'generic'),    -- otakustv
+  ('dsvplay',     'DSVPlay',       null,                     'generic'),    -- latanime
+  ('luluvid',     'Luluvid',       null,                     'generic'),    -- latanime
+  ('upnshare',    'UPNShare',      null,                     'generic'),    -- animeav1
+  ('embed69',     'Embed69',       null,                     'generic'),    -- flixlatam-cuevana: mostró un desafío
+  ('firestream',  'Firestream',    null,                     'generic'),    -- sin medir: no aparece en ninguna investigación del repo
+
+  -- 'none': medidos como muro JS u ofuscado (la lista OPAQUE de
+  -- lib/extractors.js). De estos solo se acepta un .m3u8 o .mp4 directo.
+  ('streamwish',  'Streamwish',    null,                     'none'),
+  ('vidhide',     'VidHide',       null,                     'none'),
+  ('vidhidepro',  'VidHide Pro',   null,                     'none'),
+  ('filelions',   'FileLions',     null,                     'none'),
+  ('voe',         'Voe',           null,                     'none'),
+  ('powvideo',    'PowVideo',      null,                     'none'),
+  ('hglink',      'HgLink',        null,                     'none'),
+  ('hgcloud',     'HgCloud',       null,                     'none')
 on conflict (host_code) do update
   set name = excluded.name,
       base_url = excluded.base_url,
-      has_extractor = excluded.has_extractor;
+      extract_mode = excluded.extract_mode;
 
--- Los anfitriones que el PR #42 declara en SERVER_NAMES pero para los que no
--- hay extractor (streamwish, vidhide, voe, doodstream, mega) se dejan fuera a
--- propósito: `familyOf()` devolvería null y el enlace se publicaría sin
--- extraer. Si alguien los da de alta con `has_extractor = false`,
--- `submit_link()` solo acepta de ellos un `.m3u8` o un `.mp4` directo.
+-- `has_extractor` se deriva, no se escribe: así no puede volver a mentir.
+update public.video_hosts set has_extractor = (extract_mode = 'dedicated');
+
+-- Dar de alta un anfitrión nuevo es una fila más arriba (o un INSERT a mano); la
+-- página /aportar lee esta tabla en cada visita, así que aparece solo. Los
+-- anfitriones de descarga (Mega, 1Fichier, TransferIt) se dejan fuera a
+-- propósito: no son visores y el addon no reproduce descargas.
 
 
 -- ── 2. Aportes: una sola tabla para embeds y torrents ──────────────────────
@@ -512,11 +577,13 @@ begin
       return jsonb_build_object('ok', false, 'error', 'unknown-host',
         'message', 'Ese anfitrión no está dado de alta.');
     end if;
-    -- Sin extractor solo se acepta medio directo: si no, el addon publicaría
-    -- un enlace que no sabe reproducir.
-    if not v_host.has_extractor and v_embed !~* '\.(m3u8|mp4)(\?|$)' then
+    -- De un visor que el addon no sabe abrir (extract_mode = 'none', medido como
+    -- muro JS) solo se acepta medio directo: si no, se publicaría un enlace que
+    -- no reproduce nada. Los 'generic' sí pasan: se intentan con el escáner
+    -- genérico y es el verificador quien decide si el aporte vive o muere.
+    if v_host.extract_mode = 'none' and v_embed !~* '\.(m3u8|mp4)(\?|$)' then
       return jsonb_build_object('ok', false, 'error', 'no-extractor',
-        'message', 'De ese anfitrión el addon solo acepta un .m3u8 o .mp4 directo.');
+        'message', 'De ese anfitrión el addon solo acepta un .m3u8 o .mp4 directo: su visor está medido como no extraíble.');
     end if;
   end if;
 

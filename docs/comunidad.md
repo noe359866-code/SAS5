@@ -1,28 +1,63 @@
 # Aportes de la comunidad (Supabase)
 
-Estado: **esquema y lector listos** (29-11-2026). Falta que el operador aplique
-el SQL y configure las dos variables; sin ellas la fuente no entra al fan-out.
+Estado (30-11-2026): **esquema, lector, página `/aportar` y verificador
+listos**. El circuito está completo; lo que falta son los dos secretos en el
+sitio donde corra cada pieza.
 
 Otras personas aportan enlaces —embeds y torrents— para películas y series. Cada
 aporte queda a nombre de quien lo envió, se verifica automáticamente y solo se
 publica si está vivo. El addon los sirve como una fuente más, apagable desde
 `/configure`.
 
+Las cuatro piezas y dónde vive cada una:
+
+| Pieza | Dónde | Qué clave |
+| --- | --- | --- |
+| Esquema y reglas | `supabase/comunidad.sql` | — |
+| Página de aportes | `/aportar` (`lib/aportar*.js`) | pública |
+| Fuente que sirve | `lib/comunidad.js` + `lib/spinoffAddon.js` | pública |
+| Verificador | `scripts/verificar-aportes.mjs` + `lib/verificar.js` | **secreta** |
+
 ## Puesta en marcha
 
 ```bash
-# 1. Esquema. Es idempotente: se puede ejecutar entero varias veces.
+# 1. Esquema. Es idempotente: se puede ejecutar entero varias veces, también
+#    encima de una base que ya tenga la versión anterior (migra lo que falta).
 psql "$SUPABASE_DB_URL" -f supabase/comunidad.sql
 #    (o pegar el archivo en el SQL Editor del panel de Supabase)
 
-# 2. Claves del addon. Solo URL y clave anon: el RLS limita la lectura a
+# 2. Claves del addon: URL y clave PÚBLICA. El RLS limita la lectura a
 #    status='approved' AND is_working=true.
 npx wrangler secret put SUPABASE_URL
-npx wrangler secret put SUPABASE_ANON_KEY
+npx wrangler secret put SUPABASE_ANON_KEY        # o SUPABASE_PUBLISHABLE_KEY
+
+# 3. Clave SECRETA, solo donde corra el verificador (nunca en el Worker):
+#    en local o en .env, y en GitHub → Settings → Secrets → Actions.
+node scripts/verificar-aportes.mjs --dry-run     # mira sin escribir nada
+node scripts/verificar-aportes.mjs               # verifica y anota
 ```
 
-`service_role` **no** va en el addon. La usan el bot y el webhook, que corren
-fuera (Edge Function o Database Webhook).
+### Los dos nombres de clave
+
+Supabase convive con dos juegos y `lib/config.js` acepta los dos:
+
+| Nombre | Formato | Para qué |
+| --- | --- | --- |
+| `SUPABASE_ANON_KEY` | JWT antiguo | addon: leer y enviar aportes |
+| `SUPABASE_PUBLISHABLE_KEY` | `sb_publishable_…` | ídem (nombre nuevo) |
+| `SUPABASE_SECRET_KEY` | `sb_secret_…` | **solo** el verificador |
+| `SUPABASE_SERVICE_ROLE_KEY` | JWT antiguo | ídem (nombre viejo) |
+
+`SUPABASE_JWKS_URL` no hace falta: sirve para validar sesiones de usuario y aquí
+no hay cuentas, solo un alias. Por lo mismo **no se instala `@supabase/server`**:
+es un paquete de auth (JWKS, OAuth, middleware) que no resuelve nada de esto y
+medido en el bundle suma **+178 KiB comprimidos**, dejando el Worker en
+1036 KiB de un tope de 1 MiB del plan gratuito. No desplegaría. El addon habla
+con PostgREST por `fetch`, que funciona igual en Node y en workerd sin
+dependencias.
+
+La clave pública puede ir en el `.env` local (está en `.gitignore`, y el repo es
+público). La secreta, en ningún sitio que se commitee.
 
 ### Orden de ejecución si también se aplica el PR #42
 
@@ -89,27 +124,89 @@ enlace bueno. Cada comprobación queda en `link_checks`.
 
 ### La regla única
 
-El bot no intenta adivinar de qué obra es un enlace: **comprueba que esté vivo**.
+El verificador no intenta adivinar de qué obra es un enlace: **comprueba que esté
+vivo**. Lo implementa `lib/verificar.js` (el SQL solo guarda y cuenta).
 
 | Qué ve | Resultado |
 | --- | --- |
-| medio directo (`.m3u8`/`.mp4`) | `approved` |
-| 403 / 404 / timeout | `rejected`, `dead-embed` |
-| 200 pero sin medio dentro | `rejected`, `no-media` |
-| torrent sin semillas | `rejected`, `no-seeds` |
+| medio vivo: `.m3u8` que responde, `.mp4` que responde, o visor que se deja abrir | `approved` |
+| 401 / 403 / 404 / 410 / 451 | `rejected`, `dead-embed` |
+| responde pero dentro no hay medio | `rejected`, `no-media` |
+| torrent con 0 semillas en un tracker HTTP | `rejected`, `no-seeds` |
 | hash que no son 40 hexadecimales | `rejected`, `bad-hash` |
+| timeout, 429, 5xx, red caída | **sin veredicto**: no se anota nada |
+
+El último caso es el que más importa y no estaba en el diseño original. Un fallo
+transitorio **no** rechaza el aporte: se deja pendiente y se reintenta en la
+siguiente tanda. Rechazar de una habría tirado enlaces buenos porque el
+anfitrión iba lento ese minuto, y un `pending` que `record_check()` marca
+`rejected` no vuelve solo a la cola.
+
+De un torrent sin tracker HTTP no se pueden contar semillas (los trackers UDP no
+se raspan desde aquí sin un socket crudo). Se aprueba con `detail.seeds = null` y
+la nota a la vista: mejor un torrent que quizá no descargue que ninguno, y si
+alguien lo marca como muerto, `record_check()` lo retira a los tres fallos.
 
 `source_page_url` es **opcional**: es la única manera de que un humano pueda
 comprobar la procedencia, pero un embed de Mixdrop o Filemoon no declara de qué
 película es, así que exigirlo habría convertido cada aporte en una investigación.
 
-> **Consecuencia, dicha claro:** el bot no detecta un aporte que apunta a otra
-> obra. Detecta enlaces muertos. Un enlace vivo pero equivocado se publica y
+> **Consecuencia, dicha claro:** el verificador no detecta un aporte que apunta a
+> otra obra. Detecta enlaces muertos. Un enlace vivo pero equivocado se publica y
 > hace falta un moderador humano para quitarlo.
 
-Puede correr **síncrono en el webhook** de Supabase (Database Webhook → Edge
-Function al insertar en `video_host_links`) más una Action con cron semanal que
-recorra `recheck_queue`. Patrón de cron en el repo: `.github/workflows/channels-prune.yml`.
+### Dónde corre
+
+```bash
+node scripts/verificar-aportes.mjs --dry-run          # mira sin escribir
+node scripts/verificar-aportes.mjs --queue both --limit 100
+node scripts/verificar-aportes.mjs --id 42            # un aporte concreto
+```
+
+Y en GitHub Actions: `.github/workflows/verificar-aportes.yml`, cada 6 horas los
+pendientes y una vez al día el repaso de lo publicado. Necesita `SUPABASE_URL` y
+`SUPABASE_SECRET_KEY` en los secretos del repo; sin ellos avisa con un *warning*
+y termina en verde, para no llenar el correo de cruces rojas. Los `schedule` de
+GitHub solo corren en la rama por defecto: **no hace nada hasta fusionarse en
+`main`**.
+
+No corre dentro del addon a propósito: hace falta la clave secreta, que salta el
+RLS, y en el Worker no debe estar.
+
+## Los anfitriones: `video_hosts.extract_mode`
+
+Tres niveles, porque «tiene extractor» era un sí/no que no daba para la realidad:
+
+| `extract_mode` | Qué hace el addon | Cuáles |
+| --- | --- | --- |
+| `dedicated` | Extractor propio en `lib/extractors.js`, con su coste medido | Byse, Mixdrop, Mp4upload, Ok.ru, Streamtape, Videohel (+ `torrent`, que no es visor) |
+| `generic` | Abre la página y busca el medio en el HTML con `extractGeneric()` | Filemoon, Vihidrive, Vimeos, Videasy, Doodstream, Uqload, YourUpload, Dropload, Netu, DHC Play, DSVPlay, Luluvid, UPNShare, Embed69, Firestream |
+| `none` | Nada: está medido como muro JS u ofuscado. Solo se acepta un `.m3u8`/`.mp4` directo | Streamwish, VidHide, VidHide Pro, FileLions, Voe, PowVideo, HgLink, HgCloud |
+
+**El booleano `has_extractor` se deriva** con `update … set has_extractor =
+(extract_mode = 'dedicated')` al final del seed, no se escribe a mano. La versión
+anterior decía que Filemoon, Vihidrive, Vimeos y Videasy tenían extractor y
+`lib/extractors.js` no lo tiene: `submit_link()` los aceptaba, `rowRank()` los
+ponía delante, `extractEmbed()` devolvía `unsupported-host` y el aporte
+**aprobado no servía nada**. Un enlace muerto en Stremio con aspecto de vivo.
+
+La lista `generic` sale de la investigación del repo (`docs/poseidonhd2.md`,
+`docs/animeav1.md`, `docs/pelisplus.md`, `docs/otakustv.md`,
+`docs/flixlatam-cuevana.md`), no de oídas. Dos salvedades dichas claro:
+
+- **Doodstream** dio 403 de Cloudflare en la medición de poseidonhd2. Está en
+  `generic` porque desde otras webs puede responder, y porque decide el
+  verificador, no la lista: si no sale medio, se rechaza solo.
+- **Firestream** no aparece en ninguna investigación del repo. Se da de alta
+  porque las webs lo usan, pero está sin medir.
+
+`base_url` se deja `null` cuando no hay una base canónica segura: ninguna lógica
+lo usa y es mejor un hueco que una URL inventada. Los anfitriones de descarga
+(Mega, 1Fichier, TransferIt) se quedan fuera: no son visores y el addon no
+reproduce descargas.
+
+Dar de alta uno nuevo es una fila en el seed o un `INSERT` a mano; `/aportar` lee
+la tabla en cada visita (caché de 10 minutos), así que aparece solo.
 
 ## La página de aportes: `/aportar`
 
@@ -178,37 +275,41 @@ vigila `test/providerRegistry.test.js`.
 
 ## Pendiente y límites conocidos
 
-1. **Nadie llama a `record_check()`.** La página recoge aportes y todo nace
-   `pending`, pero sin verificador nada pasa a `approved` y el addon no sirve
-   nada. Hace falta el bot: una Edge Function o un cron de GitHub Actions (patrón
-   en `.github/workflows/channels-prune.yml`) que recorra `pending_queue` y
-   `recheck_queue` con `SUPABASE_SERVICE_ROLE_KEY`. Mientras tanto se puede
-   aprobar a mano:
-   ```sql
-   select public.record_check(<id>, true, null, 'extract');
-   ```
-2. **`file_index` / `file_name` se guardan pero no se usan.** Sirven para elegir
+1. **Los anfitriones `generic` están sin medir.** `extractGeneric()` se prueba en
+   la suite con HTML de pega, pero no contra Doodstream, Firestream o los demás
+   de verdad: este entorno no tiene salida a esos dominios. Quien los mide es el
+   verificador en su primera tanda real, y no hay riesgo de publicar basura: lo
+   que no dé medio se rechaza solo. Para saber cuáles merecen un extractor
+   dedicado, aporta un par de enlaces de cada uno y mira qué dice
+   `node scripts/verificar-aportes.mjs --dry-run`.
+2. **Semillas de torrent, solo por tracker HTTP.** Los trackers UDP (la mayoría
+   hoy) no se raspan sin un socket crudo, que ni el Worker ni Actions dan. Un
+   torrent sin tracker HTTP se aprueba con `detail.seeds = null`: si no descarga,
+   los tres fallos de `record_check()` lo retiran.
+3. **`file_index` / `file_name` se guardan pero no se usan.** Sirven para elegir
    un archivo dentro de un pack de temporada, pero el addon **no emite `fileIdx`
    ni `filename`** en sus hits P2P. Hay que comprobar con un cliente real de
    Stremio que el campo hace lo esperado antes de prometer nada.
-3. **Numeración absoluta.** Un pack de *Black Clover* puede venir numerado
+4. **Numeración absoluta.** Un pack de *Black Clover* puede venir numerado
    121-170 en vez de 2×01-2×50. Resolverlo exige TMDB vivo —ya lo está desde el
    arreglo de `lib/config.js`— y una tabla de equivalencias que aún no existe.
-4. **Anfitriones sin extractor.** `video_hosts.has_extractor` es explícito a
-   propósito: deducirlo de `base_url` rechazaba los embeds de Byse, que no tiene
-   base fija y sí tiene extractor. Con `has_extractor = false` solo se acepta un
-   `.m3u8` o `.mp4` directo.
-5. **Streamwish, Vidhide, Voe, Doodstream y Mega** están en `SERVER_NAMES` del
-   PR #42 pero no tienen extractor: `familyOf()` devuelve `null`. Se dejan fuera
-   de la siembra.
+5. **Los anfitriones `none` siguen sin aceptar embeds.** Streamwish, VidHide,
+   Voe, FileLions, PowVideo, HgLink y HgCloud comparten un `main.js` ofuscado o
+   dan 403 de Cloudflare: medirlos costaba más que el presupuesto de una
+   búsqueda. De ellos solo se acepta un `.m3u8` o `.mp4` directo, y la página lo
+   dice en la propia opción. No es un olvido: es la lista `OPAQUE` de
+   `lib/extractors.js`.
 6. **`security_invoker`.** Las vistas de cola lo llevan porque una vista se
    ejecuta con los permisos de su dueño y **se salta el RLS** de las tablas que
    lee. Aun así no se concede `select` sobre ellas a `anon`/`authenticated`.
-7. **Presupuesto del Worker.** Con la página de aportes el bundle pasa a
-   **858 KiB comprimidos** (5758 KiB en crudo), y el plan gratuito corta en
-   1 MiB. La hoja de estilo se comparte con `/configure` en `lib/pageStyles.js`
-   para no pagarla dos veces; conviene tener el número presente antes de añadir
-   otra página.
+7. **Presupuesto del Worker.** El bundle está en **859.35 KiB comprimidos**
+   (5762 KiB en crudo) y el plan gratuito corta en 1 MiB. La hoja de estilo se
+   comparte con `/configure` en `lib/pageStyles.js` para no pagarla dos veces, y
+   el verificador no cuenta porque vive fuera del Worker. Quedan unos 165 KiB de
+   margen: conviene tener el número presente antes de añadir otra página.
+8. **Identidad sin comprobar.** El verificador no visita `source_page_url`, así
+   que un enlace vivo pero de otra obra se publica. Es la decisión de diseño que
+   sigue en pie; cambiarla exige hacer obligatorio ese campo y visitarlo.
 
 ## Tests
 
@@ -216,14 +317,17 @@ vigila `test/providerRegistry.test.js`.
   conversión a hit P2P y directo, el corte de `shouldQuery()` y **el fan-out real
   de `spinoffAddon` sirviendo los aportes** con la red cortada para todo menos
   para la base. Ese último es el que falla si se desenchufa la fuente.
-- `test/aportar.test.js` (21): identidad por enlace, normalización de idioma y
+- `test/aportar.test.js` (24): identidad por enlace, normalización de idioma y
   trackers, lectura del cuerpo, validación previa, el envío y sus errores, la
-  página (campos, escapado, banner, paneles sin JS) y la caché de anfitriones.
-  Incluye el **contrato con el SQL**: compara los parámetros que manda el
-  JavaScript con la firma de `submit_link()` leída de
-  `supabase/comunidad.sql`, porque renombrar un parámetro en la base rompía el
-  envío en silencio.
+  página (campos, escapado, banner, paneles sin JS), la caché de anfitriones y
+  los tres avisos por `extract_mode`. Dos **contratos con el SQL**: los
+  parámetros que se mandan contra la firma de `submit_link()`, y la lista de
+  respaldo de anfitriones contra el seed —si uno cambia y el otro no, falla.
+- `test/verificar.test.js` (21): el criterio de vida o muerte por tipo de enlace,
+  el scrape de trackers, que un fallo transitorio **no** rechace el aporte, que lo
+  sin veredicto no se anote, el `--dry-run`, y que los motivos sean los que
+  `record_check()` acepta (otro contrato con el SQL).
 - `test/providerRegistry.test.js` vigila que la fuente esté en las cuatro listas
   **y** enganchada en `lib/spinoffAddon.js` y en las dos rutas de `/aportar`.
 
-`npm test`: **165/165**.
+`npm test`: **189/189**.

@@ -339,7 +339,7 @@ test('el límite propio por IP corta el sexto envío y no afecta a otra IP', () 
 test('la página trae todos los campos y las cuatro opciones de idioma', () => {
   const html = renderAportarPage({
     origin: 'https://x.test', addonName: 'RamdonLatam', version: '2.5.0',
-    hosts: [{ code: 'mixdrop', name: 'Mixdrop', hasExtractor: true }, { code: 'redeflix', name: 'Redeflix', hasExtractor: false }],
+    hosts: [{ code: 'mixdrop', name: 'Mixdrop', mode: 'dedicated' }, { code: 'redeflix', name: 'Redeflix', mode: 'none' }],
   });
   for (const campo of ['kind', 'host', 'url', 'hash', 'trackers', 'work', 'type', 'scope', 'season', 'episode', 'lang', 'quality', 'page', 'handle', 'contact']) {
     assert.match(html, new RegExp(`name="${campo}"`), `falta el campo ${campo}`);
@@ -359,7 +359,7 @@ test('la página escapa lo que se repobla: un alias hostil no ejecuta nada', () 
   const hostil = '"><script>alert(1)</script>';
   const html = renderAportarPage({
     origin: 'https://x.test', addonName: 'RamdonLatam', version: '2.5.0',
-    hosts: [{ code: 'mixdrop', name: 'Mixdrop', hasExtractor: true }],
+    hosts: [{ code: 'mixdrop', name: 'Mixdrop', mode: 'dedicated' }],
     values: { handle: hostil, url: hostil, work: hostil, trackers: hostil },
     result: { ok: false, title: 'No se pudo enviar', message: hostil, code: hostil },
   });
@@ -404,20 +404,67 @@ test('la página funciona sin JavaScript: los paneles se ocultan con una clase q
 test('los anfitriones del formulario salen de la base cuando responde', async (t) => {
   const pedidos = mockFetch(t, {
     hosts: [
-      { host_code: 'mixdrop', name: 'Mixdrop', has_extractor: true },
-      { host_code: 'sinext', name: 'Sin extractor', has_extractor: false },
-      { host_code: 'torrent', name: 'Torrent (P2P)', has_extractor: true },
+      { host_code: 'mixdrop', name: 'Mixdrop', has_extractor: true, extract_mode: 'dedicated' },
+      { host_code: 'doodstream', name: 'Doodstream', has_extractor: false, extract_mode: 'generic' },
+      { host_code: 'voe', name: 'Voe', has_extractor: false, extract_mode: 'none' },
+      { host_code: 'torrent', name: 'Torrent (P2P)', has_extractor: true, extract_mode: 'dedicated' },
     ],
   });
   configure();
   const hosts = await aportar.hostsFor();
-  assert.deepEqual(hosts.map((h) => h.code), ['mixdrop', 'sinext'], 'el pseudo-anfitrión torrent no se ofrece');
-  assert.equal(hosts[1].hasExtractor, false);
+  assert.deepEqual(hosts.map((h) => h.code), ['mixdrop', 'doodstream', 'voe'],
+    'el pseudo-anfitrión torrent no se ofrece: no es un visor');
+  assert.deepEqual(hosts.map((h) => h.mode), ['dedicated', 'generic', 'none']);
   assert.match(pedidos.find((p) => p.url.includes('video_hosts')).url, /is_active=eq\.true/);
+  assert.match(pedidos.find((p) => p.url.includes('video_hosts')).url, /extract_mode/);
 
   // La segunda visita usa la caché: no se vuelve a preguntar a la base.
   await aportar.hostsFor();
   assert.equal(pedidos.filter((p) => p.url.includes('video_hosts')).length, 1);
+});
+
+test('si la base viene sin migrar, el modo se deduce del booleano antiguo', async (t) => {
+  mockFetch(t, {
+    hosts: [
+      { host_code: 'mixdrop', name: 'Mixdrop', has_extractor: true },
+      { host_code: 'raro', name: 'Raro', has_extractor: false },
+      { host_code: 'mentira', name: 'Mentira', has_extractor: true, extract_mode: 'basura' },
+    ],
+  });
+  configure();
+  const hosts = await aportar.hostsFor();
+  assert.deepEqual(hosts.map((h) => h.mode), ['dedicated', 'none', 'dedicated']);
+});
+
+test('la lista de respaldo no diverge del seed del SQL', () => {
+  // HOSTS_FALLBACK está copiada a mano y el seed vive en la base: si uno cambia y
+  // el otro no, el formulario sin base ofrecería anfitriones distintos. Se
+  // comparan código a código, con su modo.
+  const sql = fs.readFileSync(SQL, 'utf8');
+  const seed = /insert into public\.video_hosts[\s\S]*?\non conflict/.exec(sql)[0];
+  const filas = [...seed.matchAll(/^ {2}\('([a-z0-9]+)',\s+'([^']+)',\s+(null|'[^']*'),\s+'(dedicated|generic|none)'\)/gm)]
+    .map((m) => ({ code: m[1], name: m[2], mode: m[4] }))
+    .filter((h) => h.code !== 'torrent', 'el P2P no es un visor');
+  const respaldo = aportar.HOSTS_FALLBACK.map(({ code, name, mode }) => ({ code, name, mode }));
+  assert.deepEqual(respaldo, filas);
+});
+
+test('el formulario dice qué puede hacer el addon con cada visor', () => {
+  const html = renderAportarPage({
+    origin: 'https://x.test',
+    hosts: [
+      { code: 'voe', name: 'Voe', mode: 'none' },
+      { code: 'mixdrop', name: 'Mixdrop', mode: 'dedicated' },
+      { code: 'firestream', name: 'Firestream', mode: 'generic' },
+    ],
+  });
+  // Los que funcionan, arriba; los que no se pueden abrir, abajo.
+  const opciones = [...html.matchAll(/<option value="([a-z0-9]+)"/g)].map((m) => m[1]);
+  assert.deepEqual(opciones.slice(0, 3), ['mixdrop', 'firestream', 'voe']);
+  assert.match(html, /Firestream · sin extractor dedicado/);
+  assert.match(html, /Voe · solo \.m3u8 o \.mp4 directo/);
+  assert.doesNotMatch(html, /Mixdrop ·/, 'el que tiene extractor dedicado no lleva aviso');
+  assert.match(html, /medidos como un muro de JavaScript/, 'y se explica por qué');
 });
 
 test('si la base no responde, el formulario sigue usable con la lista de respaldo', async (t) => {
@@ -426,4 +473,6 @@ test('si la base no responde, el formulario sigue usable con la lista de respald
   const hosts = await aportar.hostsFor();
   assert.deepEqual(hosts, aportar.HOSTS_FALLBACK);
   assert.ok(hosts.some((h) => h.code === 'filemoon'));
+  assert.equal(hosts.find((h) => h.code === 'filemoon').mode, 'generic',
+    'Filemoon no tiene extractor dedicado: la lista de respaldo ya no lo dice');
 });

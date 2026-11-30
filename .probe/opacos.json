@@ -1,0 +1,207 @@
+[
+  {
+    "embed": "https://streamwish.to/e/bxv60pjdnzpx",
+    "page": {
+      "status": 200,
+      "bytes": 819,
+      "title": "Loading...",
+      "hop": null,
+      "media": [],
+      "iframes": [],
+      "api": [],
+      "shell": true
+    },
+    "scripts": [
+      {
+        "url": "https://streamwish.to/main.js?v=1.1.9",
+        "status": 200,
+        "bytes": 71214,
+        "packed": false,
+        "media": [],
+        "api": []
+      }
+    ],
+    "verdict": "opaco",
+    "detail": "shell de 819 B sin medio ni endpoint en 1 script(s)"
+  },
+  {
+    "embed": "https://hglink.to/e/m10cltm3xblk",
+    "page": {
+      "status": 200,
+      "bytes": 819,
+      "title": "Loading...",
+      "hop": null,
+      "media": [],
+      "iframes": [],
+      "api": [],
+      "shell": true
+    },
+    "scripts": [
+      {
+        "url": "https://hglink.to/main.js?v=1.1.9",
+        "status": 200,
+        "bytes": 71214,
+        "packed": false,
+        "media": [],
+        "api": []
+      }
+    ],
+    "verdict": "opaco",
+    "detail": "shell de 819 B sin medio ni endpoint en 1 script(s)"
+  },
+  {
+    "embed": "https://hgcloud.to/e/aiy9yqjwoul5",
+    "page": {
+      "status": 200,
+      "bytes": 819,
+      "title": "Loading...",
+      "hop": null,
+      "media": [],
+      "iframes": [],
+      "api": [],
+      "shell": true
+    },
+    "scripts": [
+      {
+        "url": "https://hgcloud.to/main.js?v=1.1.9",
+        "status": 200,
+        "bytes": 71214,
+        "packed": false,
+        "media": [],
+        "api": []
+      }
+    ],
+    "verdict": "opaco",
+    "detail": "shell de 819 B sin medio ni endpoint en 1 script(s)"
+  },
+  {
+    "embed": "https://voe.sx/e/e5vwmitwpit9",
+    "page": {
+      "status": 200,
+      "bytes": 125038,
+      "title": "Ver 149_1_DUB.mp4 - VOE | Content Delivery Network (CDN) & Video Cloud",
+      "hop": {
+        "url": "https://caseyseemavoid.com/e/e5vwmitwpit9",
+        "status": 200,
+        "bytes": 125038
+      },
+      "media": [
+        "https://test-videos.co.uk/vids/bigbuckbunny/mp4/av1/1080/Big_Buck_Bunny_1080_10s_5MB.mp4"
+      ],
+      "iframes": [],
+      "api": [
+        "/ajax/libs/html5shiv/3.7.3/html5shiv.min.js",
+        "/ajax/libs/jquery/3.7.1/jquery.min.js",
+        "/ajax/libs/bootstrap/5.3.3/js/bootstrap.bundle.min.js",
+        "/ajax/libs/vanilla-lazyload/"
+      ],
+      "shell": false
+    },
+    "scripts": [],
+    "verdict": "extraíble",
+    "detail": "el medio ya está en el HTML",
+    "hop": {
+      "url": "https://caseyseemavoid.com/e/e5vwmitwpit9",
+      "status": 200,
+      "bytes": 125038
+    }
+  },
+  {
+    "embed": "https://voe.sx/e/jktrpj39mfzh",
+    "page": {
+      "status": 200,
+      "bytes": 125050,
+      "title": "Ver 149_1_SUB.mp4 - VOE | Content Delivery Network (CDN) & Video Cloud",
+      "hop": {
+        "url": "https://caseyseemavoid.com/e/jktrpj39mfzh",
+        "status": 200,
+        "bytes": 125050
+      },
+      "media": [
+        "https://test-videos.co.uk/vids/bigbuckbunny/mp4/av1/1080/Big_Buck_Bunny_1080_10s_5MB.mp4"
+      ],
+      "iframes": [],
+      "api": [
+        "/ajax/libs/html5shiv/3.7.3/html5shiv.min.js",
+        "/ajax/libs/jquery/3.7.1/jquery.min.js",
+        "/ajax/libs/bootstrap/5.3.3/js/bootstrap.bundle.min.js",
+        "/ajax/libs/vanilla-lazyload/"
+      ],
+      "shell": false
+    },
+    "scripts": [],
+    "verdict": "extraíble",
+    "detail": "el medio ya está en el HTML",
+    "hop": {
+      "url": "https://caseyseemavoid.com/e/jktrpj39mfzh",
+      "status": 200,
+      "bytes": 125050
+    }
+  },
+  {
+    "embed": "https://voe.sx/e/nlxuec3rrl5q",
+    "page": {
+      "status": 200,
+      "bytes": 3140,
+      "title": "Confirme que es humano para iniciar el vídeo.",
+      "hop": {
+        "url": "https://caseyseemavoid.com/e/nlxuec3rrl5q",
+        "status": 200,
+        "bytes": 3140
+      },
+      "media": [],
+      "iframes": [],
+      "api": [],
+      "shell": false
+    },
+    "scripts": [
+      {
+        "url": "https://caseyseemavoid.com/js/altcha.min.js",
+        "status": 200,
+        "bytes": 113326,
+        "packed": false,
+        "media": [],
+        "api": []
+      }
+    ],
+    "verdict": "opaco",
+    "detail": "3140 B, ni medio ni API en el HTML ni en sus 1 script(s)",
+    "hop": {
+      "url": "https://caseyseemavoid.com/e/nlxuec3rrl5q",
+      "status": 200,
+      "bytes": 3140
+    }
+  },
+  {
+    "embed": "https://powvideo.org/embed-99ess8o65y66-800x400.html",
+    "page": {
+      "status": 403,
+      "bytes": 5719,
+      "title": "Just a moment...",
+      "hop": null,
+      "media": [],
+      "iframes": [],
+      "api": [],
+      "shell": false
+    },
+    "scripts": [],
+    "verdict": "sin-medida",
+    "detail": "reto de Cloudflare («Just a moment...»): no dice nada del visor desde esta IP"
+  },
+  {
+    "embed": "https://powvideo.org/embed-av39kc9o0w11-800x400.html",
+    "page": {
+      "status": 403,
+      "bytes": 5719,
+      "title": "Just a moment...",
+      "hop": null,
+      "media": [],
+      "iframes": [],
+      "api": [],
+      "shell": false
+    },
+    "scripts": [],
+    "verdict": "sin-medida",
+    "detail": "reto de Cloudflare («Just a moment...»): no dice nada del visor desde esta IP"
+  }
+]

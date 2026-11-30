@@ -1,6 +1,6 @@
 # Mega-semilla iptvgo.cc por países (SIN VERIFICAR, player_api Xtream)
 
-Fecha: 2026-11-30T20:09:14.417Z
+Fecha: 2026-11-30T20:33:06.247Z
 
 login: HTTP 200 · status Active
 panel: 33249 canales · 356 categorías
@@ -39,4 +39,4 @@ filtrado: 14 adulto · 18809 otras regiones · 3267 decoración/basura
 - Eventos: 4
 
 total: 10658 canales
-mega-semilla escrita: 7242 -> 10658
+mega-semilla escrita: 8309 -> 10658

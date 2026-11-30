@@ -1,42 +1,14 @@
 # Mega-semilla iptvgo.cc por países (SIN VERIFICAR, player_api Xtream)
 
-Fecha: 2026-11-28T23:40:19.345Z
+Fecha: 2026-11-30T19:18:32.240Z
 
 login: HTTP 200 · status Active
-panel: 33249 canales · 356 categorías
+panel: 0 canales · 356 categorías
 
-filtrado: 14 adulto · 18809 otras regiones · 2177 decoración/basura
+filtrado: 0 adulto · 0 otras regiones · 0 decoración/basura
 
 ## Canales por grupo
 
-- EE. UU.: 5127
-- 24/7: 2982
-- Canadá: 618
-- Caribe: 529
-- Brasil: 473
-- Plataformas: 281
-- México: 253
-- España: 207
-- Perú: 182
-- Argentina: 178
-- Latinoamérica: 132
-- Chile: 129
-- Colombia: 79
-- Rep. Dominicana: 77
-- Bolivia: 60
-- Honduras: 53
-- Venezuela: 48
-- Costa Rica: 46
-- Ecuador: 44
-- Paraguay: 35
-- Navidad: 34
-- Guatemala: 33
-- Uruguay: 31
-- El Salvador: 26
-- Puerto Rico: 21
-- Panamá: 21
-- Eventos: 16
-- Nicaragua: 14
 
-total: 11729 canales
-mega-semilla escrita: 9985 -> 11729
+total: 0 canales
+mega-semilla NO escrita: 0 < 1000 (guarda)

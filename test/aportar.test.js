@@ -476,3 +476,51 @@ test('si la base no responde, el formulario sigue usable con la lista de respald
   assert.equal(hosts.find((h) => h.code === 'filemoon').mode, 'generic',
     'Filemoon no tiene extractor dedicado: la lista de respaldo ya no lo dice');
 });
+
+/* ------------------------------------------------------------------ *
+ * Diagnóstico de la instalación cerrada
+ *
+ * En producción el Worker lee su configuración de Cloudflare, no del `.env`
+ * local (que está en .gitignore y nunca se despliega). Cuando falta una
+ * variable, /aportar se cierra; el mensaje tenía que decir CUÁL falta, porque
+ * «la URL y la clave» obliga a revisar las dos aunque solo falte una.
+ * ------------------------------------------------------------------ */
+
+test('cerrada sin nada: el banner nombra las dos variables', () => {
+  config.reload({});
+  const html = renderAportarPage({ open: false, missing: config.comunidadGap, hosts: [] });
+  assert.deepEqual(config.comunidadGap, ['SUPABASE_URL', 'SUPABASE_ANON_KEY']);
+  assert.match(html, /le falta <code>SUPABASE_URL<\/code> y <code>SUPABASE_ANON_KEY<\/code>/);
+  assert.match(html, /Aportes cerrados/, 'el botón sale deshabilitado y con su etiqueta');
+});
+
+test('cerrada con la URL puesta: el banner nombra SOLO la clave', () => {
+  config.reload({ SUPABASE_URL: 'https://ejemplo.supabase.co' });
+  assert.equal(config.comunidadConfigured, false);
+  assert.deepEqual(config.comunidadGap, ['SUPABASE_ANON_KEY'],
+    'este es el caso real del Worker desplegado: la URL viaja en [vars] de wrangler.toml');
+  const html = renderAportarPage({ open: false, missing: config.comunidadGap, hosts: [] });
+  assert.match(html, /le falta <code>SUPABASE_ANON_KEY<\/code>\./);
+  assert.doesNotMatch(html, /<code>SUPABASE_URL<\/code>/, 'no se menciona la que sí está');
+});
+
+test('la clave publishable nueva cuenta como clave y cierra el hueco', () => {
+  config.reload({
+    SUPABASE_URL: 'https://ejemplo.supabase.co',
+    SUPABASE_PUBLISHABLE_KEY: 'sb_publishable_de_prueba',
+  });
+  assert.equal(config.comunidadConfigured, true);
+  assert.deepEqual(config.comunidadGap, []);
+  assert.equal(config.supabaseAnonKey, 'sb_publishable_de_prueba',
+    'SUPABASE_ANON_KEY y SUPABASE_PUBLISHABLE_KEY son la misma cabecera apikey');
+});
+
+test('el hueco nunca revela el valor de una variable, solo su nombre', () => {
+  config.reload({
+    SUPABASE_URL: 'https://ejemplo.supabase.co',
+    SUPABASE_ANON_KEY: 'anon-super-secreta',
+  });
+  const html = renderAportarPage({ open: true, missing: config.comunidadGap, hosts: [] });
+  assert.doesNotMatch(html, /anon-super-secreta/);
+  assert.doesNotMatch(JSON.stringify(config.comunidadGap), /anon-super-secreta/);
+});

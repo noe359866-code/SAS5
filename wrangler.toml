@@ -9,11 +9,21 @@
 #   npx wrangler secret put TMDB_API_KEY        # o TMDB_ACCESS_TOKEN
 #   npx wrangler secret put OMDB_API_KEY        # opcional
 #
-# Aportes de la comunidad (supabase/comunidad.sql). Solo la URL y la clave
-# `anon`: el RLS limita la lectura a enlaces aprobados y vivos. La clave
-# `service_role` no va aquí nunca, la usan el bot y el webhook.
-#   npx wrangler secret put SUPABASE_URL
-#   npx wrangler secret put SUPABASE_ANON_KEY
+# Aportes de la comunidad (supabase/comunidad.sql).
+#
+# La URL del proyecto NO es un secreto: va en [vars] abajo, así que se despliega
+# sola y no hay que configurarla a mano. El RLS limita la lectura a enlaces
+# aprobados y vivos.
+#
+# La clave sí es un secreto y hay que ponerla UNA vez (sobrevive a los
+# despliegues). Vale cualquiera de estos dos nombres:
+#   npx wrangler secret put SUPABASE_ANON_KEY        # clave `anon` antigua
+#   npx wrangler secret put SUPABASE_PUBLISHABLE_KEY # clave `sb_publishable_…` nueva
+# Sin ella /aportar sale cerrado y el addon no consulta los aportes.
+#
+# La clave secreta (`SUPABASE_SECRET_KEY` / `service_role`) NO va en el Worker
+# nunca: la usa solo el verificador (scripts/verificar-aportes.mjs y el cron de
+# .github/workflows/verificar-aportes.yml, como secreto de Actions).
 
 name = "ramdonlatam"
 main = "worker.mjs"
@@ -29,6 +39,9 @@ CACHE_TTL_SECONDS = "21600"
 WATCH_REGION = "NI"
 WATCH_REGION_FALLBACK = "MX,US"
 TMDB_MIN_VOTE_COUNT = "500"
+# Proyecto Supabase de los aportes. Es la URL pública del proyecto: sin la
+# clave (secreto, ver arriba) no sirve para nada.
+SUPABASE_URL = "https://gywgaravynkrrjuzeqso.supabase.co"
 
 # Solo se conserva el logo requerido por el manifest del addon.
 [assets]

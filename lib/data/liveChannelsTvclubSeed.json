@@ -52,7 +52,7 @@
   "slug": "alf",
   "topic": "infantil",
   "country": "Latinoamérica",
-  "logo": "https://i.imgur.com/fWRs1gX.png",
+  "logo": "",
   "url": "http://m3u.tvcluboficial.com/free/ReachBot/Kip/28.m3u8"
  },
  {
@@ -68,7 +68,7 @@
   "slug": "amc-hd",
   "topic": "cine",
   "country": "Latinoamérica",
-  "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/34/AMC_logo_2019.svg/960px-AMC_logo_2019.svg.png",
+  "logo": "https://raw.githubusercontent.com/CINECITY2023/cinecity/refs/heads/cinecity.net/logos/cine/CHamc.png",
   "url": "http://m3u.tvcluboficial.com/free/ReachBot/Kip/33.m3u8"
  },
  {
@@ -76,7 +76,7 @@
   "slug": "america",
   "topic": "entretenimiento",
   "country": "Perú",
-  "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Am%C3%A9rica_TV_%28Nuevo_logo_Junio_2020%29.png/500px-Am%C3%A9rica_TV_%28Nuevo_logo_Junio_2020%29.png",
+  "logo": "",
   "url": "http://m3u.tvcluboficial.com/free/ReachBot/Kip/35.m3u8"
  },
  {
@@ -84,7 +84,7 @@
   "slug": "animal-planet",
   "topic": "documentales",
   "country": "Latinoamérica",
-  "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/20/2018_Animal_Planet_logo.svg/960px-2018_Animal_Planet_logo.svg.png",
+  "logo": "https://raw.githubusercontent.com/luiski90/luiskitv/refs/heads/main/logos/AnimalPlanet.png",
   "url": "http://m3u.tvcluboficial.com/free/ReachBot/Kip/41.m3u8"
  },
  {
@@ -92,7 +92,7 @@
   "slug": "animal-planet-hd",
   "topic": "documentales",
   "country": "Latinoamérica",
-  "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/20/2018_Animal_Planet_logo.svg/960px-2018_Animal_Planet_logo.svg.png",
+  "logo": "https://raw.githubusercontent.com/luiski90/luiskitv/refs/heads/main/logos/AnimalPlanet.png",
   "url": "http://m3u.tvcluboficial.com/free/ReachBot/Kip/42.m3u8"
  },
  {
@@ -132,7 +132,7 @@
   "slug": "az-cinema",
   "topic": "cine",
   "country": "Latinoamérica",
-  "logo": "https://logo.m3uassets.com/azcinema.png",
+  "logo": "",
   "url": "http://m3u.tvcluboficial.com/free/ReachBot/Kip/63.m3u8"
  },
  {
@@ -180,7 +180,7 @@
   "slug": "baby-tv",
   "topic": "infantil",
   "country": "Latinoamérica",
-  "logo": "https://upload.wikimedia.org/wikipedia/he/b/b8/LogoBabyIsrael.png",
+  "logo": "https://i.imgur.com/WxLHBwu.png",
   "url": "http://m3u.tvcluboficial.com/free/ReachBot/Kip/79.m3u8"
  },
  {
@@ -204,15 +204,15 @@
   "slug": "bein-sports-n",
   "topic": "deportes",
   "country": "Latinoamérica",
-  "logo": "https://logo.m3uassets.com/beinsportsn.png",
+  "logo": "",
   "url": "http://m3u.tvcluboficial.com/free/ReachBot/Kip/90.m3u8"
  },
  {
   "name": "Bob Esponja",
   "slug": "bob-esponja",
-  "topic": "entretenimiento",
+  "topic": "infantil",
   "country": "Latinoamérica",
-  "logo": "https://images.pluto.tv/channels/5f1aca0b4e448e00075e7c5e/colorLogoPNG.png",
+  "logo": "https://raw.githubusercontent.com/CINECITY2023/cinecity/refs/heads/cinecity.net/logos/infantil/CHbobesponja.png",
   "url": "http://m3u.tvcluboficial.com/free/ReachBot/Kip/96.m3u8"
  },
  {
@@ -236,7 +236,7 @@
   "slug": "canal-5",
   "topic": "entretenimiento",
   "country": "México",
-  "logo": "https://logo.m3uassets.com/canal5.png",
+  "logo": "",
   "url": "http://m3u.tvcluboficial.com/free/ReachBot/Kip/106.m3u8"
  },
  {
@@ -244,7 +244,7 @@
   "slug": "canal-5-hd",
   "topic": "entretenimiento",
   "country": "México",
-  "logo": "https://logo.m3uassets.com/canal5.png",
+  "logo": "",
   "url": "http://m3u.tvcluboficial.com/free/ReachBot/Kip/108.m3u8"
  },
  {
@@ -260,7 +260,7 @@
   "slug": "las-estrellas",
   "topic": "entretenimiento",
   "country": "México",
-  "logo": "https://i.imgur.com/g5ShxZ7.png",
+  "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4a/Las_Estrellas_logo.svg/320px-Las_Estrellas_logo.svg.png",
   "url": "http://m3u.tvcluboficial.com/free/ReachBot/Kip/114.m3u8"
  },
  {
@@ -276,7 +276,7 @@
   "slug": "caracol",
   "topic": "entretenimiento",
   "country": "Colombia",
-  "logo": "https://logo.m3uassets.com/caracol.png",
+  "logo": "https://i.imgur.com/WbfdJbk.png",
   "url": "http://m3u.tvcluboficial.com/free/ReachBot/Kip/126.m3u8"
  },
  {
@@ -308,7 +308,7 @@
   "slug": "cartoonito",
   "topic": "infantil",
   "country": "Latinoamérica",
-  "logo": "https://i.imgur.com/6vYWCD0.png",
+  "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/cartoonito-us.png",
   "url": "http://m3u.tvcluboficial.com/free/ReachBot/Kip/134.m3u8"
  },
  {
@@ -364,7 +364,7 @@
   "slug": "cine-comedia",
   "topic": "cine",
   "country": "Latinoamérica",
-  "logo": "https://images.pluto.tv/channels/5f12101f0b12f00007844c7c/colorLogoPNG_1732662798298.png",
+  "logo": "",
   "url": "http://m3u.tvcluboficial.com/free/ReachBot/Kip/161.m3u8"
  },
  {
@@ -604,7 +604,7 @@
   "slug": "discovery-channel",
   "topic": "documentales",
   "country": "Latinoamérica",
-  "logo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/Discovery_Channel_-_Logo_2019.svg/960px-Discovery_Channel_-_Logo_2019.svg.png",
+  "logo": "https://docdog.top/logo/countries/latino/discoverychannel.png",
   "url": "http://m3u.tvcluboficial.com/free/ReachBot/Kip/247.m3u8"
  },
  {
@@ -612,7 +612,7 @@
   "slug": "discovery-channel-hd",
   "topic": "documentales",
   "country": "Latinoamérica",
-  "logo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/Discovery_Channel_-_Logo_2019.svg/960px-Discovery_Channel_-_Logo_2019.svg.png",
+  "logo": "https://docdog.top/logo/countries/latino/discoverychannel.png",
   "url": "http://m3u.tvcluboficial.com/free/ReachBot/Kip/251.m3u8"
  },
  {
@@ -620,7 +620,7 @@
   "slug": "discovery-civilization",
   "topic": "documentales",
   "country": "Latinoamérica",
-  "logo": "https://i.imgur.com/41eTvi8.png",
+  "logo": "",
   "url": "http://m3u.tvcluboficial.com/free/ReachBot/Kip/252.m3u8"
  },
  {
@@ -644,7 +644,7 @@
   "slug": "discovery-kids",
   "topic": "infantil",
   "country": "Latinoamérica",
-  "logo": "https://ltsk-cdn.s3.eu-west-1.amazonaws.com/jumpstart/Temp_Live/cdn/HLS/Channel/transparentImages/Discovery%20Kids.png",
+  "logo": "https://docdog.top/logo/countries/latino/discoverykids.png",
   "url": "http://m3u.tvcluboficial.com/free/ReachBot/Kip/264.m3u8"
  },
  {
@@ -668,7 +668,7 @@
   "slug": "discovery-theater-hd",
   "topic": "documentales",
   "country": "Latinoamérica",
-  "logo": "https://i.imgur.com/T07gvEb.png",
+  "logo": "https://docdog.top/logo/countries/latino/discoverytheater.png",
   "url": "http://m3u.tvcluboficial.com/free/ReachBot/Kip/271.m3u8"
  },
  {
@@ -676,7 +676,7 @@
   "slug": "discovery-turbo",
   "topic": "documentales",
   "country": "Latinoamérica",
-  "logo": "https://i.imgur.com/osCVMop.png",
+  "logo": "https://docdog.top/logo/countries/latino/discoveryturbo.png",
   "url": "http://m3u.tvcluboficial.com/free/ReachBot/Kip/274.m3u8"
  },
  {
@@ -684,7 +684,7 @@
   "slug": "discovery-turbo-hd",
   "topic": "documentales",
   "country": "Latinoamérica",
-  "logo": "https://i.imgur.com/osCVMop.png",
+  "logo": "https://docdog.top/logo/countries/latino/discoveryturbo.png",
   "url": "http://m3u.tvcluboficial.com/free/ReachBot/Kip/275.m3u8"
  },
  {
@@ -696,19 +696,11 @@
   "url": "http://m3u.tvcluboficial.com/free/ReachBot/Kip/276.m3u8"
  },
  {
-  "name": "Disney Channel",
-  "slug": "disney-channel",
-  "topic": "infantil",
-  "country": "Latinoamérica",
-  "logo": "https://docdog.top/logo/countries/latino/disneychannel.png",
-  "url": "http://m3u.tvcluboficial.com/free/ReachBot/Kip/280.m3u8"
- },
- {
   "name": "Disney Junior",
   "slug": "disney-junior",
   "topic": "infantil",
   "country": "Latinoamérica",
-  "logo": "https://upload.wikimedia.org/wikipedia/commons/e/e3/2024_Disney_Jr._Logo.svg",
+  "logo": "https://logo.m3uassets.com/disneyjr.png",
   "url": "http://m3u.tvcluboficial.com/free/ReachBot/Kip/284.m3u8"
  },
  {
@@ -716,7 +708,7 @@
   "slug": "disney-junior-hd",
   "topic": "infantil",
   "country": "Latinoamérica",
-  "logo": "https://upload.wikimedia.org/wikipedia/commons/e/e3/2024_Disney_Jr._Logo.svg",
+  "logo": "https://logo.m3uassets.com/disneyjr.png",
   "url": "http://m3u.tvcluboficial.com/free/ReachBot/Kip/287.m3u8"
  },
  {
@@ -732,7 +724,7 @@
   "slug": "doraemon",
   "topic": "anime",
   "country": "Latinoamérica",
-  "logo": "https://upload.wikimedia.org/wikipedia/commons/0/01/Doraemon_Merch_EN_Logo.svg",
+  "logo": "",
   "url": "http://m3u.tvcluboficial.com/free/ReachBot/Kip/297.m3u8"
  },
  {
@@ -788,7 +780,7 @@
   "slug": "dsports-2",
   "topic": "deportes",
   "country": "Latinoamérica",
-  "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/10/DIRECTV_Sports_2_Latin_America_%282018%29.svg/960px-DIRECTV_Sports_2_Latin_America_%282018%29.svg.png",
+  "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/ca/DirecTV_Sports_Latin_America_%282018%29.png/960px-DirecTV_Sports_Latin_America_%282018%29.png",
   "url": "http://m3u.tvcluboficial.com/free/ReachBot/Kip/315.m3u8"
  },
  {
@@ -796,7 +788,7 @@
   "slug": "dsports-2-hd",
   "topic": "deportes",
   "country": "Latinoamérica",
-  "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/10/DIRECTV_Sports_2_Latin_America_%282018%29.svg/960px-DIRECTV_Sports_2_Latin_America_%282018%29.svg.png",
+  "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/ca/DirecTV_Sports_Latin_America_%282018%29.png/960px-DirecTV_Sports_Latin_America_%282018%29.png",
   "url": "http://m3u.tvcluboficial.com/free/ReachBot/Kip/317.m3u8"
  },
  {
@@ -884,7 +876,7 @@
   "slug": "el-gourmet",
   "topic": "entretenimiento",
   "country": "Latinoamérica",
-  "logo": "https://logo.m3uassets.com/elgourmet.png",
+  "logo": "https://raw.githubusercontent.com/CINECITY2023/cinecity/refs/heads/cinecity.net/logos/cultura/CHelgourmet.png",
   "url": "http://m3u.tvcluboficial.com/free/ReachBot/Kip/349.m3u8"
  },
  {
@@ -892,13 +884,13 @@
   "slug": "el-nueve-9",
   "topic": "entretenimiento",
   "country": "Argentina",
-  "logo": "https://i.imgur.com/cJHP7bU.png",
+  "logo": "",
   "url": "http://m3u.tvcluboficial.com/free/ReachBot/Kip/353.m3u8"
  },
  {
-  "name": "El Pajaro Loco",
+  "name": "El Pájaro Loco",
   "slug": "el-pajaro-loco",
-  "topic": "entretenimiento",
+  "topic": "infantil",
   "country": "Latinoamérica",
   "logo": "",
   "url": "http://m3u.tvcluboficial.com/free/ReachBot/Kip/355.m3u8"
@@ -924,7 +916,7 @@
   "slug": "el-trece-13",
   "topic": "entretenimiento",
   "country": "Chile",
-  "logo": "https://i.imgur.com/TrgBAdA.png",
+  "logo": "",
   "url": "http://m3u.tvcluboficial.com/free/ReachBot/Kip/360.m3u8"
  },
  {
@@ -932,7 +924,7 @@
   "slug": "el-trece",
   "topic": "entretenimiento",
   "country": "Argentina",
-  "logo": "https://i.imgur.com/TrgBAdA.png",
+  "logo": "https://raw.githubusercontent.com/CINECITY2023/cinecity/refs/heads/cinecity.net/logos/buenos-aires/CHeltrece.png",
   "url": "http://m3u.tvcluboficial.com/free/ReachBot/Kip/362.m3u8"
  },
  {
@@ -948,7 +940,7 @@
   "slug": "espn-1-sur",
   "topic": "deportes",
   "country": "Latinoamérica",
-  "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/ESPN_wordmark.svg/960px-ESPN_wordmark.svg.png",
+  "logo": "",
   "url": "http://m3u.tvcluboficial.com/free/ReachBot/Kip/368.m3u8"
  },
  {
@@ -956,7 +948,7 @@
   "slug": "espn-2-sur",
   "topic": "deportes",
   "country": "Latinoamérica",
-  "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bf/ESPN2_logo.svg/960px-ESPN2_logo.svg.png",
+  "logo": "",
   "url": "http://m3u.tvcluboficial.com/free/ReachBot/Kip/372.m3u8"
  },
  {
@@ -972,7 +964,7 @@
   "slug": "espn-2-mexico",
   "topic": "deportes",
   "country": "México",
-  "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bf/ESPN2_logo.svg/960px-ESPN2_logo.svg.png",
+  "logo": "",
   "url": "http://m3u.tvcluboficial.com/free/ReachBot/Kip/378.m3u8"
  },
  {
@@ -996,7 +988,7 @@
   "slug": "espn-1-mexico",
   "topic": "deportes",
   "country": "México",
-  "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/ESPN_wordmark.svg/960px-ESPN_wordmark.svg.png",
+  "logo": "",
   "url": "http://m3u.tvcluboficial.com/free/ReachBot/Kip/401.m3u8"
  },
  {
@@ -1084,7 +1076,7 @@
   "slug": "fox-sports-1-sur",
   "topic": "deportes",
   "country": "Latinoamérica",
-  "logo": "https://i.imgur.com/O9BapV9.png",
+  "logo": "",
   "url": "http://m3u.tvcluboficial.com/free/ReachBot/Kip/435.m3u8"
  },
  {
@@ -1100,7 +1092,7 @@
   "slug": "fox-sports-2-hd",
   "topic": "deportes",
   "country": "Latinoamérica",
-  "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/38/FS2_logo_2015.svg/960px-FS2_logo_2015.svg.png",
+  "logo": "https://imgx.fubo.tv/station_logos/fs2_c.png",
   "url": "http://m3u.tvcluboficial.com/free/ReachBot/Kip/439.m3u8"
  },
  {
@@ -1108,7 +1100,7 @@
   "slug": "fox-sports-2-mexico",
   "topic": "deportes",
   "country": "México",
-  "logo": "https://static.wikia.nocookie.net/logopedia/images/7/73/Fox_Sports_2_MX.svg",
+  "logo": "",
   "url": "http://m3u.tvcluboficial.com/free/ReachBot/Kip/441.m3u8"
  },
  {
@@ -1124,7 +1116,7 @@
   "slug": "fox-sports-3-mexico",
   "topic": "deportes",
   "country": "México",
-  "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a9/Fox_sports_3_logo.svg/960px-Fox_sports_3_logo.svg.png",
+  "logo": "",
   "url": "http://m3u.tvcluboficial.com/free/ReachBot/Kip/448.m3u8"
  },
  {
@@ -1132,7 +1124,7 @@
   "slug": "fox-sports-1-hd-sur",
   "topic": "deportes",
   "country": "Latinoamérica",
-  "logo": "https://i.imgur.com/O9BapV9.png",
+  "logo": "",
   "url": "http://m3u.tvcluboficial.com/free/ReachBot/Kip/452.m3u8"
  },
  {
@@ -1140,7 +1132,7 @@
   "slug": "fox-sports-hd",
   "topic": "deportes",
   "country": "Latinoamérica",
-  "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0c/FOX_Sports_logo.svg/960px-FOX_Sports_logo.svg.png",
+  "logo": "https://logo.m3uassets.com/foxsports.png",
   "url": "http://m3u.tvcluboficial.com/free/ReachBot/Kip/454.m3u8"
  },
  {
@@ -1148,7 +1140,7 @@
   "slug": "fox-sports-1-mexico",
   "topic": "deportes",
   "country": "México",
-  "logo": "https://i.imgur.com/O9BapV9.png",
+  "logo": "",
   "url": "http://m3u.tvcluboficial.com/free/ReachBot/Kip/456.m3u8"
  },
  {
@@ -1156,7 +1148,7 @@
   "slug": "fox-sports-premium",
   "topic": "deportes",
   "country": "Latinoamérica",
-  "logo": "https://i.imgur.com/3lOZWeD.png",
+  "logo": "",
   "url": "http://m3u.tvcluboficial.com/free/ReachBot/Kip/461.m3u8"
  },
  {
@@ -1164,7 +1156,7 @@
   "slug": "fox-sports-premium-hd",
   "topic": "deportes",
   "country": "Latinoamérica",
-  "logo": "https://i.imgur.com/3lOZWeD.png",
+  "logo": "",
   "url": "http://m3u.tvcluboficial.com/free/ReachBot/Kip/463.m3u8"
  },
  {
@@ -1188,7 +1180,7 @@
   "slug": "fox-sports-3-sur",
   "topic": "deportes",
   "country": "Latinoamérica",
-  "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a9/Fox_sports_3_logo.svg/960px-Fox_sports_3_logo.svg.png",
+  "logo": "",
   "url": "http://m3u.tvcluboficial.com/free/ReachBot/Kip/468.m3u8"
  },
  {
@@ -1196,7 +1188,7 @@
   "slug": "friends",
   "topic": "entretenimiento",
   "country": "Latinoamérica",
-  "logo": "https://jiotvimages.cdn.jio.com/dare_images/images/Friends_TV.png",
+  "logo": "",
   "url": "http://m3u.tvcluboficial.com/free/ReachBot/Kip/470.m3u8"
  },
  {
@@ -1204,7 +1196,7 @@
   "slug": "fox-sports-1-hd",
   "topic": "deportes",
   "country": "EE. UU.",
-  "logo": "https://logo.m3uassets.com/foxsport1.png",
+  "logo": "https://i.imgur.com/O9BapV9.png",
   "url": "http://m3u.tvcluboficial.com/free/ReachBot/Kip/471.m3u8"
  },
  {
@@ -1212,7 +1204,7 @@
   "slug": "fx",
   "topic": "cine",
   "country": "Latinoamérica",
-  "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/FX_International_logo.svg/960px-FX_International_logo.svg.png",
+  "logo": "https://raw.githubusercontent.com/CINECITY2023/cinecity/refs/heads/cinecity.net/logos/cine/CHfx.png",
   "url": "http://m3u.tvcluboficial.com/free/ReachBot/Kip/474.m3u8"
  },
  {
@@ -1260,8 +1252,16 @@
   "slug": "garfield",
   "topic": "infantil",
   "country": "Latinoamérica",
-  "logo": "https://i.imgur.com/9AMWllZ.png",
+  "logo": "",
   "url": "http://m3u.tvcluboficial.com/free/ReachBot/Kip/486.m3u8"
+ },
+ {
+  "name": "Gol TVHD",
+  "slug": "gol-tvhd",
+  "topic": "deportes",
+  "country": "Latinoamérica",
+  "logo": "",
+  "url": "http://m3u.tvcluboficial.com/free/ReachBot/Kip/492.m3u8"
  },
  {
   "name": "Golden HD",
@@ -1284,7 +1284,7 @@
   "slug": "golden-premier-1",
   "topic": "cine",
   "country": "Latinoamérica",
-  "logo": "https://logo.m3uassets.com/goldenpremier.png",
+  "logo": "",
   "url": "http://m3u.tvcluboficial.com/free/ReachBot/Kip/500.m3u8"
  },
  {
@@ -1292,7 +1292,7 @@
   "slug": "golden-premier-2",
   "topic": "cine",
   "country": "Latinoamérica",
-  "logo": "https://logo.m3uassets.com/goldenpremier.png",
+  "logo": "",
   "url": "http://m3u.tvcluboficial.com/free/ReachBot/Kip/502.m3u8"
  },
  {
@@ -1300,7 +1300,7 @@
   "slug": "golf-channel-hd",
   "topic": "deportes",
   "country": "Latinoamérica",
-  "logo": "https://logo.m3uassets.com/sgolfchannel.png",
+  "logo": "https://logo.m3uassets.com/golfchannel.png",
   "url": "http://m3u.tvcluboficial.com/free/ReachBot/Kip/504.m3u8"
  },
  {
@@ -1308,7 +1308,7 @@
   "slug": "h2",
   "topic": "documentales",
   "country": "Latinoamérica",
-  "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c9/History2_logo_%282022%29.svg/500px-History2_logo_%282022%29.svg.png",
+  "logo": "",
   "url": "http://m3u.tvcluboficial.com/free/ReachBot/Kip/509.m3u8"
  },
  {
@@ -1332,7 +1332,7 @@
   "slug": "hbo-2-hd",
   "topic": "cine",
   "country": "Latinoamérica",
-  "logo": "https://www.izzigo.tv/images/repository/172/16975172-LOGO-m.png",
+  "logo": "https://docdog.top/logo/countries/latino/hbo.png",
   "url": "http://m3u.tvcluboficial.com/free/ReachBot/Kip/520.m3u8"
  },
  {
@@ -1356,7 +1356,7 @@
   "slug": "hbo-hd",
   "topic": "cine",
   "country": "Latinoamérica",
-  "logo": "https://www.izzigo.tv/images/repository/151/6723151-LOGO-m.png",
+  "logo": "https://docdog.top/logo/countries/latino/hbo.png",
   "url": "http://m3u.tvcluboficial.com/free/ReachBot/Kip/527.m3u8"
  },
  {
@@ -1428,7 +1428,7 @@
   "slug": "hey-arnold",
   "topic": "infantil",
   "country": "Latinoamérica",
-  "logo": "https://images.pluto.tv/channels/66c79221b1a34600087e264d/colorLogoPNG.png",
+  "logo": "",
   "url": "http://m3u.tvcluboficial.com/free/ReachBot/Kip/551.m3u8"
  },
  {
@@ -1444,7 +1444,7 @@
   "slug": "history-channel",
   "topic": "documentales",
   "country": "Latinoamérica",
-  "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f5/History_Logo.svg/500px-History_Logo.svg.png",
+  "logo": "https://logo.m3uassets.com/historychannel.png",
   "url": "http://m3u.tvcluboficial.com/free/ReachBot/Kip/558.m3u8"
  },
  {
@@ -1484,7 +1484,7 @@
   "slug": "investigation-discovery",
   "topic": "documentales",
   "country": "Latinoamérica",
-  "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/35/InvestigationDiscoveryLogo2020.svg/960px-InvestigationDiscoveryLogo2020.svg.png",
+  "logo": "https://logo.m3uassets.com/investigationdiscovery.png",
   "url": "http://m3u.tvcluboficial.com/free/ReachBot/Kip/579.m3u8"
  },
  {
@@ -1508,7 +1508,7 @@
   "slug": "la-1-hd",
   "topic": "entretenimiento",
   "country": "España",
-  "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b6/La_1_2026.svg/500px-La_1_2026.svg.png",
+  "logo": "",
   "url": "http://m3u.tvcluboficial.com/free/ReachBot/Kip/588.m3u8"
  },
  {
@@ -1516,7 +1516,7 @@
   "slug": "la-2-hd",
   "topic": "entretenimiento",
   "country": "España",
-  "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/aa/La_2_2026.svg/500px-La_2_2026.svg.png",
+  "logo": "",
   "url": "http://m3u.tvcluboficial.com/free/ReachBot/Kip/589.m3u8"
  },
  {
@@ -1724,7 +1724,7 @@
   "slug": "mr-bean",
   "topic": "entretenimiento",
   "country": "Latinoamérica",
-  "logo": "https://static.wikia.nocookie.net/logopedia/images/2/25/Mr._Bean_Animated_Series_stacked_logo.png",
+  "logo": "",
   "url": "http://m3u.tvcluboficial.com/free/ReachBot/Kip/670.m3u8"
  },
  {
@@ -1732,7 +1732,7 @@
   "slug": "mtv",
   "topic": "musica",
   "country": "Latinoamérica",
-  "logo": "https://logo.m3uassets.com/mtv.png",
+  "logo": "https://raw.githubusercontent.com/CINECITY2023/cinecity/refs/heads/cinecity.net/logos/reality/CHmtv.png",
   "url": "http://m3u.tvcluboficial.com/free/ReachBot/Kip/673.m3u8"
  },
  {
@@ -1748,7 +1748,7 @@
   "slug": "multimedios",
   "topic": "entretenimiento",
   "country": "México",
-  "logo": "https://logo.m3uassets.com/multimedios.png",
+  "logo": "",
   "url": "http://m3u.tvcluboficial.com/free/ReachBot/Kip/690.m3u8"
  },
  {
@@ -1772,7 +1772,7 @@
   "slug": "naruto",
   "topic": "anime",
   "country": "Latinoamérica",
-  "logo": "https://i.imgur.com/M8X3Kvc.png",
+  "logo": "https://raw.githubusercontent.com/CINECITY2023/cinecity/refs/heads/cinecity.net/logos/animacion/CHnaruto.png",
   "url": "http://m3u.tvcluboficial.com/free/ReachBot/Kip/702.m3u8"
  },
  {
@@ -1780,7 +1780,7 @@
   "slug": "nat-geo",
   "topic": "documentales",
   "country": "Latinoamérica",
-  "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/Natgeologo.svg/960px-Natgeologo.svg.png",
+  "logo": "https://www.greyboxcreative.com/wp-content/uploads/2020/01/National-Geographic-logo.jpg.webp",
   "url": "http://m3u.tvcluboficial.com/free/ReachBot/Kip/703.m3u8"
  },
  {
@@ -1796,7 +1796,7 @@
   "slug": "nat-geo-wild",
   "topic": "documentales",
   "country": "Latinoamérica",
-  "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/National_Geographic_Wild_logo.svg/960px-National_Geographic_Wild_logo.svg.png",
+  "logo": "https://logo.m3uassets.com/natgeowild.png",
   "url": "http://m3u.tvcluboficial.com/free/ReachBot/Kip/709.m3u8"
  },
  {
@@ -1828,7 +1828,7 @@
   "slug": "nick-jr",
   "topic": "infantil",
   "country": "Latinoamérica",
-  "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/Nick_Jr._logo_2023_(outline).svg/960px-Nick_Jr._logo_2023_(outline).svg.png",
+  "logo": "https://raw.githubusercontent.com/CINECITY2023/cinecity/refs/heads/cinecity.net/logos/infantil/CHnickjr.png",
   "url": "http://m3u.tvcluboficial.com/free/ReachBot/Kip/729.m3u8"
  },
  {
@@ -1836,7 +1836,7 @@
   "slug": "nicktoons",
   "topic": "infantil",
   "country": "Latinoamérica",
-  "logo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Nicktoons_Logo_2023.svg/1920px-Nicktoons_Logo_2023.svg.png",
+  "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/97/Nicktoons_logo_%282023%29.svg/330px-Nicktoons_logo_%282023%29.svg.png",
   "url": "http://m3u.tvcluboficial.com/free/ReachBot/Kip/735.m3u8"
  },
  {
@@ -1844,12 +1844,12 @@
   "slug": "nickelodeon",
   "topic": "infantil",
   "country": "Latinoamérica",
-  "logo": "https://i.imgur.com/08ZUI9k.png",
+  "logo": "https://raw.githubusercontent.com/CINECITY2023/cinecity/refs/heads/cinecity.net/logos/infantil/CHnickelodeon.png",
   "url": "http://m3u.tvcluboficial.com/free/ReachBot/Kip/736.m3u8"
  },
  {
-  "name": "247 Nosotros Los Guapos",
-  "slug": "247-nosotros-los-guapos",
+  "name": "Nosotros Los Guapos",
+  "slug": "nosotros-los-guapos",
   "topic": "entretenimiento",
   "country": "Latinoamérica",
   "logo": "",
@@ -1892,7 +1892,7 @@
   "slug": "peppa-pig",
   "topic": "infantil",
   "country": "Latinoamérica",
-  "logo": "https://images.pluto.tv/channels/5d14fb6c84dd37df3b4290c5/colorLogoPNG_1730733871298.png",
+  "logo": "",
   "url": "http://m3u.tvcluboficial.com/free/ReachBot/Kip/760.m3u8"
  },
  {
@@ -1916,7 +1916,7 @@
   "slug": "pokemon",
   "topic": "anime",
   "country": "Latinoamérica",
-  "logo": "https://i.imgur.com/GEbRABE.png",
+  "logo": "https://raw.githubusercontent.com/CINECITY2023/cinecity/refs/heads/cinecity.net/logos/animacion/CHpokemon.png",
   "url": "http://m3u.tvcluboficial.com/free/ReachBot/Kip/773.m3u8"
  },
  {
@@ -1932,7 +1932,7 @@
   "slug": "rcn",
   "topic": "entretenimiento",
   "country": "Colombia",
-  "logo": "https://i.imgur.com/5PhTaHp.png",
+  "logo": "https://raw.githubusercontent.com/CINECITY2023/cinecity/refs/heads/cinecity.net/logos/canales-internacionales/CHrcncolombia.png",
   "url": "http://m3u.tvcluboficial.com/free/ReachBot/Kip/785.m3u8"
  },
  {
@@ -1948,7 +1948,7 @@
   "slug": "rugrats",
   "topic": "infantil",
   "country": "Latinoamérica",
-  "logo": "https://images.pluto.tv/channels/5ea7215005d66d0007e8128a/colorLogoPNG.png",
+  "logo": "https://raw.githubusercontent.com/CINECITY2023/cinecity/refs/heads/cinecity.net/logos/infantil/CHrugrats.png",
   "url": "http://m3u.tvcluboficial.com/free/ReachBot/Kip/797.m3u8"
  },
  {
@@ -2004,7 +2004,7 @@
   "slug": "sony",
   "topic": "entretenimiento",
   "country": "Latinoamérica",
-  "logo": "https://logo.m3uassets.com/sony.png",
+  "logo": "",
   "url": "http://m3u.tvcluboficial.com/free/ReachBot/Kip/815.m3u8"
  },
  {
@@ -2012,7 +2012,7 @@
   "slug": "sony-hd",
   "topic": "entretenimiento",
   "country": "Latinoamérica",
-  "logo": "https://logo.m3uassets.com/sony.png",
+  "logo": "",
   "url": "http://m3u.tvcluboficial.com/free/ReachBot/Kip/818.m3u8"
  },
  {
@@ -2094,14 +2094,6 @@
   "country": "Latinoamérica",
   "logo": "https://logo.m3uassets.com/tcm.png",
   "url": "http://m3u.tvcluboficial.com/free/ReachBot/Kip/862.m3u8"
- },
- {
-  "name": "Teen Nick",
-  "slug": "teen-nick",
-  "topic": "infantil",
-  "country": "Latinoamérica",
-  "logo": "",
-  "url": "http://m3u.tvcluboficial.com/free/ReachBot/Kip/865.m3u8"
  },
  {
   "name": "Teleamazonas",
@@ -2204,7 +2196,7 @@
   "slug": "tnt-sports",
   "topic": "deportes",
   "country": "Argentina",
-  "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d3/TNT_Sports_2021_logo.svg/960px-TNT_Sports_2021_logo.svg.png",
+  "logo": "https://github.com/tv-logo/tv-logos/blob/main/countries/united-kingdom/tnt-sports-1-uk.png?raw=true",
   "url": "http://m3u.tvcluboficial.com/free/ReachBot/Kip/934.m3u8"
  },
  {
@@ -2280,6 +2272,14 @@
   "url": "http://m3u.tvcluboficial.com/free/ReachBot/Kip/957.m3u8"
  },
  {
+  "name": "CH TVChile",
+  "slug": "ch-tvchile",
+  "topic": "entretenimiento",
+  "country": "Latinoamérica",
+  "logo": "",
+  "url": "http://m3u.tvcluboficial.com/free/ReachBot/Kip/958.m3u8"
+ },
+ {
   "name": "TVCDeportes",
   "slug": "tvcdeportes",
   "topic": "deportes",
@@ -2336,14 +2336,6 @@
   "url": "http://m3u.tvcluboficial.com/free/ReachBot/Kip/988.m3u8"
  },
  {
-  "name": "Universal Comedy HD",
-  "slug": "universal-comedy-hd",
-  "topic": "entretenimiento",
-  "country": "Latinoamérica",
-  "logo": "https://logo.m3uassets.com/universalcomedy.png",
-  "url": "http://m3u.tvcluboficial.com/free/ReachBot/Kip/992.m3u8"
- },
- {
   "name": "Universal Crime HD",
   "slug": "universal-crime-hd",
   "topic": "entretenimiento",
@@ -2360,22 +2352,6 @@
   "url": "http://m3u.tvcluboficial.com/free/ReachBot/Kip/1003.m3u8"
  },
  {
-  "name": "Universal Reality HD",
-  "slug": "universal-reality-hd",
-  "topic": "entretenimiento",
-  "country": "Latinoamérica",
-  "logo": "https://logo.m3uassets.com/universalreality.png",
-  "url": "http://m3u.tvcluboficial.com/free/ReachBot/Kip/1006.m3u8"
- },
- {
-  "name": "Univision",
-  "slug": "univision",
-  "topic": "entretenimiento",
-  "country": "EE. UU.",
-  "logo": "https://raw.githubusercontent.com/luiski90/luiskitv/refs/heads/main/logos/Univision.png",
-  "url": "http://m3u.tvcluboficial.com/free/ReachBot/Kip/1009.m3u8"
- },
- {
   "name": "Univision Tlnovelas",
   "slug": "univision-tlnovelas",
   "topic": "entretenimiento",
@@ -2390,6 +2366,14 @@
   "country": "Colombia",
   "logo": "",
   "url": "http://m3u.tvcluboficial.com/free/ReachBot/Kip/1014.m3u8"
+ },
+ {
+  "name": "VH 1",
+  "slug": "vh-1",
+  "topic": "entretenimiento",
+  "country": "Latinoamérica",
+  "logo": "https://logo.m3uassets.com/vh1.png",
+  "url": "http://m3u.tvcluboficial.com/free/ReachBot/Kip/1016.m3u8"
  },
  {
   "name": "Warner Channel",
@@ -2452,8 +2436,16 @@
   "slug": "yu-gi-oh",
   "topic": "anime",
   "country": "Latinoamérica",
-  "logo": "https://provider-static.plex.tv/epg/cms/production/e10f9ed3-8112-4287-8355-cc00be4413a8/Wurl_Yu-Gi-Oh_Channel_Logo_light_Astridrdx.png",
+  "logo": "https://images.pluto.tv/channels/5fceaab478f2af00080ff51f/colorLogoPNG.png",
   "url": "http://m3u.tvcluboficial.com/free/ReachBot/Kip/1052.m3u8"
+ },
+ {
+  "name": "Gol TVEC",
+  "slug": "gol-tvec",
+  "topic": "deportes",
+  "country": "Latinoamérica",
+  "logo": "",
+  "url": "http://m3u.tvcluboficial.com/free/ReachBot/Kip/1060.m3u8"
  },
  {
   "name": "ATV HD",
@@ -2468,7 +2460,7 @@
   "slug": "panamericana",
   "topic": "entretenimiento",
   "country": "Perú",
-  "logo": "https://logo.m3uassets.com/panamericana.png",
+  "logo": "",
   "url": "http://m3u.tvcluboficial.com/free/ReachBot/Kip/1064.m3u8"
  },
  {
@@ -2484,7 +2476,7 @@
   "slug": "america",
   "topic": "entretenimiento",
   "country": "Argentina",
-  "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Am%C3%A9rica_TV_%28Nuevo_logo_Junio_2020%29.png/500px-Am%C3%A9rica_TV_%28Nuevo_logo_Junio_2020%29.png",
+  "logo": "",
   "url": "http://m3u.tvcluboficial.com/free/ReachBot/Kip/1068.m3u8"
  },
  {
@@ -2492,7 +2484,7 @@
   "slug": "espn-4-sur",
   "topic": "deportes",
   "country": "Latinoamérica",
-  "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/ESPN_4_logo.svg/960px-ESPN_4_logo.svg.png",
+  "logo": "",
   "url": "http://m3u.tvcluboficial.com/free/ReachBot/Kip/1069.m3u8"
  },
  {
@@ -2588,7 +2580,7 @@
   "slug": "guatevision",
   "topic": "entretenimiento",
   "country": "Guatemala",
-  "logo": "https://logo.m3uassets.com/guatevision.png",
+  "logo": "https://i.imgur.com/mbmHPnO.png",
   "url": "http://m3u.tvcluboficial.com/free/ReachBot/Kip/1089.m3u8"
  },
  {
@@ -2660,7 +2652,7 @@
   "slug": "espn-7-hd",
   "topic": "deportes",
   "country": "Latinoamérica",
-  "logo": "https://logo.m3uassets.com/espn7.png",
+  "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/ESPN_wordmark.svg/960px-ESPN_wordmark.svg.png",
   "url": "http://m3u.tvcluboficial.com/free/ReachBot/Kip/1106.m3u8"
  },
  {
@@ -2668,7 +2660,7 @@
   "slug": "espn-1",
   "topic": "deportes",
   "country": "Colombia",
-  "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/ESPN_wordmark.svg/960px-ESPN_wordmark.svg.png",
+  "logo": "",
   "url": "http://m3u.tvcluboficial.com/free/ReachBot/Kip/1107.m3u8"
  },
  {
@@ -2684,7 +2676,7 @@
   "slug": "espn-3-mexico",
   "topic": "deportes",
   "country": "México",
-  "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/51/ESPN3_Logo.png/960px-ESPN3_Logo.png",
+  "logo": "",
   "url": "http://m3u.tvcluboficial.com/free/ReachBot/Kip/1110.m3u8"
  },
  {
@@ -2692,7 +2684,7 @@
   "slug": "espn-1",
   "topic": "deportes",
   "country": "Argentina",
-  "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/ESPN_wordmark.svg/960px-ESPN_wordmark.svg.png",
+  "logo": "",
   "url": "http://m3u.tvcluboficial.com/free/ReachBot/Kip/1111.m3u8"
  },
  {
@@ -2716,7 +2708,7 @@
   "slug": "espn-3-sur",
   "topic": "deportes",
   "country": "Latinoamérica",
-  "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/51/ESPN3_Logo.png/960px-ESPN3_Logo.png",
+  "logo": "",
   "url": "http://m3u.tvcluboficial.com/free/ReachBot/Kip/1127.m3u8"
  },
  {
@@ -2732,7 +2724,7 @@
   "slug": "espn-1",
   "topic": "deportes",
   "country": "Chile",
-  "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/ESPN_wordmark.svg/960px-ESPN_wordmark.svg.png",
+  "logo": "",
   "url": "http://m3u.tvcluboficial.com/free/ReachBot/Kip/1132.m3u8"
  },
  {
@@ -2756,7 +2748,7 @@
   "slug": "dazn-1-hd",
   "topic": "entretenimiento",
   "country": "Latinoamérica",
-  "logo": "https://logo.m3uassets.com/dazn1.png",
+  "logo": "",
   "url": "http://m3u.tvcluboficial.com/free/ReachBot/Kip/1148.m3u8"
  },
  {
@@ -2788,7 +2780,7 @@
   "slug": "rpc",
   "topic": "entretenimiento",
   "country": "Panamá",
-  "logo": "https://logo.m3uassets.com/rpc4.png",
+  "logo": "",
   "url": "http://m3u.tvcluboficial.com/free/ReachBot/Kip/1158.m3u8"
  },
  {
@@ -2812,7 +2804,7 @@
   "slug": "c5n",
   "topic": "entretenimiento",
   "country": "Argentina",
-  "logo": "https://i.imgur.com/5ZNZYjO.png",
+  "logo": "",
   "url": "http://m3u.tvcluboficial.com/free/ReachBot/Kip/1162.m3u8"
  },
  {
@@ -2820,7 +2812,7 @@
   "slug": "a24",
   "topic": "entretenimiento",
   "country": "Argentina",
-  "logo": "https://i.imgur.com/LnXQkIU.png",
+  "logo": "",
   "url": "http://m3u.tvcluboficial.com/free/ReachBot/Kip/1163.m3u8"
  },
  {
@@ -2828,15 +2820,15 @@
   "slug": "espn-deportes",
   "topic": "deportes",
   "country": "EE. UU.",
-  "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d5/ESPN_Deportes.svg/960px-ESPN_Deportes.svg.png",
+  "logo": "https://imgx.fubo.tv/station_logos/espn-hd-deportes_c.png",
   "url": "http://m3u.tvcluboficial.com/free/ReachBot/Kip/1165.m3u8"
  },
  {
-  "name": "Telefe USA",
-  "slug": "telefe-usa",
+  "name": "Telefe Internacional",
+  "slug": "telefe-internacional",
   "topic": "entretenimiento",
   "country": "Argentina",
-  "logo": "",
+  "logo": "https://i.imgur.com/HNcCX3h.png",
   "url": "http://m3u.tvcluboficial.com/free/ReachBot/Kip/1166.m3u8"
  },
  {

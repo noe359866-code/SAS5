@@ -1,11 +1,11 @@
 # Auditoría y descarte de canales malos
 
-Fecha: 2026-11-30T19:18:35.232Z
+Fecha: 2026-11-30T20:09:19.518Z
 
 ## 1. Deportes curados (`liveChannelsSportsSeed.json`)
 - Candidatas probadas (HLS completo con segmento): **37**
 - Señales deportivas vivas guardadas: **21**
-- Señales deportivas caídas descartadas: **15**
+- Señales deportivas caídas descartadas: **16**
   - `ESPN` (iptv-org · bantel-cdn1.iptvperu.tv/btnscrtn/espn-mux/chunks.m3u8): maestra-http-403
   - `ESPN` (iptv-org · lilac19.pontiscloud.com/live/<cred>/index.m3u8): maestra-http-403
   - `ESPN` (fallback · 181.78.211.244/play/a08q/index.m3u8): maestra-timeout
@@ -17,80 +17,80 @@ Fecha: 2026-11-30T19:18:35.232Z
   - `Fox Sports 2` (iptv-org · tvsen7.aynascope.net/foxsports2/index.m3u8): maestra-timeout
   - `Fox Deportes` (fallback · live-manifest.production-public.tubi.io/live/d906efca-1302-4e29-b0d9-9a1d7a305d69/playlist.m3u): maestra-http-404
   - `DSports (DGO)` (iptv-org · 38.187.7.252/play/a03d/index.m3u8): maestra-timeout
-  - `TNT Sports` (iptv-org · 181.78.79.131/play/a0mo): maestra-timeout
+  - `DAZN` (iptv-org · 45.134.141.161/ARG/Formula_1_HD/index.m3u8): segmento-http-404
 
 ## 2. Semillas verificadas por segmento HLS
 
 | Semilla | Antes | Después | Descartados | Nota |
 |---|---:|---:|---:|---|
-| `lib/data/liveChannelsSeed.json` | 3190 | **3166** | **24** | actualizada |
-| `lib/data/liveChannelsTvclubSeed.json` | 363 | **363** | **0** | actualizada |
+| `lib/data/liveChannelsSeed.json` | 3175 | **3155** | **20** | actualizada |
+| `lib/data/liveChannelsTvclubSeed.json` | 363 | **362** | **1** | actualizada |
 | `lib/data/liveChannelsEntSeed.json` | 70 | **69** | **1** | actualizada |
 
 ### Muestra de señales directas descartadas
 
-- `Women's Sports Network` (aegis-cloudfront-1.tubi.video/e974981b-bbcd-42a3-a6c1-6c25e14f10bd/playlistR1080p.m3u) → maestra-http-404
-- `Women's Sports Network (EE.UU.) [EN]` (aegis-cloudfront-1.tubi.video/e974981b-bbcd-42a3-a6c1-6c25e14f10bd/playlist.m3u8) → maestra-http-404
-- `+ Movie Accion` (live-evg13.tv360.bitel.com.pe/bitel/+movieaccion/playlist.m3u8) → maestra-http-404
-- `Movie Terror` (live-evg13.tv360.bitel.com.pe/bitel/movieterror/playlist.m3u8) → maestra-http-404
-- `Magic TV` (kiiroilabs.ddns.net/magickids/stream/stream.m3u8) → segmento-http-404
-- `Anime TV (América Latina)` (live-evg13.tv360.bitel.com.pe/bitel/animetv/playlist.m3u8) → maestra-http-404
-- `IQ Channel (Costa Rica)` (rtmp.info/iqtv/envivo/playlist.m3u8) → segmento-http-404
-- `Ritmo Universal (Argentina)` (stmv6.voxtvhd.com.br/ritmouniversal/ritmouniversal/playlist.m3u8) → segmento-http-404
-- `J3NEWS TV` (video01.brascast.com/d92ebb4f/d92ebb4f/playlist.m3u8) → segmento-http-404
-- `Canal 7 TeleValencia (Valencia)` (play.cdn.enetres.net/9E9557EFCEBB43A89CEC8FBD3C500247022/028/playlist.m3u8) → maestra-http-401
-- `Magic Kids` (kiiroilabs.ddns.net/magickids/stream/stream.m3u8) → segmento-http-404
+- `Dazn F1` (45.134.141.161/ARG/Formula_1_HD/index.m3u8) → segmento-http-404
+- `AXN (Brazil)` (170.83.16.50/AXN/index.m3u8) → segmento-http-404
+- `Movie Terror` (live-evg13.tv360.bitel.com.pe/bitel/movieterror/playlist.m3u8) → variante-http-404
+- `Los Angeles TV Radio` (stmv6.voxtvhd.com.br/losangeles/losangeles/playlist.m3u8) → segmento-http-404
+- `RumbaTV HD` (191.97.55.72/play/a0035/index.m3u8) → maestra-http-404
+- `Tropi TV (Argentina)` (stmv3.voxtvhd.com.br/tropixtrema/tropixtrema/playlist.m3u8) → segmento-http-404
+- `PSN Canal 45.2` (srspsn2.live/live/livestream.m3u8) → segmento-http-404
+- `TSi` (181.114.57.246/play/9w2G3HTtuTmrtgPZ/index.m3u8) → segmento-http-404
+- `Expresa TV` (5ca9af4645e15.streamlock.net/teleradio/teleradio.smil/playlist.m3u8) → variante-http-404
+- `Bio Bio TV` (redirector.rudo.video/hls-video/339f69c6122f6d8f4574732c235f09b7683e31a5/bbtv) → segmento-http-404
+- `Universal Reality HD` (m3u.tvcluboficial.com/free/ReachBot/Kip/1006.m3u8) → segmento-http-404
+- `Totalmusic 80s` (stream.elektamedia.com/live/<cred>/SA_LIVE_hls_enc/master.m3u8) → segmento-http-404
 
 ## 3. Semillas de `iptvgo.cc` (metadatos + sondeo HTTP de playlists)
 
-- `liveChannelsUnverifiedSeed.json`: 367 → **113** (descartados: **254**)
-- `liveChannelsMegaSeed.json`: 9661 → **7242** (descartados: **2419**)
-- URLs únicas de `iptvgo.cc` tras limpieza estática: **8137**
-- Canarios vivos detectados: **3** · concurrencia calibrada: **5**
-- URLs sondeadas por HTTP: **1278** (vivas: **384** · muertas descartadas: **894** · no sondeadas: 6859)
+- `liveChannelsUnverifiedSeed.json`: 657 → **199** (descartados: **458**)
+- `liveChannelsMegaSeed.json`: 10658 → **8309** (descartados: **2349**)
+- URLs únicas de `iptvgo.cc` tras limpieza estática: **10668**
+- Canarios vivos detectados: **2** · concurrencia calibrada: **12**
+- URLs sondeadas por HTTP: **3082** (vivas: **724** · muertas descartadas: **2358** · no sondeadas: 7586)
 - Nota de sondeo HTTP: presupuesto-tiempo (780 s)
 
 ### Desglose de motivos de descarte (`iptvgo.cc`)
 
-- **evento-vencido**: 1526
-- **iptvgo-timeout**: 894
+- **iptvgo-timeout**: 2358
 
 ### Muestra de canales malos descartados (`iptvgo.cc`)
 
-- [Canadá] Hong Kong @ Nov 28 4:45 AM :Fubo Canada 01 → evento-vencido
-- [Canadá] Italia: Third Fourth Place Playoff @ Nov 28 5:00 AM :Fubo Canada 02 → evento-vencido
-- [Canadá] Rajadamnern World Series Muay Thai @ Nov 28 7:10 AM :Fubo Canada 03 → evento-vencido
-- [Canadá] Italia: Final @ Nov 28 7:30 AM :Fubo Canada 04 → evento-vencido
-- [Canadá] Preston North End vs Norwich City @ Nov 28 7:30 AM :Fubo Canada 05 → evento-vencido
-- [Canadá] Young Africans vs MC Alger @ Nov 28 7:55 AM :Fubo Canada 06 → evento-vencido
-- [Canadá] Frosinone vs Parma @ Nov 28 8:45 AM :Fubo Canada 07 → evento-vencido
-- [Canadá] 1. FC Koln vs SV 07 Elversberg @ Nov 28 9:30 AM :Fubo Canada 08 → evento-vencido
-- [Canadá] 1. FSV Mainz 05 vs 1. FC Union Berlin @ Nov 28 9:30 AM :Fubo Canada 09 → evento-vencido
-- [Canadá] SC Paderborn vs FC Schalke 04 @ Nov 28 9:30 AM :Fubo Canada 10 → evento-vencido
-- [Canadá] Hamburger SV vs FC Bayern Munich @ Nov 28 9:30 AM :Fubo Canada 11 → evento-vencido
-- [Canadá] Leeds United vs Coventry City @ Nov 28 9:45 AM :Fubo Canada 12 → evento-vencido
-- [Canadá] Manchester United vs Brentford @ Nov 28 9:45 AM :Fubo Canada 13 → evento-vencido
-- [Canadá] Agin Kabayel vs Nelson Hysa @ Nov 28 9:55 AM :Fubo Canada 14 → evento-vencido
-- [Canadá] Manchester United vs Brentford Ipswich Town vs Aston Villa @ Nov 28 10:00 AM :Fubo Canada 15 → evento-vencido
-- [Canadá] West Bromwich Albion FC vs Bristol City @ Nov 28 10:00 AM :Fubo Canada 16 → evento-vencido
-- [Canadá] Zamalek vs Club Africain @ Nov 28 10:55 AM :Fubo Canada 17 → evento-vencido
-- [Canadá] Angers SCO vs RC Lens @ Nov 28 11:05 AM :Fubo Canada 18 → evento-vencido
-- [Canadá] Live: Boxing @ Nov 28 11:10 AM :Fubo Canada 19 → evento-vencido
-- [Canadá] Torino vs Lazio @ Nov 28 11:45 AM :Fubo Canada 20 → evento-vencido
-- [Canadá] Ipswich Town vs Aston Villa @ Nov 28 12:15 PM :Fubo Canada 21 → evento-vencido
-- [Canadá] vs Panama @ Nov 28 12:30 PM :Fubo Canada 22 → evento-vencido
-- [Canadá] VfB Stuttgart vs Eintracht Frankfurt @ Nov 28 12:30 PM :Fubo Canada 23 → evento-vencido
-- [Canadá] Friendship Four, Championship: Teams TBA @ Nov 28 2:00 PM :Fubo Canada 24 → evento-vencido
-- [Canadá] Internazionale vs Genoa @ Nov 28 2:30 PM :Fubo Canada 25 → evento-vencido
-- [Canadá] OGC Nice vs ESTAC Troyes @ Nov 28 2:35 PM :Fubo Canada 26 → evento-vencido
-- [Canadá] Le Mans FC vs Lille OSC @ Nov 28 2:35 PM :Fubo Canada 27 → evento-vencido
-- [Canadá] Palmeiras vs Estudiantes de La Plata @ Nov 28 2:50 PM :Fubo Canada 28 → evento-vencido
-- [Canadá] Mexico vs Haiti @ Nov 28 4:25 PM :Fubo Canada 29 → evento-vencido
-- [Canadá] Youngstown Phantoms at Dubuque Fighting Saints @ Nov 28 8:05 PM :Fubo Canada 30 → evento-vencido
-- [Canadá] HSBC Rugby SVNS Dubai: Day 1 vs Pool Play @ Nov 28 00:55 :TSN+ 01 → evento-vencido
-- [Canadá] SPORTSCENTRE A @ Nov 28 02:00 :TSN+ 02 → evento-vencido
-- [Canadá] Tangerine Raptors Basketball: Nets vs. Raptors A @ Nov 28 02:30 :TSN+ 03 → evento-vencido
-- [Canadá] HSBC Rugby SVNS 3 Dubai: Day 2 vs Pool Play @ Nov 28 02:56 :TSN+ 04 → evento-vencido
-- [Canadá] SPORTSCENTRE B @ Nov 28 03:00 :TSN+ 05 → evento-vencido
+- [Nicaragua] Canal 10 HD → iptvgo-timeout
+- [Nicaragua] Canal 2 HD → iptvgo-timeout
+- [Nicaragua] Canal 8 HD → iptvgo-timeout
+- [Nicaragua] Canal CDN23 HD → iptvgo-timeout
+- [Nicaragua] Canal 12 HD → iptvgo-timeout
+- [Nicaragua] CANAL La Rock 22 HD → iptvgo-timeout
+- [Nicaragua] Canal 14 HD → iptvgo-timeout
+- [Nicaragua] Canal 20 WTV HD → iptvgo-timeout
+- [EE. UU.] #3 Texas vs Texas A&M @ Nov 30 4:00 AM :Disney+ USA 03 → iptvgo-timeout
+- [entretenimiento] #3 Duke vs #2 Virginia (Third Round) @ Nov 30 10:00 PM :Disney+ SE 02 → iptvgo-timeout
+- [entretenimiento] #3 Texas Tech vs #2 Wake Forest (Third Round) @ Dec 1 12:00 AM :Disney+ SE 03 → iptvgo-timeout
+- [EE. UU.] #3 Colorado vs #2 Baylor (Third Round) @ Nov 30 8:00 PM :Disney+ USA 42 → iptvgo-timeout
+- [entretenimiento] #3 Colorado vs #2 Baylor (Third Round) @ Dec 1 2:00 AM :Disney+ SE 09 → iptvgo-timeout
+- [EE. UU.] #3 Duke vs #2 Virginia (Third Round) @ Nov 30 4:00 PM :Disney+ USA 11 → iptvgo-timeout
+- [México] @prende → iptvgo-timeout
+- [EE. UU.] #3 Texas Tech vs #2 Wake Forest (Third Round) @ Nov 30 6:00 PM :Disney+ USA 19 → iptvgo-timeout
+- [Nicaragua] Cootel FHD → iptvgo-timeout
+- [EE. UU.] #4 Kansas vs #1 Michigan State (Third Round) @ Nov 30 6:00 PM :Disney+ USA 24 → iptvgo-timeout
+- [entretenimiento] #4 Purdue vs #1 Ohio State (Third Round) @ Dec 1 12:00 AM :Disney+ SE 04 → iptvgo-timeout
+- [entretenimiento] #4 Kansas vs #1 Michigan State (Third Round) @ Dec 1 12:00 AM :Disney+ SE 05 → iptvgo-timeout
+- [Nicaragua] Canal Vos TV FHD → iptvgo-timeout
+- [EE. UU.] #4 Notre Dame vs Syracuse @ Nov 30 3:00 AM :Disney+ USA 01 → iptvgo-timeout
+- [Honduras] FM → iptvgo-timeout
+- [EE. UU.] #4 Purdue vs #1 Ohio State (Third Round) @ Nov 30 6:00 PM :Disney+ USA 15 → iptvgo-timeout
+- [EE. UU.] #5 Florida State vs #1 Vanderbilt (Third Round) @ Nov 30 7:00 PM :Disney+ USA 29 → iptvgo-timeout
+- [entretenimiento] #5 Florida State vs #1 Vanderbilt (Third Round) @ Dec 1 1:00 AM :Disney+ SE 08 → iptvgo-timeout
+- [entretenimiento] #5 Stanford vs #1 North Carolina (Third Round) @ Dec 1 12:00 AM :Disney+ SE 06 → iptvgo-timeout
+- [EE. UU.] #5 Stanford vs #1 North Carolina (Third Round) @ Nov 30 6:00 PM :Disney+ USA 23 → iptvgo-timeout
+- [EE. UU.] #5 Washington vs #1 Indiana (Third Round) @ Nov 30 7:00 PM :Disney+ USA 30 → iptvgo-timeout
+- [EE. UU.] #6 Utah State vs #2 Notre Dame (Third Round) @ Nov 30 6:00 PM :Disney+ USA 17 → iptvgo-timeout
+- [entretenimiento] #6 Utah State vs #2 Notre Dame (Third Round) @ Dec 1 12:00 AM :Disney+ SE 07 → iptvgo-timeout
+- [EE. UU.] 24 Hour Free Movies FHD ▪PLEx▪ → iptvgo-timeout
+- [Argentina] 10 TV Neuquén → iptvgo-timeout
+- [EE. UU.] 25m Champs Day 1 AM @ Nov 30 21:00 PM :Peacock Event 04 → iptvgo-timeout
+- [EE. UU.] 21 Jump Street HD → iptvgo-timeout
 
-Duración total de la auditoría: **944.6 s**
+Duración total de la auditoría: **963.1 s**

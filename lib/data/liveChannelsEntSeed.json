@@ -86,7 +86,7 @@
   "topic": "cine",
   "country": "ENT",
   "logo": "https://www.40mediagroup.com/images/channels/ent-drama.png",
-  "url": "https://cdn.40mediagroup.com/live/c7eds/ENT_Drama/SA_LIVE_hls_enc/master.m3u8",
+  "url": "https://cdn.40mediagroup.com/live/c7eds/ENT_Drama/SA_LIVE_hls_enc/tracks-v1a1/mono.ts.m3u8",
   "unverified": false
  },
  {
@@ -212,7 +212,7 @@
   "topic": "entretenimiento",
   "country": "ENT",
   "logo": "https://arc.cms.elektamedia.com/media/uploads/channel/51b63550-8da5-41c0-a22b-7cf6324e8aeb/channel-icon/2026/03/08/1773000093297-kyp1tw-tlmaslogo.png",
-  "url": "https://cdn.global.elektamedia.com/live/c7eds/TLMasSV/SA_LIVE_hls_enc/master.m3u8",
+  "url": "https://cdn.global.elektamedia.com/live/c7eds/TLMasSV/SA_LIVE_hls_enc/tracks-v1a1/mono.ts.m3u8",
   "unverified": false
  },
  {
@@ -338,7 +338,7 @@
   "topic": "musica",
   "country": "ENT",
   "logo": "https://static.elektamedia.com/ch/tmc_80s.png",
-  "url": "https://cdn.40mediagroup.com/live/c7eds/Totalmusic_80s/SA_LIVE_hls_enc/tracks-v1a1/mono.ts.m3u8",
+  "url": "https://cdn.40mediagroup.com/live/c7eds/Totalmusic_80s/SA_LIVE_hls_enc/master.m3u8",
   "unverified": false
  },
  {
@@ -348,15 +348,6 @@
   "country": "ENT",
   "logo": "https://static.elektamedia.com/ch/tmc_80s.png",
   "url": "https://cdn.global.elektamedia.com/live/c7eds/Totalmusic_80s/SA_LIVE_hls_enc/master.m3u8",
-  "unverified": false
- },
- {
-  "name": "Totalmusic 80s",
-  "slug": "totalmusic-80s",
-  "topic": "musica",
-  "country": "ENT",
-  "logo": "https://static.elektamedia.com/ch/tmc_80s.png",
-  "url": "https://stream.elektamedia.com/live/c7eds/Totalmusic_80s/SA_LIVE_hls_enc/tracks-v1a1/mono.ts.m3u8",
   "unverified": false
  },
  {
@@ -392,7 +383,7 @@
   "topic": "musica",
   "country": "ENT",
   "logo": "https://static.elektamedia.com/ch/tmc_concerts.png",
-  "url": "https://cdn.40mediagroup.com/live/c7eds/Totalmusic_Concerts/SA_LIVE_hls_enc/master.m3u8",
+  "url": "https://cdn.40mediagroup.com/live/c7eds/Totalmusic_Concerts/SA_LIVE_hls_enc/tracks-v1a1/mono.ts.m3u8",
   "unverified": false
  },
  {
@@ -410,7 +401,7 @@
   "topic": "musica",
   "country": "ENT",
   "logo": "https://static.elektamedia.com/ch/tmc_concerts.png",
-  "url": "https://stream.elektamedia.com/live/c7eds/Totalmusic_Concerts/SA_LIVE_hls_enc/master.m3u8",
+  "url": "https://stream.elektamedia.com/live/c7eds/Totalmusic_Concerts/SA_LIVE_hls_enc/tracks-v1a1/mono.ts.m3u8",
   "unverified": false
  },
  {
@@ -564,6 +555,15 @@
   "country": "ENT",
   "logo": "https://neotv.energeek.cl/assets/img/channels/sicardi-tv.png",
   "url": "https://vivo.solumedia.com:19360/sicarditv/sicarditv.m3u8",
+  "unverified": false
+ },
+ {
+  "name": "Magic Kids",
+  "slug": "magic-kids",
+  "topic": "infantil",
+  "country": "ENT",
+  "logo": "https://magickids.site/favicon.ico",
+  "url": "https://kiiroilabs.ddns.net/magickids/stream/stream.m3u8",
   "unverified": false
  },
  {

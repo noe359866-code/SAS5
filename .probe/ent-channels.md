@@ -1,6 +1,6 @@
 # Sonda ampliada ENT Pack · 40media Group · Elektamedia · NeoTV
 
-Fecha: 2026-11-30T19:17:52.318Z
+Fecha: 2026-11-30T20:08:03.395Z
 
 ## 1. Red oficial 40media Group / Elektamedia
 
@@ -54,4 +54,4 @@ Canales oficiales verificados: **17/20**
 - ✅ **Next HD** (entretenimiento)
 
 Resumen total ENT: **41** canales únicos (**17** red 40media/Elektamedia + **0** autodescubiertos + **21** socios Elektamedia/NeoTV) · **70** señales verificadas
-semilla ENT escrita: 67 -> 70 filas
+semilla ENT escrita: 69 -> 70 filas

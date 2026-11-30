@@ -1,29 +1,29 @@
 # Mega-sonda completa: tvcluboficial.com
 
-Fecha: 2026-11-30T19:15:57.322Z
+Fecha: 2026-11-30T20:04:54.869Z
 
 ## 1. Hosts y endpoints
 
 | URL | HTTP | Content-Type | CORS | Server | Latencia | Nota |
 |---|---|---|---|---|---|---|
-| http://tvcluboficial.com/ | 521 | text/html; charset=UTF-8 | — | cloudflare | 156 ms | raíz HTTP |
-| https://tvcluboficial.com/ | 521 | text/html; charset=UTF-8 | — | cloudflare | 283 ms | raíz HTTPS |
-| http://m3u.tvcluboficial.com/ | 404 | application/json; charset=utf-8 | * | cloudflare | 203 ms | m3u HTTP |
-| https://m3u.tvcluboficial.com/ | 404 | application/json; charset=utf-8 | * | cloudflare | 117 ms | m3u HTTPS |
-| http://m3u.tvcluboficial.com/player_api.php | 404 | application/json; charset=utf-8 | * | cloudflare | 104 ms | Xtream player_api |
-| http://m3u.tvcluboficial.com/get.php | 404 | application/json; charset=utf-8 | * | cloudflare | 92 ms | Xtream get.php |
-| http://m3u.tvcluboficial.com/xmltv.php | 404 | application/json; charset=utf-8 | * | cloudflare | 97 ms | EPG xmltv.php |
-| http://m3u.tvcluboficial.com/panel_api.php | 404 | application/json; charset=utf-8 | * | cloudflare | 149 ms | Xtream panel_api |
-| http://m3u.tvcluboficial.com/playlist.m3u | 404 | application/json; charset=utf-8 | * | cloudflare | 103 ms | playlist pública |
+| http://tvcluboficial.com/ | 521 | text/html; charset=UTF-8 | — | cloudflare | 308 ms | raíz HTTP |
+| https://tvcluboficial.com/ | 521 | text/html; charset=UTF-8 | — | cloudflare | 584 ms | raíz HTTPS |
+| http://m3u.tvcluboficial.com/ | 404 | application/json; charset=utf-8 | * | cloudflare | 591 ms | m3u HTTP |
+| https://m3u.tvcluboficial.com/ | 404 | application/json; charset=utf-8 | * | cloudflare | 684 ms | m3u HTTPS |
+| http://m3u.tvcluboficial.com/player_api.php | 404 | application/json; charset=utf-8 | * | cloudflare | 283 ms | Xtream player_api |
+| http://m3u.tvcluboficial.com/get.php | 404 | application/json; charset=utf-8 | * | cloudflare | 283 ms | Xtream get.php |
+| http://m3u.tvcluboficial.com/xmltv.php | 404 | application/json; charset=utf-8 | * | cloudflare | 283 ms | EPG xmltv.php |
+| http://m3u.tvcluboficial.com/panel_api.php | 404 | application/json; charset=utf-8 | * | cloudflare | 283 ms | Xtream panel_api |
+| http://m3u.tvcluboficial.com/playlist.m3u | 404 | application/json; charset=utf-8 | * | cloudflare | 286 ms | playlist pública |
 
 ## 2. Requisitos de acceso (canal muestra id 5)
 
 | Perfil | HTTP | Content-Type | CORS | #EXTM3U | Latencia |
 |---|---|---|---|---|---|
-| UA Android | 200 | text/plain; charset=utf-8 | * | sí | 87 ms |
-| UA navegador genérico | 200 | text/plain; charset=utf-8 | * | sí | 82 ms |
-| Sin User-Agent | 200 | text/plain; charset=utf-8 | * | sí | 75 ms |
-| Con Referer al host | 200 | text/plain; charset=utf-8 | * | sí | 120 ms |
+| UA Android | 200 | text/plain; charset=utf-8 | * | sí | 272 ms |
+| UA navegador genérico | 200 | text/plain; charset=utf-8 | * | sí | 273 ms |
+| Sin User-Agent | 200 | text/plain; charset=utf-8 | * | sí | 272 ms |
+| Con Referer al host | 200 | text/plain; charset=utf-8 | * | sí | 272 ms |
 
 ## 3. Resumen del barrido
 
@@ -32,38 +32,38 @@ Fecha: 2026-11-30T19:15:57.322Z
 - **Maestras rotas (200 #EXTM3U pero segmento fallido)**: 107
 - **IDs inactivos (404/vacíos)**: 3424
 - **Hallazgos en centinelas > 3500**: 0
-- **Latencia maestra**: p50 = 85 ms · p95 = 142 ms
-- **Latencia primer segmento**: p50 = 59 ms · p95 = 133 ms
+- **Latencia maestra**: p50 = 266 ms · p95 = 309 ms
+- **Latencia primer segmento**: p50 = 56 ms · p95 = 126 ms
 - **Formato de segmentos**: MPEG-TS: 399
-- **Duración total de la mega-sonda**: 12.0 s
+- **Duración total de la mega-sonda**: 29.7 s
 
 ## 4. Clúster de servidores de segmentos (`tsN.tvcluboficial.com`)
 
 | Servidor | Vivos | Segmento roto | Latencia seg. p50 |
 |---|---:|---:|---:|
-| ts6.tvcluboficial.com | 206 | 79 | 50 ms |
-| ts1.tvcluboficial.com | 64 | 7 | 67 ms |
-| ts0.tvcluboficial.com | 45 | 10 | 66 ms |
-| ts4.tvcluboficial.com | 38 | 4 | 26 ms |
-| ts9.tvcluboficial.com | 25 | 2 | 67 ms |
-| ts5.tvcluboficial.com | 17 | 3 | 59 ms |
-| ts8.tvcluboficial.com | 4 | 2 | 103 ms |
+| ts6.tvcluboficial.com | 207 | 78 | 46 ms |
+| ts1.tvcluboficial.com | 73 | 5 | 65 ms |
+| ts0.tvcluboficial.com | 44 | 11 | 63 ms |
+| ts4.tvcluboficial.com | 28 | 6 | 12 ms |
+| ts9.tvcluboficial.com | 28 | 1 | 64 ms |
+| ts5.tvcluboficial.com | 16 | 4 | 41 ms |
+| ts8.tvcluboficial.com | 3 | 2 | 44 ms |
 
 ## 5. Catálogo resultante y cobertura
 
 - **Canales únicos válidos**: **363** (duplicados colapsados: 36)
-- **Origen del nombre**: 155 conocidos · 208 por slug interno · 0 genéricos
-- **Cobertura de logos**: **197/363** (54 %)
+- **Origen del nombre**: 159 conocidos · 204 por slug interno · 0 genéricos
+- **Cobertura de logos**: **148/363** (41 %)
 - **IDs vivos por encima del máximo previo (1173)**: 2
 
 ### Por país
 
-- Latinoamérica: 277
+- Latinoamérica: 278
 - México: 17
 - Argentina: 14
 - España: 12
 - Colombia: 11
-- EE. UU.: 9
+- EE. UU.: 8
 - Perú: 6
 - Ecuador: 5
 - Honduras: 3
@@ -75,8 +75,8 @@ Fecha: 2026-11-30T19:15:57.322Z
 
 ### Por tema
 
-- entretenimiento: 136
-- deportes: 70
+- entretenimiento: 134
+- deportes: 72
 - cine: 64
 - infantil: 46
 - documentales: 22
@@ -131,4 +131,4 @@ Fecha: 2026-11-30T19:15:57.322Z
 - Space: id 826 duplicado de id 823
 - Star: id 835 duplicado de id 832
 
-semilla tvclub escrita: 369 -> 363
+semilla tvclub escrita: 363 -> 363

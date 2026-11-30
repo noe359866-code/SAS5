@@ -213,8 +213,8 @@ Tres niveles, porque «tiene extractor» era un sí/no que no daba para la reali
 | `extract_mode` | Qué hace el addon | Cuáles |
 | --- | --- | --- |
 | `dedicated` | Extractor propio en `lib/extractors.js`, con su coste medido | Byse, Mixdrop, Mp4upload, Ok.ru, Streamtape, Videohel, VidHide, VidHide Pro, FileLions (+ `torrent`, que no es visor) |
-| `generic` | Abre la página y busca el medio en el HTML con `extractGeneric()` | Filemoon, Vihidrive, Vimeos, Videasy, Doodstream, Uqload, YourUpload, Dropload, Netu, DHC Play, DSVPlay, Luluvid, UPNShare, Embed69, Firestream |
-| `none` | Nada: está medido como muro JS u ofuscado. Solo se acepta un `.m3u8`/`.mp4` directo | Streamwish, Voe, PowVideo, HgLink, HgCloud |
+| `generic` | Abre la página y busca el medio en el HTML con `extractGeneric()` | Filemoon, Vihidrive, Vimeos, Videasy, Doodstream, Uqload, YourUpload, Dropload, Netu, DHC Play, DSVPlay, Luluvid, UPNShare, Embed69, Firestream, PowVideo |
+| `none` | Nada: está medido como muro JS u ofuscado. Solo se acepta un `.m3u8`/`.mp4` directo | Streamwish, Voe, HgLink, HgCloud |
 
 VidHide, VidHide Pro y FileLions estaban en `none` y salieron: comparten
 reproductor y publican el medio dentro de un packer de Dean Edwards, bajo las
@@ -225,12 +225,22 @@ Aquí no hizo falta código nuevo de desempaquetado —`fromPacker()` ya vivía 
 `lib/mediaParse.js`—; lo que los bloqueaba era la lista `OPAQUE` de
 `lib/extractors.js`, que cortaba **antes** de hacer ninguna petición.
 
+**PowVideo salió también, y por una razón más incómoda: nunca estuvo medido.** No
+hay una sola sonda suya en `.probe/`; lo único documentado es que sus embeds
+aparecían en una ficha (`.probe/players-v6.json`) y de ahí salió la nota «Cloudflare
+403 o muro JS de 100 KB por petición», que nadie comprobó. Estar en `OPAQUE` cuesta
+cero peticiones y cierra la puerta a todo lo que no sea un `.m3u8`/`.mp4` directo,
+así que una entrada inventada no protege: rechaza aportes buenos con
+`no-extractor`. Sin medida, la clasificación honesta es `generic` y decide el
+verificador. (`--dry-run` sobre un par de sus enlaces dirá si merece un extractor
+dedicado.)
+
 Vale la pena desconfiar de la medida que los había condenado: en
 `.probe/poseidonhd2.md` siete visores distintos (voesx, doodstream, streamwish,
 vidhide, vidara, filemoon, netu) respondieron con páginas de entre 10810 y
 10823 bytes —todas a menos de 13 bytes entre sí— y todos se anotaron como
 `opaque (JS / Cloudflare)`. Siete reproductores diferentes no sirven páginas del
-mismo tamaño; eso es una página anti-bots repetida siete veces. Los cinco que
+mismo tamaño; eso es una página anti-bots repetida siete veces. Los cuatro que
 siguen en `none` conviene volver a medirlos con red antes de darlos por opacos.
 
 **El booleano `has_extractor` se deriva** con `update … set has_extractor =
@@ -343,12 +353,19 @@ vigila `test/providerRegistry.test.js`.
 4. **Numeración absoluta.** Un pack de *Black Clover* puede venir numerado
    121-170 en vez de 2×01-2×50. Resolverlo exige TMDB vivo —ya lo está desde el
    arreglo de `lib/config.js`— y una tabla de equivalencias que aún no existe.
-5. **Los anfitriones `none` siguen sin aceptar embeds.** Streamwish, VidHide,
-   Voe, FileLions, PowVideo, HgLink y HgCloud comparten un `main.js` ofuscado o
-   dan 403 de Cloudflare: medirlos costaba más que el presupuesto de una
-   búsqueda. De ellos solo se acepta un `.m3u8` o `.mp4` directo, y la página lo
-   dice en la propia opción. No es un olvido: es la lista `OPAQUE` de
-   `lib/extractors.js`.
+5. **Los anfitriones `none` siguen sin aceptar embeds.** Streamwish, Voe, HgLink
+   y HgCloud comparten un `main.js` ofuscado o dan 403 de Cloudflare: medirlos
+   costaba más que el presupuesto de una búsqueda. De ellos solo se acepta un
+   `.m3u8` o `.mp4` directo, y la página lo dice en la propia opción. No es un
+   olvido: es la lista `OPAQUE` de `lib/extractors.js`. VidHide y PowVideo
+   estuvieron ahí sin merecerlo y ya salieron; el criterio para seguir en la
+   lista es una sonda en `.probe/`, no una corazonada.
+
+   Ojo con la regla que aplica la base a estos cuatro: busca la extensión seguida
+   de fin de cadena, `?` o `#` —antes solo los dos primeros, y un `.mp4#t=30`
+   volvía con `no-extractor`— y también acepta la forma `/m3u8/<token>` que
+   `isDirectMedia()` ya daba por buena. Base y addon tienen que estar de acuerdo
+   sobre qué es un medio directo, o hay enlaces que uno acepta y el otro rechaza.
 6. **`security_invoker`.** Las vistas de cola lo llevan porque una vista se
    ejecuta con los permisos de su dueño y **se salta el RLS** de las tablas que
    lee. Aun así no se concede `select` sobre ellas a `anon`/`authenticated`.
@@ -367,12 +384,13 @@ vigila `test/providerRegistry.test.js`.
   conversión a hit P2P y directo, el corte de `shouldQuery()` y **el fan-out real
   de `spinoffAddon` sirviendo los aportes** con la red cortada para todo menos
   para la base. Ese último es el que falla si se desenchufa la fuente.
-- `test/aportar.test.js` (24): identidad por enlace, normalización de idioma y
+- `test/aportar.test.js` (35): identidad por enlace, normalización de idioma y
   trackers, lectura del cuerpo, validación previa, el envío y sus errores, la
   página (campos, escapado, banner, paneles sin JS), la caché de anfitriones y
   los tres avisos por `extract_mode`. Dos **contratos con el SQL**: los
   parámetros que se mandan contra la firma de `submit_link()`, y la lista de
   respaldo de anfitriones contra el seed —si uno cambia y el otro no, falla.
+  Además, el mensaje de `no-extractor` tiene que nombrar el anfitrión.
 - `test/verificar.test.js` (21): el criterio de vida o muerte por tipo de enlace,
   el scrape de trackers, que un fallo transitorio **no** rechace el aporte, que lo
   sin veredicto no se anote, el `--dry-run`, y que los motivos sean los que
@@ -380,4 +398,4 @@ vigila `test/providerRegistry.test.js`.
 - `test/providerRegistry.test.js` vigila que la fuente esté en las cuatro listas
   **y** enganchada en `lib/spinoffAddon.js` y en las dos rutas de `/aportar`.
 
-`npm test`: **189/189**.
+`npm test`: **222/222**.

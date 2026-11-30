@@ -14,7 +14,7 @@ const assert = require('node:assert');
 const fs = require('node:fs');
 const path = require('node:path');
 
-const { extractorFor, sourcesFromHtml, extractEmbed } = require('../lib/extractors');
+const { extractorFor, sourcesFromHtml, extractEmbed, extractGeneric } = require('../lib/extractors');
 
 const fixture = (name) => fs.readFileSync(path.join(__dirname, 'fixtures', 'sites', name), 'utf8');
 
@@ -55,7 +55,10 @@ test('extractorFor reconoce los visores soportados y descarta los opacos', () =>
   for (const host of ['hglink.to', 'hgcloud.to', 'streamwish.to', 'voe.sx']) {
     assert.equal(extractorFor(`https://${host}/e/x`), 'opaque', host);
   }
-  assert.equal(extractorFor('https://powvideo.org/embed-1.html'), 'opaque');
+  // PowVideo NO está en `OPAQUE`: nunca se midió un embed suyo, solo se vio la
+  // URL en una ficha. `null` significa «sin extractor dedicado», y eso deja que
+  // `extractGeneric()` lo intente en vez de rechazarlo de entrada.
+  assert.equal(extractorFor('https://powvideo.org/embed-1.html'), null);
   assert.equal(extractorFor('https://example.com/e/x'), null);
   assert.equal(extractorFor('no-es-url'), null);
 });
@@ -157,6 +160,34 @@ test('extractEmbed: un visor desconocido no gasta peticiones', async () => {
     assert.equal(result.ok, false);
     assert.equal(result.reason, 'unsupported-host');
     assert.equal(stub.calls.length, 0);
+  } finally { stub.restore(); }
+});
+
+test('powvideo: sin extractor dedicado, el escáner genérico sí abre el visor', async () => {
+  // Antes salía 'opaque' y ni se pedía la página; el aporte se rechazaba en la
+  // base con `no-extractor`. Ahora es un visor sin extractor dedicado: una
+  // petición y a buscar el medio, que es lo que hacen los 'generic'.
+  const page = `<html><body><div id="player"></div><script>
+    jwplayer("player").setup({ sources: [{ file: "https://cdn.powvideo.net/v/abc/master.m3u8" }] });
+  </script></body></html>`;
+  const stub = stubFetch({ 'https://powvideo.org/embed-': page });
+  try {
+    const result = await extractGeneric('https://powvideo.org/embed-99ess8o65y66-800x400.html', { timeoutMs: 3000 });
+    assert.equal(result.ok, true);
+    assert.equal(result.extractor, 'generic');
+    assert.equal(result.sources[0].url, 'https://cdn.powvideo.net/v/abc/master.m3u8');
+    assert.equal(result.sources[0].kind, 'hls');
+    assert.equal(stub.calls.length, 1, 'una petición, como el resto de genéricos');
+  } finally { stub.restore(); }
+});
+
+test('powvideo: si el visor no publica el medio, se dice que no hay fuente', async () => {
+  const stub = stubFetch({ 'https://powvideo.org/embed-': '<html><body><div id="player"></div></body></html>' });
+  try {
+    const result = await extractGeneric('https://powvideo.org/embed-1.html', { timeoutMs: 3000 });
+    assert.equal(result.ok, false);
+    assert.equal(result.reason, 'no-source');
+    assert.deepEqual(result.sources, []);
   } finally { stub.restore(); }
 });
 

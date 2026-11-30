@@ -142,6 +142,12 @@ insert into public.video_hosts (host_code, name, base_url, extract_mode) values
   ('upnshare',    'UPNShare',      null,                     'generic'),    -- animeav1
   ('embed69',     'Embed69',       null,                     'generic'),    -- flixlatam-cuevana: mostró un desafío
   ('firestream',  'Firestream',    null,                     'generic'),    -- sin medir: no aparece en ninguna investigación del repo
+  -- PowVideo estaba en 'none' por una medida que **no existe** en el repo: lo
+  -- único documentado es que sus embeds aparecían en una ficha (`.probe/players-v6.json`),
+  -- nunca se abrió uno. Juzgarlo de no extraíble rechazaba aportes legítimos con
+  -- `no-extractor`. Como no hay medida, la clasificación honesta es 'generic':
+  -- se intenta y el verificador decide.
+  ('powvideo',    'PowVideo',      null,                     'generic'),    -- sin medir: antes se daba por opaco sin una sola petición
 
   -- 'none': medidos como muro JS u ofuscado (la lista OPAQUE de
   -- lib/extractors.js). De estos solo se acepta un .m3u8 o .mp4 directo.
@@ -152,7 +158,6 @@ insert into public.video_hosts (host_code, name, base_url, extract_mode) values
   -- medirlo con red antes de darlo por opaco.
   ('streamwish',  'Streamwish',    null,                     'none'),
   ('voe',         'Voe',           null,                     'none'),       -- cifra su JSON con una rutina propia y redirige a un dominio que se descubre en la página
-  ('powvideo',    'PowVideo',      null,                     'none'),
   ('hglink',      'HgLink',        null,                     'none'),
   ('hgcloud',     'HgCloud',       null,                     'none')
 on conflict (host_code) do update
@@ -588,9 +593,19 @@ begin
     -- muro JS) solo se acepta medio directo: si no, se publicaría un enlace que
     -- no reproduce nada. Los 'generic' sí pasan: se intentan con el escáner
     -- genérico y es el verificador quien decide si el aporte vive o muere.
-    if v_host.extract_mode = 'none' and v_embed !~* '\.(m3u8|mp4)(\?|$)' then
+    --
+    -- La extensión se busca seguida de fin de cadena, `?` o `#`: antes solo se
+    -- aceptaban los dos primeros y un `.mp4#t=30` —un medio directo de manual—
+    -- volvía con `no-extractor`. También vale la forma sin extensión que usa el
+    -- reproductor de AnimeFLV (`/m3u8/<token>`), que `isDirectMedia()` ya da por
+    -- buena en el addon: si la base la rechazara, el addon y la base no
+    -- estarían de acuerdo sobre qué es un medio directo.
+    if v_host.extract_mode = 'none'
+       and v_embed !~* '\.(m3u8|mp4)([?#]|$)'
+       and v_embed !~* '/(m3u8|hls)/[a-z0-9_-]{8,}([?#]|$)' then
       return jsonb_build_object('ok', false, 'error', 'no-extractor',
-        'message', 'De ese anfitrión el addon solo acepta un .m3u8 o .mp4 directo: su visor está medido como no extraíble.');
+        'message', 'El visor de ' || coalesce(v_host.name, v_host.host_code)
+          || ' está medido como no extraíble: de ahí solo se acepta un .m3u8 o .mp4 directo.');
     end if;
   end if;
 

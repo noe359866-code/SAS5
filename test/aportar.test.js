@@ -313,6 +313,56 @@ test('un fallo de la base no lanza ni se traga: se dice que no se pudo', async (
   assert.match(outcome.result.message, /no existe|submit_link/i);
 });
 
+test('no-extractor nombra el anfitrión, en vez de decir «de ese anfitrión»', async (t) => {
+  // El mensaje de la base no lleva el nombre: con veinte opciones en el
+  // desplegable, quien lo lee no sabe cuál de ellas está rechazando.
+  mockFetch(t, {
+    rpc: { ok: false, error: 'no-extractor', message: 'El visor de PowVideo está medido como no extraíble.' },
+    hosts: [
+      { host_code: 'powvideo', name: 'PowVideo', extract_mode: 'generic' },
+      { host_code: 'voe', name: 'Voe', extract_mode: 'none' },
+    ],
+  });
+  configure();
+  const outcome = await aportar.handleSubmission({
+    bodyText: 'kind=embed&host=powvideo&url=https%3A%2F%2Fpowvideo.org%2Fembed-1.html&work=tt0133093&type=movie&handle=maria_p',
+    contentType: 'application/x-www-form-urlencoded',
+    ip: '203.0.113.41',
+  });
+  assert.equal(outcome.status, 400);
+  assert.equal(outcome.result.error, 'no-extractor');
+  assert.match(outcome.result.message, /PowVideo/, 'el nombre del anfitrión va en el mensaje');
+  assert.match(outcome.result.message, /\.m3u8/);
+  assert.doesNotMatch(outcome.result.message, /seed nuevo/,
+    'un enlace de visor no es un archivo directo: no se habla de migrar');
+});
+
+test('un enlace que YA es directo y aun así se rechaza apunta a la base sin migrar', async (t) => {
+  // Caso real: `https://cdn.x/v.mp4#t=30` es un medio directo de manual, pero la
+  // regla vieja de `submit_link()`, `\.(m3u8|mp4)(\?|$)`, no reconocía el `#`.
+  mockFetch(t, {
+    rpc: { ok: false, error: 'no-extractor', message: 'El visor de Voe está medido como no extraíble.' },
+    hosts: [{ host_code: 'voe', name: 'Voe', extract_mode: 'none' }],
+  });
+  configure();
+  const outcome = await aportar.handleSubmission({
+    bodyText: 'kind=embed&host=voe&url=https%3A%2F%2Fcdn.x.test%2Fv.mp4%23t%3D30&work=tt0133093&type=movie&handle=maria_p',
+    contentType: 'application/x-www-form-urlencoded',
+    ip: '203.0.113.42',
+  });
+  assert.equal(outcome.result.error, 'no-extractor');
+  assert.match(outcome.result.message, /Voe/);
+  assert.match(outcome.result.message, /supabase\/comunidad\.sql/, 'dice qué hay que aplicar');
+});
+
+test('powvideo se ofrece como genérico: el formulario ya no lo manda a «solo directo»', () => {
+  const host = aportar.HOSTS_FALLBACK.find((candidate) => candidate.code === 'powvideo');
+  assert.equal(host.mode, 'generic');
+  const html = renderAportarPage({ origin: 'https://x.test', hosts: aportar.HOSTS_FALLBACK });
+  assert.match(html, /PowVideo · sin extractor dedicado/);
+  assert.doesNotMatch(html, /PowVideo · solo \.m3u8 o \.mp4 directo/);
+});
+
 test('sin Supabase configurado los aportes están cerrados y la página lo dice', async (t) => {
   config.reload({});
   t.after(() => { config.reload(null); aportar.resetHostsCache(); });

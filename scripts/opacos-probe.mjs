@@ -67,6 +67,9 @@ async function req(url, referer) {
     return {
       status: res.status,
       type: res.headers.get('content-type') || '',
+      server: res.headers.get('server') || '',
+      // Cloudflare lo pone cuando lo que devuelve es el reto, no la página.
+      challenge: res.headers.get('cf-mitigated') === 'challenge',
       finalUrl: res.url || url,
       bytes: buffer.byteLength,
       body: new TextDecoder().decode(buffer.slice(0, MAX_BYTES)),
@@ -119,9 +122,24 @@ async function measure(embed) {
     shell,
   };
 
-  // Un 403/503 es «no me dejan medir», no «es opaco».
+  // Ojo con los dos errores que ya nos costaron una clasificación falsa:
+  //
+  //  · Un **403/503** es «no me dejan medir» (Cloudflare desde un runner es lo
+  //    normal), no «es opaco». PowVideo devuelve «Just a moment…» aquí.
+  //  · Un **404/410** es un enlace de referencia **caducado**: no dice nada del
+  //    reproductor. Es exactamente lo que le pasó a Voe, cuya única «sonda» era
+  //    un 404 que se leyó como «opaco».
+  const titulo = row.page.title || '';
+  if (page.challenge || /just a moment|attention required|checking your browser|verificando/i.test(titulo)) {
+    row.detail = `reto de Cloudflare («${clean(titulo, 40)}»): no dice nada del visor desde esta IP`;
+    return row;
+  }
   if ([401, 403, 429, 503].includes(page.status)) {
-    row.detail = `HTTP ${page.status}: reto o bloqueo desde esta IP, no dice nada del visor`;
+    row.detail = `HTTP ${page.status}: bloqueo desde esta IP, no dice nada del visor`;
+    return row;
+  }
+  if ([404, 410].includes(page.status)) {
+    row.detail = `HTTP ${page.status}: el enlace de referencia está caducado, no mide el visor (prueba con otro)`;
     return row;
   }
   if (row.page.media.length) {

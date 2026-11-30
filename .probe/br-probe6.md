@@ -1,22 +1,22 @@
 # Candidatas PT-BR, sexta tanda: forma del medio
 
-Medido desde el runner el 2026-11-29T21:53:49.902Z en 9.9 s.
+Medido desde el runner el 2026-11-30T22:04:20.065Z en 11.9 s.
 La prueba de trabajo y el sello se abren con `lib/bysePow.js`; el filtro de enlaces es el de producción (`lib/directMedia.js`).
 
 | Fuente | Paso | HTTP | Resultado | Detalle |
 |---|---|---|---|---|
 | pomfy | Matrix (película) | 200 | fuentes | fuentes=1 · campos=kind,label,description,embedUrl,token · kind=byse mode=? label=Servidor 1 · cdn=pomfy-cdn.shop |
-| pomfy | Matrix (película) · prueba | — | resuelta | dificultad=16 · 37.655 intentos · 620 ms |
-| pomfy | Matrix (película) · sello | 200 | abierto | campos=sources,tracks,poster_url,generated_at,expires_at · fuentes=1 · pistas=0 · versión=11 · caduca=15 min |
+| pomfy | Matrix (película) · prueba | — | resuelta | dificultad=16 · 90.725 intentos · 791 ms |
+| pomfy | Matrix (película) · sello | 200 | abierto | campos=sources,tracks,poster_url,generated_at,expires_at · fuentes=1 · pistas=0 · versión=15 · caduca=15 min |
 | pomfy | Matrix (película) · fuente | — | pasa-directMedia | label=1080p quality=x height=1080 mime=application/vnd.apple.mpegurl kbps=2197 · r66nv9ed.com/hls2/02/12024/,h3gxdwio2wlo_x,lang/por/h3gxdwio2wlo_por,.urlset/*?t&s&e&f&srv&asn&sp&p |
 | pomfy | Matrix (película) · lista | 200 | OK | variantes=1 · LANGUAGE=pt/la · NAME=Português/Latine · referer=no hace falta · #EXTM3U #EXT-X-MEDIA:TYPE=AUDIO,GROUP-ID |
 | pomfy | Breaking Bad 1x01 | 200 | fuentes | fuentes=1 · campos=kind,label,description,embedUrl,token · kind=byse mode=? label=Servidor 1 · cdn=pomfy-cdn.shop |
-| pomfy | Breaking Bad 1x01 · prueba | — | resuelta | dificultad=16 · 44.277 intentos · 679 ms |
-| pomfy | Breaking Bad 1x01 · sello | 200 | abierto | campos=sources,tracks,poster_url,generated_at,expires_at · fuentes=1 · pistas=0 · versión=6 · caduca=15 min |
-| pomfy | Breaking Bad 1x01 · fuente | — | pasa-directMedia | label=1080p quality=x height=1080 mime=application/vnd.apple.mpegurl kbps=2679 · r66nv9ed.com/hls2/01/10982/,yyd28sf1yssp_x,lang/por/yyd28sf1yssp_por,.urlset/*?t&s&e&f&srv&asn&sp&p |
+| pomfy | Breaking Bad 1x01 · prueba | — | resuelta | dificultad=16 · 527 intentos · 5 ms |
+| pomfy | Breaking Bad 1x01 · sello | 200 | abierto | campos=sources,tracks,poster_url,generated_at,expires_at · fuentes=1 · pistas=0 · versión=2 · caduca=15 min |
+| pomfy | Breaking Bad 1x01 · fuente | — | pasa-directMedia | label=1080p quality=x height=1080 mime=application/vnd.apple.mpegurl kbps=2679 · owphbf24.com/hls2/01/10982/,yyd28sf1yssp_x,lang/por/yyd28sf1yssp_por,.urlset/*?t&s&e&f&srv&asn&sp&p |
 | pomfy | Breaking Bad 1x01 · lista | 200 | OK | variantes=1 · LANGUAGE=pt/en · NAME=Português/English · referer=no hace falta · #EXTM3U #EXT-X-MEDIA:TYPE=AUDIO,GROUP-ID |
 | pomfy | Stranger Things 1x01 | 200 | fuentes | fuentes=1 · campos=kind,label,description,embedUrl,token · kind=byse mode=? label=Servidor 1 · cdn=pomfy-cdn.shop |
-| pomfy | Stranger Things 1x01 · prueba | — | resuelta | dificultad=16 · 69.122 intentos · 1067 ms |
+| pomfy | Stranger Things 1x01 · prueba | — | resuelta | dificultad=16 · 135.098 intentos · 1138 ms |
 | pomfy | Stranger Things 1x01 · sello | 200 | abierto | campos=sources,tracks,poster_url,generated_at,expires_at · fuentes=3 · pistas=0 · versión=18 · caduca=15 min |
 | pomfy | Stranger Things 1x01 · fuente | — | pasa-directMedia | label=480p quality=n height=480 mime=application/vnd.apple.mpegurl kbps=1112 · owphbf24.com/hls2/07/10613/l7lk3koxrwk9_,n,h,x,.urlset/*?t&s&e&f&srv&asn&sp&p |
 | pomfy | Stranger Things 1x01 · fuente | — | pasa-directMedia | label=720p quality=h height=720 mime=application/vnd.apple.mpegurl kbps=2327 · owphbf24.com/hls2/07/10613/l7lk3koxrwk9_,n,h,x,.urlset/*?t&s&e&f&srv&asn&sp&p |

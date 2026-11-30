@@ -143,18 +143,28 @@ insert into public.video_hosts (host_code, name, base_url, extract_mode) values
   ('embed69',     'Embed69',       null,                     'generic'),    -- flixlatam-cuevana: mostró un desafío
   ('firestream',  'Firestream',    null,                     'generic'),    -- sin medir: no aparece en ninguna investigación del repo
 
-  -- 'none': medidos como muro JS u ofuscado (la lista OPAQUE de
-  -- lib/extractors.js). De estos solo se acepta un .m3u8 o .mp4 directo.
-  -- Ojo con la medida original (.probe/poseidonhd2.md): siete visores distintos
-  -- respondieron con páginas de 10810-10823 bytes, todas a 13 bytes entre sí.
-  -- Eso huele a la misma página anti-bots repetida, no a siete reproductores;
-  -- la familia VidHide salió de aquí por eso, y el resto conviene volver a
-  -- medirlo con red antes de darlo por opaco.
-  ('streamwish',  'Streamwish',    null,                     'none'),
-  ('voe',         'Voe',           null,                     'none'),       -- cifra su JSON con una rutina propia y redirige a un dominio que se descubre en la página
-  ('powvideo',    'PowVideo',      null,                     'none'),
-  ('hglink',      'HgLink',        null,                     'none'),
-  ('hgcloud',     'HgCloud',       null,                     'none')
+  -- 'none': **medidos** como no extraíbles. De estos solo se acepta un .m3u8 o
+  -- .mp4 directo. La medida está en .probe/opacos.md (sonda del 30-11-2026,
+  -- `npm run probe:opacos`); no se siembra 'none' sin una sonda que lo respalde,
+  -- porque estar aquí rechaza aportes con `no-extractor`.
+  --
+  -- Los tres primeros son el mismo reproductor: embed de 819 B, título
+  -- «Loading…» y un único /main.js?v=1.1.9, sin medio ni <iframe> ni script en
+  -- línea. El vídeo lo monta ese main.js.
+  ('streamwish',  'Streamwish',    null,                     'none'),       -- shell de 819 B + /main.js?v=1.1.9
+  -- Voe: la página carga (125 KB, sin Cloudflare), pero el medio va en un JSON
+  -- cifrado con rutina propia (`<script type="application/json">` con un
+  -- payload tipo "DROH!!nJjm#&…"). El único .mp4 del HTML es un clip de muestra
+  -- (Big Buck Bunny en test-videos.co.uk): servirlo sería peor que rechazar el
+  -- enlace, y por eso `isDirectMedia()` descarta esos clips.
+  ('voe',         'Voe',           null,                     'none'),       -- medio cifrado; el .mp4 del HTML es relleno
+  -- PowVideo: Cloudflare responde 403 «Just a moment…» desde una IP de centro de
+  -- datos (el runner de la sonda y el Worker son ambos). Sin resolver el reto no
+  -- se ve ni el HTML. Ojo: esto NO lo midió la nota original, que hablaba de un
+  -- «muro JS de 100 KB» sin haberlo abierto nunca.
+  ('powvideo',    'PowVideo',      null,                     'none'),       -- reto de Cloudflare (403)
+  ('hglink',      'HgLink',        null,                     'none'),       -- ídem Streamwish
+  ('hgcloud',     'HgCloud',       null,                     'none')        -- ídem Streamwish
 on conflict (host_code) do update
   set name = excluded.name,
       base_url = excluded.base_url,
@@ -588,9 +598,19 @@ begin
     -- muro JS) solo se acepta medio directo: si no, se publicaría un enlace que
     -- no reproduce nada. Los 'generic' sí pasan: se intentan con el escáner
     -- genérico y es el verificador quien decide si el aporte vive o muere.
-    if v_host.extract_mode = 'none' and v_embed !~* '\.(m3u8|mp4)(\?|$)' then
+    --
+    -- La extensión se busca seguida de fin de cadena, `?` o `#`: antes solo se
+    -- aceptaban los dos primeros y un `.mp4#t=30` —un medio directo de manual—
+    -- volvía con `no-extractor`. También vale la forma sin extensión que usa el
+    -- reproductor de AnimeFLV (`/m3u8/<token>`), que `isDirectMedia()` ya da por
+    -- buena en el addon: si la base la rechazara, el addon y la base no
+    -- estarían de acuerdo sobre qué es un medio directo.
+    if v_host.extract_mode = 'none'
+       and v_embed !~* '\.(m3u8|mp4)([?#]|$)'
+       and v_embed !~* '/(m3u8|hls)/[a-z0-9_-]{8,}([?#]|$)' then
       return jsonb_build_object('ok', false, 'error', 'no-extractor',
-        'message', 'De ese anfitrión el addon solo acepta un .m3u8 o .mp4 directo: su visor está medido como no extraíble.');
+        'message', 'El visor de ' || coalesce(v_host.name, v_host.host_code)
+          || ' está medido como no extraíble: de ahí solo se acepta un .m3u8 o .mp4 directo.');
     end if;
   end if;
 

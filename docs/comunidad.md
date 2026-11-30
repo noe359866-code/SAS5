@@ -214,7 +214,7 @@ Tres niveles, porque «tiene extractor» era un sí/no que no daba para la reali
 | --- | --- | --- |
 | `dedicated` | Extractor propio en `lib/extractors.js`, con su coste medido | Byse, Mixdrop, Mp4upload, Ok.ru, Streamtape, Videohel, VidHide, VidHide Pro, FileLions (+ `torrent`, que no es visor) |
 | `generic` | Abre la página y busca el medio en el HTML con `extractGeneric()` | Filemoon, Vihidrive, Vimeos, Videasy, Doodstream, Uqload, YourUpload, Dropload, Netu, DHC Play, DSVPlay, Luluvid, UPNShare, Embed69, Firestream |
-| `none` | Nada: está medido como muro JS u ofuscado. Solo se acepta un `.m3u8`/`.mp4` directo | Streamwish, Voe, PowVideo, HgLink, HgCloud |
+| `none` | Nada: está medido como no extraíble. Solo se acepta un `.m3u8`/`.mp4` directo | Streamwish, Voe, PowVideo, HgLink, HgCloud |
 
 VidHide, VidHide Pro y FileLions estaban en `none` y salieron: comparten
 reproductor y publican el medio dentro de un packer de Dean Edwards, bajo las
@@ -225,13 +225,53 @@ Aquí no hizo falta código nuevo de desempaquetado —`fromPacker()` ya vivía 
 `lib/mediaParse.js`—; lo que los bloqueaba era la lista `OPAQUE` de
 `lib/extractors.js`, que cortaba **antes** de hacer ninguna petición.
 
+**PowVideo y Voe salieron de la lista y volvieron, y el viaje valió la pena: ahora
+están medidos.** De PowVideo no había una sola sonda; lo único documentado era que
+sus embeds aparecían en una ficha (`.probe/players-v6.json`), y de ahí salió la nota
+«Cloudflare 403 o muro JS de 100 KB por petición», que nadie comprobó. De Voe había
+peor: un **404 de 118 KB** con el embed ya caducado, leído como «opaco».
+
+Salieron a `generic` con el argumento de que, sin medida, la clasificación honesta
+era «no lo sé». La sonda del 30-11-2026 (`.probe/opacos.md`, `npm run probe:opacos`)
+dijo esto:
+
+| Visor | Medida | Veredicto |
+| --- | --- | --- |
+| Streamwish / HgLink / HgCloud | 200 · 819 B · «Loading…» · 1 script `/main.js?v=1.1.9` | `opaco`: el vídeo lo monta ese `main.js`, no hay nada que leer |
+| Voe | 200 · 125 KB · salta a `caseyseemavoid.com` · medio en un JSON cifrado | `hay-api`: el medio existe, va cifrado con rutina propia |
+| PowVideo | 403 · «Just a moment…» · `cf-mitigated: challenge` | `sin-medida`: reto de Cloudflare desde IP de centro de datos |
+
+Así que los dos volvieron a `none`, pero ya no por una corazonada: por su medida. En
+el caso de Voe la sonda encontró además algo que cambió el addon: el único `.mp4` de
+su HTML es un **clip de muestra** (Big Buck Bunny en `test-videos.co.uk`). Ese archivo
+responde 200 y es vídeo de verdad, así que el verificador lo habría aprobado y en
+Stremio habría salido un corto de diez segundos en vez de la película. Un enlace
+rechazado se nota; servir relleno, no. Por eso `isDirectMedia()` descarta ahora los
+clips de muestra.
+
+**La regla, escrita:** no se siembra `none` sin una sonda en `.probe/` que lo
+respalde, y no se saca de `OPAQUE` sin otra que diga que sí. Para eso está
+`npm run probe:opacos`, que abre el embed, sigue su salto de HTML, desempaqueta su
+`main.js` y distingue medio real de relleno:
+
+```sh
+npm run probe:opacos                 # los cinco de la lista, con varios candidatos
+npm run probe:opacos -- <embed>…     # los enlaces que tú elijas
+```
+
+Y como el sandbox donde se programa no tiene salida a esos dominios, la sonda corre
+en GitHub Actions: el workflow `Sonda de visores opacos` la lanza al empujar el
+script y devuelve el informe a la rama, con el HTML medido en `.probe/html/`. Ahí se
+puede leer el payload cifrado de Voe sin volver a pedirlo.
+
 Vale la pena desconfiar de la medida que los había condenado: en
 `.probe/poseidonhd2.md` siete visores distintos (voesx, doodstream, streamwish,
 vidhide, vidara, filemoon, netu) respondieron con páginas de entre 10810 y
 10823 bytes —todas a menos de 13 bytes entre sí— y todos se anotaron como
 `opaque (JS / Cloudflare)`. Siete reproductores diferentes no sirven páginas del
 mismo tamaño; eso es una página anti-bots repetida siete veces. Los cinco que
-siguen en `none` conviene volver a medirlos con red antes de darlos por opacos.
+siguen en `none` tienen ya su propia sonda, que es la que vale; la de las páginas
+iguales no medía nada.
 
 **El booleano `has_extractor` se deriva** con `update … set has_extractor =
 (extract_mode = 'dedicated')` al final del seed, no se escribe a mano. La versión
@@ -292,6 +332,30 @@ para que un enlace copiado desde una instalación configurada siga funcionando.
   rechaza los hits con etiqueta `en`, así que guardarlo sería aceptar un enlace
   que nadie iba a ver.
 
+### La interfaz
+
+Cuatro tarjetas seguidas eran una tira larga sin más referencia que los números:
+ni se sabía cuánto quedaba, ni cómo iba a quedar el aporte. La página lleva
+ahora tres cosas, todas de mejora progresiva —sin JavaScript se ve igual de
+completa, solo que sin el resumen:
+
+- **Índice de pasos** (`<nav class="stepnav">`) con anclas a `#paso-1…4`, pegado
+  bajo la cabecera en escritorio y desplazable en horizontal en el móvil. Marca
+  `aria-current="step"` con un `IntersectionObserver` y `data-done="1"` cuando el
+  paso ya tiene lo que necesita (1: visor + URL o hash; 2: obra; 4: alias). El 3
+  son detalles opcionales y no se marca nunca: un paso «pendiente» que no hace
+  falta es ruido.
+- **Resumen en vivo** en el lateral: visor, obra, episodio y una previsualización
+  de la fila tal como la pintará Stremio (`tt0133093 · Mixdrop · Latino · 1080p`).
+  El donante enviaba a ciegas; esto es lo primero que ve de su propio aporte.
+- **Barra inferior** en móvil con el envío siempre a mano. Usa
+  `<button form="aporteForm">`, así que sigue habiendo **un solo** `<form>`.
+
+Además: el banner de resultado recibe el foco al volver del POST (si no, quien
+navega con teclado aterriza arriba y no sabe si entró), la referencia se puede
+copiar con un botón que solo existe con JavaScript, y hay enlace de salto al
+formulario para lectores de pantalla.
+
 ## El addon
 
 `lib/comunidad.js`, registrado como fuente `comunidad` en las cuatro listas que
@@ -343,12 +407,21 @@ vigila `test/providerRegistry.test.js`.
 4. **Numeración absoluta.** Un pack de *Black Clover* puede venir numerado
    121-170 en vez de 2×01-2×50. Resolverlo exige TMDB vivo —ya lo está desde el
    arreglo de `lib/config.js`— y una tabla de equivalencias que aún no existe.
-5. **Los anfitriones `none` siguen sin aceptar embeds.** Streamwish, VidHide,
-   Voe, FileLions, PowVideo, HgLink y HgCloud comparten un `main.js` ofuscado o
-   dan 403 de Cloudflare: medirlos costaba más que el presupuesto de una
-   búsqueda. De ellos solo se acepta un `.m3u8` o `.mp4` directo, y la página lo
-   dice en la propia opción. No es un olvido: es la lista `OPAQUE` de
-   `lib/extractors.js`.
+5. **Los anfitriones `none` siguen sin aceptar embeds, y ahora se sabe por qué.**
+   Streamwish, HgLink y HgCloud son el mismo reproductor: 819 B con un
+   `/main.js?v=1.1.9` y nada dentro. Voe cifra el medio con una rutina propia y
+   solo publica un clip de relleno. PowVideo devuelve un reto de Cloudflare a
+   cualquier IP de centro de datos (el runner y el Worker). De los cinco solo se
+   acepta un `.m3u8` o `.mp4` directo, y la página lo dice en la propia opción:
+   es la lista `OPAQUE` de `lib/extractors.js`. Lo que **no** vale es meter ahí
+   un anfitrión sin sonda —pasó con VidHide, y con PowVideo y Voe al revés—: el
+   criterio es `.probe/opacos.md`, no una corazonada.
+
+   Ojo con la regla que aplica la base a estos tres: busca la extensión seguida
+   de fin de cadena, `?` o `#` —antes solo los dos primeros, y un `.mp4#t=30`
+   volvía con `no-extractor`— y también acepta la forma `/m3u8/<token>` que
+   `isDirectMedia()` ya daba por buena. Base y addon tienen que estar de acuerdo
+   sobre qué es un medio directo, o hay enlaces que uno acepta y el otro rechaza.
 6. **`security_invoker`.** Las vistas de cola lo llevan porque una vista se
    ejecuta con los permisos de su dueño y **se salta el RLS** de las tablas que
    lee. Aun así no se concede `select` sobre ellas a `anon`/`authenticated`.
@@ -367,12 +440,13 @@ vigila `test/providerRegistry.test.js`.
   conversión a hit P2P y directo, el corte de `shouldQuery()` y **el fan-out real
   de `spinoffAddon` sirviendo los aportes** con la red cortada para todo menos
   para la base. Ese último es el que falla si se desenchufa la fuente.
-- `test/aportar.test.js` (24): identidad por enlace, normalización de idioma y
+- `test/aportar.test.js` (38): identidad por enlace, normalización de idioma y
   trackers, lectura del cuerpo, validación previa, el envío y sus errores, la
   página (campos, escapado, banner, paneles sin JS), la caché de anfitriones y
   los tres avisos por `extract_mode`. Dos **contratos con el SQL**: los
   parámetros que se mandan contra la firma de `submit_link()`, y la lista de
   respaldo de anfitriones contra el seed —si uno cambia y el otro no, falla.
+  Además, el mensaje de `no-extractor` tiene que nombrar el anfitrión.
 - `test/verificar.test.js` (21): el criterio de vida o muerte por tipo de enlace,
   el scrape de trackers, que un fallo transitorio **no** rechace el aporte, que lo
   sin veredicto no se anote, el `--dry-run`, y que los motivos sean los que
@@ -380,4 +454,4 @@ vigila `test/providerRegistry.test.js`.
 - `test/providerRegistry.test.js` vigila que la fuente esté en las cuatro listas
   **y** enganchada en `lib/spinoffAddon.js` y en las dos rutas de `/aportar`.
 
-`npm test`: **189/189**.
+`npm test`: **226/226**.

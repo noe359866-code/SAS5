@@ -14,7 +14,8 @@ const assert = require('node:assert');
 const fs = require('node:fs');
 const path = require('node:path');
 
-const { extractorFor, sourcesFromHtml, extractEmbed } = require('../lib/extractors');
+const { extractorFor, sourcesFromHtml, extractEmbed, extractGeneric } = require('../lib/extractors');
+const { isDirectMedia } = require('../lib/directMedia');
 
 const fixture = (name) => fs.readFileSync(path.join(__dirname, 'fixtures', 'sites', name), 'utf8');
 
@@ -51,11 +52,12 @@ test('extractorFor reconoce los visores soportados y descarta los opacos', () =>
     'filelions.to', 'filelions.com', 'dhtpre.com', 'moflix-stream.click']) {
     assert.equal(extractorFor(`https://${host}/e/x`), 'vidhide', host);
   }
-  // Mismo main.js ofuscado de 71 KB, o cifrado propio: ni una petición.
-  for (const host of ['hglink.to', 'hgcloud.to', 'streamwish.to', 'voe.sx']) {
+  // Medidos con `npm run probe:opacos` (.probe/opacos.md, 30-11-2026): los tres
+  // primeros son un shell de 819 B con su main.js, Voe cifra el medio y PowVideo
+  // da un reto de Cloudflare. Ni una petición en ninguno.
+  for (const host of ['hglink.to', 'hgcloud.to', 'streamwish.to', 'voe.sx', 'powvideo.org']) {
     assert.equal(extractorFor(`https://${host}/e/x`), 'opaque', host);
   }
-  assert.equal(extractorFor('https://powvideo.org/embed-1.html'), 'opaque');
   assert.equal(extractorFor('https://example.com/e/x'), null);
   assert.equal(extractorFor('no-es-url'), null);
 });
@@ -156,6 +158,51 @@ test('extractEmbed: un visor desconocido no gasta peticiones', async () => {
     const result = await extractEmbed('https://desconocido.example/e/1', { timeoutMs: 3000 });
     assert.equal(result.ok, false);
     assert.equal(result.reason, 'unsupported-host');
+    assert.equal(stub.calls.length, 0);
+  } finally { stub.restore(); }
+});
+
+test('un clip de muestra no cuenta como medio: es el relleno de Voe', async () => {
+  // Medido el 30-11-2026: el HTML de Voe trae `test-videos.co.uk/…/Big_Buck_Bunny…
+  // .mp4` mientras el vídeo real sigue cifrado. Ese `.mp4` responde 200 y es
+  // vídeo de verdad, así que sin este filtro el verificador lo aprobaría y en
+  // Stremio saldría un corto de 10 segundos en vez de la película. Un enlace
+  // rechazado se nota; servir relleno, no.
+  const demo = 'https://test-videos.co.uk/vids/bigbuckbunny/mp4/av1/1080/Big_Buck_Bunny_1080_10s_5MB.mp4';
+  assert.equal(isDirectMedia(demo), false);
+  assert.equal(isDirectMedia('https://sample-videos.com/video123/mp4/720/big_buck_bunny_720p_1mb.mp4'), false);
+  // Y lo bueno sigue pasando.
+  assert.equal(isDirectMedia('https://cdn.example.com/v/master.m3u8'), true);
+
+  const page = `<html><head><title>Ver 149_1_DUB.mp4 - VOE</title></head><body>
+    <script>jwplayer('v').setup({ file: '${demo}' });</script></body></html>`;
+  const stub = stubFetch({ 're:^https://[a-z]+\.test/e/': page });
+  try {
+    const result = await extractGeneric('https://otro.test/e/abc12345', { timeoutMs: 3000 });
+    assert.deepEqual(result.sources, [], 'el relleno no puede salir como fuente');
+    assert.equal(result.ok, false);
+  } finally { stub.restore(); }
+});
+
+test('streamwish: sigue en la lista opaca y no gasta peticiones', async () => {
+  // Su embed son 819 bytes con un `/main.js?v=1.1.9` y nada más: el escáner de
+  // HTML no tendría nada que leer, así que se corta antes de pedirlo.
+  const stub = stubFetch({});
+  try {
+    const result = await extractGeneric('https://streamwish.to/e/bxv60pjdnzpx', { timeoutMs: 3000 });
+    assert.equal(result.ok, false);
+    assert.equal(result.reason, 'opaque-player');
+    assert.equal(stub.calls.length, 0, 'ni una petición');
+  } finally { stub.restore(); }
+});
+
+test('powvideo: medido como opaco, el escáner genérico no gasta la petición', async () => {
+  // La sonda del 30-11-2026 vio un 403 de Cloudflare («Just a moment…») desde una
+  // IP de centro de datos, que es la misma situación del Worker.
+  const stub = stubFetch({});
+  try {
+    const result = await extractGeneric('https://powvideo.org/embed-99ess8o65y66-800x400.html', { timeoutMs: 3000 });
+    assert.equal(result.reason, 'opaque-player');
     assert.equal(stub.calls.length, 0);
   } finally { stub.restore(); }
 });

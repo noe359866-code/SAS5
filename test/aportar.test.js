@@ -16,6 +16,8 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 
+const { JSDOM } = require('jsdom');
+
 const config = require('../lib/config');
 const aportar = require('../lib/aportar');
 const { renderAportarPage, LANGUAGE_OPTIONS } = require('../lib/aportarPage');
@@ -313,6 +315,60 @@ test('un fallo de la base no lanza ni se traga: se dice que no se pudo', async (
   assert.match(outcome.result.message, /no existe|submit_link/i);
 });
 
+test('no-extractor nombra el anfitrión, en vez de decir «de ese anfitrión»', async (t) => {
+  // El mensaje de la base no lleva el nombre: con veinte opciones en el
+  // desplegable, quien lo lee no sabe cuál de ellas está rechazando.
+  mockFetch(t, {
+    rpc: { ok: false, error: 'no-extractor', message: 'El visor de PowVideo está medido como no extraíble.' },
+    hosts: [
+      { host_code: 'powvideo', name: 'PowVideo', extract_mode: 'generic' },
+      { host_code: 'voe', name: 'Voe', extract_mode: 'none' },
+    ],
+  });
+  configure();
+  const outcome = await aportar.handleSubmission({
+    bodyText: 'kind=embed&host=powvideo&url=https%3A%2F%2Fpowvideo.org%2Fembed-1.html&work=tt0133093&type=movie&handle=maria_p',
+    contentType: 'application/x-www-form-urlencoded',
+    ip: '203.0.113.41',
+  });
+  assert.equal(outcome.status, 400);
+  assert.equal(outcome.result.error, 'no-extractor');
+  assert.match(outcome.result.message, /PowVideo/, 'el nombre del anfitrión va en el mensaje');
+  assert.match(outcome.result.message, /\.m3u8/);
+  assert.doesNotMatch(outcome.result.message, /seed nuevo/,
+    'un enlace de visor no es un archivo directo: no se habla de migrar');
+});
+
+test('un enlace que YA es directo y aun así se rechaza apunta a la base sin migrar', async (t) => {
+  // Caso real: `https://cdn.x/v.mp4#t=30` es un medio directo de manual, pero la
+  // regla vieja de `submit_link()`, `\.(m3u8|mp4)(\?|$)`, no reconocía el `#`.
+  mockFetch(t, {
+    rpc: { ok: false, error: 'no-extractor', message: 'El visor de Voe está medido como no extraíble.' },
+    hosts: [{ host_code: 'voe', name: 'Voe', extract_mode: 'none' }],
+  });
+  configure();
+  const outcome = await aportar.handleSubmission({
+    bodyText: 'kind=embed&host=voe&url=https%3A%2F%2Fcdn.x.test%2Fv.mp4%23t%3D30&work=tt0133093&type=movie&handle=maria_p',
+    contentType: 'application/x-www-form-urlencoded',
+    ip: '203.0.113.42',
+  });
+  assert.equal(outcome.result.error, 'no-extractor');
+  assert.match(outcome.result.message, /Voe/);
+  assert.match(outcome.result.message, /supabase\/comunidad\.sql/, 'dice qué hay que aplicar');
+});
+
+test('los cinco medidos en .probe/opacos.md avisan en el propio desplegable', () => {
+  // Estar en `none` rechaza el embed con `no-extractor`, así que la página tiene
+  // que decirlo ANTES de que el donante pegue el enlace: la opción lleva el aviso.
+  const html = renderAportarPage({ origin: 'https://x.test', hosts: aportar.HOSTS_FALLBACK });
+  for (const nombre of ['Streamwish', 'Voe', 'PowVideo', 'HgLink', 'HgCloud']) {
+    assert.match(html, new RegExp(`${nombre} · solo \\.m3u8 o \\.mp4 directo`), nombre);
+  }
+  // Y ninguno de los que sí se abren lleva ese aviso.
+  assert.doesNotMatch(html, /Mixdrop · solo/);
+  assert.doesNotMatch(html, /Filemoon · solo/);
+});
+
 test('sin Supabase configurado los aportes están cerrados y la página lo dice', async (t) => {
   config.reload({});
   t.after(() => { config.reload(null); aportar.resetHostsCache(); });
@@ -475,6 +531,101 @@ test('si la base no responde, el formulario sigue usable con la lista de respald
   assert.ok(hosts.some((h) => h.code === 'filemoon'));
   assert.equal(hosts.find((h) => h.code === 'filemoon').mode, 'generic',
     'Filemoon no tiene extractor dedicado: la lista de respaldo ya no lo dice');
+});
+
+/* ------------------------------------------------------------------ *
+ * El rediseño de la página
+ *
+ * Cuatro tarjetas seguidas en el móvil eran una tira sin más referencia que
+ * los números: ni se sabía cuánto quedaba ni cómo iba a quedar el aporte. El
+ * índice de pasos, el resumen en vivo y la barra inferior son lo que se añadió,
+ * y esto comprueba que están y que funcionan de verdad (con jsdom, sin red).
+ * ------------------------------------------------------------------ */
+
+const HOSTS_UI = [
+  { code: 'mixdrop', name: 'Mixdrop', mode: 'dedicated' },
+  { code: 'filemoon', name: 'Filemoon', mode: 'generic' },
+  { code: 'voe', name: 'Voe', mode: 'none' },
+];
+
+test('la página lleva índice de pasos, resumen en vivo y barra de envío', () => {
+  const html = renderAportarPage({ origin: 'https://x.test', hosts: HOSTS_UI });
+  assert.match(html, /<nav class="stepnav" aria-label="Secciones del formulario">/);
+  assert.equal((html.match(/class="stepnav"|data-step="/g) || []).length > 4, true, 'cuatro pasos y el contenedor');
+  for (const n of [1, 2, 3, 4]) {
+    assert.match(html, new RegExp(`href="#paso-${n}"`), `el índice enlaza al paso ${n}`);
+    assert.match(html, new RegExp(`<section class="card" id="paso-${n}">`), `la tarjeta ${n} tiene ancla`);
+  }
+  // Resumen: los huecos que rellena el script, vacíos y sin inventar datos.
+  assert.match(html, /id="resVisor"/);
+  assert.match(html, /id="resPreview"/);
+  assert.match(html, /Así se verá en Stremio/);
+  // La barra inferior envía el mismo formulario sin duplicarlo.
+  assert.match(html, /<div class="dock">/);
+  assert.match(html, /type="submit" form="aporteForm"/);
+  assert.equal(html.match(/<form /g).length, 1, 'sigue habiendo un solo formulario');
+  // Sin acentos graves: el script de cliente vive en un template literal.
+  assert.ok(!html.includes('`'));
+});
+
+test('la referencia del aporte se puede copiar, y solo cuando hay aporte', () => {
+  const conRef = renderAportarPage({
+    origin: 'https://x.test', hosts: HOSTS_UI,
+    result: aportar.bannerOf({ ok: true, id: 42, status: 'pending' }),
+  });
+  assert.match(conRef, /data-copy="#42"/);
+  assert.match(conRef, /id="resultado"/, 'el banner puede recibir el foco al volver');
+  assert.match(conRef, /tabindex="-1"/);
+
+  const sinRef = renderAportarPage({ origin: 'https://x.test', hosts: HOSTS_UI });
+  // El script menciona `[data-copy]`; lo que no puede haber es el botón.
+  assert.doesNotMatch(sinRef, /data-copy="#/, 'sin aporte no hay nada que copiar');
+});
+
+test('el resumen se rellena solo al escribir y marca los pasos completados', () => {
+  const html = renderAportarPage({ origin: 'https://x.test', hosts: HOSTS_UI });
+  const dom = new JSDOM(html, { runScripts: 'dangerously' });
+  const { document } = dom.window;
+  const form = document.getElementById('aporteForm');
+  const set = (selector, value) => {
+    const node = form.querySelector(selector);
+    node.value = value;
+    node.dispatchEvent(new dom.window.Event('input', { bubbles: true }));
+    return node;
+  };
+
+  // Al cargar: nada inventado, y el paso 2 dice qué falta.
+  assert.match(document.getElementById('resObra').textContent, /Falta el id/);
+  assert.equal(document.querySelector('.stepnav a[data-step="2"]').getAttribute('data-done'), null);
+
+  set('input[name="url"]', 'https://mixdrop.co/e/abc');
+  set('input[name="work"]', 'https://www.imdb.com/title/tt0133093/');
+  set('input[name="handle"]', 'maria_p');
+
+  assert.equal(document.getElementById('resVisor').textContent, 'Mixdrop');
+  assert.equal(document.getElementById('resObra').textContent, 'tt0133093');
+  assert.match(document.getElementById('resPreview').textContent, /tt0133093 · Mixdrop · Latino/);
+  assert.equal(document.getElementById('dockObra').textContent, 'tt0133093');
+  // 1 (visor + URL), 2 (obra) y 4 (alias) quedan completos; el 3 es opcional.
+  for (const n of ['1', '2', '4']) {
+    assert.equal(document.querySelector(`.stepnav a[data-step="${n}"]`).getAttribute('data-done'), '1', `paso ${n}`);
+  }
+  assert.equal(document.querySelector('.stepnav a[data-step="3"]').getAttribute('data-done'), null,
+    'los detalles son opcionales: no se marcan como pendientes');
+
+  // Un episodio de serie sí se resume con temporada y número. Hay que elegir
+  // «Un episodio»: el alcance arranca en «la obra completa» porque el tipo por
+  // defecto es película.
+  const serie = form.querySelector('input[name="type"][value="series"]');
+  serie.checked = true;
+  serie.dispatchEvent(new dom.window.Event('change', { bubbles: true }));
+  const scope = form.querySelector('input[name="scope"][value="episode"]');
+  scope.checked = true;
+  scope.dispatchEvent(new dom.window.Event('change', { bubbles: true }));
+  set('input[name="season"]', '2');
+  set('input[name="episode"]', '7');
+  assert.match(document.getElementById('resEp').textContent, /T2E7/);
+  assert.match(document.getElementById('resPreview').textContent, /T2E7/);
 });
 
 /* ------------------------------------------------------------------ *

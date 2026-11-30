@@ -332,6 +332,30 @@ para que un enlace copiado desde una instalación configurada siga funcionando.
   rechaza los hits con etiqueta `en`, así que guardarlo sería aceptar un enlace
   que nadie iba a ver.
 
+### La interfaz
+
+Cuatro tarjetas seguidas eran una tira larga sin más referencia que los números:
+ni se sabía cuánto quedaba, ni cómo iba a quedar el aporte. La página lleva
+ahora tres cosas, todas de mejora progresiva —sin JavaScript se ve igual de
+completa, solo que sin el resumen:
+
+- **Índice de pasos** (`<nav class="stepnav">`) con anclas a `#paso-1…4`, pegado
+  bajo la cabecera en escritorio y desplazable en horizontal en el móvil. Marca
+  `aria-current="step"` con un `IntersectionObserver` y `data-done="1"` cuando el
+  paso ya tiene lo que necesita (1: visor + URL o hash; 2: obra; 4: alias). El 3
+  son detalles opcionales y no se marca nunca: un paso «pendiente» que no hace
+  falta es ruido.
+- **Resumen en vivo** en el lateral: visor, obra, episodio y una previsualización
+  de la fila tal como la pintará Stremio (`tt0133093 · Mixdrop · Latino · 1080p`).
+  El donante enviaba a ciegas; esto es lo primero que ve de su propio aporte.
+- **Barra inferior** en móvil con el envío siempre a mano. Usa
+  `<button form="aporteForm">`, así que sigue habiendo **un solo** `<form>`.
+
+Además: el banner de resultado recibe el foco al volver del POST (si no, quien
+navega con teclado aterriza arriba y no sabe si entró), la referencia se puede
+copiar con un botón que solo existe con JavaScript, y hay enlace de salto al
+formulario para lectores de pantalla.
+
 ## El addon
 
 `lib/comunidad.js`, registrado como fuente `comunidad` en las cuatro listas que
@@ -416,7 +440,7 @@ vigila `test/providerRegistry.test.js`.
   conversión a hit P2P y directo, el corte de `shouldQuery()` y **el fan-out real
   de `spinoffAddon` sirviendo los aportes** con la red cortada para todo menos
   para la base. Ese último es el que falla si se desenchufa la fuente.
-- `test/aportar.test.js` (35): identidad por enlace, normalización de idioma y
+- `test/aportar.test.js` (38): identidad por enlace, normalización de idioma y
   trackers, lectura del cuerpo, validación previa, el envío y sus errores, la
   página (campos, escapado, banner, paneles sin JS), la caché de anfitriones y
   los tres avisos por `extract_mode`. Dos **contratos con el SQL**: los
@@ -430,4 +454,4 @@ vigila `test/providerRegistry.test.js`.
 - `test/providerRegistry.test.js` vigila que la fuente esté en las cuatro listas
   **y** enganchada en `lib/spinoffAddon.js` y en las dos rutas de `/aportar`.
 
-`npm test`: **223/223**.
+`npm test`: **226/226**.

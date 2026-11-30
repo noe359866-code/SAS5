@@ -5,6 +5,7 @@ import logoData from './lib/logoData.js';
 import m3uProxy from './lib/m3uProxy.js';
 import requestScope from './lib/requestScope.js';
 import configurePage from './lib/configurePage.js';
+import aportar from './lib/aportar.js';
 import { parseAddonPath } from './lib/addonRoute.js';
 
 const LOGO_BYTES = Uint8Array.from(atob(logoData.base64), (char) => char.charCodeAt(0));
@@ -14,7 +15,7 @@ const WORKER_MAX_SUBREQUESTS = 45;
 function headers(extra = {}) {
   return {
     'Access-Control-Allow-Origin': '*',
-    'Access-Control-Allow-Methods': 'GET, HEAD, OPTIONS',
+    'Access-Control-Allow-Methods': 'GET, HEAD, POST, OPTIONS',
     'Access-Control-Allow-Headers': '*',
     'Access-Control-Max-Age': '86400',
     [RUNTIME_HEADER]: 'worker',
@@ -32,9 +33,9 @@ function json(data, status = 200, cacheSeconds = 0, method = 'GET') {
   });
 }
 
-function html(body, { cacheSeconds = 300, method = 'GET' } = {}) {
+function html(body, { cacheSeconds = 300, method = 'GET', status = 200 } = {}) {
   return new Response(method === 'HEAD' ? null : body, {
-    status: 200,
+    status,
     headers: headers({
       'Content-Type': 'text/html; charset=utf-8',
       'Cache-Control': cacheSeconds > 0 ? `public, max-age=${cacheSeconds}` : 'no-store',
@@ -89,11 +90,46 @@ function configureResponse(request, route, method) {
   return html(body, { method });
 }
 
+/**
+ * `/aportar`: GET pinta el formulario, POST lo envía.
+ *
+ * El cuerpo del POST no pasa por ningún parser global: se lee crudo y lo
+ * interpreta `lib/aportar.js`, igual que en el runtime Express.
+ */
+async function aporteResponse(request, method, origin) {
+  const page = (extra) => aportar.renderPage({
+    origin,
+    addonName: config.addonName,
+    version: core.VERSION,
+    ...extra,
+  });
+
+  if (method !== 'POST') return html(await page(), { cacheSeconds: 60, method });
+
+  const bodyText = await request.text().catch(() => '');
+  const outcome = await aportar.handleSubmission({
+    bodyText,
+    contentType: request.headers.get('content-type') || '',
+    ip: request.headers.get('cf-connecting-ip')
+      || String(request.headers.get('x-forwarded-for') || '').split(',')[0].trim(),
+  });
+  const result = aportar.bannerOf(outcome.result);
+
+  if (/application\/json/i.test(request.headers.get('accept') || '')) {
+    return json(outcome.result?.ok
+      ? { ok: true, id: outcome.result.id, status: outcome.result.status }
+      : { ok: false, error: outcome.result?.error, message: result.message }, outcome.status);
+  }
+  return html(await page({ values: outcome.values, result }), { cacheSeconds: 0, status: outcome.status });
+}
+
 async function route(request, env, ctx, parsedRoute) {
   const url = new URL(request.url);
   const method = request.method;
   if (method === 'OPTIONS') return new Response(null, { status: 204, headers: headers() });
-  if (!['GET', 'HEAD'].includes(method)) return json({ error: 'method_not_allowed' }, 405);
+  // El resto del addon es de lectura; solo el formulario de aportes escribe.
+  const aportePost = method === 'POST' && url.pathname.replace(/\/+$/, '') === '/aportar';
+  if (!['GET', 'HEAD'].includes(method) && !aportePost) return json({ error: 'method_not_allowed' }, 405);
   const origin = url.origin;
   const cfg = parsedRoute.cfg || null;
 
@@ -120,6 +156,10 @@ async function route(request, env, ctx, parsedRoute) {
 
   if (pathname === '/configure') {
     return configureResponse(request, parsedRoute, method);
+  }
+
+  if (pathname === '/aportar') {
+    return aporteResponse(request, method, origin);
   }
 
   if (pathname === '/' || pathname === '/api') {

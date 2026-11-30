@@ -315,15 +315,13 @@ test('un fallo de la base no lanza ni se traga: se dice que no se pudo', async (
   assert.match(outcome.result.message, /no existe|submit_link/i);
 });
 
-test('no-extractor nombra el anfitrión, en vez de decir «de ese anfitrión»', async (t) => {
-  // El mensaje de la base no lleva el nombre: con veinte opciones en el
-  // desplegable, quien lo lee no sabe cuál de ellas está rechazando.
-  mockFetch(t, {
-    rpc: { ok: false, error: 'no-extractor', message: 'El visor de PowVideo está medido como no extraíble.' },
-    hosts: [
-      { host_code: 'powvideo', name: 'PowVideo', extract_mode: 'generic' },
-      { host_code: 'voe', name: 'Voe', extract_mode: 'none' },
-    ],
+test('un anfitrión descartado se rechaza sin gastar la petición a la base', async (t) => {
+  // PowVideo está medido como no extraíble (reto de Cloudflare) y ya no se
+  // ofrece: un POST que lo nombre se corta aquí con `host-discarded`, sin
+  // llamar a `submit_link()`. El mensaje nombra al anfitrión.
+  const pedidos = mockFetch(t, {
+    rpc: { ok: true, id: 99, status: 'pending' },
+    hosts: [{ host_code: 'mixdrop', name: 'Mixdrop', extract_mode: 'dedicated' }],
   });
   configure();
   const outcome = await aportar.handleSubmission({
@@ -332,41 +330,62 @@ test('no-extractor nombra el anfitrión, en vez de decir «de ese anfitrión»',
     ip: '203.0.113.41',
   });
   assert.equal(outcome.status, 400);
-  assert.equal(outcome.result.error, 'no-extractor');
+  assert.equal(outcome.result.error, 'host-discarded');
   assert.match(outcome.result.message, /PowVideo/, 'el nombre del anfitrión va en el mensaje');
-  assert.match(outcome.result.message, /\.m3u8/);
-  assert.doesNotMatch(outcome.result.message, /seed nuevo/,
-    'un enlace de visor no es un archivo directo: no se habla de migrar');
+  assert.match(outcome.result.message, /descartado/);
+  assert.equal(pedidos.some((p) => p.url.includes('rpc/submit_link')), false,
+    'no se gasta la petición a la base');
+  assert.equal(outcome.values.host, 'powvideo', 'el formulario conserva lo elegido');
 });
 
-test('un enlace que YA es directo y aun así se rechaza apunta a la base sin migrar', async (t) => {
-  // Caso real: `https://cdn.x/v.mp4#t=30` es un medio directo de manual, pero la
-  // regla vieja de `submit_link()`, `\.(m3u8|mp4)(\?|$)`, no reconocía el `#`.
-  mockFetch(t, {
-    rpc: { ok: false, error: 'no-extractor', message: 'El visor de Voe está medido como no extraíble.' },
-    hosts: [{ host_code: 'voe', name: 'Voe', extract_mode: 'none' }],
-  });
+test('un directo con anfitrión descartado también se rechaza: se pega con un recomendado', async (t) => {
+  // Aunque la URL ya sea `.mp4`, con host descartado no entra: el donante
+  // pega el archivo con cualquier anfitrión recomendado, que el addon sirve
+  // tal cual sin abrir ningún visor.
+  const pedidos = mockFetch(t, { rpc: { ok: true, id: 99, status: 'pending' } });
   configure();
   const outcome = await aportar.handleSubmission({
     bodyText: 'kind=embed&host=voe&url=https%3A%2F%2Fcdn.x.test%2Fv.mp4%23t%3D30&work=tt0133093&type=movie&handle=maria_p',
     contentType: 'application/x-www-form-urlencoded',
     ip: '203.0.113.42',
   });
-  assert.equal(outcome.result.error, 'no-extractor');
+  assert.equal(outcome.result.error, 'host-discarded');
   assert.match(outcome.result.message, /Voe/);
-  assert.match(outcome.result.message, /supabase\/comunidad\.sql/, 'dice qué hay que aplicar');
+  assert.equal(pedidos.some((p) => p.url.includes('rpc/submit_link')), false);
 });
 
-test('los cinco medidos en .probe/opacos.md avisan en el propio desplegable', () => {
-  // Estar en `none` rechaza el embed con `no-extractor`, así que la página tiene
-  // que decirlo ANTES de que el donante pegue el enlace: la opción lleva el aviso.
+test('no-extractor sigue nombrando el anfitrión (base sin migrar)', () => {
+  // Defensa para una base que aún no desactivó los `none`: si `submit_link()`
+  // devuelve `no-extractor`, el mensaje nombra al anfitrión y —si el enlace ya
+  // parece directo— apunta a la base sin migrar.
+  const visor = aportar.noExtractorMessage(
+    { hostCode: 'powvideo', embedUrl: 'https://powvideo.org/embed-1.html' },
+    aportar.usableHosts(aportar.HOSTS_FALLBACK),
+  );
+  assert.match(visor, /PowVideo/, 'se encuentra aunque ya no se ofrezca');
+  assert.match(visor, /\.m3u8/);
+  assert.doesNotMatch(visor, /seed nuevo/,
+    'un enlace de visor no es un archivo directo: no se habla de migrar');
+
+  const directo = aportar.noExtractorMessage(
+    { hostCode: 'voe', embedUrl: 'https://cdn.x.test/v.mp4#t=30' },
+    aportar.usableHosts(aportar.HOSTS_FALLBACK),
+  );
+  assert.match(directo, /Voe/);
+  assert.match(directo, /supabase\/comunidad\.sql/, 'dice qué hay que aplicar');
+});
+
+test('los cinco medidos en .probe/opacos.md ya no se ofrecen en el desplegable', () => {
+  // Estar en `none` significa visor no extraíble: no se ofrecen como opción,
+  // y la nota bajo el selector dice por qué. Los recomendados sí salen.
   const html = renderAportarPage({ origin: 'https://x.test', hosts: aportar.HOSTS_FALLBACK });
-  for (const nombre of ['Streamwish', 'Voe', 'PowVideo', 'HgLink', 'HgCloud']) {
-    assert.match(html, new RegExp(`${nombre} · solo \\.m3u8 o \\.mp4 directo`), nombre);
+  for (const code of ['streamwish', 'voe', 'powvideo', 'hglink', 'hgcloud']) {
+    assert.doesNotMatch(html, new RegExp(`<option value="${code}"`), code);
   }
-  // Y ninguno de los que sí se abren lleva ese aviso.
-  assert.doesNotMatch(html, /Mixdrop · solo/);
-  assert.doesNotMatch(html, /Filemoon · solo/);
+  assert.match(html, /<option value="mixdrop"/, 'los recomendados sí se ofrecen');
+  assert.match(html, /<option value="filemoon"/, 'los genéricos también');
+  assert.match(html, /PowVideo, Voe, Streamwish, HgLink, HgCloud/, 'la nota nombra los descartados');
+  assert.match(html, /no se ofrecen/, 'y dice que no se ofrecen');
 });
 
 test('sin Supabase configurado los aportes están cerrados y la página lo dice', async (t) => {
@@ -380,7 +399,8 @@ test('sin Supabase configurado los aportes están cerrados y la página lo dice'
   assert.match(html, /Los aportes están cerrados/);
   assert.match(html, /SUPABASE_URL/);
   assert.match(html, /<button[^>]+disabled/, 'el botón no se puede pulsar');
-  assert.deepEqual(await aportar.hostsFor(), aportar.HOSTS_FALLBACK, 'sin base se usa la lista de respaldo');
+  assert.deepEqual(await aportar.hostsFor(), aportar.usableHosts(aportar.HOSTS_FALLBACK),
+    'sin base se usa la lista de respaldo, sin los descartados');
 });
 
 test('el límite propio por IP corta el sexto envío y no afecta a otra IP', () => {
@@ -405,8 +425,8 @@ test('la página trae todos los campos y las cuatro opciones de idioma', () => {
   for (const idioma of LANGUAGE_OPTIONS) assert.match(html, new RegExp(`value="${idioma}"`));
   // De los cuatro, ni uno más: el inglés lo descarta el filtro de idioma.
   assert.doesNotMatch(html, /value="Inglés"/);
-  // Un anfitrión sin extractor avisa en la propia opción.
-  assert.match(html, /Redeflix · solo \.m3u8 o \.mp4 directo/);
+  // Un anfitrión descartado (`none`) no se ofrece aunque venga en la lista.
+  assert.doesNotMatch(html, /<option value="redeflix"/, 'los descartados no salen en el selector');
   // Sin acentos graves sueltos: el script de cliente vive en un template literal.
   assert.ok(!html.includes('`'), 'no debe quedar ningún backtick en el HTML');
 });
@@ -468,9 +488,9 @@ test('los anfitriones del formulario salen de la base cuando responde', async (t
   });
   configure();
   const hosts = await aportar.hostsFor();
-  assert.deepEqual(hosts.map((h) => h.code), ['mixdrop', 'doodstream', 'voe'],
-    'el pseudo-anfitrión torrent no se ofrece: no es un visor');
-  assert.deepEqual(hosts.map((h) => h.mode), ['dedicated', 'generic', 'none']);
+  assert.deepEqual(hosts.map((h) => h.code), ['mixdrop', 'doodstream'],
+    'el pseudo-anfitrión torrent no se ofrece: no es un visor; Voe (`none`) tampoco: está descartado');
+  assert.deepEqual(hosts.map((h) => h.mode), ['dedicated', 'generic']);
   assert.match(pedidos.find((p) => p.url.includes('video_hosts')).url, /is_active=eq\.true/);
   assert.match(pedidos.find((p) => p.url.includes('video_hosts')).url, /extract_mode/);
 
@@ -489,7 +509,9 @@ test('si la base viene sin migrar, el modo se deduce del booleano antiguo', asyn
   });
   configure();
   const hosts = await aportar.hostsFor();
-  assert.deepEqual(hosts.map((h) => h.mode), ['dedicated', 'none', 'dedicated']);
+  // `raro` se deduce como `none` (sin extractor) y queda descartado: no se ofrece.
+  assert.deepEqual(hosts.map((h) => h.code), ['mixdrop', 'mentira']);
+  assert.deepEqual(hosts.map((h) => h.mode), ['dedicated', 'dedicated']);
 });
 
 test('la lista de respaldo no diverge del seed del SQL', () => {
@@ -505,7 +527,25 @@ test('la lista de respaldo no diverge del seed del SQL', () => {
   assert.deepEqual(respaldo, filas);
 });
 
-test('el formulario dice qué puede hacer el addon con cada visor', () => {
+test('el SQL también descarta los `none`: los desactiva y `submit_link()` los rechaza', () => {
+  // Si el addon deja de ofrecerlos pero la base los sigue aceptando, un POST
+  // directo a la API los colaría. El seed los desactiva y la función devuelve
+  // `host-discarded` para ellos, con el mismo código que el addon usa.
+  const sql = fs.readFileSync(SQL, 'utf8');
+  assert.match(sql, /update public\.video_hosts set is_active = false where extract_mode = 'none'/,
+    'el seed desactiva los medidos como no extraíbles');
+  assert.match(sql, /'error', 'host-discarded'/, 'submit_link() los rechaza con su código');
+  assert.ok(aportar.MESSAGES['host-discarded'], 'el addon tiene mensaje para ese código');
+  // Y los ofrecibles son justo los que quedan activos: 9 dedicados + 15 genéricos.
+  const ofrecibles = aportar.usableHosts(aportar.HOSTS_FALLBACK);
+  assert.equal(ofrecibles.length, 24, '29 en total menos los 5 descartados');
+  assert.equal(ofrecibles.filter((h) => h.mode === 'dedicated').length, 9);
+  assert.equal(ofrecibles.filter((h) => h.mode === 'generic').length, 15);
+  assert.equal(aportar.discardedHost({ hostCode: 'powvideo' })?.name, 'PowVideo');
+  assert.equal(aportar.discardedHost({ hostCode: 'mixdrop' }), null, 'un recomendado no es descartado');
+});
+
+test('el formulario agrupa los anfitriones de mejor a peor y descarta los peores', () => {
   const html = renderAportarPage({
     origin: 'https://x.test',
     hosts: [
@@ -514,20 +554,24 @@ test('el formulario dice qué puede hacer el addon con cada visor', () => {
       { code: 'firestream', name: 'Firestream', mode: 'generic' },
     ],
   });
-  // Los que funcionan, arriba; los que no se pueden abrir, abajo.
-  const opciones = [...html.matchAll(/<option value="([a-z0-9]+)"/g)].map((m) => m[1]);
-  assert.deepEqual(opciones.slice(0, 3), ['mixdrop', 'firestream', 'voe']);
+  // Los recomendados van primero, los que pueden funcionar después, y el
+  // descartado (Voe, `none`) no sale aunque venga en la lista.
+  const selector = /<select name="host">([\s\S]*?)<\/select>/.exec(html)[1];
+  const opciones = [...selector.matchAll(/<option value="([a-z0-9]+)"/g)].map((m) => m[1]);
+  assert.deepEqual(opciones, ['mixdrop', 'firestream']);
+  assert.match(html, /<optgroup label="Recomendados · funcionan mejor">/);
+  assert.match(html, /<optgroup label="Pueden funcionar · se comprueban al enviar">/);
   assert.match(html, /Firestream · sin extractor dedicado/);
-  assert.match(html, /Voe · solo \.m3u8 o \.mp4 directo/);
   assert.doesNotMatch(html, /Mixdrop ·/, 'el que tiene extractor dedicado no lleva aviso');
-  assert.match(html, /medidos como un muro de JavaScript/, 'y se explica por qué');
+  assert.match(html, /no se ofrecen/, 'y se explica por qué no salen los descartados');
 });
 
 test('si la base no responde, el formulario sigue usable con la lista de respaldo', async (t) => {
   mockFetch(t, { hosts: null, hostsStatus: 500 });
   configure();
   const hosts = await aportar.hostsFor();
-  assert.deepEqual(hosts, aportar.HOSTS_FALLBACK);
+  assert.deepEqual(hosts, aportar.usableHosts(aportar.HOSTS_FALLBACK),
+    'la lista de respaldo también descarta los `none`');
   assert.ok(hosts.some((h) => h.code === 'filemoon'));
   assert.equal(hosts.find((h) => h.code === 'filemoon').mode, 'generic',
     'Filemoon no tiene extractor dedicado: la lista de respaldo ya no lo dice');
@@ -545,7 +589,6 @@ test('si la base no responde, el formulario sigue usable con la lista de respald
 const HOSTS_UI = [
   { code: 'mixdrop', name: 'Mixdrop', mode: 'dedicated' },
   { code: 'filemoon', name: 'Filemoon', mode: 'generic' },
-  { code: 'voe', name: 'Voe', mode: 'none' },
 ];
 
 test('la página lleva índice de pasos, resumen en vivo y barra de envío', () => {
@@ -721,7 +764,9 @@ test('una base sin la columna extract_mode no rompe la página', async (t) => {
   assert.equal(aportar.hostsSource(), 'fallback');
   assert.match(html, AVISO);
   assert.ok(ofreceHost(html, 'firestream'),
-    'la lista de respaldo sigue ofreciendo los 29; el aviso es lo que falta');
+    'la lista de respaldo sigue ofreciendo los recomendados; el aviso es lo que falta');
+  assert.equal(ofreceHost(html, 'powvideo'), false,
+    'y sigue descartando los `none` aunque la base no responda');
 });
 
 test('instalación cerrada: manda el aviso de cerrada, no el de respaldo', async () => {

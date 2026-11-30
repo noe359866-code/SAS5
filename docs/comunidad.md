@@ -212,9 +212,9 @@ Tres niveles, porque «tiene extractor» era un sí/no que no daba para la reali
 
 | `extract_mode` | Qué hace el addon | Cuáles |
 | --- | --- | --- |
-| `dedicated` | Extractor propio en `lib/extractors.js`, con su coste medido | Byse, Mixdrop, Mp4upload, Ok.ru, Streamtape, Videohel, VidHide, VidHide Pro, FileLions (+ `torrent`, que no es visor) |
-| `generic` | Abre la página y busca el medio en el HTML con `extractGeneric()` | Filemoon, Vihidrive, Vimeos, Videasy, Doodstream, Uqload, YourUpload, Dropload, Netu, DHC Play, DSVPlay, Luluvid, UPNShare, Embed69, Firestream |
-| `none` | Nada: está medido como no extraíble. Solo se acepta un `.m3u8`/`.mp4` directo | Streamwish, Voe, PowVideo, HgLink, HgCloud |
+| `dedicated` | Extractor propio en `lib/extractors.js`, con su coste medido. **Se ofrecen primero** («Recomendados · funcionan mejor») | Byse, Mixdrop, Mp4upload, Ok.ru, Streamtape, Videohel, VidHide, VidHide Pro, FileLions (+ `torrent`, que no es visor) |
+| `generic` | Abre la página y busca el medio en el HTML con `extractGeneric()`. **Se ofrecen después** («Pueden funcionar · se comprueban al enviar») | Filemoon, Vihidrive, Vimeos, Videasy, Doodstream, Uqload, YourUpload, Dropload, Netu, DHC Play, DSVPlay, Luluvid, UPNShare, Embed69, Firestream |
+| `none` | Nada: está medido como no extraíble. **Descartados**: no se ofrecen en `/aportar` y `submit_link()` los rechaza con `host-discarded` | Streamwish, Voe, PowVideo, HgLink, HgCloud |
 
 VidHide, VidHide Pro y FileLions estaban en `none` y salieron: comparten
 reproductor y publican el medio dentro de un packer de Dean Edwards, bajo las
@@ -318,7 +318,12 @@ para que un enlace copiado desde una instalación configurada siga funcionando.
 - **Los anfitriones del desplegable salen de `video_hosts`** (`is_active=true`,
   caché de 10 minutos). Si la base no responde se usa `HOSTS_FALLBACK`, la misma
   lista que siembra el SQL, y el formulario sigue siendo usable. El
-  pseudo-anfitrión `torrent` no se ofrece: no es un visor.
+  pseudo-anfitrión `torrent` no se ofrece: no es un visor. Tampoco se ofrecen
+  los `none` (PowVideo, Voe, Streamwish, HgLink, HgCloud): están medidos como
+  no extraíbles, el seed los desactiva y un POST que los nombre se rechaza
+  con `host-discarded` sin gastar la petición. El selector agrupa lo que queda
+  de mejor a peor: «Recomendados · funcionan mejor» (`dedicated`) y «Pueden
+  funcionar · se comprueban al enviar» (`generic`).
 - **Funciona sin JavaScript.** Los paneles condicionales se ocultan con una clase
   que añade el script; sin él se ven todos y el servidor ignora los campos que no
   aplican (una película siempre se guarda con `scope='title'`).
@@ -407,21 +412,23 @@ vigila `test/providerRegistry.test.js`.
 4. **Numeración absoluta.** Un pack de *Black Clover* puede venir numerado
    121-170 en vez de 2×01-2×50. Resolverlo exige TMDB vivo —ya lo está desde el
    arreglo de `lib/config.js`— y una tabla de equivalencias que aún no existe.
-5. **Los anfitriones `none` siguen sin aceptar embeds, y ahora se sabe por qué.**
+5. **Los anfitriones `none` están descartados, y ahora se sabe por qué.**
    Streamwish, HgLink y HgCloud son el mismo reproductor: 819 B con un
    `/main.js?v=1.1.9` y nada dentro. Voe cifra el medio con una rutina propia y
    solo publica un clip de relleno. PowVideo devuelve un reto de Cloudflare a
-   cualquier IP de centro de datos (el runner y el Worker). De los cinco solo se
-   acepta un `.m3u8` o `.mp4` directo, y la página lo dice en la propia opción:
-   es la lista `OPAQUE` de `lib/extractors.js`. Lo que **no** vale es meter ahí
+   cualquier IP de centro de datos (el runner y el Worker). Es la lista
+   `OPAQUE` de `lib/extractors.js`. Ya no se ofrecen en `/aportar` y
+   `submit_link()` los rechaza con `host-discarded`: aportar su visor solo
+   generaba un rechazo del verificador. Lo que **no** vale es meter ahí
    un anfitrión sin sonda —pasó con VidHide, y con PowVideo y Voe al revés—: el
    criterio es `.probe/opacos.md`, no una corazonada.
 
-   Ojo con la regla que aplica la base a estos tres: busca la extensión seguida
-   de fin de cadena, `?` o `#` —antes solo los dos primeros, y un `.mp4#t=30`
-   volvía con `no-extractor`— y también acepta la forma `/m3u8/<token>` que
-   `isDirectMedia()` ya daba por buena. Base y addon tienen que estar de acuerdo
-   sobre qué es un medio directo, o hay enlaces que uno acepta y el otro rechaza.
+   Si alguien tiene el `.m3u8`/`.mp4` directo de uno de estos anfitriones, lo
+   pega con cualquier recomendado elegido: el addon lo sirve tal cual sin
+   abrir ningún visor. Para una base que aún no aplicó la desactivación, la
+   regla vieja sigue viva como defensa: un `none` activo solo acepta medio
+   directo (extensión seguida de fin de cadena, `?` o `#`, o la forma
+   `/m3u8/<token>` que `isDirectMedia()` ya da por buena).
 6. **`security_invoker`.** Las vistas de cola lo llevan porque una vista se
    ejecuta con los permisos de su dueño y **se salta el RLS** de las tablas que
    lee. Aun así no se concede `select` sobre ellas a `anon`/`authenticated`.
@@ -440,13 +447,15 @@ vigila `test/providerRegistry.test.js`.
   conversión a hit P2P y directo, el corte de `shouldQuery()` y **el fan-out real
   de `spinoffAddon` sirviendo los aportes** con la red cortada para todo menos
   para la base. Ese último es el que falla si se desenchufa la fuente.
-- `test/aportar.test.js` (38): identidad por enlace, normalización de idioma y
+- `test/aportar.test.js` (40): identidad por enlace, normalización de idioma y
   trackers, lectura del cuerpo, validación previa, el envío y sus errores, la
   página (campos, escapado, banner, paneles sin JS), la caché de anfitriones y
-  los tres avisos por `extract_mode`. Dos **contratos con el SQL**: los
-  parámetros que se mandan contra la firma de `submit_link()`, y la lista de
-  respaldo de anfitriones contra el seed —si uno cambia y el otro no, falla.
-  Además, el mensaje de `no-extractor` tiene que nombrar el anfitrión.
+  el descarte de los `none` (no se ofrecen, se rechazan con `host-discarded`
+  sin gastar la petición, y el selector agrupa de mejor a peor). Tres
+  **contratos con el SQL**: los parámetros que se mandan contra la firma de
+  `submit_link()`, la lista de respaldo de anfitriones contra el seed, y que
+  el seed desactiva los `none` con `host-discarded` en la función. Además, el
+  mensaje de `no-extractor` tiene que nombrar el anfitrión.
 - `test/verificar.test.js` (21): el criterio de vida o muerte por tipo de enlace,
   el scrape de trackers, que un fallo transitorio **no** rechace el aporte, que lo
   sin veredicto no se anote, el `--dry-run`, y que los motivos sean los que

@@ -143,10 +143,12 @@ insert into public.video_hosts (host_code, name, base_url, extract_mode) values
   ('embed69',     'Embed69',       null,                     'generic'),    -- flixlatam-cuevana: mostró un desafío
   ('firestream',  'Firestream',    null,                     'generic'),    -- sin medir: no aparece en ninguna investigación del repo
 
-  -- 'none': **medidos** como no extraíbles. De estos solo se acepta un .m3u8 o
-  -- .mp4 directo. La medida está en .probe/opacos.md (sonda del 30-11-2026,
-  -- `npm run probe:opacos`); no se siembra 'none' sin una sonda que lo respalde,
-  -- porque estar aquí rechaza aportes con `no-extractor`.
+  -- 'none': **medidos** como no extraíbles y **descartados** para aportes
+  -- nuevos (se desactivan más abajo con `is_active = false`): su visor es un
+  -- muro de Cloudflare/JavaScript o va cifrado, y ofrecerlos solo generaba
+  -- aportes que el verificador rechazaba. La medida está en .probe/opacos.md
+  -- (sonda del 30-11-2026, `npm run probe:opacos`); no se siembra 'none' sin
+  -- una sonda que lo respalde, porque estar aquí rechaza aportes.
   --
   -- Los tres primeros son el mismo reproductor: embed de 819 B, título
   -- «Loading…» y un único /main.js?v=1.1.9, sin medio ni <iframe> ni script en
@@ -172,6 +174,14 @@ on conflict (host_code) do update
 
 -- `has_extractor` se deriva, no se escribe: así no puede volver a mentir.
 update public.video_hosts set has_extractor = (extract_mode = 'dedicated');
+
+-- Los 'none' se descartan para aportes nuevos: quedan inactivos para que
+-- `submit_link()` los rechace y `/aportar` no los ofrezca (la consulta de la
+-- página filtra `is_active = true`). Se conservan las filas para documentar
+-- la medida y para que los enlaces directos ya aprobados sigan leyendo su
+-- `host_code` al servirse. Idempotente: vale tanto en base nueva como en una
+-- que ya tenía estos anfitriones activos.
+update public.video_hosts set is_active = false where extract_mode = 'none';
 
 -- Dar de alta un anfitrión nuevo es una fila más arriba (o un INSERT a mano); la
 -- página /aportar lee esta tabla en cada visita, así que aparece solo. Los
@@ -589,22 +599,28 @@ begin
       return jsonb_build_object('ok', false, 'error', 'bad-url');
     end if;
     select * into v_host from public.video_hosts
-     where host_code = lower(trim(p_host_code)) and is_active = true;
+     where host_code = lower(trim(p_host_code));
     if not found then
       return jsonb_build_object('ok', false, 'error', 'unknown-host',
         'message', 'Ese anfitrión no está dado de alta.');
     end if;
-    -- De un visor que el addon no sabe abrir (extract_mode = 'none', medido como
-    -- muro JS) solo se acepta medio directo: si no, se publicaría un enlace que
-    -- no reproduce nada. Los 'generic' sí pasan: se intentan con el escáner
-    -- genérico y es el verificador quien decide si el aporte vive o muere.
-    --
-    -- La extensión se busca seguida de fin de cadena, `?` o `#`: antes solo se
-    -- aceptaban los dos primeros y un `.mp4#t=30` —un medio directo de manual—
-    -- volvía con `no-extractor`. También vale la forma sin extensión que usa el
-    -- reproductor de AnimeFLV (`/m3u8/<token>`), que `isDirectMedia()` ya da por
-    -- buena en el addon: si la base la rechazara, el addon y la base no
-    -- estarían de acuerdo sobre qué es un medio directo.
+    -- Anfitrión descartado: los 'none' (PowVideo, Voe, Streamwish, HgLink,
+    -- HgCloud) están medidos como no extraíbles y se desactivan en el seed.
+    -- No se acepta ni su visor ni un directo con ese host: si tienes el
+    -- .m3u8/.mp4, pégalo con cualquier anfitrión recomendado. Los 'generic'
+    -- sí pasan: se intentan con el escáner genérico y es el verificador quien
+    -- decide si el aporte vive o muere.
+    if not v_host.is_active then
+      if v_host.extract_mode = 'none' then
+        return jsonb_build_object('ok', false, 'error', 'host-discarded',
+          'message', 'El anfitrión ' || coalesce(v_host.name, v_host.host_code)
+            || ' está descartado: el addon no puede abrir su visor (medido como no extraíble).');
+      end if;
+      return jsonb_build_object('ok', false, 'error', 'unknown-host',
+        'message', 'Ese anfitrión no está dado de alta.');
+    end if;
+    -- Defensa para una base que aún no aplicó la desactivación: un 'none'
+    -- activo solo acepta medio directo, como antes.
     if v_host.extract_mode = 'none'
        and v_embed !~* '\.(m3u8|mp4)([?#]|$)'
        and v_embed !~* '/(m3u8|hls)/[a-z0-9_-]{8,}([?#]|$)' then

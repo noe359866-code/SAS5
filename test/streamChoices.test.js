@@ -41,14 +41,19 @@ test('filtro obligatorio: admite latino, castellano y subtitulado; bloquea ingl�
 });
 
 test('configuración: solo las fuentes directas y sin selectores de tipo/idioma', () => {
-  const cfg = user.normalizeConfig({ lang: 'en', streams: ['fanpelis', 'retired-indexer'], streamLanguages: ['en'] }, [], [], streams.PROVIDER_KEYS);
-  assert.equal(cfg.lang, 'es-MX');
-  assert.deepEqual(cfg.streams, ['fanpelis']);
+  // El selector de idioma por usuario se retiró con el rediseño del
+  // configurador: el addon entrega siempre español latino y el idioma se
+  // prefiere (`audio`), no se filtra. `normalize` no conserva claves que no
+  // conoce, así que una URL antigua con `lang` o `streamLanguages` no las cuela.
+  const cfg = user.normalize({ lang: 'en', providers: ['fanpelis', 'retired-indexer'], streamLanguages: ['en'] });
+  assert.equal('lang' in cfg, false);
+  assert.deepEqual(cfg.providers, ['fanpelis'], 'una fuente retirada no se reactiva');
   assert.equal('streamTypes' in cfg, false);
   assert.equal('streamLanguages' in cfg, false);
   assert.deepEqual(streams.PROVIDER_KEYS, ['fanpelis', 'spinflix',
     'cuevanas3', 'allpeliculas', 'lamovie', 'hackstore', 'allcalidad',
-    'animeflv', 'animeav1', 'otakustv', 'seriesbl', 'fuegocine', 'pelisjuanita', 'doramasyt', 'videoapi']);
+    'animeflv', 'animeav1', 'otakustv', 'seriesbl', 'fuegocine', 'pelisjuanita', 'doramasyt', 'videoapi',
+    'pomfy', 'comunidad']);
   assert.deepEqual(Object.keys(streams.SEARCHERS).sort(), [...streams.PROVIDER_KEYS].sort());
   assert.deepEqual(Object.keys(choice.PROVIDER_LANGUAGES), streams.PROVIDER_KEYS);
   for (const key of streams.PROVIDER_KEYS) assert.equal(choice.providerType(key), 'direct');
@@ -58,15 +63,19 @@ test('configuración: solo las fuentes directas y sin selectores de tipo/idioma'
 test('las fuentes vigentes siguen activas por defecto; se respetan las listas explícitas y off', (t) => {
   t.after(() => config.reload());
   config.reload({});
+  // 'comunidad' no está: sin SUPABASE_URL/SUPABASE_ANON_KEY se quita del
+  // fan-out para no gastar una llamada por título en devolver «no configurado».
   assert.deepEqual(streams.activeProviders(null), ['fanpelis', 'spinflix',
     'cuevanas3', 'allpeliculas', 'lamovie', 'hackstore', 'allcalidad',
-    'animeflv', 'animeav1', 'otakustv', 'seriesbl', 'fuegocine', 'pelisjuanita', 'doramasyt', 'videoapi']);
+    'animeflv', 'animeav1', 'otakustv', 'seriesbl', 'fuegocine', 'pelisjuanita', 'doramasyt', 'videoapi',
+    'pomfy']);
   assert.deepEqual(streams.activeProviders({ streams: [] }), []);
   assert.deepEqual(streams.activeProviders({ streams: ['pelisjuanita'] }), ['pelisjuanita']);
   config.reload({ STREAM_PROVIDERS: 'all', FANPELIS: 'off' });
   assert.deepEqual(streams.activeProviders(null), ['spinflix',
     'cuevanas3', 'allpeliculas', 'lamovie', 'hackstore', 'allcalidad',
-    'animeflv', 'animeav1', 'otakustv', 'seriesbl', 'fuegocine', 'pelisjuanita', 'doramasyt', 'videoapi']);
+    'animeflv', 'animeav1', 'otakustv', 'seriesbl', 'fuegocine', 'pelisjuanita', 'doramasyt', 'videoapi',
+    'pomfy']);
   assert.deepEqual(streams.activeProviders({ streams: ['fanpelis'] }), []);
   config.reload({ STREAM_PROVIDERS: 'fanpelis,spinflix' });
   assert.deepEqual(streams.activeProviders(null), ['fanpelis', 'spinflix']);
@@ -86,29 +95,40 @@ test('los enlaces antiguos conservan su selección válida y nunca reactivan una
     'gnulahd', 'videoapp', 'pelisplus', 'gnulaone', 'ultra',
     'tubeonline', 'mirandogratis'];
   for (const key of retired) assert.equal(choice.providerType(key), null);
-  const readSegment = (segment) => user.decodeConfig(segment, [], [], streams.PROVIDER_KEYS);
+  // `decodeConfig` pasó a ser `decodeSegment`, que devuelve el tipo de
+  // segmento además de la configuración ya normalizada.
+  const readSegment = (segment) => user.decodeSegment(segment).cfg;
   // Simula una URL instalada antes del retiro, sin pasar por el encoder actual.
-  const decode = (keys) => readSegment(Buffer.from(JSON.stringify({ region: 'MX', streams: keys })).toString('base64url'));
+  const decode = (keys) => readSegment(Buffer.from(JSON.stringify({ country: 'mexico', providers: keys })).toString('base64url'));
   const cfg = decode([...retired, 'spinflix', 'fanpelis', 'spinflix']);
-  assert.equal(cfg.region, 'MX');
-  assert.deepEqual(cfg.streams, ['spinflix', 'fanpelis']);
-  assert.deepEqual(readSegment(user.encodeConfig(cfg)).streams, ['fanpelis', 'spinflix']);
+  assert.equal(cfg.country, 'tv_m3u_mexico');
+  // 'videoapp' ya no es una fuente retirada: es un alias de videoapi (sus
+  // espejos videoapp.mov / videoapp.zip), así que sí se reactiva con ese nombre.
+  // El orden es el canónico de userConfig.PROVIDER_KEYS, que no es el del
+  // registro de lib/streams.js: normalize ordena, activeProviders filtra.
+  assert.deepEqual(cfg.providers, ['spinflix', 'videoapi', 'fanpelis']);
+  assert.deepEqual(readSegment(user.encodeConfig(cfg)).providers, ['spinflix', 'videoapi', 'fanpelis']);
 
   config.reload({});
-  assert.deepEqual(streams.activeProviders(cfg), ['fanpelis', 'spinflix']);
+  assert.deepEqual(streams.activeProviders(cfg), ['fanpelis', 'spinflix', 'videoapi']);
   config.reload({ STREAM_PROVIDERS: [...retired, 'spinflix'].join(',') });
   assert.deepEqual(streams.activeProviders(null), ['spinflix']);
+  // El despliegue manda sobre la selección: si el operador solo dejó spinflix,
+  // una URL antigua que pide fanpelis no lo reactiva.
   assert.deepEqual(streams.activeProviders(decode(['fanpelis', ...retired])), []);
 
-  // Una lista antigua de solo retiradas tiene el mismo fallback que antes.
-  assert.equal(decode(retired).streams, null);
-  assert.deepEqual(streams.activeProviders(decode(retired)), ['spinflix']);
-  config.reload({ STREAM_PROVIDERS: retired.join(',') });
-  assert.deepEqual(streams.activeProviders(decode(retired)), ['fanpelis', 'spinflix',
+  // Lista antigua de solo fuentes retiradas (sin 'videoapp', que hoy es alias):
+  // selección vacía = todas, el mismo fallback que antes.
+  const sinAlias = retired.filter((key) => key !== 'videoapp');
+  assert.equal(decode(sinAlias).providers, null);
+  assert.deepEqual(streams.activeProviders(decode(sinAlias)), ['spinflix']);
+  config.reload({ STREAM_PROVIDERS: sinAlias.join(',') });
+  assert.deepEqual(streams.activeProviders(decode(sinAlias)), ['fanpelis', 'spinflix',
     'cuevanas3', 'allpeliculas', 'lamovie', 'hackstore', 'allcalidad',
-    'animeflv', 'animeav1', 'otakustv', 'seriesbl', 'fuegocine', 'pelisjuanita', 'doramasyt', 'videoapi']);
-  assert.deepEqual(decode([]).streams, []);
-  assert.deepEqual(streams.activeProviders(decode([])), []);
+    'animeflv', 'animeav1', 'otakustv', 'seriesbl', 'fuegocine', 'pelisjuanita', 'doramasyt', 'videoapi',
+    'pomfy']);
+  assert.equal(decode([]).providers, null);
+  assert.deepEqual(streams.activeProviders(decode([])), streams.activeProviders(null));
   config.reload({ STREAM_PROVIDERS: 'off' });
-  assert.deepEqual(streams.activeProviders(decode(retired)), []);
+  assert.deepEqual(streams.activeProviders(decode(sinAlias)), []);
 });

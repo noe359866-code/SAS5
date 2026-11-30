@@ -8,6 +8,12 @@
 # /configure los estantes de películas y series por plataforma y por género:
 #   npx wrangler secret put TMDB_API_KEY        # o TMDB_ACCESS_TOKEN
 #   npx wrangler secret put OMDB_API_KEY        # opcional
+#
+# Aportes de la comunidad (supabase/comunidad.sql). Solo la URL y la clave
+# `anon`: el RLS limita la lectura a enlaces aprobados y vivos. La clave
+# `service_role` no va aquí nunca, la usan el bot y el webhook.
+#   npx wrangler secret put SUPABASE_URL
+#   npx wrangler secret put SUPABASE_ANON_KEY
 
 name = "ramdonlatam"
 main = "worker.mjs"

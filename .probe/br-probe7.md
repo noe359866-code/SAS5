@@ -1,6 +1,6 @@
 # Candidatas PT-BR, séptima tanda: alcance y estructura
 
-Medido desde el runner el 2026-11-29T21:13:22.629Z en 10.7 s.
+Medido desde el runner el 2026-11-30T20:58:16.395Z en 11.3 s.
 Las filas «crudo» vuelcan el elemento real (recortado) para escribir los selectores del adaptador.
 
 | Fuente | Paso | HTTP | Resultado | Detalle |

@@ -148,18 +148,29 @@ insert into public.video_hosts (host_code, name, base_url, extract_mode) values
   -- `no-extractor`. Como no hay medida, la clasificación honesta es 'generic':
   -- se intenta y el verificador decide.
   ('powvideo',    'PowVideo',      null,                     'generic'),    -- sin medir: antes se daba por opaco sin una sola petición
+  -- Voe salió por lo mismo: lo que había era un 404 de 118 KB con el embed ya
+  -- muerto (.probe/players-probe.json) y un 'opaque' de la tanda en la que siete
+  -- visores distintos devolvían la misma página anti-bots. Falta la medida, así
+  -- que se intenta y decide el verificador.
+  ('voe',         'Voe',           null,                     'generic'),    -- sin medir: su sonda era un enlace caducado
 
-  -- 'none': medidos como muro JS u ofuscado (la lista OPAQUE de
-  -- lib/extractors.js). De estos solo se acepta un .m3u8 o .mp4 directo.
-  -- Ojo con la medida original (.probe/poseidonhd2.md): siete visores distintos
+  -- 'none': **medidos** como no extraíbles por el escáner de HTML (la lista
+  -- OPAQUE de lib/extractors.js). De estos solo se acepta un .m3u8 o .mp4
+  -- directo.
+  --
+  -- Los tres son el mismo reproductor y la medida está en
+  -- .probe/players-probe.json: el embed responde 819 bytes, título «Loading…» y
+  -- un único script externo /main.js?v=1.1.9, sin medio, <iframe> ni script en
+  -- línea. El vídeo lo monta main.js, así que no hay nada que leer en el HTML.
+  --
+  -- Ojo con la medida vieja (.probe/poseidonhd2.md): siete visores distintos
   -- respondieron con páginas de 10810-10823 bytes, todas a 13 bytes entre sí.
-  -- Eso huele a la misma página anti-bots repetida, no a siete reproductores;
-  -- la familia VidHide salió de aquí por eso, y el resto conviene volver a
-  -- medirlo con red antes de darlo por opaco.
-  ('streamwish',  'Streamwish',    null,                     'none'),
-  ('voe',         'Voe',           null,                     'none'),       -- cifra su JSON con una rutina propia y redirige a un dominio que se descubre en la página
-  ('hglink',      'HgLink',        null,                     'none'),
-  ('hgcloud',     'HgCloud',       null,                     'none')
+  -- Eso era la misma página anti-bots repetida, no siete reproductores; la
+  -- familia VidHide salió por eso, y de ahí la regla: no se siembra 'none' sin
+  -- una sonda en .probe/ que lo respalde.
+  ('streamwish',  'Streamwish',    null,                     'none'),       -- shell de 819 B + /main.js?v=1.1.9
+  ('hglink',      'HgLink',        null,                     'none'),       -- ídem
+  ('hgcloud',     'HgCloud',       null,                     'none')        -- ídem
 on conflict (host_code) do update
   set name = excluded.name,
       base_url = excluded.base_url,

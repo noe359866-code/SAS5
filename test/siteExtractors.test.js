@@ -51,10 +51,13 @@ test('extractorFor reconoce los visores soportados y descarta los opacos', () =>
     'filelions.to', 'filelions.com', 'dhtpre.com', 'moflix-stream.click']) {
     assert.equal(extractorFor(`https://${host}/e/x`), 'vidhide', host);
   }
-  // Mismo main.js ofuscado de 71 KB, o cifrado propio: ni una petición.
-  for (const host of ['hglink.to', 'hgcloud.to', 'streamwish.to', 'voe.sx']) {
+  // El mismo reproductor de shell + `/main.js?v=1.1.9`: su embed mide 819 bytes
+  // sin medio dentro (`.probe/players-probe.json`), así que ni una petición.
+  for (const host of ['hglink.to', 'hgcloud.to', 'streamwish.to']) {
     assert.equal(extractorFor(`https://${host}/e/x`), 'opaque', host);
   }
+  // Voe salió de la lista: lo único que había era un 404 con el enlace muerto.
+  assert.equal(extractorFor('https://voe.sx/e/x'), null);
   // PowVideo NO está en `OPAQUE`: nunca se midió un embed suyo, solo se vio la
   // URL en una ficha. `null` significa «sin extractor dedicado», y eso deja que
   // `extractGeneric()` lo intente en vez de rechazarlo de entrada.
@@ -160,6 +163,33 @@ test('extractEmbed: un visor desconocido no gasta peticiones', async () => {
     assert.equal(result.ok, false);
     assert.equal(result.reason, 'unsupported-host');
     assert.equal(stub.calls.length, 0);
+  } finally { stub.restore(); }
+});
+
+test('voe: sin extractor dedicado, el escáner genérico también lo abre', async () => {
+  // La única «medida» que lo condenaba era un 404 con el embed caducado. Ahora
+  // se abre y se busca el medio como en cualquier 'generic'.
+  const page = `<html><body><script>
+    const player = { sources: [{ file: "https://cdn.voe.test/hls/abc/master.m3u8" }] };
+  </script></body></html>`;
+  const stub = stubFetch({ 'https://voe.sx/e/': page });
+  try {
+    const result = await extractGeneric('https://voe.sx/e/xgbyls7nylgd', { timeoutMs: 3000 });
+    assert.equal(result.ok, true);
+    assert.equal(result.sources[0].url, 'https://cdn.voe.test/hls/abc/master.m3u8');
+    assert.equal(stub.calls.length, 1);
+  } finally { stub.restore(); }
+});
+
+test('streamwish: sigue en la lista opaca y no gasta peticiones', async () => {
+  // Su embed son 819 bytes con un `/main.js?v=1.1.9` y nada más: el escáner de
+  // HTML no tendría nada que leer, así que se corta antes de pedirlo.
+  const stub = stubFetch({});
+  try {
+    const result = await extractGeneric('https://streamwish.to/e/bxv60pjdnzpx', { timeoutMs: 3000 });
+    assert.equal(result.ok, false);
+    assert.equal(result.reason, 'opaque-player');
+    assert.equal(stub.calls.length, 0, 'ni una petición');
   } finally { stub.restore(); }
 });
 

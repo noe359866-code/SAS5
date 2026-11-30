@@ -1,6 +1,6 @@
 # Sonda ampliada ENT Pack · 40media Group · Elektamedia · NeoTV
 
-Fecha: 2026-11-30T20:32:24.723Z
+Fecha: 2026-11-30T21:59:47.204Z
 
 ## 1. Red oficial 40media Group / Elektamedia
 
@@ -38,12 +38,12 @@ Canales oficiales verificados: **17/20**
 - ✅ **Onda TV** (cine)
 - ✅ **Xtrema Acción** (cine)
 - ✅ **Xtrema Cartoons** (infantil)
+- ✅ **EnerGeek Fan** (entretenimiento)
 - ✅ **EnerGeek Retro** (entretenimiento)
 - ✅ **Vconline** (entretenimiento)
 - ✅ **Parentesis TV** (musica)
 - ✅ **Canal 5 del Pueblo** (entretenimiento)
 - ✅ **Voice Over Radio TV** (musica)
-- ✅ **Sicardi TV** (entretenimiento)
 - ✅ **Magic Kids** (infantil)
 - ✅ **ClickTV** (entretenimiento)
 - ✅ **TeleMAX** (entretenimiento)

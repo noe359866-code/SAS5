@@ -5,16 +5,6 @@
   "topic": "deportes",
   "country": "",
   "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/ESPN_wordmark.svg/960px-ESPN_wordmark.svg.png",
-  "url": "https://360tv-live1.boldmss.com/ESPN/ESPN.isml/ESPN.m3u8",
-  "ref": "",
-  "unverified": false
- },
- {
-  "name": "ESPN",
-  "slug": "espn",
-  "topic": "deportes",
-  "country": "",
-  "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/ESPN_wordmark.svg/960px-ESPN_wordmark.svg.png",
   "url": "http://181.78.211.244:8005/play/a08q/index.m3u8",
   "ref": "",
   "unverified": false
@@ -26,16 +16,6 @@
   "country": "",
   "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bf/ESPN2_logo.svg/960px-ESPN2_logo.svg.png",
   "url": "http://38.211.118.56:50002/play/a0fa/index.m3u8",
-  "ref": "",
-  "unverified": false
- },
- {
-  "name": "ESPN 3",
-  "slug": "espn3",
-  "topic": "deportes",
-  "country": "",
-  "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/51/ESPN3_Logo.png/960px-ESPN3_Logo.png",
-  "url": "https://360tv-live1.boldmss.com/ESPN_3/ESPN_3.isml/ESPN_3.m3u8",
   "ref": "",
   "unverified": false
  },

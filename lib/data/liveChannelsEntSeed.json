@@ -149,34 +149,7 @@
   "topic": "cine",
   "country": "ENT",
   "logo": "https://www.40mediagroup.com/images/channels/ent-life.png",
-  "url": "https://cdn.global.elektamedia.com/live/c7eds/ENT_Life/SA_LIVE_hls_enc/master.m3u8",
-  "unverified": false
- },
- {
-  "name": "ENT Life",
-  "slug": "ent-life",
-  "topic": "cine",
-  "country": "ENT",
-  "logo": "https://www.40mediagroup.com/images/channels/ent-life.png",
   "url": "https://stream.elektamedia.com/live/c7eds/ENT_Life/SA_LIVE_hls_enc/master.m3u8",
-  "unverified": false
- },
- {
-  "name": "ENT Extreme",
-  "slug": "ent-extreme",
-  "topic": "entretenimiento",
-  "country": "ENT",
-  "logo": "https://www.40mediagroup.com/images/channels/ent-extreme.png",
-  "url": "https://cdn.40mediagroup.com/live/c7eds/Totalmusic_Concerts/SA_LIVE_hls_enc/master.m3u8",
-  "unverified": false
- },
- {
-  "name": "ENT Extreme",
-  "slug": "ent-extreme",
-  "topic": "entretenimiento",
-  "country": "ENT",
-  "logo": "https://www.40mediagroup.com/images/channels/ent-extreme.png",
-  "url": "https://cdn.global.elektamedia.com/live/c7eds/Totalmusic_Concerts/SA_LIVE_hls_enc/master.m3u8",
   "unverified": false
  },
  {
@@ -392,24 +365,6 @@
   "topic": "musica",
   "country": "ENT",
   "logo": "https://static.elektamedia.com/ch/tmc_concerts.png",
-  "url": "https://cdn.40mediagroup.com/live/c7eds/Totalmusic_Concerts/SA_LIVE_hls_enc/master.m3u8",
-  "unverified": false
- },
- {
-  "name": "Totalmusic Concerts",
-  "slug": "totalmusic-concerts",
-  "topic": "musica",
-  "country": "ENT",
-  "logo": "https://static.elektamedia.com/ch/tmc_concerts.png",
-  "url": "https://cdn.global.elektamedia.com/live/c7eds/Totalmusic_Concerts/SA_LIVE_hls_enc/master.m3u8",
-  "unverified": false
- },
- {
-  "name": "Totalmusic Concerts",
-  "slug": "totalmusic-concerts",
-  "topic": "musica",
-  "country": "ENT",
-  "logo": "https://static.elektamedia.com/ch/tmc_concerts.png",
   "url": "https://stream.elektamedia.com/live/c7eds/Totalmusic_Concerts/SA_LIVE_hls_enc/master.m3u8",
   "unverified": false
  },
@@ -504,6 +459,15 @@
   "unverified": false
  },
  {
+  "name": "EnerGeek Fan",
+  "slug": "energeek-fan",
+  "topic": "entretenimiento",
+  "country": "ENT",
+  "logo": "https://neotv.energeek.cl/assets/img/channels/eg-fan-2.png",
+  "url": "https://cdn.energeek.cl/hls/energeekfan.m3u8",
+  "unverified": false
+ },
+ {
   "name": "EnerGeek Retro",
   "slug": "energeek-retro",
   "topic": "entretenimiento",
@@ -546,24 +510,6 @@
   "country": "ENT",
   "logo": "https://neotv.energeek.cl/assets/img/channels/voiceOver-radiotv.png",
   "url": "https://tvservices.fullhd-streaming.com:3941/multi_web/play.m3u8",
-  "unverified": false
- },
- {
-  "name": "Sicardi TV",
-  "slug": "sicardi-tv",
-  "topic": "entretenimiento",
-  "country": "ENT",
-  "logo": "https://neotv.energeek.cl/assets/img/channels/sicardi-tv.png",
-  "url": "https://vivo.solumedia.com:19360/sicarditv/sicarditv.m3u8",
-  "unverified": false
- },
- {
-  "name": "Magic Kids",
-  "slug": "magic-kids",
-  "topic": "infantil",
-  "country": "ENT",
-  "logo": "https://magickids.site/favicon.ico",
-  "url": "https://kiiroilabs.ddns.net/magickids/stream/stream.m3u8",
   "unverified": false
  },
  {

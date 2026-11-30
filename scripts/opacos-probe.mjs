@@ -34,13 +34,24 @@ const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML,
 const TIMEOUT = 15_000;
 const MAX_BYTES = 512 * 1024;
 
-/** Embeds de referencia: los tres que la base siembra 'none', y dos de control. */
+/**
+ * Embeds de referencia: los tres que la base siembra 'none' y los dos visores
+ * que salieron de la lista por falta de medida.
+ *
+ * Van varios candidatos por anfitrión a propósito: los embeds anotados en
+ * `.probe/` caducan, y un 404 no mide el reproductor. Basta con que uno siga
+ * vivo. (`https://voe.sx/e/xgbyls7nylgd` ya devolvió 404 el 30-11-2026, que es
+ * justo la trampa que lo condenó a `none` cuando no había nada medido.)
+ */
 const DEFAULT_EMBEDS = [
   'https://streamwish.to/e/bxv60pjdnzpx',
   'https://hglink.to/e/m10cltm3xblk',
   'https://hgcloud.to/e/aiy9yqjwoul5',
-  'https://voe.sx/e/xgbyls7nylgd',
+  'https://voe.sx/e/e5vwmitwpit9',
+  'https://voe.sx/e/jktrpj39mfzh',
+  'https://voe.sx/e/nlxuec3rrl5q',
   'https://powvideo.org/embed-99ess8o65y66-800x400.html',
+  'https://powvideo.org/embed-av39kc9o0w11-800x400.html',
 ];
 
 const MEDIA = /https?:\/\/[^\s"'\\<>]+?\.(?:m3u8|mp4)[^\s"'\\<>]*/gi;

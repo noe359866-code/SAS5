@@ -55,6 +55,14 @@ const DEFAULT_EMBEDS = [
 ];
 
 const MEDIA = /https?:\/\/[^\s"'\\<>]+?\.(?:m3u8|mp4)[^\s"'\\<>]*/gi;
+/**
+ * Clips de muestra. Varios visores (Voe entre ellos) pintan un vídeo de relleno
+ * —Big Buck Bunny y compañía— mientras el real sigue cifrado. Contarlo como
+ * «medio publicado» es un falso positivo que publicaría el relleno en Stremio,
+ * que es peor que rechazar el enlace: el aporte pasa la verificación y el que
+ * mira recibe un corto de 10 segundos.
+ */
+const DEMO = /(?:^|\.)(?:test-videos\.co\.uk|sample-videos\.com|w3schools\.com|commondatastorage\.googleapis\.com|media\.w3\.org|filesamples\.com)$|big_?buck_?bunny|sample|demo|placeholder|relleno/i;
 const API = /\/(?:dl\?op=|api\/|ajax\/|embed\/?get|player\/api)[\w?=&/.-]*/gi;
 
 const uniq = (list) => [...new Set(list)];
@@ -135,6 +143,16 @@ function ownScripts(html) {
 
 async function measure(embed) {
   let page = await req(embed);
+  // El HTML se guarda para poder leerlo después sin volver a pedirlo: es donde
+  // se ve si el medio va cifrado y con qué rutina.
+  const guardar = (html) => {
+    try {
+      const u = new URL(embed);
+      const nombre = `opacos-${u.hostname}-${u.pathname.replace(/[^a-z0-9]/gi, '-').slice(0, 40)}.html`;
+      fs.mkdirSync('.probe/html', { recursive: true });
+      fs.writeFileSync(`.probe/html/${nombre}`, html);
+    } catch { /* el volcado es un extra: si falla, la medición sigue */ }
+  };
   const row = { embed, page: null, scripts: [], verdict: 'sin-medida', detail: '' };
 
   // Un salto de HTML se sigue una sola vez: es donde vive el reproductor.
@@ -151,12 +169,16 @@ async function measure(embed) {
     return row;
   }
   const shell = page.bytes < 2000 && !/m3u8|mp4/i.test(page.body);
+  // Pistas de que el medio existe pero no en claro. Sirven para distinguir
+  // «no hay nada» de «hay algo cifrado, hace falta extractor dedicado».
+  row.cifrado = ['atob(', 'JSON.parse', 'encrypted', '__NEXT_DATA__', 'jwplayer', 'DecryptHelper', 'fromCharCode']
+    .filter((mark) => page.body.includes(mark));
   row.page = {
     status: page.status,
     bytes: page.bytes,
     title: /<title[^>]*>([^<]*)</i.exec(page.body)?.[1]?.trim() || '',
     hop: row.hop || null,
-    media: uniq([...page.body.matchAll(MEDIA)].map((m) => m[0])).slice(0, 4),
+    media: uniq([...page.body.matchAll(MEDIA)].map((m) => m[0])).slice(0, 6),
     iframes: uniq([...page.body.matchAll(/<iframe[^>]+src=["']([^"']+)["']/gi)].map((m) => m[1])).slice(0, 4),
     api: uniq([...page.body.matchAll(API)].map((m) => m[0])).slice(0, 6),
     shell,
@@ -169,6 +191,9 @@ async function measure(embed) {
   //  · Un **404/410** es un enlace de referencia **caducado**: no dice nada del
   //    reproductor. Es exactamente lo que le pasó a Voe, cuya única «sonda» era
   //    un 404 que se leyó como «opaco».
+  // Se guarda siempre: aunque el veredicto sea «reto de Cloudflare», el HTML es
+  // lo que permite leer después qué hacía el visor.
+  guardar(page.body);
   const titulo = row.page.title || '';
   if (page.challenge || /just a moment|attention required|checking your browser|verificando/i.test(titulo)) {
     row.detail = `reto de Cloudflare («${clean(titulo, 40)}»): no dice nada del visor desde esta IP`;
@@ -182,10 +207,19 @@ async function measure(embed) {
     row.detail = `HTTP ${page.status}: el enlace de referencia está caducado, no mide el visor (prueba con otro)`;
     return row;
   }
-  if (row.page.media.length) {
+  const reales = row.page.media.filter((url) => !DEMO.test(url));
+  const muestras = row.page.media.filter((url) => DEMO.test(url));
+  row.page.demo = muestras;
+
+  if (reales.length) {
     row.verdict = 'extraíble';
-    row.detail = 'el medio ya está en el HTML';
+    row.detail = `el medio ya está en el HTML: ${clean(reales[0], 90)}`;
     return row;
+  }
+  if (muestras.length) {
+    // No es «extraíble»: es un señuelo. Se sigue mirando si hay algo más.
+    row.verdict = 'muestra';
+    row.detail = `el único medio del HTML es un clip de muestra (${clean(muestras[0], 60)}); el real sigue cifrado o va por JS`;
   }
   if (row.page.iframes.length) {
     row.verdict = 'hay-iframe';
@@ -210,7 +244,7 @@ async function measure(embed) {
     });
   }
 
-  const media = uniq(row.scripts.flatMap((script) => script.media));
+  const media = uniq(row.scripts.flatMap((script) => script.media)).filter((url) => !DEMO.test(url));
   const api = uniq(row.scripts.flatMap((script) => script.api));
   if (media.length) {
     row.verdict = 'extraíble';
@@ -218,12 +252,14 @@ async function measure(embed) {
   } else if (api.length) {
     row.verdict = 'hay-api';
     row.detail = `pide ${api.slice(0, 3).join(', ')}: hay por dónde, falta el extractor`;
-  } else if (row.page.shell) {
+  } else if (row.verdict !== 'muestra') {
     row.verdict = 'opaco';
-    row.detail = `shell de ${page.bytes} B sin medio ni endpoint en ${row.scripts.length} script(s)`;
-  } else {
-    row.verdict = 'opaco';
-    row.detail = `${page.bytes} B, ni medio ni API en el HTML ni en sus ${row.scripts.length} script(s)`;
+    row.detail = row.page.shell
+      ? `shell de ${page.bytes} B sin medio ni endpoint en ${row.scripts.length} script(s)`
+      : `${page.bytes} B, ni medio ni API en el HTML ni en sus ${row.scripts.length} script(s)`;
+  }
+  if (row.cifrado?.length) {
+    row.detail += ` · cifrado/ofuscado a la vista: ${row.cifrado.join(', ')}`;
   }
   return row;
 }
@@ -238,7 +274,7 @@ function toMarkdown(rows) {
     const bytes = row.page ? `${row.page.bytes}` : '—';
     const title = clean(row.page?.title, 28) || '—';
     const destino = row.hop ? ` → ${new URL(row.hop.url).hostname}` : '';
-    lines.push(`| ${new URL(row.embed).hostname}${destino} | ${page} | ${bytes} | ${title} | ${row.scripts.length} | ${row.verdict} | ${clean(row.detail, 110)} |`);
+    lines.push(`| ${new URL(row.embed).hostname}${destino} | ${page} | ${bytes} | ${title} | ${row.scripts.length} | ${row.verdict} | ${clean(row.detail, 150)} |`);
   }
   lines.push('');
   lines.push('Sonda de los visores de `OPAQUE`: solo HTTP y lectura de texto, sin ejecutar su JS.');

@@ -57,6 +57,7 @@ jobs:
             echo ""
             echo "\`extraíble\` → hay que escribir el extractor dedicado (o sacarlo de \`OPAQUE\`)."
             echo "\`hay-api\` → falta el extractor, pero hay endpoint: es el caso rentable."
+            echo "\`muestra\` → solo hay un clip de relleno: el medio va cifrado, no cuenta como extraíble."
             echo "\`opaco\` → se queda en \`none\` y ya no hay que adivinar."
             echo "\`sin-medida\` → 403 o red: no dice nada del visor, repetir desde otra IP."
           } >> "$GITHUB_STEP_SUMMARY"
@@ -68,6 +69,9 @@ jobs:
           git config user.name "sonda"
           git config user.email "sonda@users.noreply.github.com"
           git add -f .probe/opacos.md .probe/opacos.json
+          # El HTML medido va también: es lo único que deja leer qué hacía el
+          # visor sin volver a pedirlo. `.probe/` está en .gitignore, de ahí `-f`.
+          git add -f .probe/html/opacos-*.html 2>/dev/null || true
           git diff --cached --quiet || git commit -m "sonda: visores opacos $(date -u +%FT%TZ) [skip ci]"
           git fetch origin || true
           git rebase -X theirs origin/${{ github.ref_name }} || git rebase --abort || true

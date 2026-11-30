@@ -24,7 +24,7 @@ function stubFetch(routes) {
   const calls = [];
   globalThis.fetch = async (url, options = {}) => {
     const target = String(url);
-    calls.push({ url: target, method: options.method || 'GET', body: options.body || '' });
+    calls.push({ url: target, method: options.method || 'GET', body: options.body || '', headers: options.headers || {} });
     for (const [pattern, handler] of Object.entries(routes)) {
       const matches = pattern.startsWith('re:') ? new RegExp(pattern.slice(3)).test(target) : target.startsWith(pattern);
       if (!matches) continue;
@@ -45,8 +45,14 @@ test('extractorFor reconoce los visores soportados y descarta los opacos', () =>
   assert.equal(extractorFor('https://mixdrop.top/e/mkkkzkqla6x18g'), 'mixdrop');
   assert.equal(extractorFor('https://streamtape.com/e/abc'), 'streamtape');
   assert.equal(extractorFor('https://vpge.link/e/SXMy'), 'videohel');
-  // Mismo main.js ofuscado de 71 KB: ni una petición.
-  for (const host of ['hglink.to', 'hgcloud.to', 'streamwish.to', 'vidhidepro.com', 'voe.sx']) {
+  // VidHide, VidHide Pro y FileLions son el mismo reproductor bajo dominios que
+  // rotan; todos caen en el mismo extractor.
+  for (const host of ['vidhide.com', 'vidhide.pro', 'vidhidepro.com', 'vidhideplus.com',
+    'filelions.to', 'filelions.com', 'dhtpre.com', 'moflix-stream.click']) {
+    assert.equal(extractorFor(`https://${host}/e/x`), 'vidhide', host);
+  }
+  // Mismo main.js ofuscado de 71 KB, o cifrado propio: ni una petición.
+  for (const host of ['hglink.to', 'hgcloud.to', 'streamwish.to', 'voe.sx']) {
     assert.equal(extractorFor(`https://${host}/e/x`), 'opaque', host);
   }
   assert.equal(extractorFor('https://powvideo.org/embed-1.html'), 'opaque');
@@ -210,4 +216,65 @@ test('providerHttp: el POST de Dooplay llega con cuerpo y método', async () => 
     assert.equal(seen[0].method, 'POST');
     assert.match(seen[0].body, /nume=2/);
   } finally { globalThis.fetch = original; }
+});
+
+// ── VidHide y familia (VidHide Pro, FileLions) ───────────────────────────
+//
+// El medio no está en el HTML: la página evalúa un packer de Dean Edwards y el
+// reproductor guarda ahí las variantes bajo claves `hls1`…`hls4`. Los fixtures
+// son packers reales (con su diccionario y su sustitución), no texto ya
+// desempaquetado.
+
+test('vidhide: desempaqueta el packer y sirve hls4 antes que hls2', async () => {
+  const stub = stubFetch({ 'https://vidhidepro.com/v/': fixture('vidhide-embed.html') });
+  try {
+    const result = await extractEmbed('https://vidhidepro.com/v/tt77b8r2n226', { timeoutMs: 3000 });
+    assert.equal(result.ok, true);
+    assert.equal(result.extractor, 'vidhide');
+    assert.equal(result.sources.length, 2);
+    // La variante más alta primero: el addon sirve la primera fuente.
+    assert.match(result.sources[0].url, /master\.m3u8$/);
+    assert.match(result.sources[1].url, /index\.m3u8$/);
+    assert.equal(result.sources[0].kind, 'hls');
+    assert.equal(stub.calls.length, 1, 'una sola petición por embed');
+  } finally { stub.restore(); }
+});
+
+test('vidhide: resuelve contra el embed una URL que viene relativa', async () => {
+  const stub = stubFetch({ 'https://filelions.to/v/': fixture('vidhide-embed-relativo.html') });
+  try {
+    const result = await extractEmbed('https://filelions.to/v/abc123xyz', { timeoutMs: 3000 });
+    assert.equal(result.ok, true);
+    assert.equal(result.sources[0].url, 'https://filelions.to/hls/token/master.m3u8');
+  } finally { stub.restore(); }
+});
+
+test('vidhide: manda Origin y Referer, que estos visores exigen', async () => {
+  const stub = stubFetch({ 'https://vidhide.com/e/': fixture('vidhide-embed.html') });
+  try {
+    await extractEmbed('https://vidhide.com/e/abc123', { timeoutMs: 3000, referer: 'https://poseidonhd2.co/' });
+    const headers = stub.calls[0].headers;
+    assert.equal(headers.Origin, 'https://vidhide.com');
+    assert.equal(headers.Referer, 'https://poseidonhd2.co/', 'el referer del sitio manda sobre el origen');
+  } finally { stub.restore(); }
+});
+
+test('vidhide: sin packer en la página devuelve opaque-player, no un medio inventado', async () => {
+  const stub = stubFetch({ 'https://vidhidepro.com/v/': '<html><body><div id="player"></div><script src="/main.js"></script></body></html>' });
+  try {
+    const result = await extractEmbed('https://vidhidepro.com/v/tt77b8r2n226', { timeoutMs: 3000 });
+    assert.equal(result.ok, false);
+    assert.equal(result.reason, 'opaque-player');
+    assert.deepEqual(result.sources, []);
+  } finally { stub.restore(); }
+});
+
+test('vidhide: un packer sin medio devuelve no-source', async () => {
+  const stub = stubFetch({ 'https://vidhidepro.com/v/': "eval(function(p,a,c,k,e,d){e=function(c){return c};if(!''.replace(/^/,String)){while(c--){d[c]=k[c]||c}k=[function(e){return d[e]}];e=function(){return'\\w+'};c=1};while(c--){if(k[c]){p=p.replace(new RegExp('\\b'+e(c)+'\\b','g'),k[c])}}return p}('0 1={}',2,2,'var|config'.split('|'),0,{}))" });
+  try {
+    const result = await extractEmbed('https://vidhidepro.com/v/tt77b8r2n226', { timeoutMs: 3000 });
+    assert.equal(result.ok, false);
+    assert.equal(result.reason, 'no-source');
+    assert.deepEqual(result.sources, []);
+  } finally { stub.restore(); }
 });

@@ -212,9 +212,26 @@ Tres niveles, porque «tiene extractor» era un sí/no que no daba para la reali
 
 | `extract_mode` | Qué hace el addon | Cuáles |
 | --- | --- | --- |
-| `dedicated` | Extractor propio en `lib/extractors.js`, con su coste medido | Byse, Mixdrop, Mp4upload, Ok.ru, Streamtape, Videohel (+ `torrent`, que no es visor) |
+| `dedicated` | Extractor propio en `lib/extractors.js`, con su coste medido | Byse, Mixdrop, Mp4upload, Ok.ru, Streamtape, Videohel, VidHide, VidHide Pro, FileLions (+ `torrent`, que no es visor) |
 | `generic` | Abre la página y busca el medio en el HTML con `extractGeneric()` | Filemoon, Vihidrive, Vimeos, Videasy, Doodstream, Uqload, YourUpload, Dropload, Netu, DHC Play, DSVPlay, Luluvid, UPNShare, Embed69, Firestream |
-| `none` | Nada: está medido como muro JS u ofuscado. Solo se acepta un `.m3u8`/`.mp4` directo | Streamwish, VidHide, VidHide Pro, FileLions, Voe, PowVideo, HgLink, HgCloud |
+| `none` | Nada: está medido como muro JS u ofuscado. Solo se acepta un `.m3u8`/`.mp4` directo | Streamwish, Voe, PowVideo, HgLink, HgCloud |
+
+VidHide, VidHide Pro y FileLions estaban en `none` y salieron: comparten
+reproductor y publican el medio dentro de un packer de Dean Edwards, bajo las
+claves `hls4`/`hls2`. La receta viene de `VidHideExtractor.kt` del proyecto
+[streamflix-reborn2/streamflix](https://git.gay/streamflix-reborn2/streamflix),
+que los resuelve en Android así: una petición, desempaquetar y leer esas claves.
+Aquí no hizo falta código nuevo de desempaquetado —`fromPacker()` ya vivía en
+`lib/mediaParse.js`—; lo que los bloqueaba era la lista `OPAQUE` de
+`lib/extractors.js`, que cortaba **antes** de hacer ninguna petición.
+
+Vale la pena desconfiar de la medida que los había condenado: en
+`.probe/poseidonhd2.md` siete visores distintos (voesx, doodstream, streamwish,
+vidhide, vidara, filemoon, netu) respondieron con páginas de entre 10810 y
+10823 bytes —todas a menos de 13 bytes entre sí— y todos se anotaron como
+`opaque (JS / Cloudflare)`. Siete reproductores diferentes no sirven páginas del
+mismo tamaño; eso es una página anti-bots repetida siete veces. Los cinco que
+siguen en `none` conviene volver a medirlos con red antes de darlos por opacos.
 
 **El booleano `has_extractor` se deriva** con `update … set has_extractor =
 (extract_mode = 'dedicated')` al final del seed, no se escribe a mano. La versión

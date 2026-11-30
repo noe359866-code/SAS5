@@ -117,6 +117,11 @@ insert into public.video_hosts (host_code, name, base_url, extract_mode) values
   ('okru',        'Ok.ru',         'https://ok.ru',          'dedicated'),  -- data-options, 1
   ('streamtape',  'Streamtape',    'https://streamtape.com', 'dedicated'),  -- robotlink + /get_video, 2
   ('videohel',    'Videohel',      null,                     'dedicated'),  -- vurl/sources + packer, 1
+  -- VidHide, VidHide Pro y FileLions comparten reproductor: el medio viene
+  -- dentro de un packer de Dean Edwards, bajo las claves `hls4`/`hls2`.
+  ('vidhide',     'VidHide',       null,                     'dedicated'),  -- packer -> hls4/hls2, 1
+  ('vidhidepro',  'VidHide Pro',   null,                     'dedicated'),  -- ídem, 1
+  ('filelions',   'FileLions',     null,                     'dedicated'),  -- ídem, 1
   -- No es un visor: el addon emite el infoHash tal cual y Stremio descarga P2P.
   ('torrent',     'Torrent (P2P)', null,                     'dedicated'),
 
@@ -140,11 +145,13 @@ insert into public.video_hosts (host_code, name, base_url, extract_mode) values
 
   -- 'none': medidos como muro JS u ofuscado (la lista OPAQUE de
   -- lib/extractors.js). De estos solo se acepta un .m3u8 o .mp4 directo.
+  -- Ojo con la medida original (.probe/poseidonhd2.md): siete visores distintos
+  -- respondieron con páginas de 10810-10823 bytes, todas a 13 bytes entre sí.
+  -- Eso huele a la misma página anti-bots repetida, no a siete reproductores;
+  -- la familia VidHide salió de aquí por eso, y el resto conviene volver a
+  -- medirlo con red antes de darlo por opaco.
   ('streamwish',  'Streamwish',    null,                     'none'),
-  ('vidhide',     'VidHide',       null,                     'none'),
-  ('vidhidepro',  'VidHide Pro',   null,                     'none'),
-  ('filelions',   'FileLions',     null,                     'none'),
-  ('voe',         'Voe',           null,                     'none'),
+  ('voe',         'Voe',           null,                     'none'),       -- cifra su JSON con una rutina propia y redirige a un dominio que se descubre en la página
   ('powvideo',    'PowVideo',      null,                     'none'),
   ('hglink',      'HgLink',        null,                     'none'),
   ('hgcloud',     'HgCloud',       null,                     'none')

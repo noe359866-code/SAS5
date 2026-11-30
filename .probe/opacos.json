@@ -9,7 +9,8 @@
       "media": [],
       "iframes": [],
       "api": [],
-      "shell": true
+      "shell": true,
+      "demo": []
     },
     "scripts": [
       {
@@ -22,7 +23,8 @@
       }
     ],
     "verdict": "opaco",
-    "detail": "shell de 819 B sin medio ni endpoint en 1 script(s)"
+    "detail": "shell de 819 B sin medio ni endpoint en 1 script(s)",
+    "cifrado": []
   },
   {
     "embed": "https://hglink.to/e/m10cltm3xblk",
@@ -34,7 +36,8 @@
       "media": [],
       "iframes": [],
       "api": [],
-      "shell": true
+      "shell": true,
+      "demo": []
     },
     "scripts": [
       {
@@ -47,7 +50,8 @@
       }
     ],
     "verdict": "opaco",
-    "detail": "shell de 819 B sin medio ni endpoint en 1 script(s)"
+    "detail": "shell de 819 B sin medio ni endpoint en 1 script(s)",
+    "cifrado": []
   },
   {
     "embed": "https://hgcloud.to/e/aiy9yqjwoul5",
@@ -59,7 +63,8 @@
       "media": [],
       "iframes": [],
       "api": [],
-      "shell": true
+      "shell": true,
+      "demo": []
     },
     "scripts": [
       {
@@ -72,18 +77,19 @@
       }
     ],
     "verdict": "opaco",
-    "detail": "shell de 819 B sin medio ni endpoint en 1 script(s)"
+    "detail": "shell de 819 B sin medio ni endpoint en 1 script(s)",
+    "cifrado": []
   },
   {
     "embed": "https://voe.sx/e/e5vwmitwpit9",
     "page": {
       "status": 200,
-      "bytes": 125038,
+      "bytes": 125058,
       "title": "Ver 149_1_DUB.mp4 - VOE | Content Delivery Network (CDN) & Video Cloud",
       "hop": {
         "url": "https://caseyseemavoid.com/e/e5vwmitwpit9",
         "status": 200,
-        "bytes": 125038
+        "bytes": 125058
       },
       "media": [
         "https://test-videos.co.uk/vids/bigbuckbunny/mp4/av1/1080/Big_Buck_Bunny_1080_10s_5MB.mp4"
@@ -95,27 +101,71 @@
         "/ajax/libs/bootstrap/5.3.3/js/bootstrap.bundle.min.js",
         "/ajax/libs/vanilla-lazyload/"
       ],
-      "shell": false
+      "shell": false,
+      "demo": [
+        "https://test-videos.co.uk/vids/bigbuckbunny/mp4/av1/1080/Big_Buck_Bunny_1080_10s_5MB.mp4"
+      ]
     },
-    "scripts": [],
-    "verdict": "extraíble",
-    "detail": "el medio ya está en el HTML",
+    "scripts": [
+      {
+        "url": "https://static.ads-twitter.com/uwt.js",
+        "status": 200,
+        "bytes": 62052,
+        "packed": false,
+        "media": [],
+        "api": []
+      },
+      {
+        "url": "https://caseyseemavoid.com/build/assets/base.DLdCRf7_.js",
+        "status": 200,
+        "bytes": 1966,
+        "packed": false,
+        "media": [],
+        "api": []
+      },
+      {
+        "url": "https://caseyseemavoid.com/build/assets/base-legacy.kt-ltBrt.js",
+        "status": 200,
+        "bytes": 5938,
+        "packed": false,
+        "media": [],
+        "api": []
+      },
+      {
+        "url": "https://caseyseemavoid.com/jwplayer/8.49.5/jwplayer.js",
+        "status": 200,
+        "bytes": 197223,
+        "packed": false,
+        "media": [],
+        "api": [
+          "/api/core-shim",
+          "/api/api"
+        ]
+      }
+    ],
+    "verdict": "hay-api",
+    "detail": "pide /api/core-shim, /api/api: hay por dónde, falta el extractor · cifrado/ofuscado a la vista: JSON.parse, jwplayer, fromCharCode",
     "hop": {
       "url": "https://caseyseemavoid.com/e/e5vwmitwpit9",
       "status": 200,
-      "bytes": 125038
-    }
+      "bytes": 125058
+    },
+    "cifrado": [
+      "JSON.parse",
+      "jwplayer",
+      "fromCharCode"
+    ]
   },
   {
     "embed": "https://voe.sx/e/jktrpj39mfzh",
     "page": {
       "status": 200,
-      "bytes": 125050,
+      "bytes": 125064,
       "title": "Ver 149_1_SUB.mp4 - VOE | Content Delivery Network (CDN) & Video Cloud",
       "hop": {
         "url": "https://caseyseemavoid.com/e/jktrpj39mfzh",
         "status": 200,
-        "bytes": 125050
+        "bytes": 125064
       },
       "media": [
         "https://test-videos.co.uk/vids/bigbuckbunny/mp4/av1/1080/Big_Buck_Bunny_1080_10s_5MB.mp4"
@@ -127,16 +177,60 @@
         "/ajax/libs/bootstrap/5.3.3/js/bootstrap.bundle.min.js",
         "/ajax/libs/vanilla-lazyload/"
       ],
-      "shell": false
+      "shell": false,
+      "demo": [
+        "https://test-videos.co.uk/vids/bigbuckbunny/mp4/av1/1080/Big_Buck_Bunny_1080_10s_5MB.mp4"
+      ]
     },
-    "scripts": [],
-    "verdict": "extraíble",
-    "detail": "el medio ya está en el HTML",
+    "scripts": [
+      {
+        "url": "https://static.ads-twitter.com/uwt.js",
+        "status": 200,
+        "bytes": 62052,
+        "packed": false,
+        "media": [],
+        "api": []
+      },
+      {
+        "url": "https://caseyseemavoid.com/build/assets/base.DLdCRf7_.js",
+        "status": 200,
+        "bytes": 1966,
+        "packed": false,
+        "media": [],
+        "api": []
+      },
+      {
+        "url": "https://caseyseemavoid.com/build/assets/base-legacy.kt-ltBrt.js",
+        "status": 200,
+        "bytes": 5938,
+        "packed": false,
+        "media": [],
+        "api": []
+      },
+      {
+        "url": "https://caseyseemavoid.com/jwplayer/8.49.5/jwplayer.js",
+        "status": 200,
+        "bytes": 197223,
+        "packed": false,
+        "media": [],
+        "api": [
+          "/api/core-shim",
+          "/api/api"
+        ]
+      }
+    ],
+    "verdict": "hay-api",
+    "detail": "pide /api/core-shim, /api/api: hay por dónde, falta el extractor · cifrado/ofuscado a la vista: JSON.parse, jwplayer, fromCharCode",
     "hop": {
       "url": "https://caseyseemavoid.com/e/jktrpj39mfzh",
       "status": 200,
-      "bytes": 125050
-    }
+      "bytes": 125064
+    },
+    "cifrado": [
+      "JSON.parse",
+      "jwplayer",
+      "fromCharCode"
+    ]
   },
   {
     "embed": "https://voe.sx/e/nlxuec3rrl5q",
@@ -152,7 +246,8 @@
       "media": [],
       "iframes": [],
       "api": [],
-      "shell": false
+      "shell": false,
+      "demo": []
     },
     "scripts": [
       {
@@ -170,7 +265,8 @@
       "url": "https://caseyseemavoid.com/e/nlxuec3rrl5q",
       "status": 200,
       "bytes": 3140
-    }
+    },
+    "cifrado": []
   },
   {
     "embed": "https://powvideo.org/embed-99ess8o65y66-800x400.html",
@@ -186,7 +282,8 @@
     },
     "scripts": [],
     "verdict": "sin-medida",
-    "detail": "reto de Cloudflare («Just a moment...»): no dice nada del visor desde esta IP"
+    "detail": "reto de Cloudflare («Just a moment...»): no dice nada del visor desde esta IP",
+    "cifrado": []
   },
   {
     "embed": "https://powvideo.org/embed-av39kc9o0w11-800x400.html",
@@ -202,6 +299,7 @@
     },
     "scripts": [],
     "verdict": "sin-medida",
-    "detail": "reto de Cloudflare («Just a moment...»): no dice nada del visor desde esta IP"
+    "detail": "reto de Cloudflare («Just a moment...»): no dice nada del visor desde esta IP",
+    "cifrado": []
   }
 ]

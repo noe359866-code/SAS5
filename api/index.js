@@ -158,7 +158,7 @@ app.get('/catalog/:type/:id.json', catalogRoute);
 app.get('/catalog/:type/:id/:extra.json', catalogRoute);
 app.get('/meta/:type/:id.json', async (req, res) => {
   res.setHeader('Cache-Control', 'public, max-age=300');
-  res.json(await core.handleMeta(req.params.type, req.params.id));
+  res.json(await core.handleMeta(req.params.type, req.params.id, currentConfig(req)));
 });
 app.get('/stream/:type/:id.json', async (req, res) => {
   const result = await streamResult(req.params.type, req.params.id, req, currentConfig(req));

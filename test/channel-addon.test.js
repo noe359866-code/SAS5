@@ -29,15 +29,24 @@ test('el manifest publica únicamente catálogos de canales M3U (sin catálogos 
   assert.equal(manifest.behaviorHints.configurationRequired, false, 'debe instalarse sin configurar');
 });
 
-test('los catálogos de webs VOD devuelven vacío y meta no invade IDs de películas/series', async () => {
-  assert.deepEqual(await core.handleCatalog('movie', 'cine_tendencias'), { metas: [], cacheMaxAge: 0 });
-  assert.deepEqual(await core.handleCatalog('series', 'tv_netflix'), { metas: [], cacheMaxAge: 0 });
+// Los estantes de películas/series existen desde que el usuario pidió poder
+// activarlos en /configure, pero siguen siendo optativos: sin claves TMDB y sin
+// configuración no deben publicar nada inventado ni tapar a Cinemeta.
+test('sin claves ni configuración los estantes VOD salen vacíos y meta no invade IDs de películas/series', async () => {
+  // Ids que no son catálogos nuestros en ningún caso.
   assert.deepEqual(await core.handleCatalog('movie', 'spfx_peliculas'), { metas: [], cacheMaxAge: 0 });
   assert.deepEqual(await core.handleCatalog('series', 'spfx_series'), { metas: [], cacheMaxAge: 0 });
   assert.deepEqual(await core.handleCatalog('series', 'spfx_animes'), { metas: [], cacheMaxAge: 0 });
+
+  // Ids TMDB reales: sin TMDB_API_KEY no hay nada que resolver.
   assert.deepEqual(await resolveCatalog('movie', 'cine_tendencias', null), []);
   assert.deepEqual(await resolveCatalog('series', 'tv_anime', null), []);
   assert.deepEqual(await resolveCatalog('tv', 'tv_anime', null), []);
+  assert.deepEqual((await core.handleCatalog('movie', 'cine_tendencias', null, {})).metas, []);
+  assert.deepEqual((await core.handleCatalog('series', 'tv_netflix', null, {})).metas, []);
+
+  // Meta sin claves → null, para que Stremio siga con Cinemeta en vez de
+  // mostrar una ficha mínima que culpa a la configuración.
   assert.equal((await core.handleMeta('movie', 'tt0133093')).meta, null);
   assert.equal((await core.handleMeta('series', 'spfx:serie:power-rangers-1993')).meta, null);
   assert.deepEqual(await core.handleStream('tv', 'tt0133093'), { streams: [], cacheMaxAge: 0 });

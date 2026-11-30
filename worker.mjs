@@ -177,7 +177,7 @@ async function route(request, env, ctx, parsedRoute) {
     const type = safeDecode(metaMatch[1]);
     const id = safeDecode(metaMatch[2]);
     if (!type || !id) return json({ error: 'invalid_id' }, 400);
-    const result = await core.handleMeta(type, id);
+    const result = await core.handleMeta(type, id, cfg);
     return json(result, 200, result.cacheMaxAge || 60, method);
   }
 

@@ -72,25 +72,67 @@
     "detail": "shell de 819 B sin medio ni endpoint en 1 script(s)"
   },
   {
-    "embed": "https://voe.sx/e/xgbyls7nylgd",
+    "embed": "https://voe.sx/e/e5vwmitwpit9",
     "page": {
-      "status": 404,
-      "bytes": 118974,
-      "title": "404 - No encontrado",
+      "status": 200,
+      "bytes": 747,
+      "title": "Redirecting...",
       "media": [],
       "iframes": [],
-      "api": [
-        "/ajax/libs/html5shiv/3.7.3/html5shiv.min.js",
-        "/ajax/libs/jquery/3.7.1/jquery.min.js"
-      ],
+      "api": [],
+      "shell": true
+    },
+    "scripts": [],
+    "verdict": "opaco",
+    "detail": "shell de 747 B sin medio ni endpoint en 0 script(s)"
+  },
+  {
+    "embed": "https://voe.sx/e/jktrpj39mfzh",
+    "page": {
+      "status": 200,
+      "bytes": 747,
+      "title": "Redirecting...",
+      "media": [],
+      "iframes": [],
+      "api": [],
+      "shell": true
+    },
+    "scripts": [],
+    "verdict": "opaco",
+    "detail": "shell de 747 B sin medio ni endpoint en 0 script(s)"
+  },
+  {
+    "embed": "https://voe.sx/e/nlxuec3rrl5q",
+    "page": {
+      "status": 200,
+      "bytes": 747,
+      "title": "Redirecting...",
+      "media": [],
+      "iframes": [],
+      "api": [],
+      "shell": true
+    },
+    "scripts": [],
+    "verdict": "opaco",
+    "detail": "shell de 747 B sin medio ni endpoint en 0 script(s)"
+  },
+  {
+    "embed": "https://powvideo.org/embed-99ess8o65y66-800x400.html",
+    "page": {
+      "status": 403,
+      "bytes": 5719,
+      "title": "Just a moment...",
+      "media": [],
+      "iframes": [],
+      "api": [],
       "shell": false
     },
     "scripts": [],
     "verdict": "sin-medida",
-    "detail": "HTTP 404: el enlace de referencia está caducado, no mide el visor (prueba con otro)"
+    "detail": "reto de Cloudflare («Just a moment...»): no dice nada del visor desde esta IP"
   },
   {
-    "embed": "https://powvideo.org/embed-99ess8o65y66-800x400.html",
+    "embed": "https://powvideo.org/embed-av39kc9o0w11-800x400.html",
     "page": {
       "status": 403,
       "bytes": 5719,

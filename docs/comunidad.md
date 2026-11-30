@@ -111,47 +111,119 @@ Puede correr **síncrono en el webhook** de Supabase (Database Webhook → Edge
 Function al insertar en `video_host_links`) más una Action con cron semanal que
 recorra `recheck_queue`. Patrón de cron en el repo: `.github/workflows/channels-prune.yml`.
 
+## La página de aportes: `/aportar`
+
+`lib/aportarPage.js` (marcado) + `lib/aportar.js` (lógica), enrutada en los dos
+runtimes: `api/index.js` y `worker.mjs`. También responde en `/<cfg>/aportar`,
+para que un enlace copiado desde una instalación configurada siga funcionando.
+
+- **El navegador no habla con Supabase.** El formulario POSTea al addon y es el
+  addon quien llama a `submit_link()` con la clave `anon`, que sigue siendo un
+  secreto. Así la clave no se filtra al cliente y se puede validar antes de
+  gastar la petición.
+- **La obra se pide como enlace o id.** Nadie sabe de memoria un `tt0133093`,
+  pero cualquiera copia la URL de IMDb o TMDB; `parseIdentity()` saca el id y, si
+  viene de TMDB, también el tipo (`/movie/` o `/tv/`).
+- **Validación previa con los mismos códigos que la base.** `bad-handle`,
+  `identity-required`, `bad-hash`, `embed-required`, `episode-required`… se
+  rechazan sin llamar a Supabase. La base sigue siendo la autoridad: lo que se
+  cuela aquí lo vuelve a comprobar ella.
+- **Los anfitriones del desplegable salen de `video_hosts`** (`is_active=true`,
+  caché de 10 minutos). Si la base no responde se usa `HOSTS_FALLBACK`, la misma
+  lista que siembra el SQL, y el formulario sigue siendo usable. El
+  pseudo-anfitrión `torrent` no se ofrece: no es un visor.
+- **Funciona sin JavaScript.** Los paneles condicionales se ocultan con una clase
+  que añade el script; sin él se ven todos y el servidor ignora los campos que no
+  aplican (una película siempre se guarda con `scope='title'`).
+- **Sin `SUPABASE_URL`/`SUPABASE_ANON_KEY` la página se pinta cerrada**: aviso y
+  botón desactivado, y el POST responde 503 en vez de perder el aporte.
+- Límite propio de 6 envíos por IP cada 10 minutos. En el Worker es por
+  instancia, así que es orientativo; **el límite de verdad es el de la base** (10
+  aportes por hora y alias).
+- El idioma es obligatorio en la práctica y solo hay cuatro: Latino, Castellano,
+  Subtitulado y Portugués. El inglés se descarta a propósito —`hitMatches()`
+  rechaza los hits con etiqueta `en`, así que guardarlo sería aceptar un enlace
+  que nadie iba a ver.
+
 ## El addon
 
 `lib/comunidad.js`, registrado como fuente `comunidad` en las cuatro listas que
 vigila `test/providerRegistry.test.js`.
 
+> **Ojo con `lib/streams.js`: no es el camino que se ejecuta.** Ese registro solo
+> lo leen los tests y `scripts/sites-live.js`. Una película va por
+> `core.handleStream` → `spinoffAddon.handleSpinFlixStream` →
+> `fanOutSecondaryProviders`, que tiene las fuentes escritas a mano. Registrar
+> `comunidad` solo en el registro la dejaba **inerte**: la base se llenaba de
+> aportes aprobados que nadie servía. Por eso la llamada está en
+> `lib/spinoffAddon.js` y `test/providerRegistry.test.js` lo comprueba leyendo el
+> archivo, además de `test/comunidad.test.js` recorriendo el fan-out entero con la
+> red cortada para todo menos para la base.
+
 - **Una petición** a PostgREST por título y, como mucho, `MAX_EXTRACT = 3`
   aperturas de embed. Los torrents y el medio directo no gastan nada, así que
   `rowRank()` los pone delante: en el Worker el presupuesto de subpeticiones es
   lo que escasea.
-- Sin `SUPABASE_URL`/`SUPABASE_ANON_KEY` la fuente **sale del fan-out**
-  (`activeProviders`), en vez de gastar una llamada por título en devolver
-  «no configurado».
-- Un aporte sin `language` sale **sin** `audioLabel`: el resto del addon lo
-  pinta como «Latino (sin verificar)», que es lo honesto.
+- El corte lo decide `comunidad.shouldQuery(resolved, cfg)`: hace falta que la
+  fuente esté configurada, que el usuario no la haya apagado en `/configure`
+  (`cfg.providers`) y que haya identidad (`imdbId` o `tmdbId`). Sin id no se
+  pregunta nada, porque la consulta va por id y no por título.
+- Un aporte sin `language` sale **sin** `audioLabel` y Stremio no le pone
+  distintivo de audio. No se inventa uno: mentir sobre el idioma es peor que no
+  decirlo. Con el formulario no pasa (viene «Latino» marcado), pero sí con filas
+  importadas a mano.
 - Para un episodio concreto se pide temporada y número. Sin ellos la fuente se
   salta (`episode-required`) en vez de servir un pack entero como si fuera el
   capítulo.
 
 ## Pendiente y límites conocidos
 
-1. **`file_index` / `file_name` se guardan pero no se usan.** Sirven para elegir
+1. **Nadie llama a `record_check()`.** La página recoge aportes y todo nace
+   `pending`, pero sin verificador nada pasa a `approved` y el addon no sirve
+   nada. Hace falta el bot: una Edge Function o un cron de GitHub Actions (patrón
+   en `.github/workflows/channels-prune.yml`) que recorra `pending_queue` y
+   `recheck_queue` con `SUPABASE_SERVICE_ROLE_KEY`. Mientras tanto se puede
+   aprobar a mano:
+   ```sql
+   select public.record_check(<id>, true, null, 'extract');
+   ```
+2. **`file_index` / `file_name` se guardan pero no se usan.** Sirven para elegir
    un archivo dentro de un pack de temporada, pero el addon **no emite `fileIdx`
    ni `filename`** en sus hits P2P. Hay que comprobar con un cliente real de
    Stremio que el campo hace lo esperado antes de prometer nada.
-2. **Numeración absoluta.** Un pack de *Black Clover* puede venir numerado
+3. **Numeración absoluta.** Un pack de *Black Clover* puede venir numerado
    121-170 en vez de 2×01-2×50. Resolverlo exige TMDB vivo —ya lo está desde el
    arreglo de `lib/config.js`— y una tabla de equivalencias que aún no existe.
-3. **Anfitriones sin extractor.** `video_hosts.has_extractor` es explícito a
+4. **Anfitriones sin extractor.** `video_hosts.has_extractor` es explícito a
    propósito: deducirlo de `base_url` rechazaba los embeds de Byse, que no tiene
    base fija y sí tiene extractor. Con `has_extractor = false` solo se acepta un
    `.m3u8` o `.mp4` directo.
-4. **Streamwish, Vidhide, Voe, Doodstream y Mega** están en `SERVER_NAMES` del
+5. **Streamwish, Vidhide, Voe, Doodstream y Mega** están en `SERVER_NAMES` del
    PR #42 pero no tienen extractor: `familyOf()` devuelve `null`. Se dejan fuera
    de la siembra.
-5. **`security_invoker`.** Las vistas de cola lo llevan porque una vista se
+6. **`security_invoker`.** Las vistas de cola lo llevan porque una vista se
    ejecuta con los permisos de su dueño y **se salta el RLS** de las tablas que
    lee. Aun así no se concede `select` sobre ellas a `anon`/`authenticated`.
+7. **Presupuesto del Worker.** Con la página de aportes el bundle pasa a
+   **858 KiB comprimidos** (5758 KiB en crudo), y el plan gratuito corta en
+   1 MiB. La hoja de estilo se comparte con `/configure` en `lib/pageStyles.js`
+   para no pagarla dos veces; conviene tener el número presente antes de añadir
+   otra página.
 
 ## Tests
 
-`test/comunidad.test.js` (12) cubre la consulta de PostgREST, el orden por
-coste, la conversión a hit P2P y directo, y que la fuente no se consulte sin
-configurar. `test/providerRegistry.test.js` vigila que esté en las cuatro
-listas. `npm test`: 140/140.
+- `test/comunidad.test.js` (15): la consulta de PostgREST, el orden por coste, la
+  conversión a hit P2P y directo, el corte de `shouldQuery()` y **el fan-out real
+  de `spinoffAddon` sirviendo los aportes** con la red cortada para todo menos
+  para la base. Ese último es el que falla si se desenchufa la fuente.
+- `test/aportar.test.js` (21): identidad por enlace, normalización de idioma y
+  trackers, lectura del cuerpo, validación previa, el envío y sus errores, la
+  página (campos, escapado, banner, paneles sin JS) y la caché de anfitriones.
+  Incluye el **contrato con el SQL**: compara los parámetros que manda el
+  JavaScript con la firma de `submit_link()` leída de
+  `supabase/comunidad.sql`, porque renombrar un parámetro en la base rompía el
+  envío en silencio.
+- `test/providerRegistry.test.js` vigila que la fuente esté en las cuatro listas
+  **y** enganchada en `lib/spinoffAddon.js` y en las dos rutas de `/aportar`.
+
+`npm test`: **165/165**.

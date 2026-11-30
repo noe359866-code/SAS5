@@ -201,3 +201,106 @@ test('la fuente sale del fan-out cuando Supabase no está configurado', () => {
   assert.equal(streams.activeProviders(null).includes('comunidad'), true);
   config.reload(null);
 });
+
+test('la fuente se apaga desde /configure y no se consulta sin identidad', () => {
+  configure();
+  // `cfg.providers === null` es el valor por defecto: todas las fuentes.
+  assert.equal(comunidad.enabledFor(null), true);
+  assert.equal(comunidad.enabledFor({ providers: null }), true);
+  assert.equal(comunidad.enabledFor({ providers: ['fanpelis', 'pomfy'] }), false,
+    'si el usuario eligió otras fuentes no se gasta la petición a la base');
+  assert.equal(comunidad.enabledFor({ providers: ['comunidad'] }), true);
+  config.reload({});
+  assert.equal(comunidad.enabledFor({ providers: ['comunidad'] }), false,
+    'sin claves está apagada por mucho que se haya elegido');
+  configure();
+
+  // La consulta va por imdb_id/tmdb_id, no por título: sin id no hay qué pedir.
+  assert.equal(comunidad.shouldQuery({ imdbId: 'tt0133093' }, null), true);
+  assert.equal(comunidad.shouldQuery({ tmdbId: 603 }, null), true);
+  assert.equal(comunidad.shouldQuery({ title: 'Matrix' }, null), false);
+  assert.equal(comunidad.shouldQuery({ tmdbId: 0 }, null), false);
+  assert.equal(comunidad.shouldQuery(null, null), false);
+  assert.equal(comunidad.shouldQuery({ imdbId: 'tt0133093' }, { providers: ['pomfy'] }), false);
+  config.reload(null);
+});
+
+test('el fan-out de verdad consulta la base y sirve sus enlaces', async (t) => {
+  // Este es el test que faltaba cuando la fuente se registró en `lib/streams.js`
+  // y nadie la llamó: ese registro solo lo leen los tests, y el camino real de
+  // una película es core.js -> spinoffAddon.js. Aquí se recorre ese camino entero
+  // con la red cortada para todo menos para la base, así que los streams que
+  // salgan solo pueden venir de los aportes.
+  configure();
+  const filas = [
+    { id: 1, link_kind: 'torrent', scope: 'title', season: null, episode: null,
+      host_code: null, embed_url: null, info_hash: HASH,
+      trackers: ['udp://tracker.opentrackr.org:1337/announce'],
+      quality: '1080p', language: 'Latino', server_label: null },
+    { id: 2, link_kind: 'embed', scope: 'title', season: null, episode: null,
+      host_code: 'filemoon', embed_url: 'https://cdn.ejemplo.test/peli.m3u8',
+      info_hash: null, trackers: null, quality: null, language: 'Latino', server_label: null },
+  ];
+  const original = globalThis.fetch;
+  const consultas = [];
+  globalThis.fetch = async (url) => {
+    const destino = String(url);
+    if (destino.includes('/rest/v1/video_host_links')) {
+      consultas.push(destino);
+      return { ok: true, status: 200, json: async () => filas };
+    }
+    throw new Error('sin red en el test');
+  };
+
+  const cinemeta = require('../lib/cinemeta');
+  t.mock.method(cinemeta, 'lookup', async () => ({
+    name: 'Matrix', moviedb_id: 603, aliases: [], genres: [], year: '1999',
+  }));
+  const cache = require('../lib/cache');
+  cache.deletePrefix('spfx:stream:');
+  const spinoff = require('../lib/spinoffAddon');
+  t.after(() => {
+    globalThis.fetch = original;
+    cache.deletePrefix('spfx:stream:');
+    config.reload(null);
+  });
+
+  const { streams } = await spinoff.handleSpinFlixStream('movie', 'tt0133093', null);
+  assert.equal(consultas.length, 1, 'la base se consulta una vez por título');
+  assert.match(consultas[0], /imdb_id\.eq\.tt0133093/, 'se busca por el id de la obra');
+  assert.match(consultas[0], /status=eq\.approved/, 'y solo lo aprobado');
+
+  const p2p = streams.find((s) => s.infoHash);
+  assert.ok(p2p, 'el torrent aportado sale como stream P2P');
+  assert.equal(p2p.infoHash, HASH);
+  assert.deepEqual(p2p.sources, ['tracker:udp://tracker.opentrackr.org:1337/announce']);
+  assert.equal(p2p.behaviorHints.notWebReady, true);
+
+  const directo = streams.find((s) => /peli\.m3u8/.test(String(s.url)));
+  assert.ok(directo, 'el .m3u8 aportado sale tal cual, sin abrir ningún visor');
+});
+
+test('con la fuente apagada en /configure no se consulta la base', async (t) => {
+  configure();
+  const original = globalThis.fetch;
+  let consultas = 0;
+  globalThis.fetch = async (url) => {
+    if (String(url).includes('/rest/v1/video_host_links')) consultas += 1;
+    throw new Error('sin red en el test');
+  };
+  const cinemeta = require('../lib/cinemeta');
+  t.mock.method(cinemeta, 'lookup', async () => ({ name: 'Matrix', moviedb_id: 603 }));
+  const cache = require('../lib/cache');
+  const userConfig = require('../lib/userConfig');
+  cache.deletePrefix('spfx:stream:');
+  const spinoff = require('../lib/spinoffAddon');
+  t.after(() => {
+    globalThis.fetch = original;
+    cache.deletePrefix('spfx:stream:');
+    config.reload(null);
+  });
+
+  const cfg = userConfig.normalize({ providers: ['pomfy'] });
+  await spinoff.handleSpinFlixStream('movie', 'tt0111161', cfg);
+  assert.equal(consultas, 0, 'si el usuario no quiere la comunidad, no se paga la petición');
+});

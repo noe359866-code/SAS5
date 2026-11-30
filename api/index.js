@@ -17,6 +17,7 @@ const config = require('../lib/config');
 const requestScope = require('../lib/requestScope');
 const { parseAddonPath } = require('../lib/addonRoute');
 const configurePage = require('../lib/configurePage');
+const aportar = require('../lib/aportar');
 
 const app = express();
 app.disable('x-powered-by');
@@ -24,7 +25,7 @@ app.disable('x-powered-by');
 app.use((req, res, next) => {
   res.setHeader('Access-Control-Allow-Origin', '*');
   res.setHeader('Access-Control-Allow-Headers', '*');
-  res.setHeader('Access-Control-Allow-Methods', 'GET, HEAD, OPTIONS');
+  res.setHeader('Access-Control-Allow-Methods', 'GET, HEAD, POST, OPTIONS');
   res.setHeader('Access-Control-Max-Age', '86400');
   if (req.method === 'OPTIONS') return res.status(204).end();
   return next();
@@ -108,6 +109,89 @@ function configureResponse(req, res) {
 }
 
 app.get('/configure', configureResponse);
+
+/* ------------------------------------------------------------------ *
+ * Aportes de la comunidad (/aportar)
+ * ------------------------------------------------------------------ */
+
+/** Cuerpo crudo del POST. No hay body parser global y esta es la única ruta que
+ *  lo necesita; el tope evita que un envío enorme ocupe memoria. */
+function readRawBody(req, limitBytes = 32 * 1024) {
+  return new Promise((resolve, reject) => {
+    const chunks = [];
+    let size = 0;
+    let tooBig = false;
+    req.on('data', (chunk) => {
+      if (tooBig) return;
+      size += chunk.length;
+      if (size > limitBytes) {
+        tooBig = true;
+        reject(new Error('body_too_large'));
+        return;
+      }
+      chunks.push(chunk);
+    });
+    req.on('end', () => { if (!tooBig) resolve(Buffer.concat(chunks).toString('utf8')); });
+    req.on('error', (err) => { if (!tooBig) reject(err); });
+  });
+}
+
+function clientIp(req) {
+  const forwarded = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim();
+  return forwarded || req.socket?.remoteAddress || '';
+}
+
+function pageHeaders(res, cacheSeconds) {
+  res.setHeader('Content-Type', 'text/html; charset=utf-8');
+  res.setHeader('Cache-Control', cacheSeconds > 0 ? `public, max-age=${cacheSeconds}` : 'no-store');
+  res.setHeader('X-Frame-Options', 'SAMEORIGIN');
+  res.setHeader('Referrer-Policy', 'no-referrer');
+}
+
+function aportePage(req, extra = {}) {
+  return aportar.renderPage({
+    origin: requestOrigin(req),
+    addonName: config.addonName,
+    version: addonInterface.manifest.version,
+    ...extra,
+  });
+}
+
+app.get('/aportar', async (req, res) => {
+  pageHeaders(res, 60);
+  res.send(await aportePage(req));
+});
+
+app.post('/aportar', async (req, res) => {
+  let bodyText = '';
+  try {
+    bodyText = await readRawBody(req);
+  } catch (err) {
+    pageHeaders(res, 0);
+    if (err?.message === 'body_too_large') {
+      return res.status(413).send(await aportePage(req, {
+        result: { ok: false, title: 'Formulario demasiado grande', message: 'El envío pasa de 32 KB.' },
+      }));
+    }
+    return res.status(400).end();
+  }
+
+  const outcome = await aportar.handleSubmission({
+    bodyText,
+    contentType: String(req.headers['content-type'] || ''),
+    ip: clientIp(req),
+  });
+  const result = aportar.bannerOf(outcome.result);
+
+  if (/application\/json/i.test(String(req.headers.accept || ''))) {
+    return res.status(outcome.status).json(outcome.result?.ok
+      ? { ok: true, id: outcome.result.id, status: outcome.result.status }
+      : { ok: false, error: outcome.result?.error, message: result.message });
+  }
+
+  pageHeaders(res, 0);
+  res.status(outcome.status).send(await aportePage(req, { values: outcome.values, result }));
+});
 
 app.get('/', (req, res) => {
   if (wantsHtml(req)) return configureResponse(req, res);

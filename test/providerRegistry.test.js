@@ -3,17 +3,21 @@
 /**
  * Coherencia del registro de fuentes de vídeo.
  *
- * Una fuente nueva se escribe en cuatro sitios que no se ven entre sí: el
+ * Una fuente nueva se escribe en cinco sitios que no se ven entre sí: el
  * registro con su buscador (`lib/streams.js`), los idiomas que se le suponen
- * (`lib/streamChoices.js`), la lista del configurador (`lib/userConfig.js`) y la
- * del `healthz` (`lib/core.js`). Si uno se olvida, la fuente o no se consulta, o
- * se consulta y sus enlaces se descartan por idioma, o no se puede apagar. Este
+ * (`lib/streamChoices.js`), la lista del configurador (`lib/userConfig.js`), la
+ * del `healthz` (`lib/core.js`) y el fan-out que de verdad se ejecuta
+ * (`lib/spinoffAddon.js`). Si uno se olvida, la fuente o no se consulta, o se
+ * consulta y sus enlaces se descartan por idioma, o no se puede apagar. Este
  * archivo lo comprueba en CI (`npm test`) para todas, y en particular para la
- * primera fuente en portugués brasileño (Pomfy, 29-11-2026).
+ * primera fuente en portugués brasileño (Pomfy, 29-11-2026) y para los aportes
+ * de la comunidad (30-11-2026), que estuvieron registrados sin estar llamados.
  */
 
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
 
 const streams = require('../lib/streams');
 const choice = require('../lib/streamChoices');
@@ -90,4 +94,31 @@ test('los distintivos de calidad salen del nombre sintético del proveedor', () 
   assert.equal(badgeLine('Interestelar 2014 1080p WEB-DL Latino', ['Interestelar'], []), '');
   assert.equal(badgeLine('Interestelar 2014 1080p WEB-DL Latino', ['Interestelar'], ['audio']), 'LAT');
   assert.equal(badgeLine('', ['Interestelar']), '');
+});
+
+test('la comunidad está enganchada al fan-out que se ejecuta, no solo al registro', () => {
+  // `lib/streams.js` es un registro que solo leen los tests y `scripts/`: el
+  // camino real de una película es core.js -> spinoffAddon.js, que tiene su
+  // propio fan-out con las fuentes escritas a mano. Registrar `comunidad` en el
+  // registro y olvidarse de spinoffAddon la dejaba inerte: la base se llenaba de
+  // aportes aprobados que nadie servía. Se comprueba leyendo el archivo porque
+  // `fanOutSecondaryProviders` no está exportado y ejecutarlo llamaría a todas
+  // las webs de verdad.
+  const spinoff = fs.readFileSync(path.join(__dirname, '..', 'lib', 'spinoffAddon.js'), 'utf8');
+  assert.match(spinoff, /require\('\.\/comunidad'\)/, 'spinoffAddon debe cargar la fuente');
+  assert.match(spinoff, /comunidad\.shouldQuery\(/, 'la llamada va detrás del corte configurado + identidad');
+  assert.match(spinoff, /comunidad\.searchComunidad\(/, 'y dentro del fan-out, no fuera');
+
+  // El corte vive en la fuente, que es donde se puede probar sin red.
+  const comunidad = require('../lib/comunidad');
+  assert.equal(typeof comunidad.shouldQuery, 'function');
+  assert.equal(typeof comunidad.enabledFor, 'function');
+
+  // La página de aportes y la ruta existen en los dos runtimes.
+  const api = fs.readFileSync(path.join(__dirname, '..', 'api', 'index.js'), 'utf8');
+  const worker = fs.readFileSync(path.join(__dirname, '..', 'worker.mjs'), 'utf8');
+  assert.match(api, /app\.get\('\/aportar'/);
+  assert.match(api, /app\.post\('\/aportar'/);
+  assert.match(worker, /pathname === '\/aportar'/);
+  assert.match(worker, /aportePost/, 'el Worker deja pasar el POST solo de esa ruta');
 });

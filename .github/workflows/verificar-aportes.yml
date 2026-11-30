@@ -1,0 +1,105 @@
+name: Verificar aportes de la comunidad
+
+# Recorre la cola de aportes pendientes, abre cada enlace y anota el veredicto
+# con record_check(). Sin esto nada pasa de `pending` a `approved` y el addon no
+# sirve ningún aporte: el RLS solo expone lo aprobado y vivo.
+#
+# Hace falta un secret del repo: SUPABASE_SECRET_KEY (sb_secret_…), además de
+# SUPABASE_URL. Sin ellos el aviso es un warning y el trabajo termina en verde,
+# para no llenar el correo de cruces rojas.
+#
+# Los `schedule` de GitHub solo corren en la rama por defecto: esto no hace nada
+# hasta que esté fusionado en main.
+
+on:
+  workflow_dispatch:
+    inputs:
+      queue:
+        description: 'Qué cola revisar'
+        required: false
+        type: choice
+        options: [pending, recheck, both]
+        default: pending
+      limit:
+        description: 'Cuántos aportes revisar como máximo'
+        required: false
+        type: string
+        default: '50'
+      dry_run:
+        description: 'Solo mirar, sin anotar nada en la base'
+        required: false
+        type: boolean
+        default: false
+  schedule:
+    # Pendientes cada 6 horas; lo ya publicado se repasa una vez al día.
+    - cron: '23 */6 * * *'
+    - cron: '41 5 * * *'
+
+concurrency:
+  group: verificar-aportes
+  # No se cancela una tanda a medias: dejaría aportes sin anotar.
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: ¿Están las claves?
+        id: claves
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+        run: |
+          if [ -z "$SUPABASE_URL" ] || [ -z "$SUPABASE_SECRET_KEY" ]; then
+            echo "listo=false" >> "$GITHUB_OUTPUT"
+            echo "::warning::Faltan SUPABASE_URL o SUPABASE_SECRET_KEY en Settings → Secrets and variables → Actions. No se verifica nada."
+          else
+            echo "listo=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/setup-node@v4
+        if: steps.claves.outputs.listo == 'true'
+        with:
+          node-version: '20'
+          cache: npm
+
+      - name: Dependencias
+        if: steps.claves.outputs.listo == 'true'
+        run: npm ci
+
+      - name: Aportes pendientes
+        if: steps.claves.outputs.listo == 'true'
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+        run: |
+          node scripts/verificar-aportes.mjs \
+            --queue "${{ github.event.inputs.queue || 'pending' }}" \
+            --limit "${{ github.event.inputs.limit || '50' }}" \
+            ${{ github.event.inputs.dry_run == true && '--dry-run' || '' }}
+
+      - name: Repaso de lo publicado
+        # Solo en el cron de las 05:41, y solo si la tanda anterior no reventó.
+        if: steps.claves.outputs.listo == 'true' && github.event_name == 'schedule'
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+        run: node scripts/verificar-aportes.mjs --queue recheck --limit 200
+
+      - name: Resumen
+        if: steps.claves.outputs.listo == 'true' && always()
+        run: |
+          {
+            echo "### Aportes de la comunidad"
+            echo ""
+            echo "Disparado por: ${{ github.event_name }}"
+            echo ""
+            echo "Un aporte que falla por algo transitorio (timeout, 429, 5xx) **no** se anota:"
+            echo "sigue pendiente y se reintenta en la siguiente tanda."
+          } >> "$GITHUB_STEP_SUMMARY"

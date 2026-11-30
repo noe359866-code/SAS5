@@ -180,6 +180,12 @@ async function route(request, env, ctx, parsedRoute) {
       config: cfg ? core.userConfig.compact(cfg) : null,
       catalogs: core.buildManifest(null, cfg).catalogs.length,
       m3uProxyConfigured: Boolean(env?.M3U_PROXY_SECRET),
+      // Diagnóstico de los aportes: nombres de variables, nunca sus valores.
+      comunidad: {
+        configured: config.comunidadConfigured,
+        missing: config.comunidadGap || [],
+        aportar: '/aportar',
+      },
       ultrapelishdSessionConfigured: Boolean(
         config.ultrapelishdCookies?.mm_member || parsedRoute.cookies?.mm_member,
       ),

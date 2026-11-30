@@ -26,9 +26,9 @@ Las cuatro piezas y dónde vive cada una:
 psql "$SUPABASE_DB_URL" -f supabase/comunidad.sql
 #    (o pegar el archivo en el SQL Editor del panel de Supabase)
 
-# 2. Claves del addon: URL y clave PÚBLICA. El RLS limita la lectura a
-#    status='approved' AND is_working=true.
-npx wrangler secret put SUPABASE_URL
+# 2. Clave PÚBLICA del addon. Solo esta: la URL del proyecto ya viaja en
+#    [vars] de wrangler.toml, así que se despliega sola y no se configura a mano.
+#    El RLS limita la lectura a status='approved' AND is_working=true.
 npx wrangler secret put SUPABASE_ANON_KEY        # o SUPABASE_PUBLISHABLE_KEY
 
 # 3. Clave SECRETA, solo donde corra el verificador (nunca en el Worker):
@@ -36,6 +36,39 @@ npx wrangler secret put SUPABASE_ANON_KEY        # o SUPABASE_PUBLISHABLE_KEY
 node scripts/verificar-aportes.mjs --dry-run     # mira sin escribir nada
 node scripts/verificar-aportes.mjs               # verifica y anota
 ```
+
+### Por qué `/aportar` sale «cerrado»
+
+El mensaje 🔒 **Los aportes están cerrados** significa una sola cosa:
+`config.comunidadConfigured` es `false`, es decir, faltan `SUPABASE_URL` o la
+clave pública en **ese runtime**.
+
+La trampa habitual es el `.env`. Ese archivo lo lee `dotenv` **solo en Node**
+(`server.js`), y está en `.gitignore`: nunca se commitea y nunca llega a
+Cloudflare. El Worker desplegado en `*.workers.dev` no lo ve, así que una
+instalación que funciona en `localhost:7000` puede salir cerrada en producción.
+Son dos configuraciones distintas:
+
+| Runtime | de dónde lee las variables |
+| --- | --- |
+| Express (`node server.js`) | `.env` local o el entorno del proceso |
+| Worker (`*.workers.dev`) | `[vars]` de `wrangler.toml` + secretos de Cloudflare |
+
+Para saber qué falta sin adivinar:
+
+```bash
+curl -s https://<tu-worker>.workers.dev/healthz | jq .comunidad
+# {"configured":false,"missing":["SUPABASE_ANON_KEY"],"aportar":"/aportar"}
+```
+
+`missing` nombra las variables ausentes, nunca sus valores —y el banner de
+`/aportar` dice lo mismo. Si `missing` sale vacío y `configured` sigue en
+`false`, el despliegue es anterior a este diagnóstico: vuelve a desplegar.
+
+La URL ya no puede faltar en el Worker porque va en `[vars]` de
+`wrangler.toml`. Si se cambia de proyecto Supabase se edita ahí, no en
+Cloudflare. La clave sigue siendo un secreto y se pone una vez; sobrevive a los
+despliegues posteriores, incluidos los de Workers Builds.
 
 ### Los dos nombres de clave
 

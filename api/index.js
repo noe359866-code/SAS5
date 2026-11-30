@@ -209,6 +209,11 @@ app.get('/healthz', (req, res) => res.json({
   configure: '/configure',
   config: currentConfig(req) ? core.userConfig.compact(currentConfig(req)) : null,
   m3uProxyConfigured: Boolean(process.env.M3U_PROXY_SECRET),
+  comunidad: {
+    configured: config.comunidadConfigured,
+    missing: config.comunidadGap || [],
+    aportar: '/aportar',
+  },
   ultrapelishdSessionConfigured: Boolean(
     config.ultrapelishdCookies?.mm_member || req.addonRoute?.cookies?.mm_member,
   ),

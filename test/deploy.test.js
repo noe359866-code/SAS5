@@ -47,6 +47,29 @@ describe('despliegue Cloudflare Workers (plan gratuito)', () => {
     assert.ok(!/^M3U_PROXY_SECRET\s*=/m.test(active), 'el secreto no debe estar en [vars]');
   });
 
+  test('la URL de Supabase viaja en [vars]: se despliega sola', () => {
+    // No es un secreto: es la URL pública del proyecto, y sin la clave no sirve
+    // para nada. Si no está aquí hay que ponerla a mano en Cloudflare en cada
+    // instalación, y /aportar sale cerrado sin que nadie sepa por qué.
+    const active = toml.split('\n').filter((l) => !l.trim().startsWith('#')).join('\n');
+    assert.match(active, /^SUPABASE_URL\s*=\s*"https:\/\/[a-z0-9]+\.supabase\.co"\s*$/m,
+      'SUPABASE_URL debe estar en [vars] de wrangler.toml');
+    assert.match(toml, /wrangler secret put SUPABASE_(?:ANON_KEY|PUBLISHABLE_KEY)/,
+      'el archivo debe explicar cómo se pone la clave');
+  });
+
+  test('ninguna clave de Supabase se versiona: el repo es público', () => {
+    const active = toml.split('\n').filter((l) => !l.trim().startsWith('#')).join('\n');
+    for (const prohibida of ['SUPABASE_ANON_KEY', 'SUPABASE_PUBLISHABLE_KEY',
+      'SUPABASE_SECRET_KEY', 'SUPABASE_SERVICE_ROLE_KEY', 'SUPABASE_KEY']) {
+      assert.ok(!new RegExp(`^${prohibida}\\s*=`, 'm').test(active),
+        `${prohibida} no debe estar en [vars]: va como secret de Cloudflare`);
+    }
+    // Ni en [vars] ni en ningún otro archivo versionado.
+    assert.doesNotMatch(active, /sb_(?:publishable|secret|anon)_[A-Za-z0-9_-]{8,}/,
+      'no debe aparecer una clave real de Supabase en wrangler.toml');
+  });
+
   test('la marca pública del worker coincide con su nombre', () => {
     const worker = fs.readFileSync(path.join(__dirname, '..', 'worker.mjs'), 'utf8');
     assert.match(worker, /net\.ramdonlatam\.catalogos/, 'worker.mjs debe anunciar el addon net.ramdonlatam.catalogos');

@@ -58,6 +58,25 @@ const MEDIA = /https?:\/\/[^\s"'\\<>]+?\.(?:m3u8|mp4)[^\s"'\\<>]*/gi;
 const API = /\/(?:dl\?op=|api\/|ajax\/|embed\/?get|player\/api)[\w?=&/.-]*/gi;
 
 const uniq = (list) => [...new Set(list)];
+
+/**
+ * Salto de HTML: `meta refresh` o `location.href = …` / `location.replace(…)`.
+ *
+ * Algunos visores no responden con un 301 sino con una página de 700 bytes que
+ * dice «Redirecting…» y salta al dominio donde vive el reproductor de verdad
+ * (`fetch` sigue los 3xx, no esto). Sin seguirlo se mide la portada del salto y
+ * se concluye «opaco» sobre una página que solo era un portero.
+ */
+function redirectTarget(body, base) {
+  const meta = /<meta[^>]+http-equiv=["']?refresh["']?[^>]*content=["'][^"']*url=([^"';>]+)/i.exec(body)?.[1];
+  const js = /location(?:\.href)?\s*(?:=|replace\s*\()\s*["']([^"']+)["']/i.exec(body)?.[1];
+  const raw = (meta || js || '').trim();
+  if (!raw) return null;
+  try {
+    const url = new URL(raw, base).href;
+    return url === base ? null : url;
+  } catch { return null; }
+}
 const clean = (value, max = 160) => String(value || '').replace(/\s+/g, ' ').trim().slice(0, max);
 
 async function req(url, referer) {
@@ -115,8 +134,17 @@ function ownScripts(html) {
 }
 
 async function measure(embed) {
-  const page = await req(embed);
+  let page = await req(embed);
   const row = { embed, page: null, scripts: [], verdict: 'sin-medida', detail: '' };
+
+  // Un salto de HTML se sigue una sola vez: es donde vive el reproductor.
+  const hop = page.status === 200 ? redirectTarget(page.body, page.finalUrl) : null;
+  if (hop) {
+    const next = await req(hop, embed);
+    row.hop = { url: hop, status: next.status, bytes: next.bytes };
+    // Si el salto funciona, se mide el destino; si no, se queda la página original.
+    if (next.status && next.bytes) page = next;
+  }
 
   if (!page.status) {
     row.detail = `el embed no responde (${page.error})`;
@@ -127,6 +155,7 @@ async function measure(embed) {
     status: page.status,
     bytes: page.bytes,
     title: /<title[^>]*>([^<]*)</i.exec(page.body)?.[1]?.trim() || '',
+    hop: row.hop || null,
     media: uniq([...page.body.matchAll(MEDIA)].map((m) => m[0])).slice(0, 4),
     iframes: uniq([...page.body.matchAll(/<iframe[^>]+src=["']([^"']+)["']/gi)].map((m) => m[1])).slice(0, 4),
     api: uniq([...page.body.matchAll(API)].map((m) => m[0])).slice(0, 6),
@@ -208,7 +237,8 @@ function toMarkdown(rows) {
     const page = row.page ? `${row.page.status}` : '—';
     const bytes = row.page ? `${row.page.bytes}` : '—';
     const title = clean(row.page?.title, 28) || '—';
-    lines.push(`| ${new URL(row.embed).hostname} | ${page} | ${bytes} | ${title} | ${row.scripts.length} | ${row.verdict} | ${clean(row.detail, 110)} |`);
+    const destino = row.hop ? ` → ${new URL(row.hop.url).hostname}` : '';
+    lines.push(`| ${new URL(row.embed).hostname}${destino} | ${page} | ${bytes} | ${title} | ${row.scripts.length} | ${row.verdict} | ${clean(row.detail, 110)} |`);
   }
   lines.push('');
   lines.push('Sonda de los visores de `OPAQUE`: solo HTTP y lectura de texto, sin ejecutar su JS.');

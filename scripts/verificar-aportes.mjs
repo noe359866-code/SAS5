@@ -16,9 +16,20 @@
  *   node scripts/verificar-aportes.mjs --id 42              # un aporte concreto
  *   node scripts/verificar-aportes.mjs --queue recheck      # revisar lo publicado
  *
+ *   --timeout 12000          plazo por petición (ms)
+ *   --retries 1              reintentos por sonda (0-5; VERIFICAR_RETRIES)
+ *   --confirm-delay 2000     espera antes de confirmar un «muerto» (ms; VERIFICAR_CONFIRM_DELAY_MS)
+ *   --retry-base 900         base de la espera exponencial (ms; VERIFICAR_RETRY_BASE_MS)
+ *
+ * Un «muerto» solo se anota tras una segunda sonda idéntica que lo confirme:
+ * con red, 5xx, 429 o reto de Cloudflare se reintenta con `Retry-After` si el
+ * servidor lo manda, y la muerte exige dos sondas independientes. Si la
+ * confirmación discrepa o no se pronuncia, el aporte queda pendiente.
+ *
  * Variables (en el entorno o en `.env`, que `lib/config.js` carga solo):
  *   SUPABASE_URL
  *   SUPABASE_SECRET_KEY   (o SUPABASE_SERVICE_ROLE_KEY; `sb_secret_…`)
+ *   VERIFICAR_RETRIES / VERIFICAR_CONFIRM_DELAY_MS / VERIFICAR_RETRY_BASE_MS
  */
 import config from '../lib/config.js';
 import verificar from '../lib/verificar.js';
@@ -43,6 +54,14 @@ async function main() {
   const queue = String(argOf(argv, 'queue', 'pending'));
   const limit = Math.max(1, Number(argOf(argv, 'limit', 20)) || 20);
   const timeoutMs = Math.max(2000, Number(argOf(argv, 'timeout', 12000)) || 12000);
+  const retries = argOf(argv, 'retries', undefined);
+  const confirmDelay = argOf(argv, 'confirm-delay', undefined);
+  const retryBase = argOf(argv, 'retry-base', undefined);
+  const reliability = {
+    ...(retries === undefined ? {} : { retries: Number(retries) }),
+    ...(confirmDelay === undefined ? {} : { confirmDelayMs: Number(confirmDelay) }),
+    ...(retryBase === undefined ? {} : { retryBaseMs: Number(retryBase) }),
+  };
   const onlyId = argOf(argv, 'id', null);
 
   if (!['pending', 'recheck', 'both'].includes(queue)) {
@@ -70,14 +89,20 @@ async function main() {
         console.error(`No existe el aporte ${onlyId}.`);
         process.exit(1);
       }
-      const veredicto = await verificar.verifyRow(row, { timeoutMs });
-      if (!dryRun) veredicto.recorded = await verificar.recordCheck(veredicto.id, {
-        ok: veredicto.ok,
-        reason: veredicto.ok ? null : veredicto.reason,
-        kind: veredicto.kind,
-        detail: veredicto.detail,
-        timeoutMs,
-      });
+      const veredicto = await verificar.verifyRow(row, { timeoutMs, ...reliability });
+      // Sin veredicto (ok === null) no se anota NADA: pedirle a record_check()
+      // que vote «muerto» con p_ok=false dispararía un rechazo sin motivo.
+      if (!dryRun && veredicto.ok !== null) {
+        veredicto.recorded = await verificar.recordCheck(veredicto.id, {
+          ok: veredicto.ok,
+          reason: veredicto.ok
+            ? null
+            : (verificar.REASONS.includes(veredicto.reason) ? veredicto.reason : 'no-media'),
+          kind: veredicto.kind,
+          detail: veredicto.detail,
+          timeoutMs,
+        });
+      }
       pinta(veredicto, row);
       console.log('');
       console.log(veredicto.ok === true ? '→ vivo'
@@ -91,6 +116,7 @@ async function main() {
       limit,
       dryRun,
       timeoutMs,
+      ...reliability,
       onProgress: pinta,
     });
     console.log('');
@@ -118,11 +144,13 @@ async function main() {
 
 function pinta(veredicto, row) {
   const marca = veredicto.ok === true ? '✓' : (veredicto.ok === false ? '✗' : '…');
+  const confirmado = veredicto.detail?.confirmed ? ' · confirmado en 2 sondas' : '';
+  const discrepancia = veredicto.detail?.discrepancy ? ' · SONDAS DISCREPAN' : '';
   const motivo = veredicto.ok === true
     ? (veredicto.detail?.extractor || veredicto.detail?.format || 'vivo')
     : (veredicto.ok === false
-      ? veredicto.reason
-      : `sin veredicto (${veredicto.detail?.error || veredicto.detail?.status || 'transitorio'})`);
+      ? `${veredicto.reason}${confirmado}`
+      : `sin veredicto (${veredicto.detail?.note || veredicto.detail?.error || veredicto.detail?.status || 'transitorio'})${discrepancia}`);
   const extra = veredicto.recorded?.error ? ` · record_check: ${veredicto.recorded.error}` : '';
   console.log(`  ${marca} #${String(veredicto.id).padEnd(5)} ${resumenDe(row).padEnd(52)} ${motivo}${extra}`);
 }

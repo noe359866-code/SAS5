@@ -137,7 +137,9 @@ test('un embed que ya es medio directo no abre ninguna página', async (t) => {
   assert.equal(pedidos.length, 1, 'solo la consulta a PostgREST, nada de abrir visores');
   assert.equal(resultado.hits.length, 1);
   assert.equal(resultado.hits[0].url, 'https://cdn.example/peli.mp4');
-  assert.equal(resultado.hits[0].quality, 'MP4');
+  // La calidad que declaró el donante no se pisa por el formato: un «1080p» con
+  // URL .mp4 sigue anunciándose como 1080p.
+  assert.equal(resultado.hits[0].quality, '1080p');
   assert.equal(resultado.hits[0].audioLabel, 'Latino');
 
   // La clave anon viaja en las dos cabeceras que espera PostgREST.
@@ -238,8 +240,11 @@ test('el fan-out de verdad consulta la base y sirve sus enlaces', async (t) => {
       trackers: ['udp://tracker.opentrackr.org:1337/announce'],
       quality: '1080p', language: 'Latino', server_label: null },
     { id: 2, link_kind: 'embed', scope: 'title', season: null, episode: null,
-      host_code: 'filemoon', embed_url: 'https://cdn.ejemplo.test/peli.m3u8',
-      info_hash: null, trackers: null, quality: null, language: 'Latino', server_label: null },
+      host_code: 'filemoon',
+      // Ruta típica del CDN de Byse/Vimeos: todas llevan `_x/`. Antes eso bastaba
+      // para anunciar el enlace como «4K UHD» aunque el donante dijera «1080p».
+      embed_url: 'https://edge2-waw-sprintcdn.r66nv9ed.com/hls2/10/12176/7fx25nm8eqqd_x/master.m3u8?t=tok&s=1&e=9999999999',
+      info_hash: null, trackers: null, quality: '1080p', language: 'Latino', server_label: null },
   ];
   const original = globalThis.fetch;
   const consultas = [];
@@ -276,8 +281,53 @@ test('el fan-out de verdad consulta la base y sirve sus enlaces', async (t) => {
   assert.deepEqual(p2p.sources, ['tracker:udp://tracker.opentrackr.org:1337/announce']);
   assert.equal(p2p.behaviorHints.notWebReady, true);
 
-  const directo = streams.find((s) => /peli\.m3u8/.test(String(s.url)));
+  const directo = streams.find((s) => /master\.m3u8/.test(String(s.url)));
   assert.ok(directo, 'el .m3u8 aportado sale tal cual, sin abrir ningún visor');
+
+  // La calidad que declaró el donante viaja hasta el distintivo: antes el
+  // torrent y el directo salían como «HD» / «4K UHD» y el 1080p de la base
+  // nunca se veía.
+  assert.match(directo.name, /1080p/i, directo.name);
+  assert.doesNotMatch(directo.name, /4K|2160p/i, directo.name);
+  assert.match(p2p.name, /1080p/i, p2p.name);
+  assert.doesNotMatch(p2p.name, /4K|2160p/i, p2p.name);
+});
+
+test('sin calidad declarada el distintivo no se inventa un «4K UHD» por la URL', async (t) => {
+  // La ruta `_x/` es la firma de las master.m3u8 del CDN de Byse/Vimeos: la
+  // mayoría de los HLS aportados la llevan. Sin la declaración del donante no
+  // hay base para decir nada de la resolución, y menos para decir «4K».
+  configure();
+  const filas = [
+    { id: 7, link_kind: 'embed', scope: 'title', season: null, episode: null,
+      host_code: 'byse',
+      embed_url: 'https://edge2-waw-sprintcdn.r66nv9ed.com/hls2/10/12176/7fx25nm8eqqd_x/master.m3u8?t=tok&s=1&e=9999999999',
+      info_hash: null, trackers: null, quality: null, language: 'Latino', server_label: null },
+  ];
+  const original = globalThis.fetch;
+  globalThis.fetch = async (url) => {
+    if (String(url).includes('/rest/v1/video_host_links')) {
+      return { ok: true, status: 200, json: async () => filas };
+    }
+    throw new Error('sin red en el test');
+  };
+  const cinemeta = require('../lib/cinemeta');
+  t.mock.method(cinemeta, 'lookup', async () => ({
+    name: 'Matrix', moviedb_id: 603, aliases: [], genres: [], year: '1999',
+  }));
+  const cache = require('../lib/cache');
+  cache.deletePrefix('spfx:stream:');
+  const spinoff = require('../lib/spinoffAddon');
+  t.after(() => {
+    globalThis.fetch = original;
+    cache.deletePrefix('spfx:stream:');
+    config.reload(null);
+  });
+
+  const { streams } = await spinoff.handleSpinFlixStream('movie', 'tt0133093', null);
+  assert.equal(streams.length, 1);
+  assert.doesNotMatch(streams[0].name, /4K|2160p|UHD/i, streams[0].name);
+  assert.match(streams[0].name, /HD/i, streams[0].name);
 });
 
 test('con la fuente apagada en /configure no se consulta la base', async (t) => {

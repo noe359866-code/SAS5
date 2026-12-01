@@ -180,6 +180,9 @@ app.post('/aportar', async (req, res) => {
     bodyText,
     contentType: String(req.headers['content-type'] || ''),
     ip: clientIp(req),
+    // Sin ctx que aparcar: Node mantiene vivo el proceso hasta que el aviso
+    // termina (el dispatch es corto y nunca rechaza).
+    afterAccept: (promise) => { promise.catch(() => {}); },
   });
   const result = aportar.bannerOf(outcome.result);
 

@@ -8,7 +8,7 @@
     "dev": "nodemon server.js",
     "dev:worker": "wrangler dev",
     "deploy": "wrangler deploy",
-    "test": "node --test test/configure.test.js test/channel-addon.test.js test/metaFicha.test.js test/manifestBudget.test.js test/spinoffAddon.test.js test/vimeusEcosystem.test.js test/ultrapelishd.test.js test/deploy.test.js test/liveChannelFilter.test.js test/livePlaylist.test.js test/providerRegistry.test.js test/streamChoices.test.js test/comunidad.test.js test/aportar.test.js test/verificar.test.js test/siteExtractors.test.js test/pomfy.test.js test/bysePow.test.js",
+    "test": "node --test test/configure.test.js test/channel-addon.test.js test/metaFicha.test.js test/manifestBudget.test.js test/spinoffAddon.test.js test/vimeusEcosystem.test.js test/ultrapelishd.test.js test/deploy.test.js test/liveChannelFilter.test.js test/livePlaylist.test.js test/providerRegistry.test.js test/streamChoices.test.js test/comunidad.test.js test/aportar.test.js test/verificar.test.js test/podar.test.js test/siteExtractors.test.js test/pomfy.test.js test/bysePow.test.js",
     "m3u:export": "node scripts/m3u-export.mjs",
     "probe:opacos": "node scripts/opacos-probe.mjs"
   },

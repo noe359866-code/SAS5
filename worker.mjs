@@ -96,7 +96,7 @@ function configureResponse(request, route, method) {
  * El cuerpo del POST no pasa por ningún parser global: se lee crudo y lo
  * interpreta `lib/aportar.js`, igual que en el runtime Express.
  */
-async function aporteResponse(request, method, origin) {
+async function aporteResponse(request, method, origin, ctx) {
   const page = (extra) => aportar.renderPage({
     origin,
     addonName: config.addonName,
@@ -112,6 +112,8 @@ async function aporteResponse(request, method, origin) {
     contentType: request.headers.get('content-type') || '',
     ip: request.headers.get('cf-connecting-ip')
       || String(request.headers.get('x-forwarded-for') || '').split(',')[0].trim(),
+    // El aviso a GitHub sigue su curso aunque la respuesta ya haya salido.
+    afterAccept: (promise) => { if (ctx && typeof ctx.waitUntil === 'function') ctx.waitUntil(promise); },
   });
   const result = aportar.bannerOf(outcome.result);
 
@@ -159,7 +161,7 @@ async function route(request, env, ctx, parsedRoute) {
   }
 
   if (pathname === '/aportar') {
-    return aporteResponse(request, method, origin);
+    return aporteResponse(request, method, origin, ctx);
   }
 
   if (pathname === '/' || pathname === '/api') {

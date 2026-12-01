@@ -92,6 +92,15 @@ jobs:
           SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
         run: node scripts/verificar-aportes.mjs --queue recheck --limit 200
 
+      - name: Podar descartados
+        # Lo que la tanda acaba de rechazar (y lo que ya estaba rechazado) no se
+        # acumula: se borra con su historial. Los rechazos humanos se conservan.
+        if: always() && steps.claves.outputs.listo == 'true'
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+        run: node scripts/podar-descartados.mjs
+
       - name: Resumen
         if: steps.claves.outputs.listo == 'true' && always()
         run: |

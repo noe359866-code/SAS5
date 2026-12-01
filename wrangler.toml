@@ -16,6 +16,15 @@
 #
 # La clave secreta (sb_secret_… / service_role) NO va en el Worker nunca:
 # solo la usa el verificador externo de aportes y el cron de Actions.
+#
+# Tras un aporte correcto, /aportar puede avisar a GitHub para disparar el
+# workflow «Podar aportes descartados» (borra los rechazados por el bot y su
+# historial). Es opcional: sin GITHUB_DISPATCH_TOKEN no hay aviso y el cron
+# diario se encarga. El token es de GitHub (granular: Actions en lectura y
+# escritura sobre este repo; clásico: repo o public_repo), NO la clave de
+# Supabase:
+#   npx wrangler secret put GITHUB_DISPATCH_TOKEN
+# GITHUB_REPOSITORY (owner/nombre) sí va en [vars]: no es secreto.
 
 name = "ramdonlatam"
 main = "worker.mjs"
@@ -30,6 +39,7 @@ WATCH_REGION_FALLBACK = "MX,US"
 TMDB_MIN_VOTE_COUNT = "500"
 SUPABASE_URL = "https://gywgaravynkrrjuzeqso.supabase.co"
 SUPABASE_PUBLISHABLE_KEY = "sb_publishable_hAJOHHNbFn6DUKyoDHYcpQ_VrKKIhsp"
+GITHUB_REPOSITORY = "noe359866-code/SAS5"
 
 # Solo se conserva el logo requerido por el manifest del addon.
 [assets]

@@ -1,0 +1,92 @@
+name: Podar aportes descartados
+
+# Borra de la base los aportes que rechazó el bot
+# (`status='rejected'` y `moderated_kind='bot'`) junto con su historial
+# (`link_checks` cae en cascada). Los rechazos hechos a mano por un moderador
+# se conservan. Es el mismo script que corre como paso final del verificador;
+# lo que este workflow añade es el disparo inmediato tras cada aporte.
+#
+# Se dispara de tres maneras, y las tres son el mismo código:
+#   1. repository_dispatch (`aporte-recibido`): lo lanza /aportar tras un
+#      envío correcto (desde el despliegue del addon, con GITHUB_DISPATCH_TOKEN;
+#      ver docs/comunidad.md).
+#   2. Cron diario a las 06:17 UTC: red de seguridad por si el aviso no llegó.
+#   3. workflow_dispatch manual, con opción de dry-run.
+#
+# Hace falta el mismo secret que el verificador: SUPABASE_SECRET_KEY
+# (sb_secret_…), además de SUPABASE_URL. Sin ellos el aviso es un warning y el
+# trabajo termina en verde. Los `schedule` de GitHub solo corren en la rama por
+# defecto: esto no hace nada hasta que esté fusionado en main.
+
+on:
+  repository_dispatch:
+    types: [aporte-recibido]
+  schedule:
+    - cron: '17 6 * * *'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Solo contar cuántos caerían, sin borrar nada'
+        required: false
+        type: boolean
+        default: false
+
+concurrency:
+  group: podar-descartados
+  # Una ráfaga de aportes dispara varios avisos; basta con el último, que ve la
+  # tanda completa. El cron queda como red de seguridad.
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  podar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: ¿Están las claves?
+        id: claves
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+        run: |
+          if [ -z "$SUPABASE_URL" ] || [ -z "$SUPABASE_SECRET_KEY" ]; then
+            echo "listo=false" >> "$GITHUB_OUTPUT"
+            echo "::warning::Faltan SUPABASE_URL o SUPABASE_SECRET_KEY en Settings → Secrets and variables → Actions. No se borra nada."
+          else
+            echo "listo=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/setup-node@v4
+        if: steps.claves.outputs.listo == 'true'
+        with:
+          node-version: '20'
+          cache: npm
+
+      - name: Dependencias
+        if: steps.claves.outputs.listo == 'true'
+        run: npm ci
+
+      - name: Podar descartados
+        if: steps.claves.outputs.listo == 'true'
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+        run: |
+          node scripts/podar-descartados.mjs \
+            ${{ github.event.inputs.dry_run == true && '--dry-run' || '' }}
+
+      - name: Resumen
+        if: always() && steps.claves.outputs.listo == 'true'
+        run: |
+          {
+            echo "### Podar aportes descartados"
+            echo ""
+            echo "Disparado por: ${{ github.event_name }}"
+            echo ""
+            echo "Borra solo lo que rechazó el bot (status=rejected y moderated_kind=bot);"
+            echo "el historial de link_checks cae en cascada y los rechazos humanos se conservan."
+          } >> "$GITHUB_STEP_SUMMARY"

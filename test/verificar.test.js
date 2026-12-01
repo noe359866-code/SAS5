@@ -25,6 +25,9 @@ function configure(extra = {}) {
     SUPABASE_URL: 'https://ejemplo.supabase.co',
     SUPABASE_ANON_KEY: 'sb_publishable_x',
     SUPABASE_SECRET_KEY: 'sb_secret_x',
+    // Sonda «muerta» confirmada y reintentos: sin esperas en los tests.
+    VERIFICAR_CONFIRM_DELAY_MS: '0',
+    VERIFICAR_RETRY_BASE_MS: '1',
     ...extra,
   });
 }
@@ -41,12 +44,20 @@ function mockFetch(t, handler) {
   return pedidos;
 }
 
-/** Respuesta mínima con lo que usa cada camino. */
-function respuesta({ ok = true, status = 200, body = '', json = null, type = 'video/mp4' } = {}) {
+/** Respuesta mínima con lo que usa cada camino. `headersOut` añade cabeceras
+ *  propias (p. ej. `retry-after` o `cf-mitigated`). */
+function respuesta({ ok = true, status = 200, body = '', json = null, type = 'video/mp4', headersOut = {} } = {}) {
+  const extra = Object.fromEntries(Object.entries(headersOut).map(([k, v]) => [String(k).toLowerCase(), String(v)]));
   return {
     ok,
     status,
-    headers: { get: (name) => (String(name).toLowerCase() === 'content-type' ? type : null) },
+    headers: {
+      get: (name) => {
+        const key = String(name).toLowerCase();
+        if (key === 'content-type') return type;
+        return key in extra ? extra[key] : null;
+      },
+    },
     text: async () => body,
     json: async () => (json !== null ? json : JSON.parse(body || 'null')),
     arrayBuffer: async () => {
@@ -340,4 +351,217 @@ test('la cola se pide con la clave secreta y la vista que toca', async (t) => {
   assert.match(pedidos[0].url, /\/rest\/v1\/pending_queue\?limit=7$/);
   assert.match(pedidos[1].url, /\/rest\/v1\/recheck_queue\?limit=3$/);
   assert.match(pedidos[0].options.headers.Authorization, /^Bearer sb_secret_x$/);
+});
+
+/* ── Fiabilidad del veredicto ─────────────────────────────────────────────── */
+
+test('lo transitorio se reintenta: un 503 que sana al segundo intento aprueba', async (t) => {
+  const pedidos = mockFetch(t, (() => {
+    let calls = 0;
+    return () => {
+      calls += 1;
+      return calls === 1
+        ? respuesta({ ok: false, status: 503 })
+        : respuesta({ ok: true, status: 206 });
+    };
+  })());
+  configure();
+  const veredicto = await verificar.verifyRow({ id: 61, link_kind: 'embed', embed_url: 'https://cdn.example/sano.mp4' });
+  assert.equal(veredicto.ok, true);
+  assert.equal(pedidos.length, 2, 'un intento + un reintento');
+  assert.equal(veredicto.detail.attempts.length, 2, 'queda constancia de las dos sondas');
+  assert.equal(veredicto.detail.attempts[0].status, 503);
+});
+
+test('un 503 persistente no rechaza: queda sin veredicto tras agotar reintentos', async (t) => {
+  const pedidos = mockFetch(t, () => respuesta({ ok: false, status: 503 }));
+  configure();
+  const veredicto = await verificar.verifyRow({ id: 62, link_kind: 'embed', embed_url: 'https://cdn.example/lento2.mp4' });
+  assert.equal(veredicto.ok, null);
+  assert.equal(veredicto.reason, null);
+  assert.equal(pedidos.length, 2, 'intento inicial + 1 reintento (VERIFICAR_RETRIES=1)');
+  assert.equal(veredicto.detail.attempts.length, 2);
+});
+
+test('con retries: 0 un 503 se queda en una sola lectura', async (t) => {
+  const pedidos = mockFetch(t, () => respuesta({ ok: false, status: 503 }));
+  configure();
+  const veredicto = await verificar.verifyRow({ id: 63, link_kind: 'embed', embed_url: 'https://cdn.example/unavez.mp4' }, { retries: 0 });
+  assert.equal(veredicto.ok, null);
+  assert.equal(pedidos.length, 1);
+});
+
+test('un 429 con Retry-After espera lo que pide el servidor antes de reintentar', async (t) => {
+  mockFetch(t, () => respuesta({ ok: false, status: 429, headersOut: { 'retry-after': '1' } }));
+  configure();
+  const started = Date.now();
+  const veredicto = await verificar.verifyRow({ id: 64, link_kind: 'embed', embed_url: 'https://cdn.example/limitado.mp4' });
+  const elapsed = Date.now() - started;
+  assert.equal(veredicto.ok, null);
+  assert.ok(elapsed >= 900, `se respetó el Retry-After (esperó ${elapsed} ms)`);
+});
+
+test('un 429 que sana al reintentar aprueba', async (t) => {
+  const pedidos = mockFetch(t, (() => {
+    let calls = 0;
+    return () => {
+      calls += 1;
+      return calls === 1
+        ? respuesta({ ok: false, status: 429, headersOut: { 'retry-after': '0' } })
+        : respuesta({ ok: true, status: 200 });
+    };
+  })());
+  configure();
+  const veredicto = await verificar.verifyRow({ id: 65, link_kind: 'embed', embed_url: 'https://cdn.example/limitado2.mp4' });
+  assert.equal(veredicto.ok, true);
+  assert.equal(pedidos.length, 2);
+});
+
+test('la muerte se confirma: 403 que sana en la confirmación deja el aporte pendiente', async (t) => {
+  const pedidos = mockFetch(t, (() => {
+    let calls = 0;
+    return () => {
+      calls += 1;
+      return calls === 1
+        ? respuesta({ ok: false, status: 403 })
+        : respuesta({ ok: true, status: 206 });
+    };
+  })());
+  configure();
+  const veredicto = await verificar.verifyRow({ id: 66, link_kind: 'embed', embed_url: 'https://cdn.example/dudosoo.mp4' }, { retries: 0 });
+  assert.equal(veredicto.ok, null, 'dos sondas discrepan: nada de rechazar');
+  assert.equal(veredicto.reason, null);
+  assert.equal(veredicto.detail.discrepancy, true);
+  assert.equal(pedidos.length, 2, 'sonda inicial + confirmación');
+});
+
+test('la muerte confirmada por dos sondas sí rechaza, con constancia en el detalle', async (t) => {
+  mockFetch(t, () => respuesta({ ok: false, status: 403 }));
+  configure();
+  const veredicto = await verificar.verifyRow({ id: 67, link_kind: 'embed', embed_url: 'https://cdn.example/muerto2.mp4' }, { retries: 0 });
+  assert.equal(veredicto.ok, false);
+  assert.equal(veredicto.reason, 'dead-embed');
+  assert.equal(veredicto.detail.confirmed, true, 'dos sondas independientes vieron lo mismo');
+  assert.equal(veredicto.detail.attempts.length, 2);
+});
+
+test('un 401 también rechaza, pero solo tras la confirmación (decisión del moderador)', async (t) => {
+  const pedidos = mockFetch(t, () => respuesta({ ok: false, status: 401 }));
+  configure();
+  const veredicto = await verificar.verifyRow({ id: 68, link_kind: 'embed', embed_url: 'https://cdn.example/privado.mp4' }, { retries: 0 });
+  assert.equal(veredicto.ok, false);
+  assert.equal(veredicto.reason, 'dead-embed');
+  assert.equal(pedidos.length, 2, 'nunca por una sola lectura');
+});
+
+test('muerte inicial con confirmación ambigua (5xx) deja el aporte pendiente', async (t) => {
+  const pedidos = mockFetch(t, (() => {
+    let calls = 0;
+    return () => {
+      calls += 1;
+      return calls === 1
+        ? respuesta({ ok: false, status: 403 })
+        : respuesta({ ok: false, status: 500 });
+    };
+  })());
+  configure();
+  const veredicto = await verificar.verifyRow({ id: 69, link_kind: 'embed', embed_url: 'https://cdn.example/ambiguo.mp4' }, { retries: 0 });
+  assert.equal(veredicto.ok, null, 'la confirmación no vio muerte: pendiente');
+  assert.equal(veredicto.detail.discrepancy, true);
+  assert.equal(pedidos.length, 2);
+});
+
+test('un reto de Cloudflare (200 con cf-mitigated: challenge) nunca rechaza', async (t) => {
+  mockFetch(t, () => respuesta({ ok: true, status: 200, type: 'text/html', headersOut: { 'cf-mitigated': 'challenge' } }));
+  configure();
+  const veredicto = await verificar.verifyRow({ id: 70, link_kind: 'embed', embed_url: 'https://cdn.example/murodeneubes.mp4' }, { retries: 0 });
+  assert.equal(veredicto.ok, null, 'un muro no es un «no media» ni un «muerto»');
+  assert.equal(veredicto.detail.transient, true);
+  assert.equal(veredicto.detail.challenge, true);
+});
+
+test('un torrent con 0 semillas que sana en la confirmación queda pendiente', async (t) => {
+  const cuerpos = ['d8:completei0e10:incompletei1ee', 'd8:completei7e10:incompletei1ee'];
+  const pedidos = mockFetch(t, (() => {
+    let i = 0;
+    return () => respuesta({ ok: true, body: cuerpos[Math.min(i++, cuerpos.length - 1)] });
+  })());
+  configure();
+  const veredicto = await verificar.verifyRow({
+    id: 71, link_kind: 'torrent', info_hash: HASH, trackers: ['http://tracker.example/announce'],
+  }, { retries: 0 });
+  assert.equal(veredicto.ok, null, 'el tracker no confirma el cero: pendiente');
+  assert.equal(veredicto.detail.discrepancy, true);
+  assert.equal(pedidos.length, 2);
+});
+
+test('un torrent con 0 semillas confirmado dos veces sí rechaza', async (t) => {
+  mockFetch(t, () => respuesta({ ok: true, body: 'd8:completei0e10:incompletei0ee' }));
+  configure();
+  const veredicto = await verificar.verifyRow({
+    id: 72, link_kind: 'torrent', info_hash: HASH, trackers: ['http://tracker.example/announce'],
+  }, { retries: 0 });
+  assert.equal(veredicto.ok, false);
+  assert.equal(veredicto.reason, 'no-seeds');
+  assert.equal(veredicto.detail.confirmed, true);
+});
+
+test('el detalle registra cada sonda (intento, ms, resultado) sin URLs', async (t) => {
+  mockFetch(t, () => respuesta({ ok: false, status: 404 }));
+  configure();
+  const veredicto = await verificar.verifyRow({ id: 73, link_kind: 'embed', embed_url: 'https://cdn.example/m3.mp4' }, { retries: 0 });
+  assert.equal(veredicto.ok, false);
+  const intentos = veredicto.detail.attempts;
+  assert.equal(intentos.length, 2, 'sonda inicial + confirmación');
+  assert.equal(intentos[0].attempt, 1);
+  assert.equal(intentos[1].attempt, 'confirm');
+  assert.ok(intentos.every((i) => Number.isFinite(i.ms) && i.ms >= 0));
+  assert.equal(JSON.stringify(intentos).includes('https://'), false, 'sin URLs en el detalle');
+});
+
+test('verifyRow sigue aceptando un número como timeoutMs (forma antigua)', async (t) => {
+  mockFetch(t, () => respuesta({ ok: true, status: 206 }));
+  configure();
+  const veredicto = await verificar.verifyRow({ id: 74, link_kind: 'embed', embed_url: 'https://cdn.example/corto.mp4' }, 8000);
+  assert.equal(veredicto.ok, true);
+});
+
+test('un extractor que devuelve fetch-error deja el aporte pendiente, no lo rechaza', async (t) => {
+  mockFetch(t, () => respuesta({ json: {} }));
+  configure();
+  t.mock.method(extractors, 'extractEmbed', async () => ({ ok: false, sources: [], reason: 'fetch-error' }));
+  const veredicto = await verificar.verifyRow({ id: 75, link_kind: 'embed', host_code: 'mixdrop', embed_url: 'https://mixdrop.co/e/x' }, { retries: 0 });
+  assert.equal(veredicto.ok, null, 'un error de red no es «no hay medio»');
+  assert.equal(veredicto.reason, null);
+});
+
+test('un genérico que devuelve http-503 deja el aporte pendiente', async (t) => {
+  mockFetch(t, () => respuesta({ json: {} }));
+  configure();
+  t.mock.method(extractors, 'extractEmbed', async () => ({ ok: false, sources: [], reason: 'unsupported-host' }));
+  t.mock.method(extractors, 'extractGeneric', async () => ({ ok: false, sources: [], reason: 'http-503' }));
+  const veredicto = await verificar.verifyRow({ id: 76, link_kind: 'embed', host_code: 'x', embed_url: 'https://x.example/e/x' }, { retries: 0 });
+  assert.equal(veredicto.ok, null, 'un 5xx del visor no es un rechazo');
+  assert.equal(veredicto.detail.status, 503);
+});
+
+test('un genérico que devuelve http-404 rechaza como dead-embed, no como no-media', async (t) => {
+  mockFetch(t, () => respuesta({ json: {} }));
+  configure();
+  t.mock.method(extractors, 'extractEmbed', async () => ({ ok: false, sources: [], reason: 'unsupported-host' }));
+  t.mock.method(extractors, 'extractGeneric', async () => ({ ok: false, sources: [], reason: 'http-404' }));
+  const veredicto = await verificar.verifyRow({ id: 77, link_kind: 'embed', host_code: 'x', embed_url: 'https://x.example/e/x' }, { retries: 0 });
+  assert.equal(veredicto.ok, false);
+  assert.equal(veredicto.reason, 'dead-embed', 'un 404 es un enlace muerto, no un «no media»');
+  assert.equal(veredicto.detail.confirmed, true);
+});
+
+test('un extractor con no-source sí rechaza como no-media (y confirmado)', async (t) => {
+  mockFetch(t, () => respuesta({ json: {} }));
+  configure();
+  t.mock.method(extractors, 'extractEmbed', async () => ({ ok: false, sources: [], reason: 'no-source' }));
+  const veredicto = await verificar.verifyRow({ id: 78, link_kind: 'embed', host_code: 'vidhide', embed_url: 'https://vidhide.example/e/x' }, { retries: 0 });
+  assert.equal(veredicto.ok, false);
+  assert.equal(veredicto.reason, 'no-media');
+  assert.equal(veredicto.detail.confirmed, true);
 });

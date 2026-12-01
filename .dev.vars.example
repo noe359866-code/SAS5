@@ -7,3 +7,10 @@ M3U_PROXY_SECRET=replace-with-private-random-secret-minimum-24-characters
 # Plantilla para `wrangler dev`: copia a `.dev.vars` (gitignored) y rellena.
 SUPABASE_URL=https://TU-PROYECTO.supabase.co
 SUPABASE_PUBLISHABLE_KEY=sb_publishable_xxxxxxxxxxxxxxxxxxxxxxxxxxxx
+
+# Opcional: aviso a GitHub tras un aporte para disparar el workflow «Podar
+# aportes descartados». Token de GitHub (Actions:write sobre este repo, o
+# `public_repo` si es clásico) + el repo como owner/nombre. Sin ellos, el
+# cron diario del workflow borra igualmente.
+# GITHUB_DISPATCH_TOKEN=
+GITHUB_REPOSITORY=noe359866-code/SAS5

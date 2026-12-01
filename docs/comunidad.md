@@ -17,6 +17,7 @@ Las cuatro piezas y dónde vive cada una:
 | Página de aportes | `/aportar` (`lib/aportar*.js`) | pública |
 | Fuente que sirve | `lib/comunidad.js` + `lib/spinoffAddon.js` | pública |
 | Verificador | `scripts/verificar-aportes.mjs` + `lib/verificar.js` | **secreta** |
+| Poda de descartados | `scripts/podar-descartados.mjs` + `.github/workflows/podar-descartados.yml` | **secreta** |
 
 ## Puesta en marcha
 
@@ -175,6 +176,39 @@ siguiente tanda. Rechazar de una habría tirado enlaces buenos porque el
 anfitrión iba lento ese minuto, y un `pending` que `record_check()` marca
 `rejected` no vuelve solo a la cola.
 
+### Fiabilidad del veredicto
+
+Ningún enlace se rechaza por una única lectura. La disciplina de doble sonda de
+`lib/verificar.js` es esta:
+
+- Lo transitorio (5xx, 429, timeout, red caída, reto de Cloudflare —la cabecera
+  `cf-mitigated: challenge`—) se **reintenta** `VERIFICAR_RETRIES` veces
+  (defecto **1**) con espera exponencial y jitter; si el anfitrión manda
+  `Retry-After` se respeta (en segundos o como fecha HTTP, con tope de 8 s).
+- Todo veredicto de muerte —401/403/404/410/451, `no-media`, `no-seeds`— exige
+  una **confirmación**: una segunda sonda idéntica tras `VERIFICAR_CONFIRM_DELAY_MS`
+  (defecto **2 s**). Si discrepa (una sonda ve vivo y otra muerto) o no da
+  veredicto, el aporte queda pendiente y no se anota nada. Un 401/403 sigue
+  siendo motivo de rechazo, pero ya nunca por una sola lectura.
+- Los reintentos y la confirmación van con **cabeceras de navegador completas**
+  (`Sec-Fetch-*`, `Sec-Ch-Ua*`, `Accept-Language`…), que es lo que distingue a
+  un Chrome real de un script tras un cortafuegos de datacenter.
+- `detail.attempts` deja constancia de cada sonda (intento, ms, resultado — sin
+  URLs) para auditar después por qué se aprobó o se rechazó un enlace.
+- Un motivo de tipo `http-NNN`/`fetch-error`/`timeout` devuelto por un extractor
+  o por el escáner genérico no se traduce en «no-media»: 401/403/404/410/451 →
+  `dead-embed` (tras confirmación) y el resto → transitorio (pendiente).
+- Los rechazos **deterministas** (hash que no son 40 hexadecimales, `embed_url`
+  ausente o que no es HTTP/HTTPS) no llevan confirmación: no dependen de la red.
+- La misma regla vale para la línea de comandos: sin veredicto (`ok: null`) el
+  `--id` no llama a `record_check()` (antes sí lo hacía, y `Boolean(null)`
+  habría votado «muerto» — un rechazo sin motivo).
+- Los tres mandos (`VERIFICAR_RETRIES`, `VERIFICAR_CONFIRM_DELAY_MS`,
+  `VERIFICAR_RETRY_BASE_MS`) son exclusivos del verificador: el Worker no los usa.
+
+Nada de esto cambia los motivos que anota: siguen siendo los de
+`record_check()` (`dead-embed`, `no-media`, `no-seeds`, `bad-hash`).
+
 De un torrent sin tracker HTTP no se pueden contar semillas (los trackers UDP no
 se raspan desde aquí sin un socket crudo). Se aprueba con `detail.seeds = null` y
 la nota a la vista: mejor un torrent que quizá no descargue que ninguno, y si
@@ -205,6 +239,54 @@ GitHub solo corren en la rama por defecto: **no hace nada hasta fusionarse en
 
 No corre dentro del addon a propósito: hace falta la clave secreta, que salta el
 RLS, y en el Worker no debe estar.
+
+### Poda de descartados
+
+Lo que el bot rechaza no tiene por qué quedarse en la base para siempre. El
+mismo script que corre como paso final del verificador,
+`scripts/podar-descartados.mjs`, hace un `DELETE` sobre `video_host_links` con el
+filtro exacto `status='rejected' and moderated_kind='bot'`:
+
+- El historial de comprobaciones (`link_checks`) cae en cascada por la FK
+  `link_checks_link_fkey ... on delete cascade`.
+- Los rechazos hechos **a mano** por un moderador (`moderated_kind='human'`) se
+  conservan siempre: son la trazabilidad de una decisión consciente.
+- Lo que se pierde: el recuento de «rechazados» en `contributor_stats` y la
+  posibilidad de revivir esas filas con `record_check(id, ok)`. Es lo que se
+  pidió; por eso el filtro alcanza solo a lo que rechazó el bot.
+
+Corre en tres sitios, siempre el mismo código, con las mismas dos claves del
+verificador (`SUPABASE_URL` + `SUPABASE_SECRET_KEY`; sin ellas, warning y verde):
+
+1. **Tras cada aporte** — `/aportar` dispara un `repository_dispatch`
+   (`aporte-recibido`) y `.github/workflows/podar-descartados.yml` hace el
+   borrado. Para que el aviso salga del despliegue hacen falta dos variables en
+   el runtime del addon (el token es de **GitHub**, no de Supabase):
+   `GITHUB_DISPATCH_TOKEN` — granular: «Actions» en lectura y escritura sobre
+   este repo; clásico: `repo` o `public_repo` — y `GITHUB_REPOSITORY` como
+   `owner/nombre`. En el Worker la URL repo va en `[vars]` de `wrangler.toml` y
+   el token con `npx wrangler secret put GITHUB_DISPATCH_TOKEN`. Sin ellas el
+   aviso se omite en silencio y sigue el cron. El aviso lleva un límite por
+   proceso (uno cada 5 minutos) para que una ráfaga de envíos no genere una
+   ejecución por enlace.
+2. **Cron diario a las 06:17 UTC** — `schedule` en el mismo workflow, por si el
+   aviso no llegó o el token nunca se puso.
+3. **Paso final del verificador** — `verificar-aportes.yml` ejecuta el podado
+   tras cada tanda (`if: always()`), así que lo que la tanda acaba de rechazar
+   no se acumula.
+
+Y a mano:
+
+```bash
+node scripts/podar-descartados.mjs --dry-run   # solo cuenta, no borra
+node scripts/podar-descartados.mjs             # cuenta y borra
+```
+
+Para el disparo por aporte hace falta un token con permiso para crear
+`repository_dispatch`. Ojo: tanto los `schedule` como los `repository_dispatch`
+solo ejecutan workflows presentes en la rama por defecto — esto no hace nada
+hasta fusionarse en `main`. El workflow manual (`workflow_dispatch`, con opción
+`dry-run`) sí se puede lanzar desde cualquier rama una vez presente en ella.
 
 ## Los anfitriones: `video_hosts.extract_mode`
 
@@ -456,11 +538,21 @@ vigila `test/providerRegistry.test.js`.
   `submit_link()`, la lista de respaldo de anfitriones contra el seed, y que
   el seed desactiva los `none` con `host-discarded` en la función. Además, el
   mensaje de `no-extractor` tiene que nombrar el anfitrión.
-- `test/verificar.test.js` (21): el criterio de vida o muerte por tipo de enlace,
+- `test/verificar.test.js` (39): el criterio de vida o muerte por tipo de enlace,
   el scrape de trackers, que un fallo transitorio **no** rechace el aporte, que lo
-  sin veredicto no se anote, el `--dry-run`, y que los motivos sean los que
-  `record_check()` acepta (otro contrato con el SQL).
+  sin veredicto no se anote, el `--dry-run`, los motivos que
+  `record_check()` acepta (otro contrato con el SQL) y la disciplina de doble
+  sonda: reintento ante 5xx/429 con `Retry-After` respetado, muerte solo tras
+  confirmación, discrepancia → pendiente, reto de Cloudflare nunca rechaza,
+  clasificación de motivos de extractor (`http-5xx`/`fetch-error` → pendiente;
+  `http-404` → `dead-embed`), constancia en `detail.attempts`.
+- `test/podar.test.js` (13): el podado —que el filtro viaja exacto
+  (`rejected` + `moderated_kind='bot'`), que el `--dry-run` no borra, que el
+  historial cae en cascada (contrato con la FK del SQL), que un fallo del DELETE
+  se ve rojo— y el aviso por `repository_dispatch` tras un aporte: solo con
+  token configurado, nunca tumba el envío, un aviso por tanda y nada si el
+  aporte fue rechazado.
 - `test/providerRegistry.test.js` vigila que la fuente esté en las cuatro listas
   **y** enganchada en `lib/spinoffAddon.js` y en las dos rutas de `/aportar`.
 
-`npm test`: **226/226**.
+`npm test`: **260/260**.

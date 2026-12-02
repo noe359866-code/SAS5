@@ -25,7 +25,7 @@ test('el nombre del stream es el título de la obra y la calidad va debajo', () 
   const stream = streams.toStream({ ...base, resolution: '1080p' }, null);
   assert.equal(stream.name, 'Interestelar');
   // El proveedor ya no se muestra: solo episodio/audio y los distintivos.
-  assert.equal(stream.title, '🎧 Latino\n1080p · WEB-DL · LAT');
+  assert.equal(stream.title, '🎧 Latino\n1080p · WEB-DL · LAT · HLS');
   assert.doesNotMatch(stream.title, /Fanpelis/);
   // Sin resolución declarada no se inventa una: se anuncia el formato.
   const sinResolucion = streams.toStream({ ...base, resolution: null }, { badges: [] });

@@ -86,3 +86,13 @@ Los tests comprueban que el manifest solo declara catálogos `tv`, que sus catá
 ## Fuentes y actualización de listas
 
 Las listas se alimentan de fuentes M3U públicas y de semillas mantenidas en `lib/data/`. No todas las fuentes están disponibles en todo momento; las URLs de canales pueden caducar o dejar de funcionar. La lista M3U es un índice de enlaces de terceros, no aloja ni retransmite vídeo.
+
+La Action «Actualizar canales y descartar caídos» (lunes y jueves) regenera las semillas, verifica cada señal y descarta solo lo que tiene evidencia de muerte acumulada: dos sondas de acuerdo en la misma ejecución, strikes en dos ejecuciones, host sano y guardas por semilla. Lo transitorio (timeout, 403, 429, 5xx) se conserva, y lo descartado queda en una cuarentena que se puede restaurar.
+
+```sh
+npm run channels:audit       # audita sin escribir nada
+npm run channels:prune       # audita y escribe
+npm run channels:quarantine  # lista lo descartado
+```
+
+Detalles en [`docs/verificador-canales.md`](docs/verificador-canales.md).

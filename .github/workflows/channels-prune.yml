@@ -1,10 +1,20 @@
 name: Actualizar canales y descartar caídos
 
+# Regenera las semillas y la lista M3U, y descarta solo los canales con
+# evidencia de muerte acumulada. Las reglas del descarte (dos sondas de
+# acuerdo, strikes en `.probe/channels-health.json`, guardas por semilla y
+# cuarentena) están en `scripts/channels-prune-probe.mjs` y `docs/verificador-canales.md`.
+
 on:
   workflow_dispatch:
     inputs:
       skip_iptvgo_http:
         description: 'Omitir sondeo HTTP de playlists iptvgo.cc (solo limpieza de metadatos/eventos)'
+        required: false
+        type: boolean
+        default: false
+      dry_run:
+        description: 'Solo auditar: no escribe semillas, libro mayor ni cuarentena, y no publica nada'
         required: false
         type: boolean
         default: false
@@ -15,12 +25,15 @@ on:
     paths:
       - '.github/workflows/channels-prune.yml'
       - 'scripts/channels-prune-probe.mjs'
+      - 'scripts/channels-quarantine.mjs'
       - 'scripts/live-lists-probe.mjs'
       - 'scripts/tvclub-mega-probe.mjs'
       - 'scripts/ent-probe.mjs'
       - 'scripts/iptvgo-seed-build.mjs'
       - 'scripts/iptvgo-mega-build.mjs'
       - 'lib/liveChannelFilter.js'
+      - 'lib/channelProbe.js'
+      - 'lib/channelHealth.js'
 
 concurrency:
   group: channels-prune-${{ github.ref }}
@@ -32,7 +45,7 @@ permissions:
 jobs:
   update-and-prune:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -41,19 +54,26 @@ jobs:
           cache: npm
       - run: npm ci --no-audit --no-fund
 
+      # Los constructores pueden fallar (panel caído, lista movida): se sigue
+      # con las semillas anteriores. El descarte ya no depende de que esta
+      # tanda salga bien: exige strikes acumulados en dos ejecuciones.
       - name: Actualizar m3u.tvcluboficial.com (cadena HLS + segmento)
+        if: ${{ github.event_name != 'push' && inputs.dry_run != true }}
         continue-on-error: true
         run: node scripts/tvclub-mega-probe.mjs
 
       - name: Actualizar listas públicas (Magma TV, Cinecity e iptv-org LATAM)
+        if: ${{ github.event_name != 'push' && inputs.dry_run != true }}
         continue-on-error: true
         run: node scripts/live-lists-probe.mjs
 
       - name: Actualizar ENT Pack / Totalmusic (40media Group)
+        if: ${{ github.event_name != 'push' && inputs.dry_run != true }}
         continue-on-error: true
         run: node scripts/ent-probe.mjs
 
       - name: Actualizar catálogo del panel iptvgo.cc
+        if: ${{ github.event_name != 'push' && inputs.dry_run != true }}
         continue-on-error: true
         run: |
           node scripts/iptvgo-seed-build.mjs
@@ -62,16 +82,24 @@ jobs:
       - name: Auditar señales y descartar canales malos o caídos
         env:
           SKIP_IPTVGO_HTTP: ${{ inputs.skip_iptvgo_http && '1' || '0' }}
-          IPTVGO_BUDGET_MS: '780000'
-        run: node scripts/channels-prune-probe.mjs
+          CHANNELS_PRUNE_BUDGET_MS: '1200000'
+          IPTVGO_BUDGET_MS: '480000'
+        run: |
+          node scripts/channels-prune-probe.mjs \
+            ${{ (github.event_name == 'push' || inputs.dry_run == true) && '--dry-run' || '' }}
 
       - name: Regenerar lista M3U del repositorio
+        if: ${{ github.event_name != 'push' && inputs.dry_run != true }}
         run: node scripts/m3u-export.mjs
 
       - name: Ejecutar pruebas del addon y la lista
+        if: ${{ github.event_name != 'push' && inputs.dry_run != true }}
         run: npm test
 
       - name: Publicar semillas limpias y lista M3U en la rama
+        if: ${{ github.event_name != 'push' && inputs.dry_run != true }}
+        env:
+          BRANCH: ${{ github.ref_name }}
         run: |
           git config user.name "sonda"
           git config user.email "sonda@users.noreply.github.com"
@@ -84,6 +112,9 @@ jobs:
             lib/data/liveChannelsMegaSeed.json \
             listas/ramdonlatam-tv.m3u \
             .probe/channels-prune.md \
+            .probe/channels-prune.json \
+            .probe/channels-health.json \
+            .probe/channels-quarantine.json \
             .probe/tvclub-mega.md \
             .probe/live-lists.md \
             .probe/live-channels.json \
@@ -96,6 +127,38 @@ jobs:
           done
           git diff --cached --quiet && exit 0
           git commit -m "chore(canales): actualizar canales y descartar señales caídas $(date -u +%FT%TZ)"
-          git fetch origin "${{ github.ref_name }}"
-          git rebase -X theirs "origin/${{ github.ref_name }}" || git rebase --abort
-          git push origin "HEAD:refs/heads/${{ github.ref_name }}"
+          git fetch origin "$BRANCH"
+          # En un rebase, «theirs» es la tanda que se reaplica (la de la sonda)
+          # y «ours» es la rama remota: se conserva lo que acaba de regenerar.
+          if ! git rebase -X theirs "origin/$BRANCH"; then
+            git rebase --abort || true
+            echo "::error::No se pudo rebasar la tanda sobre origin/$BRANCH; no se publica nada."
+            exit 1
+          fi
+          git push origin "HEAD:refs/heads/$BRANCH"
+
+      - name: Resumen
+        if: always()
+        run: |
+          {
+            echo "### Auditoría de canales"
+            echo ""
+            echo "Disparado por: ${{ github.event_name }}"
+            echo ""
+            if [ -s .probe/channels-prune.md ]; then
+              head -n 40 .probe/channels-prune.md
+            else
+              echo "La auditoría no llegó a escribir informe."
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Informe de la auditoría
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: channels-prune-report
+          path: |
+            .probe/channels-prune.md
+            .probe/channels-prune.json
+          if-no-files-found: ignore
+          retention-days: 14

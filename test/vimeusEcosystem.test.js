@@ -347,8 +347,8 @@ describe('Ecosistema Vimeus y webs Vimeos', () => {
         assert.match(s.title, /🎬 Matrix/);
       }
       assert.ok(body.streams.some((s) => s.name === '1080p FHD\n▶ HLS · Lat' && s.url === vimeusMaster && /Opción 1/.test(s.title)), `streams=${JSON.stringify(body.streams)}`);
-      assert.ok(body.streams.some((s) => s.name === 'HD\n▶ HLS · Lat' && s.url === allcalidadMaster));
-      assert.ok(body.streams.some((s) => s.name === 'HD\n▶ HLS · Lat' && s.url === cinehaxMaster));
+      assert.ok(body.streams.some((s) => s.name === 'Auto\n▶ HLS · Lat' && s.url === allcalidadMaster));
+      assert.ok(body.streams.some((s) => s.name === 'Auto\n▶ HLS · Lat' && s.url === cinehaxMaster));
       assert.ok(calls.length <= 45, `El Worker nunca debe superar 45 subpeticiones (usó ${calls.length})`);
     });
 

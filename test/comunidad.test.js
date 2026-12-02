@@ -327,7 +327,8 @@ test('sin calidad declarada el distintivo no se inventa un «4K UHD» por la URL
   const { streams } = await spinoff.handleSpinFlixStream('movie', 'tt0133093', null);
   assert.equal(streams.length, 1);
   assert.doesNotMatch(streams[0].name, /4K|2160p|UHD/i, streams[0].name);
-  assert.match(streams[0].name, /HD/i, streams[0].name);
+  assert.match(streams[0].name, /^Auto\n/, streams[0].name);
+  assert.match(streams[0].title, /Calidad no indicada/);
 });
 
 test('con la fuente apagada en /configure no se consulta la base', async (t) => {

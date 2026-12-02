@@ -6,7 +6,7 @@ const fs = require('node:fs');
 
 const live = require('../lib/liveChannels');
 const { SPORTS_CHANNELS } = require('../lib/sportsChannels');
-const { buildM3U, playlistChannels } = require('../lib/livePlaylist');
+const { buildM3U, playlistChannels, qualityTier, mergeInto } = require('../lib/livePlaylist');
 
 describe('lista M3U del repo por países (listas/ramdonlatam-tv.m3u)', () => {
   test('buildM3U emite una entrada EXTINF por URL, con EXTVLCOPT si hay UA', () => {
@@ -57,6 +57,36 @@ describe('lista M3U del repo por países (listas/ramdonlatam-tv.m3u)', () => {
     const countryIdx = channels.findIndex((c) => c.group === 'Nicaragua');
     assert.ok(countryIdx >= 0 && topicIdx >= 0, 'faltan grupos esperados');
     assert.ok(countryIdx < topicIdx, 'los países deben ir antes que los grupos temáticos');
+  });
+
+  test('qualityTier: segmento comprobado > playlist comprobada > sin comprobar', () => {
+    assert.equal(qualityTier({ segmentVerified: true }), 0);
+    assert.equal(qualityTier({ unverified: false }), 1);
+    assert.equal(qualityTier({ unverified: true, playlistOk: true }), 1);
+    assert.equal(qualityTier({ unverified: true }), 2);
+    // Sin bandera no se marca como «sin verificar» (igual que antes de la sonda).
+    assert.equal(qualityTier({}), 1);
+  });
+
+  test('mergeInto: una playlist comprobada no se presenta como señal verificada', () => {
+    const merged = new Map();
+    // Lo que escribe la sonda de iptvgo.cc: la playlist responde, el segmento no se pudo mirar.
+    mergeInto(merged, { name: 'Canal Panel', url: 'http://panel/1.m3u8', country: 'Nicaragua' },
+      { unverified: true, segmentVerified: false, playlistOk: true });
+    const ch = [...merged.values()][0];
+    assert.equal(ch.unverified, true, 'sigue sin verificar');
+    assert.equal(ch.segmentVerified, false, 'no se afirma que el vídeo se vea');
+    assert.equal(ch.playlistOk, true);
+    assert.deepEqual({ seg: ch.urls[0].seg, pl: ch.urls[0].pl }, { seg: false, pl: true });
+    assert.equal(qualityTier(ch), 1, 'pero ordena por delante de lo que no se ha mirado');
+
+    // Si la misma tarjeta recibe una señal comprobada por segmento, manda esa.
+    mergeInto(merged, { name: 'Canal Panel', url: 'http://cdn/2.m3u8', country: 'Nicaragua' },
+      { unverified: false, segmentVerified: true });
+    assert.equal(ch.segmentVerified, true);
+    assert.equal(ch.unverified, false);
+    assert.equal(qualityTier(ch), 0);
+    assert.equal(ch.urls[1].seg, true);
   });
 
   test('la lista del repo está al día con las semillas', () => {

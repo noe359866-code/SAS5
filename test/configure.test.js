@@ -696,3 +696,16 @@ describe('la página de configuración funciona en el navegador', () => {
     assert.doesNotMatch(html, /https?:\/\/(?:fonts|cdn)\./, 'sin dependencias externas');
   });
 });
+
+test('la navegación de configuración apunta a secciones reales y los controles tienen etiquetas', () => {
+  const { JSDOM } = require('jsdom');
+  const html = configurePage.renderConfigurePage({ origin: 'https://example.test' });
+  const doc = new JSDOM(html).window.document;
+  const nav = doc.querySelector('nav[aria-label="Secciones de configuración"]');
+  assert.ok(nav);
+  assert.equal(nav.querySelectorAll('a').length, 4);
+  for (const link of nav.querySelectorAll('a')) assert.ok(doc.querySelector(link.getAttribute('href')));
+  assert.ok(doc.querySelector('label[for="country"]'));
+  assert.ok(doc.querySelector('label[for="signals"]'));
+  assert.equal(doc.querySelector('.skip-link').getAttribute('href'), '#configForm');
+});

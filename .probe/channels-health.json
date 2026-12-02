@@ -1,0 +1,96 @@
+{
+ "version": 1,
+ "updatedAt": "2026-12-02T22:47:20.729Z",
+ "urls": {
+  "http://170.247.204.9:8000/play/a0cc/index.m3u8": {
+   "strikes": 1,
+   "last": "dead",
+   "kind": "hard",
+   "reason": "maestra-http-404",
+   "status": 404,
+   "lastFailAt": "2026-12-02T22:47:20.729Z",
+   "lastSeenAt": "2026-12-02T22:47:20.729Z",
+   "firstFailAt": "2026-12-02T22:47:20.729Z"
+  },
+  "https://vd01.streaminghd.net.ar:3113/hybrid/play.m3u8": {
+   "strikes": 1,
+   "last": "dead",
+   "kind": "hard",
+   "reason": "maestra-http-404",
+   "status": 404,
+   "lastFailAt": "2026-12-02T22:47:20.729Z",
+   "lastSeenAt": "2026-12-02T22:47:20.729Z",
+   "firstFailAt": "2026-12-02T22:47:20.729Z"
+  },
+  "http://k4.usastreams.com/limontv1/limontv1/playlist.m3u8": {
+   "strikes": 1,
+   "last": "dead",
+   "kind": "hard",
+   "reason": "maestra-http-404",
+   "status": 404,
+   "lastFailAt": "2026-12-02T22:47:20.729Z",
+   "lastSeenAt": "2026-12-02T22:47:20.729Z",
+   "firstFailAt": "2026-12-02T22:47:20.729Z"
+  },
+  "https://kiiroilabs.ddns.net/magickids/stream/stream.m3u8": {
+   "strikes": 1,
+   "last": "dead",
+   "kind": "hard",
+   "reason": "segmento-http-404",
+   "status": 404,
+   "lastFailAt": "2026-12-02T22:47:20.729Z",
+   "lastSeenAt": "2026-12-02T22:47:20.729Z",
+   "firstFailAt": "2026-12-02T22:47:20.729Z"
+  },
+  "https://redirector.dps.live/hls/turno/playlist.m3u8": {
+   "strikes": 1,
+   "last": "dead",
+   "kind": "hard",
+   "reason": "segmento-http-404",
+   "status": 404,
+   "lastFailAt": "2026-12-02T22:47:20.729Z",
+   "lastSeenAt": "2026-12-02T22:47:20.729Z",
+   "firstFailAt": "2026-12-02T22:47:20.729Z"
+  },
+  "https://vtm1.msinteractiva.com./globaltv/globaltv/playlist.m3u8": {
+   "strikes": 1,
+   "last": "dead",
+   "kind": "hard",
+   "reason": "segmento-http-404",
+   "status": 404,
+   "lastFailAt": "2026-12-02T22:47:20.729Z",
+   "lastSeenAt": "2026-12-02T22:47:20.729Z",
+   "firstFailAt": "2026-12-02T22:47:20.729Z"
+  },
+  "http://m3u.tvcluboficial.com/free/ReachBot/Kip/662.m3u8": {
+   "strikes": 1,
+   "last": "dead",
+   "kind": "hard",
+   "reason": "segmento-http-404",
+   "status": 404,
+   "lastFailAt": "2026-12-02T22:47:20.729Z",
+   "lastSeenAt": "2026-12-02T22:47:20.729Z",
+   "firstFailAt": "2026-12-02T22:47:20.729Z"
+  },
+  "http://m3u.tvcluboficial.com/free/ReachBot/Kip/906.m3u8": {
+   "strikes": 1,
+   "last": "dead",
+   "kind": "hard",
+   "reason": "segmento-http-404",
+   "status": 404,
+   "lastFailAt": "2026-12-02T22:47:20.729Z",
+   "lastSeenAt": "2026-12-02T22:47:20.729Z",
+   "firstFailAt": "2026-12-02T22:47:20.729Z"
+  },
+  "http://m3u.tvcluboficial.com/free/ReachBot/Kip/1152.m3u8": {
+   "strikes": 1,
+   "last": "dead",
+   "kind": "hard",
+   "reason": "segmento-http-404",
+   "status": 404,
+   "lastFailAt": "2026-12-02T22:47:20.729Z",
+   "lastSeenAt": "2026-12-02T22:47:20.729Z",
+   "firstFailAt": "2026-12-02T22:47:20.729Z"
+  }
+ }
+}

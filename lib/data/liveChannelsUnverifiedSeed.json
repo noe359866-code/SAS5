@@ -8,18 +8,140 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/7680.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
  },
  {
-  "name": "#3 Duke vs #2 Virginia (Third Round) @ Nov 30 10:00 PM :Disney+ SE 02",
-  "slug": "3-duke-vs-2-virginia-third-round-nov-30-10-00-pm-disney-se-0",
+  "name": "FM",
+  "slug": "fm",
+  "category": "musica",
+  "country": "Honduras",
+  "logo": "https://logo.m3uassets.com/fm.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/688697.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": true
+ },
+ {
+  "name": "@prende",
+  "slug": "prende",
+  "category": "entretenimiento",
+  "country": "México",
+  "logo": "https://logo.m3uassets.com/aprendetv.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/837275.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
+ },
+ {
+  "name": "#12 Vanderbilt vs Notre Dame @ Dec 2 7:15 PM :Disney+ USA 97",
+  "slug": "12-vanderbilt-vs-notre-dame-dec-2-7-15-pm-disney-usa-97",
+  "category": "entretenimiento",
+  "country": "EE. UU.",
+  "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Disney%2B_logo.svg/960px-Disney%2B_logo.svg.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/849638.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
+ },
+ {
+  "name": "#12 Vanderbilt vs Notre Dame @ Dec 3 1:15 AM :Disney+ SE 12",
+  "slug": "12-vanderbilt-vs-notre-dame-dec-3-1-15-am-disney-se-12",
   "category": "entretenimiento",
   "country": "",
   "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/64/Disney%2B_2024.svg/2560px-Disney%2B_2024.svg.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/802003.m3u8",
+  "url": "http://iptvgo.cc/live/Will1/Will1/801993.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": false
+ },
+ {
+  "name": "#24 Alabama vs #20 Miami @ Dec 2 9:15 PM :Disney+ USA 130",
+  "slug": "24-alabama-vs-20-miami-dec-2-9-15-pm-disney-usa-130",
+  "category": "entretenimiento",
+  "country": "EE. UU.",
+  "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Disney%2B_logo.svg/960px-Disney%2B_logo.svg.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/849605.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
+ },
+ {
+  "name": "#24 Alabama vs #20 Miami @ Dec 3 3:15 AM :Disney+ SE 22",
+  "slug": "24-alabama-vs-20-miami-dec-3-3-15-am-disney-se-22",
+  "category": "entretenimiento",
+  "country": "",
+  "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/64/Disney%2B_2024.svg/2560px-Disney%2B_2024.svg.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/801983.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
+ },
+ {
+  "name": "#25 Baylor vs North Texas @ Dec 2 7:30 PM :Disney+ USA 104",
+  "slug": "25-baylor-vs-north-texas-dec-2-7-30-pm-disney-usa-104",
+  "category": "entretenimiento",
+  "country": "EE. UU.",
+  "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Disney%2B_logo.svg/960px-Disney%2B_logo.svg.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/849631.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
+ },
+ {
+  "name": "#3 Louisville vs #5 Texas @ Dec 2 9:15 PM :Disney+ USA 129",
+  "slug": "3-louisville-vs-5-texas-dec-2-9-15-pm-disney-usa-129",
+  "category": "entretenimiento",
+  "country": "EE. UU.",
+  "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Disney%2B_logo.svg/960px-Disney%2B_logo.svg.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/849606.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
+ },
+ {
+  "name": "#3 Louisville vs #5 Texas @ Dec 3 3:15 AM :Disney+ SE 18",
+  "slug": "3-louisville-vs-5-texas-dec-3-3-15-am-disney-se-18",
+  "category": "entretenimiento",
+  "country": "",
+  "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/64/Disney%2B_2024.svg/2560px-Disney%2B_2024.svg.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/801987.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
+ },
+ {
+  "name": "#7 LSU vs #24 North Carolina @ Dec 2 7:15 PM :Disney+ USA 99",
+  "slug": "7-lsu-vs-24-north-carolina-dec-2-7-15-pm-disney-usa-99",
+  "category": "entretenimiento",
+  "country": "EE. UU.",
+  "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Disney%2B_logo.svg/960px-Disney%2B_logo.svg.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/849636.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
+ },
+ {
+  "name": "#7 LSU vs #24 North Carolina @ Dec 3 1:15 AM :Disney+ SE 14",
+  "slug": "7-lsu-vs-24-north-carolina-dec-3-1-15-am-disney-se-14",
+  "category": "entretenimiento",
+  "country": "",
+  "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/64/Disney%2B_2024.svg/2560px-Disney%2B_2024.svg.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/801991.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
  },
  {
   "name": "10 TV Neuquén",
@@ -30,7 +152,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/671130.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "123GO! HD ▪PLEx▪",
@@ -41,7 +164,20 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/622520.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": false
+ },
+ {
+  "name": "2026 V Week for Cancer Research: Jim Valvano's ESPY Speech @ Dec 2 7:00 PM :Disney+ USA 54",
+  "slug": "2026-v-week-for-cancer-research-jim-valvano-s-espy-speech-de",
+  "category": "entretenimiento",
+  "country": "EE. UU.",
+  "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Disney%2B_logo.svg/960px-Disney%2B_logo.svg.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/849681.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
  },
  {
   "name": "21 Jump Street",
@@ -52,7 +188,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/829470.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "21 Jump Street HD",
@@ -63,7 +200,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/623432.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": false
  },
  {
   "name": "21 Jump Street HD ▪PLEx▪",
@@ -74,7 +212,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/622349.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "24 Horas",
@@ -85,7 +224,20 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/688050.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": false
+ },
+ {
+  "name": "24 Horas (HD)",
+  "slug": "24-horas-hd",
+  "category": "noticias",
+  "country": "Chile",
+  "logo": "https://logo.m3uassets.com/24horas.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/687929.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "24 Hour Free Movies FHD ▪PLEx▪",
@@ -96,7 +248,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/622522.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": false
  },
  {
   "name": "24A",
@@ -107,7 +260,68 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/671129.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
+ },
+ {
+  "name": "25m Champs Day 2 PM @ Dec 2 06:00 AM :Peacock Event 01",
+  "slug": "25m-champs-day-2-pm-dec-2-06-00-am-peacock-event-01",
+  "category": "entretenimiento",
+  "country": "EE. UU.",
+  "logo": "https://logo.m3uassets.com/nbcpeacock.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/698670.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
+ },
+ {
+  "name": "25m Champs Day 3 AM @ Dec 2 21:00 PM :Peacock Event 12",
+  "slug": "25m-champs-day-3-am-dec-2-21-00-pm-peacock-event-12",
+  "category": "entretenimiento",
+  "country": "EE. UU.",
+  "logo": "https://logo.m3uassets.com/nbcpeacock.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/698659.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
+ },
+ {
+  "name": "29 Teleceiba",
+  "slug": "29-teleceiba",
+  "category": "entretenimiento",
+  "country": "Honduras",
+  "logo": "",
+  "url": "http://iptvgo.cc/live/Will1/Will1/688705.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": true
+ },
+ {
+  "name": "3ABN",
+  "slug": "3abn",
+  "category": "entretenimiento",
+  "country": "Puerto Rico",
+  "logo": "https://logo.m3uassets.com/3abn.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/303979.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
+ },
+ {
+  "name": "3ABN Caribbean",
+  "slug": "3abn-caribbean",
+  "category": "entretenimiento",
+  "country": "Puerto Rico",
+  "logo": "https://logo.m3uassets.com/3abn.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/280213.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "48 Hours",
@@ -118,7 +332,20 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/829454.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
+ },
+ {
+  "name": "4DmásNoticias TV FHD",
+  "slug": "4dmasnoticias-tv-fhd",
+  "category": "noticias",
+  "country": "Paraguay",
+  "logo": "https://logo.m3uassets.com/4dmasnoticiastv.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/688114.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
  },
  {
   "name": "4UV FHD",
@@ -129,7 +356,20 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/623423.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": false
+ },
+ {
+  "name": "4UV FHD ▪PLEx▪",
+  "slug": "4uv-fhd-plex",
+  "category": "entretenimiento",
+  "country": "EE. UU.",
+  "logo": "https://provider-static.plex.tv/epg/cms/production/2e9b9dba-391b-4b39-8fad-a33f563f1925/4UV_FULL_COLOR_Logo_1500x1000.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/622524.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
  },
  {
   "name": "5-Minute Crafts FHD ▪PLEx▪",
@@ -140,7 +380,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/622523.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": false
  },
  {
   "name": "50 Cent Action ▪PLEx▪",
@@ -151,7 +392,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/622516.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": false
  },
  {
   "name": "60 Days IN BY A&E HD",
@@ -162,7 +404,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/623401.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": false
  },
  {
   "name": "80's Sitcom Flashback FHD ▪PLEx▪",
@@ -173,7 +416,80 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/622521.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": false
+ },
+ {
+  "name": "90 Minutos HD",
+  "slug": "90-minutos-hd",
+  "category": "entretenimiento",
+  "country": "Colombia",
+  "logo": "https://90minutos.co/wp-content/uploads/2020/11/logo_grande2.jpg",
+  "url": "http://iptvgo.cc/live/Will1/Will1/687847.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
+ },
+ {
+  "name": "99 Music FM",
+  "slug": "99-music-fm",
+  "category": "musica",
+  "country": "Puerto Rico",
+  "logo": "",
+  "url": "http://iptvgo.cc/live/Will1/Will1/303920.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
+ },
+ {
+  "name": "A + 7.2 HD",
+  "slug": "a-7-2-hd",
+  "category": "entretenimiento",
+  "country": "México",
+  "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/11/Logo_a%2B_%28canal%29.svg/1200px-Logo_a%2B_%28canal%29.svg.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/716849.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
+ },
+ {
+  "name": "a más + TV HD",
+  "slug": "a-mas-tv-hd",
+  "category": "entretenimiento",
+  "country": "México",
+  "logo": "https://logo.m3uassets.com/mstv.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/716848.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
+ },
+ {
+  "name": "A Wealth of Entertainment (AWE)",
+  "slug": "a-wealth-of-entertainment-awe",
+  "category": "entretenimiento",
+  "country": "Puerto Rico",
+  "logo": "https://logo.m3uassets.com/awealthofentertainment.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/303917.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
+ },
+ {
+  "name": "A Wealth of Entertainment PLUS (AWE Plus)",
+  "slug": "a-wealth-of-entertainment-plus-awe-plus",
+  "category": "entretenimiento",
+  "country": "Puerto Rico",
+  "logo": "https://logo.m3uassets.com/awealthofentertainment.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/303692.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
  },
  {
   "name": "A&E",
@@ -184,7 +500,44 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/716728.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
+ },
+ {
+  "name": "A&E LA",
+  "slug": "a-e-la",
+  "category": "cine",
+  "country": "Puerto Rico",
+  "logo": "",
+  "url": "http://iptvgo.cc/live/Will1/Will1/303699.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
+ },
+ {
+  "name": "A+ 7.2 UHD",
+  "slug": "a-7-2-uhd",
+  "category": "entretenimiento",
+  "country": "México",
+  "logo": "https://tvazteca.brightspotcdn.com/c1/59/8bfec2044396b3519784ef411d21/logo-pag-bn..png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/716847.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
+ },
+ {
+  "name": "A+ Guate TV (HD)",
+  "slug": "a-guate-tv-hd",
+  "category": "entretenimiento",
+  "country": "Guatemala",
+  "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6c/A%2B_Guate_logo2023.webp/640px-A%2B_Guate_logo2023.webp.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/688677.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "A24",
@@ -195,7 +548,32 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/671127.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
+ },
+ {
+  "name": "ABC",
+  "slug": "abc",
+  "category": "entretenimiento",
+  "country": "Puerto Rico",
+  "logo": "https://logo.m3uassets.com/abc.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/304007.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
+ },
+ {
+  "name": "ABC Localish HD",
+  "slug": "abc-localish-hd",
+  "category": "entretenimiento",
+  "country": "EE. UU.",
+  "logo": "https://logo.m3uassets.com/abclocalish.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/623335.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
  },
  {
   "name": "ABC News Live",
@@ -206,7 +584,20 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/710617.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
+ },
+ {
+  "name": "ABC Ñanduti TV HD",
+  "slug": "abc-nanduti-tv-hd",
+  "category": "entretenimiento",
+  "country": "Paraguay",
+  "logo": "https://logo.m3uassets.com/abctv.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/688121.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "ABC TV HD",
@@ -217,7 +608,32 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/688113.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
+ },
+ {
+  "name": "ABC11 Eyewitness News @ 10AM @ Dec 4 9:58 AM :Disney+ USA 134",
+  "slug": "abc11-eyewitness-news-10am-dec-4-9-58-am-disney-usa-134",
+  "category": "entretenimiento",
+  "country": "EE. UU.",
+  "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Disney%2B_logo.svg/960px-Disney%2B_logo.svg.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/849601.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": true
+ },
+ {
+  "name": "ABS TV (TG)",
+  "slug": "abs-tv-tg",
+  "category": "entretenimiento",
+  "country": "Puerto Rico",
+  "logo": "https://logo.m3uassets.com/abstv.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/303929.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "ACC Digital Network FHD",
@@ -228,7 +644,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/623374.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": false
  },
  {
   "name": "Accdn",
@@ -239,7 +656,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/710616.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "ACCDN FHD ▪PLEx▪",
@@ -250,7 +668,44 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/622519.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": false
+ },
+ {
+  "name": "ACL Cornhole TV FHD ▪PLEx▪",
+  "slug": "acl-cornhole-tv-fhd-plex",
+  "category": "entretenimiento",
+  "country": "EE. UU.",
+  "logo": "https://provider-static.plex.tv/epg/cms/production/3b35ffdb-bcf2-4c00-b6cc-e11dd0a45852/Plex_cornhole__1500x1000_white_-_Brendan_Canning.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/622517.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
+ },
+ {
+  "name": "ACTN",
+  "slug": "actn",
+  "category": "entretenimiento",
+  "country": "Puerto Rico",
+  "logo": "https://logo.m3uassets.com/ctn.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/304030.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
+ },
+ {
+  "name": "ACTS",
+  "slug": "acts",
+  "category": "entretenimiento",
+  "country": "Puerto Rico",
+  "logo": "",
+  "url": "http://iptvgo.cc/live/Will1/Will1/303489.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
  },
  {
   "name": "ADN 40 HD",
@@ -261,7 +716,20 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/716846.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
+ },
+ {
+  "name": "ADN Radio (UHD)",
+  "slug": "adn-radio-uhd",
+  "category": "musica",
+  "country": "Chile",
+  "logo": "https://logo.m3uassets.com/radio.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/688017.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
  },
  {
   "name": "ADN40 UHD",
@@ -272,7 +740,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/716844.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "Adrenalina Sports Network",
@@ -283,7 +752,68 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/7902.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
+ },
+ {
+  "name": "Adrenalina Sports Network UHD",
+  "slug": "adrenalina-sports-network-uhd",
+  "category": "deportes",
+  "country": "México",
+  "logo": "https://logo.m3uassets.com/adrenalinasportsnetwork.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/716596.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": true
+ },
+ {
+  "name": "AETV",
+  "slug": "aetv",
+  "category": "entretenimiento",
+  "country": "Puerto Rico",
+  "logo": "https://logo.m3uassets.com/zaetv.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/303972.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
+ },
+ {
+  "name": "Afrca",
+  "slug": "afrca",
+  "category": "entretenimiento",
+  "country": "Puerto Rico",
+  "logo": "",
+  "url": "http://iptvgo.cc/live/Will1/Will1/304002.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
+ },
+ {
+  "name": "Africa",
+  "slug": "africa",
+  "category": "entretenimiento",
+  "country": "Puerto Rico",
+  "logo": "https://logo.m3uassets.com/africa7.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/303770.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
+ },
+ {
+  "name": "Africa Channel",
+  "slug": "africa-channel",
+  "category": "entretenimiento",
+  "country": "Puerto Rico",
+  "logo": "https://logo.iptveditor.com/africachannel.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/303919.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
  },
  {
   "name": "AfroLandTV FHD ▪PLEx▪",
@@ -294,7 +824,80 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/622515.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": false
+ },
+ {
+  "name": "AFV with Alfonso Ribeiro",
+  "slug": "afv-with-alfonso-ribeiro",
+  "category": "entretenimiento",
+  "country": "Canadá",
+  "logo": "https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/CA4100007AK_20260303T070511SQUARE.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/829365.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
+ },
+ {
+  "name": "Agenda 56",
+  "slug": "agenda-56",
+  "category": "entretenimiento",
+  "country": "Rep. Dominicana",
+  "logo": "https://saboramerengue.com/wp-content/themes/saboramerengue/img/logo-sabor.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/688603.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": true
+ },
+ {
+  "name": "Agro TV HD",
+  "slug": "agro-tv-hd",
+  "category": "entretenimiento",
+  "country": "Bolivia",
+  "logo": "https://logo.m3uassets.com/agrotv.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/688201.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
+ },
+ {
+  "name": "Agrotendencia HD",
+  "slug": "agrotendencia-hd",
+  "category": "entretenimiento",
+  "country": "Costa Rica",
+  "logo": "https://logo.m3uassets.com/agrotendenciatv.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/688524.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": true
+ },
+ {
+  "name": "Aguacate TV UHD",
+  "slug": "aguacate-tv-uhd",
+  "category": "entretenimiento",
+  "country": "Venezuela",
+  "logo": "https://pbs.twimg.com/profile_images/1529841677644570625/lSmfq581_400x400.jpg",
+  "url": "http://iptvgo.cc/live/Will1/Will1/688446.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
+ },
+ {
+  "name": "Ahora TV HD",
+  "slug": "ahora-tv-hd",
+  "category": "entretenimiento",
+  "country": "Rep. Dominicana",
+  "logo": "https://pbs.twimg.com/profile_images/649971432844169216/U7ElnqWf_400x400.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/688655.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "Albuquerque-Santa Fe · Univision 14 KLUZ",
@@ -305,7 +908,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/3370.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "Alcarria TV HD",
@@ -316,7 +920,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/716843.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "ALF FHD ▪PLEx▪",
@@ -327,7 +932,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/622513.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": false
  },
  {
   "name": "Alien Nation by DUST",
@@ -338,7 +944,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/710615.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "Alien Nation BY Dust FHD",
@@ -349,7 +956,32 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/623199.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": false
+ },
+ {
+  "name": "Aljazeera",
+  "slug": "aljazeera",
+  "category": "entretenimiento",
+  "country": "Puerto Rico",
+  "logo": "https://logo.m3uassets.com/aljazeera.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/303697.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
+ },
+ {
+  "name": "Aljzeng",
+  "slug": "aljzeng",
+  "category": "entretenimiento",
+  "country": "Puerto Rico",
+  "logo": "https://logo.iptveditor.com/aljazeeraeng.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/304061.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
  },
  {
   "name": "ALL Babies Channel HD",
@@ -360,7 +992,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/623235.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": false
  },
  {
   "name": "ALL Reality BY WE TV HD",
@@ -371,7 +1004,20 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/623324.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": false
+ },
+ {
+  "name": "ALL Sports (BR) SD",
+  "slug": "all-sports-br-sd",
+  "category": "deportes",
+  "country": "",
+  "logo": "https://logo.m3uassets.com/allsports.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/725238.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
  },
  {
   "name": "ALL WEDDINGS by WE TV HD",
@@ -382,7 +1028,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/623314.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": false
  },
  {
   "name": "Allblk Gems HD",
@@ -393,7 +1040,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/623439.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": false
  },
  {
   "name": "Alone BY History FHD",
@@ -404,7 +1052,32 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/623261.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": false
+ },
+ {
+  "name": "Alternativa TV (Huasco) (HD)",
+  "slug": "alternativa-tv-huasco-hd",
+  "category": "entretenimiento",
+  "country": "Chile",
+  "logo": "https://logo.m3uassets.com/alternativatv.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/688014.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
+ },
+ {
+  "name": "Alternativa TV (SDT)",
+  "slug": "alternativa-tv-sdt",
+  "category": "entretenimiento",
+  "country": "Chile",
+  "logo": "https://logo.m3uassets.com/alternativatv.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/688015.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
  },
  {
   "name": "Always Funny",
@@ -415,7 +1088,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/710614.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "Always Funny Videos",
@@ -426,7 +1100,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/829351.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "Always Funny Videos HD",
@@ -437,7 +1112,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/623268.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": false
  },
  {
   "name": "Amarillo · Telemundo KEYU",
@@ -448,7 +1124,32 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/831549.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
+ },
+ {
+  "name": "Amaya TV HD",
+  "slug": "amaya-tv-hd",
+  "category": "entretenimiento",
+  "country": "Paraguay",
+  "logo": "https://logo.m3uassets.com/mayatv.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/688130.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
+ },
+ {
+  "name": "Amazonas HD",
+  "slug": "amazonas-hd",
+  "category": "entretenimiento",
+  "country": "Perú",
+  "logo": "https://logo.m3uassets.com/amazonastv.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/688338.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
  },
  {
   "name": "Ambient 1 HD",
@@ -459,7 +1160,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/867941.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "Ambient 2 HD",
@@ -470,7 +1172,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/867940.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "Ambient 3 HD",
@@ -481,7 +1184,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/867939.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "Ambient 4 HD",
@@ -492,7 +1196,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/867938.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "Ambient 5 HD",
@@ -503,7 +1208,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/867937.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "AMC",
@@ -514,7 +1220,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/671126.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "AMC en Español HD",
@@ -525,7 +1232,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/623312.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": false
  },
  {
   "name": "AMC HD",
@@ -536,7 +1244,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/716725.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "AMC Series HD",
@@ -547,7 +1256,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/716726.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "AMC: ANIME x HIDIVE FHD ▪PLEx▪",
@@ -558,7 +1268,20 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/622506.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": false
+ },
+ {
+  "name": "Ame 47",
+  "slug": "ame-47",
+  "category": "entretenimiento",
+  "country": "Rep. Dominicana",
+  "logo": "https://1.bp.blogspot.com/-cdMp-zoXeOk/W00OYXJCLEI/AAAAAAAAGZQ/5UmHP4-cGjwx1RSRPfoJcTVk7nAFKq5VgCLcBGAs/s1600/Amen%2B47%2Ben%2Bvivo.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/688660.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
  },
  {
   "name": "America 24",
@@ -569,7 +1292,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/671125.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "America TV",
@@ -580,7 +1304,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/671124.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "America TV HD",
@@ -591,7 +1316,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/671123.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "America’s Funniest Home Videos",
@@ -602,7 +1328,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/829352.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "America'S Test Kitchen HD",
@@ -613,7 +1340,20 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/623354.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": false
+ },
+ {
+  "name": "American Crimes FHD",
+  "slug": "american-crimes-fhd",
+  "category": "entretenimiento",
+  "country": "EE. UU.",
+  "logo": "https://s10.gifyu.com/images/SY9C5.webp",
+  "url": "http://iptvgo.cc/live/Will1/Will1/623472.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
  },
  {
   "name": "American Pickers",
@@ -624,7 +1364,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/829446.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "AMERICAN PICKERS by HISTORY FHD",
@@ -635,7 +1376,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/623321.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": false
  },
  {
   "name": "Americas Test Kitchen",
@@ -646,7 +1388,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/710613.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "Americateve HD",
@@ -657,7 +1400,44 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/688569.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
+ },
+ {
+  "name": "Amigostv (Chiquimul) HD",
+  "slug": "amigostv-chiquimul-hd",
+  "category": "entretenimiento",
+  "country": "Guatemala",
+  "logo": "https://logo.m3uassets.com/amigostvchiquimula.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/688685.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
+ },
+ {
+  "name": "Andes Televisión (Sicusani) HD",
+  "slug": "andes-television-sicusani-hd",
+  "category": "entretenimiento",
+  "country": "Perú",
+  "logo": "https://logo.m3uassets.com/andestelevision.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/688259.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
+ },
+ {
+  "name": "Andtv",
+  "slug": "andtv",
+  "category": "entretenimiento",
+  "country": "Puerto Rico",
+  "logo": "https://logo.m3uassets.com/andtv.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/304078.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
  },
  {
   "name": "Anger Management",
@@ -668,7 +1448,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/710612.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "Animal Planet",
@@ -679,7 +1460,32 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/671122.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
+ },
+ {
+  "name": "Animal Planet Latin",
+  "slug": "animal-planet-latin",
+  "category": "documentales",
+  "country": "Puerto Rico",
+  "logo": "https://logo.m3uassets.com/animalplanetlat.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/303769.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
+ },
+ {
+  "name": "Animal Plannet",
+  "slug": "animal-plannet",
+  "category": "entretenimiento",
+  "country": "Puerto Rico",
+  "logo": "https://logo.m3uassets.com/animalplanet.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/303695.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
  },
  {
   "name": "Animation+",
@@ -690,7 +1496,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/829367.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "Animation+ FHD",
@@ -701,7 +1508,32 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/623475.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": false
+ },
+ {
+  "name": "Anime ALL DAY HD",
+  "slug": "anime-all-day-hd",
+  "category": "entretenimiento",
+  "country": "EE. UU.",
+  "logo": "https://logo.m3uassets.com/animeallday.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/623197.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
+ },
+ {
+  "name": "Antena 6 HD",
+  "slug": "antena-6-hd",
+  "category": "entretenimiento",
+  "country": "Costa Rica",
+  "logo": "https://logo.m3uassets.com/antena.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/688536.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "Antena 7",
@@ -712,7 +1544,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/688620.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "Antiques Road Trip",
@@ -723,7 +1556,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/710611.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "Antiques Road Trip FHD ▪PLEx▪",
@@ -734,7 +1568,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/622491.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": false
  },
  {
   "name": "Antiques Roadshow",
@@ -745,7 +1580,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/829416.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "Antiques Roadshow HD",
@@ -756,7 +1592,44 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/623347.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": false
+ },
+ {
+  "name": "Antofagasta .TV (HD)",
+  "slug": "antofagasta-tv-hd",
+  "category": "entretenimiento",
+  "country": "Chile",
+  "logo": "https://logo.m3uassets.com/antofagastatv.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/688037.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": true
+ },
+ {
+  "name": "Antofagasta TV (ATV) (UHD)",
+  "slug": "antofagasta-tv-atv-uhd",
+  "category": "entretenimiento",
+  "country": "Chile",
+  "logo": "https://logo.m3uassets.com/antofagastatv.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/688013.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": true
+ },
+ {
+  "name": "Anzoategui TV (UHD)",
+  "slug": "anzoategui-tv-uhd",
+  "category": "entretenimiento",
+  "country": "Venezuela",
+  "logo": "https://logo.m3uassets.com/anzoateguitv.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/688469.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "Apple TV+ Series 1",
@@ -767,7 +1640,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/271139.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "Apple TV+ Series 10",
@@ -778,7 +1652,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/271130.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "Apple TV+ Series 2",
@@ -789,7 +1664,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/271138.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "Apple TV+ Series 3",
@@ -800,7 +1676,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/271137.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "Apple TV+ Series 4",
@@ -811,7 +1688,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/271136.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "Apple TV+ Series 5",
@@ -822,7 +1700,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/271135.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "Apple TV+ Series 6",
@@ -833,7 +1712,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/271134.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "Apple TV+ Series 7",
@@ -844,7 +1724,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/271133.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "Apple TV+ Series 8",
@@ -855,7 +1736,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/271132.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "Apple TV+ Series 9",
@@ -866,7 +1748,56 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/271131.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
+ },
+ {
+  "name": "Aquí y Ahora FHD",
+  "slug": "aqui-y-ahora-fhd",
+  "category": "entretenimiento",
+  "country": "EE. UU.",
+  "logo": "https://s9.gifyu.com/images/SaIJ9.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/623290.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
+ },
+ {
+  "name": "Arabtv (HD)",
+  "slug": "arabtv-hd",
+  "category": "entretenimiento",
+  "country": "Chile",
+  "logo": "https://logo.m3uassets.com/arabtv.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/688012.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": true
+ },
+ {
+  "name": "ARC1 TT",
+  "slug": "arc1-tt",
+  "category": "entretenimiento",
+  "country": "Puerto Rico",
+  "logo": "",
+  "url": "http://iptvgo.cc/live/Will1/Will1/303475.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
+ },
+ {
+  "name": "ARC2 TT",
+  "slug": "arc2-tt",
+  "category": "entretenimiento",
+  "country": "Puerto Rico",
+  "logo": "",
+  "url": "http://iptvgo.cc/live/Will1/Will1/303485.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
  },
  {
   "name": "Architectural Digest",
@@ -877,7 +1808,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/829418.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "Are We There Yet",
@@ -888,7 +1820,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/710610.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "Are We There Yet? FHD ▪PLEx▪",
@@ -899,7 +1832,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/622490.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": false
  },
  {
   "name": "Argentinisima HD",
@@ -910,7 +1844,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/671121.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "Argentinísima Satelital HD",
@@ -921,7 +1856,164 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/671119.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
+ },
+ {
+  "name": "Arkansas State vs Little Rock @ Dec 2 8:00 PM :Disney+ USA 115",
+  "slug": "arkansas-state-vs-little-rock-dec-2-8-00-pm-disney-usa-115",
+  "category": "entretenimiento",
+  "country": "EE. UU.",
+  "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Disney%2B_logo.svg/960px-Disney%2B_logo.svg.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/849620.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
+ },
+ {
+  "name": "Arkansas-Pine Bluff vs Saint Louis @ Dec 2 8:00 PM :Disney+ USA 108",
+  "slug": "arkansas-pine-bluff-vs-saint-louis-dec-2-8-00-pm-disney-usa-",
+  "category": "entretenimiento",
+  "country": "EE. UU.",
+  "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Disney%2B_logo.svg/960px-Disney%2B_logo.svg.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/849627.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
+ },
+ {
+  "name": "Arkansas-Pine Bluff vs Saint Louis @ Dec 3 2:00 AM :Disney+ SE 17",
+  "slug": "arkansas-pine-bluff-vs-saint-louis-dec-3-2-00-am-disney-se-1",
+  "category": "entretenimiento",
+  "country": "",
+  "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/64/Disney%2B_2024.svg/2560px-Disney%2B_2024.svg.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/801988.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
+ },
+ {
+  "name": "Arosa SC vs Celta de Vigo (Round 2) (Copa del Rey) @ Dec 2 2:50 PM :Disney+ USA 22",
+  "slug": "arosa-sc-vs-celta-de-vigo-round-2-copa-del-rey-dec-2-2-50-pm",
+  "category": "entretenimiento",
+  "country": "EE. UU.",
+  "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Disney%2B_logo.svg/960px-Disney%2B_logo.svg.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/849713.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": true
+ },
+ {
+  "name": "ARTS",
+  "slug": "arts",
+  "category": "entretenimiento",
+  "country": "Puerto Rico",
+  "logo": "https://logo.m3uassets.com/arts.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/280212.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
+ },
+ {
+  "name": "AsiriTV (Lima) HD",
+  "slug": "asiritv-lima-hd",
+  "category": "entretenimiento",
+  "country": "Perú",
+  "logo": "https://logo.m3uassets.com/asiritv.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/688377.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
+ },
+ {
+  "name": "Asomavisión HD",
+  "slug": "asomavision-hd",
+  "category": "entretenimiento",
+  "country": "Ecuador",
+  "logo": "https://logo.m3uassets.com/asomavision.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/683444.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": true
+ },
+ {
+  "name": "Aston Villa v Everton @ Dec 2 15:05 PM :Peacock Event 07",
+  "slug": "aston-villa-v-everton-dec-2-15-05-pm-peacock-event-07",
+  "category": "entretenimiento",
+  "country": "EE. UU.",
+  "logo": "https://logo.m3uassets.com/nbcpeacock.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/698664.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
+ },
+ {
+  "name": "AT Home With Family Handyman HD",
+  "slug": "at-home-with-family-handyman-hd",
+  "category": "entretenimiento",
+  "country": "EE. UU.",
+  "logo": "https://logo.m3uassets.com/athomewithfamilyhandyman.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/623341.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
+ },
+ {
+  "name": "At the Movies",
+  "slug": "at-the-movies",
+  "category": "entretenimiento",
+  "country": "EE. UU.",
+  "logo": "https://logo.m3uassets.com/themovie.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/710609.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": true
+ },
+ {
+  "name": "Atacama (TV) (HD)",
+  "slug": "atacama-tv-hd",
+  "category": "entretenimiento",
+  "country": "Chile",
+  "logo": "https://logo.m3uassets.com/atacamatv.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/687954.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": true
+ },
+ {
+  "name": "Aurora Movies",
+  "slug": "aurora-movies",
+  "category": "cine",
+  "country": "Guatemala",
+  "logo": "https://e7.pngegg.com/pngimages/16/998/png-clipart-logo-television-channel-aurora-community-channel-others-television-blue.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/688663.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
+ },
+ {
+  "name": "AWAPA SPORTS Televisión",
+  "slug": "awapa-sports-television",
+  "category": "deportes",
+  "country": "El Salvador",
+  "logo": "https://w7.pngwing.com/pngs/627/787/png-transparent-flag-of-el-salvador-nicaragua-flag-miscellaneous-flag-logo-thumbnail.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/688771.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "AXN",
@@ -932,7 +2024,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/716723.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "AYM Sports HD",
@@ -943,7 +2036,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/716842.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "AYM Sports UHD",
@@ -954,7 +2048,20 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/716592.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
+ },
+ {
+  "name": "Az Cinema HD",
+  "slug": "az-cinema-hd",
+  "category": "cine",
+  "country": "México",
+  "logo": "https://logo.m3uassets.com/azcinema.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/716840.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "Az Cinema UHD",
@@ -965,7 +2072,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/716721.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "Baby Tv",
@@ -976,7 +2084,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/671118.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "Bandamax",
@@ -987,7 +2096,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/716607.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "Bandamax UHD",
@@ -998,7 +2108,32 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/716831.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
+ },
+ {
+  "name": "BBC America",
+  "slug": "bbc-america",
+  "category": "noticias",
+  "country": "Puerto Rico",
+  "logo": "https://logo.m3uassets.com/bbcamerica.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/304008.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
+ },
+ {
+  "name": "BBC World",
+  "slug": "bbc-world",
+  "category": "noticias",
+  "country": "Puerto Rico",
+  "logo": "https://logo.m3uassets.com/bbcworld.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/303980.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
  },
  {
   "name": "BBC World News",
@@ -1009,7 +2144,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/716637.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "Beats Radio HD",
@@ -1020,7 +2156,44 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/671117.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
+ },
+ {
+  "name": "Bein Sport Xtra 4K",
+  "slug": "bein-sport-xtra-4k",
+  "category": "deportes",
+  "country": "",
+  "logo": "https://logo.m3uassets.com/beinsportsxtra.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/725319.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": true
+ },
+ {
+  "name": "beIN Sports N",
+  "slug": "bein-sports-n",
+  "category": "deportes",
+  "country": "",
+  "logo": "https://logo.m3uassets.com/beinsportsn.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/725342.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": true
+ },
+ {
+  "name": "Bein Sports Ñ UHD",
+  "slug": "bein-sports-n-uhd",
+  "category": "deportes",
+  "country": "",
+  "logo": "https://upload.wikimedia.org/wikipedia/commons/0/04/BeIN_Sports_En_Espa%C3%B1ol.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/725317.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
  },
  {
   "name": "Bein Sports Xtra Ñ",
@@ -1031,7 +2204,128 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/716600.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
+ },
+ {
+  "name": "Best Cable Music HD",
+  "slug": "best-cable-music-hd",
+  "category": "musica",
+  "country": "Perú",
+  "logo": "https://logo.m3uassets.com/bestcablemusic.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/688373.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
+ },
+ {
+  "name": "Best Cable Sports Perú HD",
+  "slug": "best-cable-sports-peru-hd",
+  "category": "deportes",
+  "country": "Perú",
+  "logo": "https://logo.m3uassets.com/bestcablesportsperu.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/688371.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
+ },
+ {
+  "name": "Bitme UHD",
+  "slug": "bitme-uhd",
+  "category": "anime",
+  "country": "México",
+  "logo": "https://logo.m3uassets.com/bitme.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/716830.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": true
+ },
+ {
+  "name": "Boomerang",
+  "slug": "boomerang",
+  "category": "infantil",
+  "country": "Puerto Rico",
+  "logo": "https://logo.m3uassets.com/boomerang.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/303907.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
+ },
+ {
+  "name": "C Sport",
+  "slug": "c-sport",
+  "category": "deportes",
+  "country": "Puerto Rico",
+  "logo": "https://logo.m3uassets.com/sport.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/304067.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
+ },
+ {
+  "name": "C Sport 2",
+  "slug": "c-sport-2",
+  "category": "deportes",
+  "country": "Puerto Rico",
+  "logo": "",
+  "url": "http://iptvgo.cc/live/Will1/Will1/304066.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
+ },
+ {
+  "name": "Cable Noticias HD",
+  "slug": "cable-noticias-hd",
+  "category": "noticias",
+  "country": "Colombia",
+  "logo": "https://logo.m3uassets.com/cablenoticias.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/687895.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
+ },
+ {
+  "name": "Cable Onda Sports",
+  "slug": "cable-onda-sports",
+  "category": "deportes",
+  "country": "Panamá",
+  "logo": "https://logo.m3uassets.com/cableondasports.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/688500.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": true
+ },
+ {
+  "name": "Cable Onda Sports FC",
+  "slug": "cable-onda-sports-fc",
+  "category": "deportes",
+  "country": "Panamá",
+  "logo": "https://logo.m3uassets.com/cableondasportsfc.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/688501.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": true
+ },
+ {
+  "name": "Canal 10 NOTICIAS (HD)",
+  "slug": "canal-10-noticias-hd",
+  "category": "noticias",
+  "country": "México",
+  "logo": "https://logo.m3uassets.com/247canaldenoticias.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/716828.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
  },
  {
   "name": "CANAL 14 Noticias HD",
@@ -1042,7 +2336,32 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/716825.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
+ },
+ {
+  "name": "Canal 38 Music TV HD",
+  "slug": "canal-38-music-tv-hd",
+  "category": "musica",
+  "country": "Costa Rica",
+  "logo": "https://www.canal38cr.com/wp-content/uploads/2019/10/Logo-Nuevo-400.jpg",
+  "url": "http://iptvgo.cc/live/Will1/Will1/688520.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
+ },
+ {
+  "name": "Canal Cultura Venezuela (FHD)",
+  "slug": "canal-cultura-venezuela-fhd",
+  "category": "documentales",
+  "country": "Venezuela",
+  "logo": "https://logo.m3uassets.com/canalculturavenezuela.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/688452.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
  },
  {
   "name": "Canal de la Musica HD",
@@ -1053,7 +2372,116 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/671104.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
+ },
+ {
+  "name": "Canal del Futbol (EC) FHD",
+  "slug": "canal-del-futbol-ec-fhd",
+  "category": "deportes",
+  "country": "",
+  "logo": "https://logo.m3uassets.com/elcanaldelfutbol.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/725315.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
+ },
+ {
+  "name": "Canal Deportes 13D Chile (HD)",
+  "slug": "canal-deportes-13d-chile-hd",
+  "category": "deportes",
+  "country": "Chile",
+  "logo": "https://logo.m3uassets.com/canal+deportes.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/688032.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": true
+ },
+ {
+  "name": "Canal KENADE Anime (HD)",
+  "slug": "canal-kenade-anime-hd",
+  "category": "anime",
+  "country": "Chile",
+  "logo": "https://cdn.m3u.cl/logo/1466_Kanade_TV.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/688040.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": true
+ },
+ {
+  "name": "Canal Pura NOTICIAS HD",
+  "slug": "canal-pura-noticias-hd",
+  "category": "noticias",
+  "country": "Chile",
+  "logo": "https://logo.m3uassets.com/puranoticiatv.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/688026.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": true
+ },
+ {
+  "name": "Canal Radio Elite HD",
+  "slug": "canal-radio-elite-hd",
+  "category": "musica",
+  "country": "Costa Rica",
+  "logo": "https://logo.m3uassets.com/radiocanal.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/688546.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": true
+ },
+ {
+  "name": "Canal Radio Teletica HD",
+  "slug": "canal-radio-teletica-hd",
+  "category": "musica",
+  "country": "Costa Rica",
+  "logo": "https://logo.m3uassets.com/radiocanal.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/688525.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": true
+ },
+ {
+  "name": "Car Sports Max 1",
+  "slug": "car-sports-max-1",
+  "category": "deportes",
+  "country": "Puerto Rico",
+  "logo": "https://logo.m3uassets.com/sportsmax.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/304093.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
+ },
+ {
+  "name": "Caracol Noticias HD",
+  "slug": "caracol-noticias-hd",
+  "category": "noticias",
+  "country": "Colombia",
+  "logo": "https://upload.wikimedia.org/wikipedia/commons/7/73/NTN24_Logo.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/687907.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
+ },
+ {
+  "name": "Cartoon Netwoork",
+  "slug": "cartoon-netwoork",
+  "category": "infantil",
+  "country": "Puerto Rico",
+  "logo": "https://logo.m3uassets.com/cacartoonnetwork.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/303902.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
  },
  {
   "name": "Cartoon Network",
@@ -1064,7 +2492,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/7867.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "Cartoon Network UHD",
@@ -1075,7 +2504,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/716626.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "Cartoonito",
@@ -1086,7 +2516,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/671096.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "Cartoonito HD",
@@ -1097,7 +2528,92 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/716625.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
+ },
+ {
+  "name": "CBS Sports GOLAZO Network SD",
+  "slug": "cbs-sports-golazo-network-sd",
+  "category": "deportes",
+  "country": "",
+  "logo": "https://logo.m3uassets.com/cbssportsgolazonetwork.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/725237.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
+ },
+ {
+  "name": "CDN 2 Sports (Deportes)",
+  "slug": "cdn-2-sports-deportes",
+  "category": "deportes",
+  "country": "Rep. Dominicana",
+  "logo": "https://cdndeportes.com.do/wp-content/uploads/2020/01/cdndeportes-logo.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/688593.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": true
+ },
+ {
+  "name": "CDN Deportes",
+  "slug": "cdn-deportes",
+  "category": "deportes",
+  "country": "Rep. Dominicana",
+  "logo": "https://tvonline.com.do/wp-content/uploads/2021/07/cdn-deportes-online-cdn-sportmax-en-vivo.jpg",
+  "url": "http://iptvgo.cc/live/Will1/Will1/688662.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": true
+ },
+ {
+  "name": "Champions Leauge 1",
+  "slug": "champions-leauge-1",
+  "category": "deportes",
+  "country": "Puerto Rico",
+  "logo": "https://seeklogo.com/vector-logo/298537/uefa-champions-league",
+  "url": "http://iptvgo.cc/live/Will1/Will1/303728.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
+ },
+ {
+  "name": "Champions Leauge 2",
+  "slug": "champions-leauge-2",
+  "category": "deportes",
+  "country": "Puerto Rico",
+  "logo": "https://seeklogo.com/vector-logo/298537/uefa-champions-league",
+  "url": "http://iptvgo.cc/live/Will1/Will1/303729.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
+ },
+ {
+  "name": "Champions Leauge 3",
+  "slug": "champions-leauge-3",
+  "category": "deportes",
+  "country": "Puerto Rico",
+  "logo": "https://seeklogo.com/vector-logo/298537/uefa-champions-league",
+  "url": "http://iptvgo.cc/live/Will1/Will1/303730.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
+ },
+ {
+  "name": "Champions Leauge 4",
+  "slug": "champions-leauge-4",
+  "category": "deportes",
+  "country": "Puerto Rico",
+  "logo": "https://seeklogo.com/vector-logo/298537/uefa-champions-league",
+  "url": "http://iptvgo.cc/live/Will1/Will1/303731.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
  },
  {
   "name": "Cine de Horror",
@@ -1108,7 +2624,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/707063.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "Cine Estrella UHD",
@@ -1119,7 +2636,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/716797.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "Cine Latino",
@@ -1130,7 +2648,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/671095.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "Cinear HD",
@@ -1141,7 +2660,32 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/671094.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
+ },
+ {
+  "name": "Cinecanal \\",
+  "slug": "cinecanal",
+  "category": "cine",
+  "country": "México",
+  "logo": "https://logo.m3uassets.com/cinecanal.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/716719.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": true
+ },
+ {
+  "name": "Cineche",
+  "slug": "cineche",
+  "category": "cine",
+  "country": "Puerto Rico",
+  "logo": "https://logo.m3uassets.com/becine.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/304057.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
  },
  {
   "name": "Cinemax",
@@ -1152,7 +2696,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/716718.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "Cinemax Latino",
@@ -1163,7 +2708,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/3160.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "Claro SPORTS (La Liga)",
@@ -1174,7 +2720,20 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/716591.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": false
+ },
+ {
+  "name": "Claro Sports SD",
+  "slug": "claro-sports-sd",
+  "category": "deportes",
+  "country": "",
+  "logo": "https://logo.m3uassets.com/clarosports.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/725235.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
  },
  {
   "name": "CNN",
@@ -1185,7 +2744,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/688054.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": false
  },
  {
   "name": "CNN en Español",
@@ -1196,7 +2756,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/7857.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "CNN Espanol",
@@ -1207,7 +2768,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/671091.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "CNN Español (ARGE)",
@@ -1218,7 +2780,116 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/670962.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
+ },
+ {
+  "name": "CNN International",
+  "slug": "cnn-international",
+  "category": "noticias",
+  "country": "Puerto Rico",
+  "logo": "https://logo.m3uassets.com/cnninternational.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/304016.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
+ },
+ {
+  "name": "Cntv Infantil (HD)",
+  "slug": "cntv-infantil-hd",
+  "category": "infantil",
+  "country": "Chile",
+  "logo": "",
+  "url": "http://iptvgo.cc/live/Will1/Will1/687986.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": true
+ },
+ {
+  "name": "Conciencia",
+  "slug": "conciencia",
+  "category": "documentales",
+  "country": "Venezuela",
+  "logo": "https://logo.m3uassets.com/concienciatv.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/688488.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
+ },
+ {
+  "name": "Contacto Deportivo Fútbol (Moyobamba)",
+  "slug": "contacto-deportivo-futbol-moyobamba",
+  "category": "deportes",
+  "country": "Perú",
+  "logo": "https://logo.m3uassets.com/contactodeportivo.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/688425.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": true
+ },
+ {
+  "name": "Cooking Channel",
+  "slug": "cooking-channel",
+  "category": "documentales",
+  "country": "Puerto Rico",
+  "logo": "https://logo.m3uassets.com/cookingchannel.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/303891.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
+ },
+ {
+  "name": "Cultura 24",
+  "slug": "cultura-24",
+  "category": "documentales",
+  "country": "Perú",
+  "logo": "https://logo.m3uassets.com/cultura24.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/688408.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": true
+ },
+ {
+  "name": "Cultura 24 SD",
+  "slug": "cultura-24-sd",
+  "category": "documentales",
+  "country": "Perú",
+  "logo": "https://logo.m3uassets.com/cultura24.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/688354.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
+ },
+ {
+  "name": "Cultura 24 TV HD",
+  "slug": "cultura-24-tv-hd",
+  "category": "documentales",
+  "country": "Perú",
+  "logo": "https://logo.m3uassets.com/cultura24.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/688392.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
+ },
+ {
+  "name": "Cultura Online (HD)",
+  "slug": "cultura-online-hd",
+  "category": "documentales",
+  "country": "Chile",
+  "logo": "https://logo.m3uassets.com/culturaonline.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/687992.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "D Sports",
@@ -1229,7 +2900,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/671133.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "D Sports 2",
@@ -1240,7 +2912,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/671132.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "Dance FM",
@@ -1251,7 +2924,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/671081.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "DE Pelicula",
@@ -1262,7 +2936,20 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/716716.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
+ },
+ {
+  "name": "Depelicula",
+  "slug": "depelicula",
+  "category": "cine",
+  "country": "Puerto Rico",
+  "logo": "https://logo.m3uassets.com/depelicula.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/303651.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
  },
  {
   "name": "Deportes TIGO Liga HD",
@@ -1273,7 +2960,32 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/688208.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
+ },
+ {
+  "name": "Deportes TV HD",
+  "slug": "deportes-tv-hd",
+  "category": "deportes",
+  "country": "Bolivia",
+  "logo": "https://comteco.com.bo/img/upload/canales/boliviatv-2.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/688188.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
+ },
+ {
+  "name": "Deportv (Eventos en Vivo de la Selección)",
+  "slug": "deportv-eventos-en-vivo-de-la-seleccion",
+  "category": "deportes",
+  "country": "Uruguay",
+  "logo": "https://logo.m3uassets.com/deportv.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/688098.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
  },
  {
   "name": "Deportv HD",
@@ -1284,7 +2996,44 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/671080.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
+ },
+ {
+  "name": "DirecTV Sport 1 UHD",
+  "slug": "directv-sport-1-uhd",
+  "category": "deportes",
+  "country": "",
+  "logo": "https://logo.m3uassets.com/directvsports.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/725341.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
+ },
+ {
+  "name": "DirecTV Sport 2 UHD",
+  "slug": "directv-sport-2-uhd",
+  "category": "deportes",
+  "country": "",
+  "logo": "https://logo.m3uassets.com/directvsport2.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/725340.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
+ },
+ {
+  "name": "DirecTV Sport UHD",
+  "slug": "directv-sport-uhd",
+  "category": "deportes",
+  "country": "",
+  "logo": "https://logo.m3uassets.com/directvsports.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/725339.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "DirecTV Sports",
@@ -1295,7 +3044,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/671078.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "DirecTV Sports (Col) SD",
@@ -1306,7 +3056,56 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/725234.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
+ },
+ {
+  "name": "DirecTV Sports (PERU) Liga",
+  "slug": "directv-sports-peru-liga",
+  "category": "deportes",
+  "country": "Perú",
+  "logo": "https://logo.m3uassets.com/directvsports.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/688442.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": true
+ },
+ {
+  "name": "DirecTV Sports + HD",
+  "slug": "directv-sports-hd",
+  "category": "deportes",
+  "country": "",
+  "logo": "https://logo.m3uassets.com/directtvsports+.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/725312.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": true
+ },
+ {
+  "name": "DirecTV Sports 1",
+  "slug": "directv-sports-1",
+  "category": "deportes",
+  "country": "",
+  "logo": "https://logo.m3uassets.com/directvsports.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/725338.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
+ },
+ {
+  "name": "DirecTV Sports 2",
+  "slug": "directv-sports-2",
+  "category": "deportes",
+  "country": "",
+  "logo": "https://logo.m3uassets.com/directtvsports2.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/725337.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "DirecTV Sports 2 (Col) SD",
@@ -1317,7 +3116,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/725233.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "DirecTV Sports 2 HD",
@@ -1328,7 +3128,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/725311.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "DirecTV Sports HD (COL)",
@@ -1339,7 +3140,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/725310.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "DirecTV Sports Primera HD",
@@ -1350,7 +3152,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/687921.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "Discovery",
@@ -1361,7 +3164,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/671077.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "Discovery Channel",
@@ -1372,7 +3176,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/716646.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "Discovery Español",
@@ -1383,7 +3188,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/3262.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "Discovery Home & Health",
@@ -1394,7 +3200,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/671072.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "Discovery Home & Health FHD",
@@ -1405,7 +3212,20 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/716647.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
+ },
+ {
+  "name": "Discovery Kids",
+  "slug": "discovery-kids",
+  "category": "infantil",
+  "country": "Puerto Rico",
+  "logo": "https://logo.m3uassets.com/discoverykids.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/304049.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
  },
  {
   "name": "Discovery Kids FHD",
@@ -1416,7 +3236,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/716624.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "Discovery Kids HD",
@@ -1427,7 +3248,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/670977.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "Discovery Science",
@@ -1438,7 +3260,20 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/671071.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
+ },
+ {
+  "name": "Discovery Science FHD",
+  "slug": "discovery-science-fhd",
+  "category": "documentales",
+  "country": "México",
+  "logo": "https://logo.m3uassets.com/discoveryscience.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/716645.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
  },
  {
   "name": "Discovery Theater",
@@ -1449,7 +3284,56 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/671076.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
+ },
+ {
+  "name": "Discovery Theater FHD",
+  "slug": "discovery-theater-fhd",
+  "category": "documentales",
+  "country": "México",
+  "logo": "https://logo.m3uassets.com/discoverytheater.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/716635.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
+ },
+ {
+  "name": "Discovery Turbo",
+  "slug": "discovery-turbo",
+  "category": "documentales",
+  "country": "Puerto Rico",
+  "logo": "https://logo.m3uassets.com/discoveryturbo.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/303882.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
+ },
+ {
+  "name": "Discovery Turbo FHD",
+  "slug": "discovery-turbo-fhd",
+  "category": "documentales",
+  "country": "México",
+  "logo": "https://logo.m3uassets.com/discoveryturbo.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/716634.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
+ },
+ {
+  "name": "Discovery World",
+  "slug": "discovery-world",
+  "category": "documentales",
+  "country": "Argentina",
+  "logo": "https://logo.m3uassets.com/discoveryworld.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/671070.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "Discovery World FHD",
@@ -1460,7 +3344,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/716644.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "Disney Channel",
@@ -1471,7 +3356,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/671075.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "Disney Channel HD",
@@ -1482,7 +3368,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/716623.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "Disney Junior",
@@ -1493,7 +3380,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/671074.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "Disney XD",
@@ -1504,7 +3392,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/716620.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "Dnews",
@@ -1515,7 +3404,44 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/841859.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": false
+ },
+ {
+  "name": "DTV Play Deporte Total HD",
+  "slug": "dtv-play-deporte-total-hd",
+  "category": "deportes",
+  "country": "Bolivia",
+  "logo": "https://deportetotal.com.bo/wp-content/uploads/2018/09/dt-horizontal-logo.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/688217.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
+ },
+ {
+  "name": "Duck TV",
+  "slug": "duck-tv",
+  "category": "infantil",
+  "country": "Puerto Rico",
+  "logo": "https://logo.m3uassets.com/ducktv.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/303641.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
+ },
+ {
+  "name": "DW",
+  "slug": "dw",
+  "category": "noticias",
+  "country": "Puerto Rico",
+  "logo": "https://logo.m3uassets.com/dw.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/303640.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
  },
  {
   "name": "DW Noticias",
@@ -1526,7 +3452,152 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/716593.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
+ },
+ {
+  "name": "Ecuastereo FM 91.3 HD",
+  "slug": "ecuastereo-fm-91-3-hd",
+  "category": "musica",
+  "country": "Ecuador",
+  "logo": "https://static.mytuner.mobi/media/tvos_radios/hgqm6suqwfhe.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/683432.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": true
+ },
+ {
+  "name": "EL CANAL DEL FUTBOL Liga HD",
+  "slug": "el-canal-del-futbol-liga-hd",
+  "category": "deportes",
+  "country": "Ecuador",
+  "logo": "https://logo.m3uassets.com/elcanaldelfutbol.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/683416.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
+ },
+ {
+  "name": "Eliminatorias 2026 HD",
+  "slug": "eliminatorias-2026-hd",
+  "category": "deportes",
+  "country": "Argentina",
+  "logo": "https://png.pngtree.com/png-clipart/20191121/original/pngtree-argentina-icon-circle-png-image_5144342.jpg",
+  "url": "http://iptvgo.cc/live/Will1/Will1/670960.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
+ },
+ {
+  "name": "Eliminatorias 2026 HD · Bolivia (solo eventos)",
+  "slug": "eliminatorias-2026-hd-bolivia-solo-eventos",
+  "category": "deportes",
+  "country": "",
+  "logo": "https://png.pngtree.com/png-clipart/20191121/original/pngtree-bolivia-icon-circle-png-image_5144440.jpg",
+  "url": "http://iptvgo.cc/live/Will1/Will1/725336.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
+ },
+ {
+  "name": "Eliminatorias 2026 HD · Brasil (solo eventos)",
+  "slug": "eliminatorias-2026-hd-brasil-solo-eventos",
+  "category": "deportes",
+  "country": "",
+  "logo": "https://png.pngtree.com/png-clipart/20220821/ourmid/pngtree-brazil-flag-png-image_6118899.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/725335.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
+ },
+ {
+  "name": "Eliminatorias 2026 HD · Chile (solo eventos)",
+  "slug": "eliminatorias-2026-hd-chile-solo-eventos",
+  "category": "deportes",
+  "country": "",
+  "logo": "https://png.pngtree.com/png-clipart/20210912/original/pngtree-chile-flag-png-with-transparent-background-png-image_6731949.jpg",
+  "url": "http://iptvgo.cc/live/Will1/Will1/725334.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
+ },
+ {
+  "name": "Eliminatorias 2026 HD · Colombia (solo eventos)",
+  "slug": "eliminatorias-2026-hd-colombia-solo-eventos",
+  "category": "deportes",
+  "country": "",
+  "logo": "https://png.pngtree.com/png-clipart/20191121/original/pngtree-colombia-icon-circle-png-image_5144432.jpg",
+  "url": "http://iptvgo.cc/live/Will1/Will1/725332.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
+ },
+ {
+  "name": "Eliminatorias 2026 HD · Ecuador (solo eventos)",
+  "slug": "eliminatorias-2026-hd-ecuador-solo-eventos",
+  "category": "deportes",
+  "country": "",
+  "logo": "https://png.pngtree.com/png-clipart/20210620/original/pngtree-d-soccer-ball-with-the-national-flag-of-ecuador-isolated-on-png-image_6431696.jpg",
+  "url": "http://iptvgo.cc/live/Will1/Will1/725329.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
+ },
+ {
+  "name": "Eliminatorias 2026 HD · Paraguay (solo eventos)",
+  "slug": "eliminatorias-2026-hd-paraguay-solo-eventos",
+  "category": "deportes",
+  "country": "",
+  "logo": "https://png.pngtree.com/png-clipart/20210912/original/pngtree-paraguay-flag-png-with-transparent-background-png-image_6731971.jpg",
+  "url": "http://iptvgo.cc/live/Will1/Will1/725327.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
+ },
+ {
+  "name": "Eliminatorias 2026 HD · Peru (solo eventos)",
+  "slug": "eliminatorias-2026-hd-peru-solo-eventos",
+  "category": "deportes",
+  "country": "",
+  "logo": "https://png.pngtree.com/png-clipart/20210912/original/pngtree-peru-flag-png-with-transparent-background-png-image_6732174.jpg",
+  "url": "http://iptvgo.cc/live/Will1/Will1/725326.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
+ },
+ {
+  "name": "Eliminatorias 2026 HD · Uruguay (solo eventos)",
+  "slug": "eliminatorias-2026-hd-uruguay-solo-eventos",
+  "category": "deportes",
+  "country": "",
+  "logo": "https://png.pngtree.com/png-clipart/20210912/original/pngtree-uruguay-flag-png-with-transparent-background-png-image_6731957.jpg",
+  "url": "http://iptvgo.cc/live/Will1/Will1/725323.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
+ },
+ {
+  "name": "Eliminatorias 2026 HD · Venezuela (solo eventos)",
+  "slug": "eliminatorias-2026-hd-venezuela-solo-eventos",
+  "category": "deportes",
+  "country": "",
+  "logo": "https://png.pngtree.com/png-clipart/20210912/original/pngtree-venezuela-flag-png-with-transparent-background-png-image_6731977.jpg",
+  "url": "http://iptvgo.cc/live/Will1/Will1/725321.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
  },
  {
   "name": "Enlace",
@@ -1537,7 +3608,32 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/636624.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
+ },
+ {
+  "name": "Enlace TV",
+  "slug": "enlace-tv",
+  "category": "religion",
+  "country": "Argentina",
+  "logo": "https://logo.m3uassets.com/enlacetv.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/671064.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
+ },
+ {
+  "name": "Enlace TV HD",
+  "slug": "enlace-tv-hd",
+  "category": "religion",
+  "country": "Costa Rica",
+  "logo": "https://logo.m3uassets.com/enlacetv.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/688530.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "ESPN",
@@ -1548,7 +3644,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/7906.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "ESPN 1",
@@ -1559,7 +3656,20 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/671145.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
+ },
+ {
+  "name": "ESPN 2",
+  "slug": "espn-2",
+  "category": "deportes",
+  "country": "México",
+  "logo": "https://logo.m3uassets.com/espn2.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/7905.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "ESPN 2 Caribbean",
@@ -1570,7 +3680,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/280198.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "ESPN 2 HD",
@@ -1581,7 +3692,44 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/716745.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
+ },
+ {
+  "name": "ESPN 2 HD Colombia",
+  "slug": "espn-2-hd-colombia",
+  "category": "deportes",
+  "country": "",
+  "logo": "https://logo.m3uassets.com/espn2.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/725309.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": true
+ },
+ {
+  "name": "ESPN 2 Primera FHD",
+  "slug": "espn-2-primera-fhd",
+  "category": "deportes",
+  "country": "Colombia",
+  "logo": "https://logo.m3uassets.com/espn2.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/687919.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
+ },
+ {
+  "name": "ESPN 2 SUR SD",
+  "slug": "espn-2-sur-sd",
+  "category": "deportes",
+  "country": "",
+  "logo": "https://logo.m3uassets.com/espn2sur.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/725231.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
  },
  {
   "name": "ESPN 2 UHD",
@@ -1592,7 +3740,20 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/725351.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": false
+ },
+ {
+  "name": "ESPN 2C",
+  "slug": "espn-2c",
+  "category": "deportes",
+  "country": "Puerto Rico",
+  "logo": "https://logo.m3uassets.com/espn2co.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/304052.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
  },
  {
   "name": "ESPN 3",
@@ -1603,7 +3764,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/7904.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": false
  },
  {
   "name": "ESPN 3 HD",
@@ -1614,7 +3776,20 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/716744.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
+ },
+ {
+  "name": "ESPN 3 Primera HD",
+  "slug": "espn-3-primera-hd",
+  "category": "deportes",
+  "country": "Colombia",
+  "logo": "https://logo.m3uassets.com/espn3.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/687918.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
  },
  {
   "name": "ESPN 3 SUR SD",
@@ -1625,7 +3800,56 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/725230.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
+ },
+ {
+  "name": "ESPN 3 UHD",
+  "slug": "espn-3-uhd",
+  "category": "deportes",
+  "country": "",
+  "logo": "https://logo.m3uassets.com/espn3.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/725349.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
+ },
+ {
+  "name": "ESPN 4",
+  "slug": "espn-4",
+  "category": "deportes",
+  "country": "México",
+  "logo": "https://www.izzigo.tv/images/repository/895/15603895-LOGO-m.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/7903.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": true
+ },
+ {
+  "name": "ESPN 4 HD",
+  "slug": "espn-4-hd",
+  "category": "deportes",
+  "country": "México",
+  "logo": "https://logo.m3uassets.com/espn4.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/716743.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": true
+ },
+ {
+  "name": "ESPN 4 HD (LATAM)",
+  "slug": "espn-4-hd-latam",
+  "category": "deportes",
+  "country": "",
+  "logo": "https://logo.m3uassets.com/espn4.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/725307.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
  },
  {
   "name": "ESPN 4 MX (solo eventos)",
@@ -1636,7 +3860,20 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/716599.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
+ },
+ {
+  "name": "ESPN 4 Primera FHD",
+  "slug": "espn-4-primera-fhd",
+  "category": "deportes",
+  "country": "Colombia",
+  "logo": "https://logo.m3uassets.com/espn4.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/687917.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "ESPN 5 HD",
@@ -1647,7 +3884,32 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/725306.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": false
+ },
+ {
+  "name": "Espn 6 Fox 3 HD",
+  "slug": "espn-6-fox-3-hd",
+  "category": "deportes",
+  "country": "Chile",
+  "logo": "https://barrettmedia.com/wp-content/uploads/2022/10/BIG-12-ESPN-FOX-SPORTS.jpg",
+  "url": "http://iptvgo.cc/live/Will1/Will1/688064.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
+ },
+ {
+  "name": "ESPN 6 HD",
+  "slug": "espn-6-hd",
+  "category": "deportes",
+  "country": "",
+  "logo": "https://logo.m3uassets.com/espn6.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/725305.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
  },
  {
   "name": "ESPN 7 HD",
@@ -1658,7 +3920,20 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/725304.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": false
+ },
+ {
+  "name": "ESPN C",
+  "slug": "espn-c",
+  "category": "deportes",
+  "country": "Puerto Rico",
+  "logo": "https://logo.m3uassets.com/espnco.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/304053.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "ESPN Caribbean",
@@ -1669,7 +3944,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/280197.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "ESPN Deportes",
@@ -1680,7 +3956,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/725303.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "ESPN Deportes UHD",
@@ -1691,7 +3968,20 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/725344.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
+ },
+ {
+  "name": "ESPN DOS",
+  "slug": "espn-dos",
+  "category": "deportes",
+  "country": "Puerto Rico",
+  "logo": "https://logo.m3uassets.com/espn.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/303635.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
  },
  {
   "name": "ESPN Extra",
@@ -1702,7 +3992,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/725302.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "ESPN Extra SUR",
@@ -1713,7 +4004,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/671141.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "ESPN HD",
@@ -1724,7 +4016,44 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/716746.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": false
+ },
+ {
+  "name": "ESPN HD Chile",
+  "slug": "espn-hd-chile",
+  "category": "deportes",
+  "country": "",
+  "logo": "https://logo.m3uassets.com/espn.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/725301.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": true
+ },
+ {
+  "name": "ESPN HD Colombia",
+  "slug": "espn-hd-colombia",
+  "category": "deportes",
+  "country": "",
+  "logo": "https://logo.m3uassets.com/espn.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/725300.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
+ },
+ {
+  "name": "ESPN Plus",
+  "slug": "espn-plus",
+  "category": "deportes",
+  "country": "",
+  "logo": "https://logo.m3uassets.com/espnplus.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/725346.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
  },
  {
   "name": "ESPN Premium FHD",
@@ -1735,7 +4064,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/671140.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "ESPN Premium HD",
@@ -1746,7 +4076,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/671061.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "ESPN Primera FHD",
@@ -1757,7 +4088,68 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/687920.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
+ },
+ {
+  "name": "ESPN Star+ (solo eventos) Primera",
+  "slug": "espn-star-solo-eventos-primera",
+  "category": "deportes",
+  "country": "Colombia",
+  "logo": "https://logo.m3uassets.com/espns.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/687912.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": true
+ },
+ {
+  "name": "ESPN Star+ FHD (solo eventos)",
+  "slug": "espn-star-fhd-solo-eventos",
+  "category": "deportes",
+  "country": "",
+  "logo": "https://futbolete.com/wp-content/uploads/2021/07/Cuales-eventos-deportivos-ofrecera-Star-en-Colombia-scaled.jpg",
+  "url": "http://iptvgo.cc/live/Will1/Will1/725298.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
+ },
+ {
+  "name": "ESPN SUR SD",
+  "slug": "espn-sur-sd",
+  "category": "deportes",
+  "country": "",
+  "logo": "https://logo.m3uassets.com/espnsur.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/725229.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
+ },
+ {
+  "name": "ESPN U",
+  "slug": "espn-u",
+  "category": "deportes",
+  "country": "",
+  "logo": "https://logo.m3uassets.com/espnu.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/725345.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
+ },
+ {
+  "name": "ESPN U UHD",
+  "slug": "espn-u-uhd",
+  "category": "deportes",
+  "country": "",
+  "logo": "https://logo.m3uassets.com/espnu.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/725347.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
  },
  {
   "name": "ESPN UHD",
@@ -1768,7 +4160,56 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/725353.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": false
+ },
+ {
+  "name": "ESPN1",
+  "slug": "espn1",
+  "category": "deportes",
+  "country": "Puerto Rico",
+  "logo": "https://logo.m3uassets.com/espn1.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/304097.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": true
+ },
+ {
+  "name": "ESPN2",
+  "slug": "espn2",
+  "category": "deportes",
+  "country": "Puerto Rico",
+  "logo": "https://logo.m3uassets.com/espn2.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/304096.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": true
+ },
+ {
+  "name": "Espnu",
+  "slug": "espnu",
+  "category": "deportes",
+  "country": "Puerto Rico",
+  "logo": "https://logo.m3uassets.com/espnu.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/303971.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
+ },
+ {
+  "name": "Esports MAX HD",
+  "slug": "esports-max-hd",
+  "category": "deportes",
+  "country": "Bolivia",
+  "logo": "https://logo.m3uassets.com/sportsmax.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/688215.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
  },
  {
   "name": "Estadio TNT Sports HD",
@@ -1779,7 +4220,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/688069.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "Estrella News",
@@ -1790,7 +4232,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/623307.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "Estrella News UHD",
@@ -1801,7 +4244,56 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/716795.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
+ },
+ {
+  "name": "Euronews",
+  "slug": "euronews",
+  "category": "noticias",
+  "country": "Puerto Rico",
+  "logo": "https://logo.m3uassets.com/euronews.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/303871.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
+ },
+ {
+  "name": "Eurosport",
+  "slug": "eurosport",
+  "category": "deportes",
+  "country": "Puerto Rico",
+  "logo": "https://logo.m3uassets.com/eurosport.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/303768.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
+ },
+ {
+  "name": "Eurosport 2",
+  "slug": "eurosport-2",
+  "category": "deportes",
+  "country": "Puerto Rico",
+  "logo": "https://logo.m3uassets.com/eurosport2.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/303631.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
+ },
+ {
+  "name": "Eurosports UHD",
+  "slug": "eurosports-uhd",
+  "category": "deportes",
+  "country": "",
+  "logo": "https://logo.m3uassets.com/eurosports1.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/725297.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "EWTN",
@@ -1812,7 +4304,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/303988.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": false
  },
  {
   "name": "Ewtn HD",
@@ -1823,7 +4316,56 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/716793.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
+ },
+ {
+  "name": "Ewtn Latin",
+  "slug": "ewtn-latin",
+  "category": "religion",
+  "country": "Puerto Rico",
+  "logo": "https://www.kindpng.com/picc/m/130-1309971_unnamed-ewtn-global-catholic-network-hd-png-download.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/303629.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": true
+ },
+ {
+  "name": "Excélsior TV",
+  "slug": "excelsior-tv",
+  "category": "noticias",
+  "country": "México",
+  "logo": "https://logo.m3uassets.com/excelsiortv.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/837273.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
+ },
+ {
+  "name": "Exitosa Noticias",
+  "slug": "exitosa-noticias",
+  "category": "noticias",
+  "country": "Perú",
+  "logo": "https://upload.wikimedia.org/wikipedia/commons/4/49/Logoexitosa.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/688404.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
+ },
+ {
+  "name": "Fight Sports",
+  "slug": "fight-sports",
+  "category": "deportes",
+  "country": "Puerto Rico",
+  "logo": "https://logo.m3uassets.com/fightsports.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/303721.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
  },
  {
   "name": "Film & Arts",
@@ -1834,7 +4376,80 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/716711.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
+ },
+ {
+  "name": "Flow Sports",
+  "slug": "flow-sports",
+  "category": "deportes",
+  "country": "Puerto Rico",
+  "logo": "https://logo.m3uassets.com/flowsportscar.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/304095.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
+ },
+ {
+  "name": "Flow Sports 1",
+  "slug": "flow-sports-1",
+  "category": "deportes",
+  "country": "Puerto Rico",
+  "logo": "https://logo.m3uassets.com/flowsports.pngv",
+  "url": "http://iptvgo.cc/live/Will1/Will1/280196.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": true
+ },
+ {
+  "name": "Flow Sports 2",
+  "slug": "flow-sports-2",
+  "category": "deportes",
+  "country": "Puerto Rico",
+  "logo": "https://logo.m3uassets.com/flowsportscar.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/303868.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
+ },
+ {
+  "name": "Flowsports",
+  "slug": "flowsports",
+  "category": "deportes",
+  "country": "Puerto Rico",
+  "logo": "https://logo.m3uassets.com/flowsports.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/304070.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
+ },
+ {
+  "name": "FM Mundo 98.1 HD",
+  "slug": "fm-mundo-98-1-hd",
+  "category": "musica",
+  "country": "Ecuador",
+  "logo": "https://logo.m3uassets.com/fmmundo.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/683425.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
+ },
+ {
+  "name": "Food Network",
+  "slug": "food-network",
+  "category": "documentales",
+  "country": "Puerto Rico",
+  "logo": "https://logo.m3uassets.com/foodnetwork.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/304018.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
  },
  {
   "name": "Food Network FHD",
@@ -1845,7 +4460,20 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/716642.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
+ },
+ {
+  "name": "Food Network Latino",
+  "slug": "food-network-latino",
+  "category": "documentales",
+  "country": "Puerto Rico",
+  "logo": "https://logo.m3uassets.com/foodnetwork.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/303617.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
  },
  {
   "name": "Formula 1 FHD",
@@ -1856,7 +4484,20 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/725295.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
+ },
+ {
+  "name": "Foro TV UHD",
+  "slug": "foro-tv-uhd",
+  "category": "noticias",
+  "country": "México",
+  "logo": "https://logo.m3uassets.com/forotv.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/716865.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "Fox Deportes",
@@ -1867,7 +4508,20 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/3164.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
+ },
+ {
+  "name": "FOX News",
+  "slug": "fox-news",
+  "category": "noticias",
+  "country": "México",
+  "logo": "https://logo.m3uassets.com/foxnewsf.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/716632.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "Fox Sports",
@@ -1878,7 +4532,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/7909.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": false
  },
  {
   "name": "Fox Sports 1",
@@ -1889,7 +4544,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/716733.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": false
  },
  {
   "name": "FOX Sports 1 HD",
@@ -1900,7 +4556,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/670968.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "Fox Sports 1 UHD",
@@ -1911,7 +4568,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/725361.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": false
  },
  {
   "name": "Fox Sports 2",
@@ -1922,7 +4580,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/716732.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "FOX Sports 2 HD",
@@ -1933,7 +4592,32 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/716738.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
+ },
+ {
+  "name": "FOX Sports 2 Primera HD",
+  "slug": "fox-sports-2-primera-hd",
+  "category": "deportes",
+  "country": "Colombia",
+  "logo": "https://logo.m3uassets.com/foxsports2.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/687916.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
+ },
+ {
+  "name": "FOX Sports 2 UHD",
+  "slug": "fox-sports-2-uhd",
+  "category": "deportes",
+  "country": "",
+  "logo": "https://logo.m3uassets.com/foxsports2lam.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/725359.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
  },
  {
   "name": "Fox Sports 3",
@@ -1944,7 +4628,20 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/716731.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
+ },
+ {
+  "name": "FOX Sports 3 (COL)",
+  "slug": "fox-sports-3-col",
+  "category": "deportes",
+  "country": "",
+  "logo": "https://logo.m3uassets.com/sfoxsportsnorth.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/725294.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
  },
  {
   "name": "FOX Sports 3 HD",
@@ -1955,7 +4652,44 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/716736.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
+ },
+ {
+  "name": "FOX Sports 3 Primera HD",
+  "slug": "fox-sports-3-primera-hd",
+  "category": "deportes",
+  "country": "Colombia",
+  "logo": "https://logo.m3uassets.com/foxsports3.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/687915.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": true
+ },
+ {
+  "name": "Fox Sports 3 UHD",
+  "slug": "fox-sports-3-uhd",
+  "category": "deportes",
+  "country": "",
+  "logo": "https://logo.m3uassets.com/foxsports3lam.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/725357.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
+ },
+ {
+  "name": "FOX Sports Deportes",
+  "slug": "fox-sports-deportes",
+  "category": "deportes",
+  "country": "",
+  "logo": "https://logo.m3uassets.com/foxsportsdeportes.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/725293.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
  },
  {
   "name": "FOX Sports HD",
@@ -1966,7 +4700,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/716741.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": false
  },
  {
   "name": "FOX Sports Premium",
@@ -1977,7 +4712,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/716601.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "Fox Sports Premium HD",
@@ -1988,7 +4724,32 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/716735.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
+ },
+ {
+  "name": "FOX Sports Premium SD",
+  "slug": "fox-sports-premium-sd",
+  "category": "deportes",
+  "country": "",
+  "logo": "https://logo.m3uassets.com/foxsportspremium.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/725228.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
+ },
+ {
+  "name": "FOX Sports SD",
+  "slug": "fox-sports-sd",
+  "category": "deportes",
+  "country": "",
+  "logo": "https://logo.m3uassets.com/foxsports.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/725227.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
  },
  {
   "name": "Fútbol para FANS HD",
@@ -1999,7 +4760,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/688216.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "FX",
@@ -2010,7 +4772,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/716595.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "FX FHD",
@@ -2021,7 +4784,20 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/716710.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
+ },
+ {
+  "name": "Gol TV HD",
+  "slug": "gol-tv-hd",
+  "category": "deportes",
+  "country": "",
+  "logo": "https://logo.m3uassets.com/goltv.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/725289.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
  },
  {
   "name": "Golden",
@@ -2032,7 +4808,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/671053.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "Golden Edge HD",
@@ -2043,7 +4820,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/716792.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "Golden Plus HD",
@@ -2054,7 +4832,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/716673.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "Golden Premier 1",
@@ -2065,7 +4844,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/716708.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "Golden Premier 2",
@@ -2076,7 +4856,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/716707.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "Goldenuhd",
@@ -2087,7 +4868,32 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/716790.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
+ },
+ {
+  "name": "GOLF",
+  "slug": "golf",
+  "category": "deportes",
+  "country": "Puerto Rico",
+  "logo": "",
+  "url": "http://iptvgo.cc/live/Will1/Will1/303609.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
+ },
+ {
+  "name": "Golf Channel",
+  "slug": "golf-channel",
+  "category": "deportes",
+  "country": "Puerto Rico",
+  "logo": "https://logo.m3uassets.com/golfchannel.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/304012.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
  },
  {
   "name": "Golf Channel SD",
@@ -2098,7 +4904,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/725223.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "GolTV Ecuador HD",
@@ -2109,7 +4916,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/725288.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "GolTV HD",
@@ -2120,7 +4928,20 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/683447.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
+ },
+ {
+  "name": "GolTV HD #2",
+  "slug": "goltv-hd-2",
+  "category": "deportes",
+  "country": "Ecuador",
+  "logo": "https://logo.m3uassets.com/goltv.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/683435.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "GolTV HD Liga",
@@ -2131,7 +4952,32 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/688441.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
+ },
+ {
+  "name": "GolTV HD Primera",
+  "slug": "goltv-hd-primera",
+  "category": "deportes",
+  "country": "Uruguay",
+  "logo": "https://logo.m3uassets.com/goltv.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/688105.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
+ },
+ {
+  "name": "GolTV Latinoamerica SD",
+  "slug": "goltv-latinoamerica-sd",
+  "category": "deportes",
+  "country": "",
+  "logo": "https://logo.m3uassets.com/goltv.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/725222.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
  },
  {
   "name": "GolTV Liga HD",
@@ -2142,7 +4988,32 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/683419.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
+ },
+ {
+  "name": "GolTV Liga HD #2",
+  "slug": "goltv-liga-hd-2",
+  "category": "deportes",
+  "country": "Ecuador",
+  "logo": "https://logo.m3uassets.com/goltv.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/683418.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": true
+ },
+ {
+  "name": "H&H",
+  "slug": "h-h",
+  "category": "documentales",
+  "country": "Puerto Rico",
+  "logo": "",
+  "url": "http://iptvgo.cc/live/Will1/Will1/303606.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
  },
  {
   "name": "Hallmark Channel 1 HD",
@@ -2153,7 +5024,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/867935.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "Hallmark Channel 10 HD",
@@ -2164,7 +5036,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/867926.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "Hallmark Channel 11 HD",
@@ -2175,7 +5048,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/867925.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": false
  },
  {
   "name": "Hallmark Channel 12 HD",
@@ -2186,7 +5060,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/867924.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "Hallmark Channel 2 HD",
@@ -2197,7 +5072,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/867934.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "Hallmark Channel 3 HD",
@@ -2208,7 +5084,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/867933.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "Hallmark Channel 4 HD",
@@ -2219,7 +5096,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/867932.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "Hallmark Channel 5 HD",
@@ -2230,7 +5108,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/867931.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "Hallmark Channel 6 HD",
@@ -2241,7 +5120,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/867930.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "Hallmark Channel 7 HD",
@@ -2252,7 +5132,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/867929.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "Hallmark Channel 8 HD",
@@ -2263,7 +5144,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/867928.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "Hallmark Channel 9 HD",
@@ -2274,7 +5156,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/867927.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "Hallmark Channel info HD",
@@ -2285,7 +5168,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/867936.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "HBO",
@@ -2296,7 +5180,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/671045.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "HBO (West) FHD",
@@ -2307,7 +5192,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/716703.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "HBO (West) HD",
@@ -2318,7 +5204,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/716687.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": false
  },
  {
   "name": "HBO 2",
@@ -2329,7 +5216,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/671050.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "HBO 2 FHD",
@@ -2340,7 +5228,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/716702.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "HBO 2 HD",
@@ -2351,7 +5240,44 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/716686.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
+ },
+ {
+  "name": "HBO Carib",
+  "slug": "hbo-carib",
+  "category": "cine",
+  "country": "Puerto Rico",
+  "logo": "https://logo.m3uassets.com/hbo.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/303604.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
+ },
+ {
+  "name": "HBO Caribbean",
+  "slug": "hbo-caribbean",
+  "category": "cine",
+  "country": "Puerto Rico",
+  "logo": "https://logo.m3uassets.com/hbomundicaribbean.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/280193.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
+ },
+ {
+  "name": "HBO East",
+  "slug": "hbo-east",
+  "category": "cine",
+  "country": "Puerto Rico",
+  "logo": "https://logo.m3uassets.com/hbo.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/303857.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
  },
  {
   "name": "HBO Family",
@@ -2362,7 +5288,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/671049.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "HBO Family FHD",
@@ -2373,7 +5300,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/716701.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "HBO Family HD",
@@ -2384,7 +5312,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/716684.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "HBO FHD",
@@ -2395,7 +5324,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/716704.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "HBO HD",
@@ -2406,7 +5336,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/716689.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "HBO Latino",
@@ -2417,7 +5348,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/3158.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "HBO Latino West",
@@ -2428,7 +5360,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/3157.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "HBO Mosaico FHD",
@@ -2439,7 +5372,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/716690.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "HBO Mosaico HD",
@@ -2450,7 +5384,20 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/716676.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
+ },
+ {
+  "name": "HBO Mundi",
+  "slug": "hbo-mundi",
+  "category": "cine",
+  "country": "Argentina",
+  "logo": "https://logo.m3uassets.com/hbomundi.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/671048.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "HBO Mundi FHD",
@@ -2461,7 +5408,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/716692.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": false
  },
  {
   "name": "HBO Mundi HD",
@@ -2472,7 +5420,20 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/716678.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
+ },
+ {
+  "name": "HBO Munla",
+  "slug": "hbo-munla",
+  "category": "cine",
+  "country": "Puerto Rico",
+  "logo": "",
+  "url": "http://iptvgo.cc/live/Will1/Will1/303600.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
  },
  {
   "name": "HBO Plus",
@@ -2483,7 +5444,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/671047.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "HBO Plus FHD",
@@ -2494,7 +5456,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/716693.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "HBO Plus HD",
@@ -2505,7 +5468,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/716679.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": false
  },
  {
   "name": "HBO POP",
@@ -2516,7 +5480,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/671046.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "HBO POP FHD",
@@ -2527,7 +5492,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/716691.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "HBO POP HD",
@@ -2538,7 +5504,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/716677.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "HBO Signature",
@@ -2549,7 +5516,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/671044.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "HBO Signature FHD",
@@ -2560,7 +5528,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/716700.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "HBO Signature HD",
@@ -2571,7 +5540,20 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/716682.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": false
+ },
+ {
+  "name": "HBO West",
+  "slug": "hbo-west",
+  "category": "cine",
+  "country": "Puerto Rico",
+  "logo": "https://logo.m3uassets.com/hbowest.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/303856.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
  },
  {
   "name": "HBO Xtreme",
@@ -2582,7 +5564,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/671043.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": false
  },
  {
   "name": "HBO Xtreme FHD",
@@ -2593,7 +5576,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/716697.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "HBO Xtreme HD",
@@ -2604,7 +5588,32 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/716680.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": false
+ },
+ {
+  "name": "HBO2",
+  "slug": "hbo2",
+  "category": "cine",
+  "country": "Puerto Rico",
+  "logo": "https://logo.m3uassets.com/hbo2.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/303855.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
+ },
+ {
+  "name": "History",
+  "slug": "history",
+  "category": "documentales",
+  "country": "Puerto Rico",
+  "logo": "https://logo.m3uassets.com/history.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/303851.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
  },
  {
   "name": "History 2",
@@ -2615,7 +5624,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/671038.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "History Channel",
@@ -2626,7 +5636,20 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/716631.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
+ },
+ {
+  "name": "HON-Mas Noticias TV",
+  "slug": "hon-mas-noticias-tv",
+  "category": "noticias",
+  "country": "Honduras",
+  "logo": "https://logo.m3uassets.com/4dmasnoticiastv.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/688748.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
  },
  {
   "name": "HTV",
@@ -2637,7 +5660,32 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/671039.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": false
+ },
+ {
+  "name": "IE Radio (TG)",
+  "slug": "ie-radio-tg",
+  "category": "musica",
+  "country": "Puerto Rico",
+  "logo": "",
+  "url": "http://iptvgo.cc/live/Will1/Will1/303962.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
+ },
+ {
+  "name": "Innova FM (Bagua Grande) SDT",
+  "slug": "innova-fm-bagua-grande-sdt",
+  "category": "musica",
+  "country": "Perú",
+  "logo": "https://logo.m3uassets.com/innovafmtv.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/688340.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
  },
  {
   "name": "Investigation Discovery",
@@ -2648,7 +5696,20 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/671034.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
+ },
+ {
+  "name": "Kids90 & Music (SDT)",
+  "slug": "kids90-music-sdt",
+  "category": "infantil",
+  "country": "Chile",
+  "logo": "",
+  "url": "http://iptvgo.cc/live/Will1/Will1/687995.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "Latin A3Cine",
@@ -2659,7 +5720,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/3257.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "Latin adn Noticias",
@@ -2670,7 +5732,20 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/830243.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
+ },
+ {
+  "name": "Latin AMC en español",
+  "slug": "latin-amc-en-espanol",
+  "category": "cine",
+  "country": "EE. UU.",
+  "logo": "https://logo.m3uassets.com/amcenespanol.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/707033.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
  },
  {
   "name": "Latin AZ Cinema",
@@ -2681,7 +5756,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/3250.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "Latin Bandamax",
@@ -2692,7 +5768,20 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/3245.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
+ },
+ {
+  "name": "Latin Cine Clásico",
+  "slug": "latin-cine-clasico",
+  "category": "cine",
+  "country": "EE. UU.",
+  "logo": "https://logo.m3uassets.com/cinelat.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/707067.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
  },
  {
   "name": "Latin Cine Club",
@@ -2703,7 +5792,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/830233.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "Latin Cine de Oro",
@@ -2714,7 +5804,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/830237.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "Latin Cine Estelar",
@@ -2725,7 +5816,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/707072.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "Latin Cine EstrellaTV",
@@ -2736,7 +5828,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/830228.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "Latin Cine Mexicano",
@@ -2747,7 +5840,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/707071.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "Latin Cine Nostalgia",
@@ -2758,7 +5852,20 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/707070.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
+ },
+ {
+  "name": "Latin Cine Retro",
+  "slug": "latin-cine-retro",
+  "category": "cine",
+  "country": "EE. UU.",
+  "logo": "https://logo.m3uassets.com/plutotvcineretro.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/707069.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
  },
  {
   "name": "Latin Cine Romantico",
@@ -2769,7 +5876,44 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/707064.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
+ },
+ {
+  "name": "Latin Cine Vault",
+  "slug": "latin-cine-vault",
+  "category": "cine",
+  "country": "EE. UU.",
+  "logo": "https://logo.m3uassets.com/cinelatino.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/707062.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
+ },
+ {
+  "name": "Latin Cine Vault Classics",
+  "slug": "latin-cine-vault-classics",
+  "category": "cine",
+  "country": "EE. UU.",
+  "logo": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQLYfObIZurdmgdtQSeLWZGvB47XOC7RmbWwg&s",
+  "url": "http://iptvgo.cc/live/Will1/Will1/707061.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
+ },
+ {
+  "name": "Latin Cine Vault Westerns",
+  "slug": "latin-cine-vault-westerns",
+  "category": "cine",
+  "country": "EE. UU.",
+  "logo": "https://logo.m3uassets.com/cinevaultwesterns.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/707060.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
  },
  {
   "name": "Latin Cinema Dinamita",
@@ -2780,7 +5924,20 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/3237.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
+ },
+ {
+  "name": "Latin CINEVAULT",
+  "slug": "latin-cinevault",
+  "category": "cine",
+  "country": "EE. UU.",
+  "logo": "https://logo.m3uassets.com/cinelatino.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/707066.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
  },
  {
   "name": "Latin CNN Noticias",
@@ -2791,7 +5948,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/707008.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "Latin Discovery",
@@ -2802,7 +5960,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/707016.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "Latin Discovery Familia",
@@ -2813,7 +5972,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/3231.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "Latin DP De Pelicula",
@@ -2824,7 +5984,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/3229.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "Latin DP De Pelicula Clasico",
@@ -2835,7 +5996,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/3230.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "Latin Estrella News",
@@ -2846,7 +6008,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/707026.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "Latin FOROtv",
@@ -2857,7 +6020,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/3223.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "Latin Grjngo vs Peliculas Del Oeste",
@@ -2868,7 +6032,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/830176.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "Latin Hallmark en español",
@@ -2879,7 +6044,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/707045.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "Latin HBO Latino",
@@ -2890,7 +6056,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/3217.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "Latin Historia",
@@ -2901,7 +6068,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/830182.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "Latin History en ESPANOL",
@@ -2912,7 +6080,20 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/267603.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
+ },
+ {
+  "name": "Latin Investiga",
+  "slug": "latin-investiga",
+  "category": "documentales",
+  "country": "EE. UU.",
+  "logo": "https://logo.m3uassets.com/investigation.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/707010.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
  },
  {
   "name": "Latin Meganoticias",
@@ -2923,7 +6104,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/707053.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "Latin MTV en español",
@@ -2934,7 +6116,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/707030.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "Latin Nat Geo Mundo",
@@ -2945,7 +6128,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/3207.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "Latin Noticias Telemundo AHORA",
@@ -2956,7 +6140,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/830265.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "Latin RCN Noticias",
@@ -2967,7 +6152,20 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/830250.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
+ },
+ {
+  "name": "Latin Sala de Emergencias Historias Inéditas",
+  "slug": "latin-sala-de-emergencias-historias-ineditas",
+  "category": "documentales",
+  "country": "EE. UU.",
+  "logo": "https://logo.m3uassets.com/prontosocorrohistoriasdeemergencia.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/707015.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
  },
  {
   "name": "Latin Sony Cine",
@@ -2978,7 +6176,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/707050.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "Latin Spectrum Noticias",
@@ -2989,7 +6188,20 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/707046.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
+ },
+ {
+  "name": "Latin Telehit",
+  "slug": "latin-telehit",
+  "category": "musica",
+  "country": "EE. UU.",
+  "logo": "https://upload.wikimedia.org/wikipedia/commons/a/ae/Telehit_logo_2020.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/3190.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "Latin Telemundo Noticias California",
@@ -3000,7 +6212,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/830255.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "Latin Telemundo Noticias Florida",
@@ -3011,7 +6224,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/830254.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "Latin Telemundo Noticias Noreste",
@@ -3022,7 +6236,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/830249.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "Latin Telemundo Noticias Texas",
@@ -3033,7 +6248,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/830251.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "Latin Todo Cine",
@@ -3044,7 +6260,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/830236.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "Latin Zona Investigacion",
@@ -3055,7 +6272,20 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/830181.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
+ },
+ {
+  "name": "Latina Noticias HD",
+  "slug": "latina-noticias-hd",
+  "category": "noticias",
+  "country": "Perú",
+  "logo": "",
+  "url": "http://iptvgo.cc/live/Will1/Will1/688332.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
  },
  {
   "name": "Lifetime",
@@ -3066,7 +6296,20 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/671033.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
+ },
+ {
+  "name": "Lifetime Movie Network",
+  "slug": "lifetime-movie-network",
+  "category": "cine",
+  "country": "Puerto Rico",
+  "logo": "https://logo.m3uassets.com/lifetimemovienetwork.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/303992.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "Lifetime Movies",
@@ -3077,7 +6320,44 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/303836.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": false
+ },
+ {
+  "name": "Lifetime Network",
+  "slug": "lifetime-network",
+  "category": "cine",
+  "country": "Puerto Rico",
+  "logo": "https://logo.m3uassets.com/lifetimenetwork.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/303982.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
+ },
+ {
+  "name": "Lifetime Real Women",
+  "slug": "lifetime-real-women",
+  "category": "cine",
+  "country": "Puerto Rico",
+  "logo": "https://logo.m3uassets.com/lifetimerealwomen.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/303998.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
+ },
+ {
+  "name": "LifetimeLA",
+  "slug": "lifetimela",
+  "category": "cine",
+  "country": "Puerto Rico",
+  "logo": "https://logo.m3uassets.com/lifetime.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/303573.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
  },
  {
   "name": "Love Nature",
@@ -3088,7 +6368,32 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/716639.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
+ },
+ {
+  "name": "Meganoticias (FHD)",
+  "slug": "meganoticias-fhd",
+  "category": "noticias",
+  "country": "Chile",
+  "logo": "https://logo.m3uassets.com/meganoticias.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/687980.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": true
+ },
+ {
+  "name": "Metropolitana del Cuzco (CCTVRadio) HD",
+  "slug": "metropolitana-del-cuzco-cctvradio-hd",
+  "category": "musica",
+  "country": "Perú",
+  "logo": "https://logo.m3uassets.com/metropolitanadelcuzco.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/688327.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
  },
  {
   "name": "Milenio Noticias",
@@ -3099,7 +6404,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/716582.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "MilenioTV UHD",
@@ -3110,7 +6416,20 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/716783.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
+ },
+ {
+  "name": "Millenium 109 FM (Lamas) HD",
+  "slug": "millenium-109-fm-lamas-hd",
+  "category": "musica",
+  "country": "Perú",
+  "logo": "https://logo.m3uassets.com/millenium109fm.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/688325.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
  },
  {
   "name": "MTV",
@@ -3121,7 +6440,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/671029.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "MTV HD",
@@ -3132,7 +6452,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/716606.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "MTV HIT",
@@ -3143,7 +6464,68 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/671030.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
+ },
+ {
+  "name": "MTV Hits",
+  "slug": "mtv-hits",
+  "category": "musica",
+  "country": "Puerto Rico",
+  "logo": "https://logo.m3uassets.com/mtvhits.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/303562.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
+ },
+ {
+  "name": "MTV Live",
+  "slug": "mtv-live",
+  "category": "musica",
+  "country": "Puerto Rico",
+  "logo": "https://logo.m3uassets.com/mtvlive.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/303826.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
+ },
+ {
+  "name": "MTV Más (Ancash) HD",
+  "slug": "mtv-mas-ancash-hd",
+  "category": "musica",
+  "country": "Perú",
+  "logo": "https://logo.m3uassets.com/mtv.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/688324.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
+ },
+ {
+  "name": "Much Music",
+  "slug": "much-music",
+  "category": "musica",
+  "country": "Puerto Rico",
+  "logo": "https://logo.m3uassets.com/muchmusic.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/303561.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
+ },
+ {
+  "name": "Mundo de la Música (Rock)",
+  "slug": "mundo-de-la-musica-rock",
+  "category": "musica",
+  "country": "Chile",
+  "logo": "https://logo.m3uassets.com/mundodelamusica.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/687979.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "MyTime Movie Network HD",
@@ -3154,7 +6536,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/716782.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "N+ Foro",
@@ -3165,7 +6548,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/7819.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "NAT GEO",
@@ -3176,7 +6560,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/671026.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "NAT GEO Kids",
@@ -3187,7 +6572,20 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/671027.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": false
+ },
+ {
+  "name": "Nat Geo Wild",
+  "slug": "nat-geo-wild",
+  "category": "documentales",
+  "country": "Puerto Rico",
+  "logo": "https://logo.m3uassets.com/natgeowild.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/303968.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
  },
  {
   "name": "Netflix Premiere 1",
@@ -3198,7 +6596,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/271178.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "Netflix Premiere 10",
@@ -3209,7 +6608,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/271169.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "Netflix Premiere 11",
@@ -3220,7 +6620,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/271168.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "Netflix Premiere 12",
@@ -3231,7 +6632,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/271167.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "Netflix Premiere 13",
@@ -3242,7 +6644,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/271166.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "Netflix Premiere 2",
@@ -3253,7 +6656,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/271177.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "Netflix Premiere 3",
@@ -3264,7 +6668,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/271176.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "Netflix Premiere 4",
@@ -3275,7 +6680,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/271175.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "Netflix Premiere 5",
@@ -3286,7 +6692,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/271174.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "Netflix Premiere 6",
@@ -3297,7 +6704,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/271173.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "Netflix Premiere 7",
@@ -3308,7 +6716,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/271172.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "Netflix Premiere 8",
@@ -3319,7 +6728,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/271171.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "Netflix Premiere 9",
@@ -3330,7 +6740,32 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/271170.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
+ },
+ {
+  "name": "News 18",
+  "slug": "news-18",
+  "category": "noticias",
+  "country": "Puerto Rico",
+  "logo": "https://logo.m3uassets.com/news18.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/304084.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
+ },
+ {
+  "name": "NICK",
+  "slug": "nick",
+  "category": "infantil",
+  "country": "Puerto Rico",
+  "logo": "https://logo.m3uassets.com/nick.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/303555.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
  },
  {
   "name": "Nick HD",
@@ -3341,7 +6776,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/670976.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "Nick Jr",
@@ -3352,7 +6788,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/716618.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "Nickelodeon",
@@ -3363,7 +6800,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/716617.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "Noticias HD",
@@ -3374,7 +6812,20 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/688141.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
+ },
+ {
+  "name": "Opinión SUR Niños (SDT)",
+  "slug": "opinion-sur-ninos-sdt",
+  "category": "infantil",
+  "country": "Chile",
+  "logo": "https://logo.m3uassets.com/opinionsur.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/688034.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
  },
  {
   "name": "City · Univision 20 WSDW-LD",
@@ -3385,7 +6836,20 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/832019.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
+ },
+ {
+  "name": "PENIEL Musical (HD)",
+  "slug": "peniel-musical-hd",
+  "category": "musica",
+  "country": "Guatemala",
+  "logo": "https://logo.m3uassets.com/penielmusical.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/688676.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
  },
  {
   "name": "PeruvianRadio TV SD",
@@ -3396,7 +6860,44 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/688313.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
+ },
+ {
+  "name": "Power 106 FM",
+  "slug": "power-106-fm",
+  "category": "musica",
+  "country": "Puerto Rico",
+  "logo": "https://logo.m3uassets.com/247power.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/303809.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
+ },
+ {
+  "name": "Primavera 15 Radiotelevisión (Moquegua) HD",
+  "slug": "primavera-15-radiotelevision-moquegua-hd",
+  "category": "musica",
+  "country": "Perú",
+  "logo": "https://logo.m3uassets.com/primavera15.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/688309.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": true
+ },
+ {
+  "name": "Pura Noticias (UHD)",
+  "slug": "pura-noticias-uhd",
+  "category": "noticias",
+  "country": "Chile",
+  "logo": "https://logo.m3uassets.com/puranoticiatv.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/688025.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "Quiero Musica HD",
@@ -3407,7 +6908,440 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/671016.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
+ },
+ {
+  "name": "Radio 90.5 (90.5 FM) (TG)",
+  "slug": "radio-90-5-90-5-fm-tg",
+  "category": "musica",
+  "country": "Puerto Rico",
+  "logo": "",
+  "url": "http://iptvgo.cc/live/Will1/Will1/303934.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
+ },
+ {
+  "name": "Radio Akash Vani 106.5 FM (106.5 FM) (TG)",
+  "slug": "radio-akash-vani-106-5-fm-106-5-fm-tg",
+  "category": "musica",
+  "country": "Puerto Rico",
+  "logo": "",
+  "url": "http://iptvgo.cc/live/Will1/Will1/303953.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
+ },
+ {
+  "name": "Radio Heartbeat (104.1 FM) (TG)",
+  "slug": "radio-heartbeat-104-1-fm-tg",
+  "category": "musica",
+  "country": "Puerto Rico",
+  "logo": "",
+  "url": "http://iptvgo.cc/live/Will1/Will1/303949.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
+ },
+ {
+  "name": "Radio IE (TG)",
+  "slug": "radio-ie-tg",
+  "category": "musica",
+  "country": "Puerto Rico",
+  "logo": "",
+  "url": "http://iptvgo.cc/live/Will1/Will1/303959.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
+ },
+ {
+  "name": "Radio Isaac [The Promise] (98.1 Fm) (TG)",
+  "slug": "radio-isaac-the-promise-98-1-fm-tg",
+  "category": "musica",
+  "country": "Puerto Rico",
+  "logo": "",
+  "url": "http://iptvgo.cc/live/Will1/Will1/303946.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
+ },
+ {
+  "name": "Radio Jaagriti (102.7 FM) (TG)",
+  "slug": "radio-jaagriti-102-7-fm-tg",
+  "category": "musica",
+  "country": "Puerto Rico",
+  "logo": "",
+  "url": "http://iptvgo.cc/live/Will1/Will1/303944.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
+ },
+ {
+  "name": "Radio More FM (104.7 FM) (TG)",
+  "slug": "radio-more-fm-104-7-fm-tg",
+  "category": "musica",
+  "country": "Puerto Rico",
+  "logo": "",
+  "url": "http://iptvgo.cc/live/Will1/Will1/303950.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
+ },
+ {
+  "name": "Radio Music 97 (97.1 FM) (TG)",
+  "slug": "radio-music-97-97-1-fm-tg",
+  "category": "musica",
+  "country": "Puerto Rico",
+  "logo": "",
+  "url": "http://iptvgo.cc/live/Will1/Will1/303942.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
+ },
+ {
+  "name": "Radio Music for Life (107.7 FM) (TG)",
+  "slug": "radio-music-for-life-107-7-fm-tg",
+  "category": "musica",
+  "country": "Puerto Rico",
+  "logo": "",
+  "url": "http://iptvgo.cc/live/Will1/Will1/303954.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
+ },
+ {
+  "name": "Radio Next FM (99.1 FM) (TG)",
+  "slug": "radio-next-fm-99-1-fm-tg",
+  "category": "musica",
+  "country": "Puerto Rico",
+  "logo": "",
+  "url": "http://iptvgo.cc/live/Will1/Will1/303947.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
+ },
+ {
+  "name": "Radio Power (102.1 FM) (TG)",
+  "slug": "radio-power-102-1-fm-tg",
+  "category": "musica",
+  "country": "Puerto Rico",
+  "logo": "",
+  "url": "http://iptvgo.cc/live/Will1/Will1/303948.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
+ },
+ {
+  "name": "Radio Pulse (89.5 FM) (TG)",
+  "slug": "radio-pulse-89-5-fm-tg",
+  "category": "musica",
+  "country": "Puerto Rico",
+  "logo": "",
+  "url": "http://iptvgo.cc/live/Will1/Will1/303956.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
+ },
+ {
+  "name": "Radio Real (TG)",
+  "slug": "radio-real-tg",
+  "category": "musica",
+  "country": "Puerto Rico",
+  "logo": "",
+  "url": "http://iptvgo.cc/live/Will1/Will1/303955.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
+ },
+ {
+  "name": "Radio San Borja TV HD",
+  "slug": "radio-san-borja-tv-hd",
+  "category": "musica",
+  "country": "Perú",
+  "logo": "https://logo.m3uassets.com/radiosanborjatv.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/688304.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
+ },
+ {
+  "name": "Radio Sangeet (106.1 FM) (TG)",
+  "slug": "radio-sangeet-106-1-fm-tg",
+  "category": "musica",
+  "country": "Puerto Rico",
+  "logo": "https://logo.iptveditor.com/radiosangeetmala.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/303952.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
+ },
+ {
+  "name": "Radio Sky (99.5 FM) (TG)",
+  "slug": "radio-sky-99-5-fm-tg",
+  "category": "musica",
+  "country": "Puerto Rico",
+  "logo": "",
+  "url": "http://iptvgo.cc/live/Will1/Will1/303943.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
+ },
+ {
+  "name": "Radio Slam (100.5 FM) (TG)",
+  "slug": "radio-slam-100-5-fm-tg",
+  "category": "musica",
+  "country": "Puerto Rico",
+  "logo": "",
+  "url": "http://iptvgo.cc/live/Will1/Will1/303936.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
+ },
+ {
+  "name": "Radio Star 947 (94.7 FM) (TG)",
+  "slug": "radio-star-947-94-7-fm-tg",
+  "category": "musica",
+  "country": "Puerto Rico",
+  "logo": "",
+  "url": "http://iptvgo.cc/live/Will1/Will1/303940.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
+ },
+ {
+  "name": "Radio Sweet FM (100.1 FM) (TG)",
+  "slug": "radio-sweet-fm-100-1-fm-tg",
+  "category": "musica",
+  "country": "Puerto Rico",
+  "logo": "",
+  "url": "http://iptvgo.cc/live/Will1/Will1/303932.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
+ },
+ {
+  "name": "Radio Taj 92.3 (92.3 FM) (TG)",
+  "slug": "radio-taj-92-3-92-3-fm-tg",
+  "category": "musica",
+  "country": "Puerto Rico",
+  "logo": "",
+  "url": "http://iptvgo.cc/live/Will1/Will1/303937.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
+ },
+ {
+  "name": "Radio Talk City (91.1 FM) (TG)",
+  "slug": "radio-talk-city-91-1-fm-tg",
+  "category": "musica",
+  "country": "Puerto Rico",
+  "logo": "",
+  "url": "http://iptvgo.cc/live/Will1/Will1/303935.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
+ },
+ {
+  "name": "Radio Tambrin (92.7 FM) (TG)",
+  "slug": "radio-tambrin-92-7-fm-tg",
+  "category": "musica",
+  "country": "Puerto Rico",
+  "logo": "",
+  "url": "http://iptvgo.cc/live/Will1/Will1/303938.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
+ },
+ {
+  "name": "Radio TDG (TG)",
+  "slug": "radio-tdg-tg",
+  "category": "musica",
+  "country": "Puerto Rico",
+  "logo": "",
+  "url": "http://iptvgo.cc/live/Will1/Will1/303958.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
+ },
+ {
+  "name": "Radio Televisión FHD",
+  "slug": "radio-television-fhd",
+  "category": "musica",
+  "country": "Bolivia",
+  "logo": "https://i0.wp.com/univalletelevision.com/wp-content/uploads/2022/06/282564259_10158977843387405_6403480060241523290_n.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/688203.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
+ },
+ {
+  "name": "Radio Tendencias FHD",
+  "slug": "radio-tendencias-fhd",
+  "category": "musica",
+  "country": "Perú",
+  "logo": "https://logo.m3uassets.com/radiotvtendencias.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/688301.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
+ },
+ {
+  "name": "Radio TV Ideal 2# HD",
+  "slug": "radio-tv-ideal-2-hd",
+  "category": "musica",
+  "country": "Honduras",
+  "logo": "https://logo.m3uassets.com/radioideal.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/688716.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": true
+ },
+ {
+  "name": "Radio TV Juanjui SDT",
+  "slug": "radio-tv-juanjui-sdt",
+  "category": "musica",
+  "country": "Perú",
+  "logo": "https://logo.m3uassets.com/radiotvjuanjui.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/688303.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": true
+ },
+ {
+  "name": "Radio Vibe CT (105.1 FM) (TG)",
+  "slug": "radio-vibe-ct-105-1-fm-tg",
+  "category": "musica",
+  "country": "Puerto Rico",
+  "logo": "",
+  "url": "http://iptvgo.cc/live/Will1/Will1/303951.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
+ },
+ {
+  "name": "Radio VOC - Voice Of The Caribbean (TG)",
+  "slug": "radio-voc-voice-of-the-caribbean-tg",
+  "category": "musica",
+  "country": "Puerto Rico",
+  "logo": "",
+  "url": "http://iptvgo.cc/live/Will1/Will1/303960.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
+ },
+ {
+  "name": "Radio Wack (90.1 FM) (TG)",
+  "slug": "radio-wack-90-1-fm-tg",
+  "category": "musica",
+  "country": "Puerto Rico",
+  "logo": "",
+  "url": "http://iptvgo.cc/live/Will1/Will1/303933.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
+ },
+ {
+  "name": "Radio WEFM (96.1 FM) (TG)",
+  "slug": "radio-wefm-96-1-fm-tg",
+  "category": "musica",
+  "country": "Puerto Rico",
+  "logo": "",
+  "url": "http://iptvgo.cc/live/Will1/Will1/303941.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
+ },
+ {
+  "name": "Radio WIN 101 (TG)",
+  "slug": "radio-win-101-tg",
+  "category": "musica",
+  "country": "Puerto Rico",
+  "logo": "",
+  "url": "http://iptvgo.cc/live/Will1/Will1/303957.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
+ },
+ {
+  "name": "RadioInka (Abancay) FHD",
+  "slug": "radioinka-abancay-fhd",
+  "category": "musica",
+  "country": "Perú",
+  "logo": "https://logo.m3uassets.com/radioinkatv.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/688254.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": true
+ },
+ {
+  "name": "RadioTV Turbo MIX (Yurimaguas) FHD",
+  "slug": "radiotv-turbo-mix-yurimaguas-fhd",
+  "category": "musica",
+  "country": "Perú",
+  "logo": "",
+  "url": "http://iptvgo.cc/live/Will1/Will1/688302.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
+ },
+ {
+  "name": "RED+ Noticias",
+  "slug": "red-noticias",
+  "category": "noticias",
+  "country": "Colombia",
+  "logo": "https://es.wikipedia.org/wiki/Red%2B#/media/Archivo:Red+_2018_logo.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/841862.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
+ },
+ {
+  "name": "Reforma TV 4K (Religión)",
+  "slug": "reforma-tv-4k-religion",
+  "category": "religion",
+  "country": "Venezuela",
+  "logo": "https://logo.m3uassets.com/reformatv.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/688460.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
  },
  {
   "name": "SEO TV Películas HD",
@@ -3418,7 +7352,20 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/688209.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
+ },
+ {
+  "name": "SKY News",
+  "slug": "sky-news",
+  "category": "noticias",
+  "country": "Puerto Rico",
+  "logo": "https://logo.m3uassets.com/skynews.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/303529.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
  },
  {
   "name": "Sony Channel FHD",
@@ -3429,7 +7376,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/716669.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "Sony Movies",
@@ -3440,7 +7388,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/841851.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": false
  },
  {
   "name": "Sony Movies FHD",
@@ -3451,7 +7400,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/716667.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "Space",
@@ -3462,7 +7412,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/841852.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": false
  },
  {
   "name": "Space FHD",
@@ -3473,7 +7424,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/716665.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "Star Channel",
@@ -3484,7 +7436,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/671010.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "STAR Channel FHD",
@@ -3495,7 +7448,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/716664.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "Star Cinema FHD",
@@ -3506,7 +7460,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/716663.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "Studio Universal",
@@ -3517,7 +7472,20 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/671008.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
+ },
+ {
+  "name": "TBN Enlace",
+  "slug": "tbn-enlace",
+  "category": "religion",
+  "country": "Puerto Rico",
+  "logo": "https://logo.m3uassets.com/tbnenlace.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/303517.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
  },
  {
   "name": "Telefe Noticias HD",
@@ -3528,7 +7496,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/671005.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "Telehit Música",
@@ -3539,7 +7508,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/716604.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "Telemundo Noticias HD",
@@ -3550,7 +7520,20 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/716763.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
+ },
+ {
+  "name": "Teleradio America 45",
+  "slug": "teleradio-america-45",
+  "category": "musica",
+  "country": "Rep. Dominicana",
+  "logo": "https://cdn-radiotime-logos.tunein.com/s126001g.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/688633.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "TN Noticias",
@@ -3561,7 +7544,32 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/671000.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
+ },
+ {
+  "name": "TNO Radio",
+  "slug": "tno-radio",
+  "category": "musica",
+  "country": "Venezuela",
+  "logo": "https://logo.m3uassets.com/tnoradio.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/688477.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
+ },
+ {
+  "name": "TNT",
+  "slug": "tnt",
+  "category": "cine",
+  "country": "Puerto Rico",
+  "logo": "https://logo.m3uassets.com/tnt.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/304073.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
  },
  {
   "name": "TNT FHD",
@@ -3572,7 +7580,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/716658.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "TNT HD",
@@ -3583,7 +7592,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/7701.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "TNT Novelas",
@@ -3594,7 +7604,32 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/670996.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": false
+ },
+ {
+  "name": "TNT Novelas FHD",
+  "slug": "tnt-novelas-fhd",
+  "category": "cine",
+  "country": "México",
+  "logo": "https://logo.m3uassets.com/tnt.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/716657.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
+ },
+ {
+  "name": "TNT Novelas HD",
+  "slug": "tnt-novelas-hd",
+  "category": "cine",
+  "country": "México",
+  "logo": "https://logo.m3uassets.com/tntnovelas.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/7700.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
  },
  {
   "name": "TNT Series",
@@ -3605,7 +7640,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/670998.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "TNT Series FHD",
@@ -3616,7 +7652,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/716655.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "TNT Series HD",
@@ -3627,7 +7664,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/716656.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": false
  },
  {
   "name": "Todo Noticias HD",
@@ -3638,7 +7676,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/670995.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "Tooncast",
@@ -3649,7 +7688,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/670994.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
  },
  {
   "name": "Tooncast HD",
@@ -3660,7 +7700,32 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/716614.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
+ },
+ {
+  "name": "Top FM TV (Atalaya) SD",
+  "slug": "top-fm-tv-atalaya-sd",
+  "category": "musica",
+  "country": "Perú",
+  "logo": "",
+  "url": "http://iptvgo.cc/live/Will1/Will1/688281.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": true
+ },
+ {
+  "name": "Travel Channel",
+  "slug": "travel-channel",
+  "category": "documentales",
+  "country": "Puerto Rico",
+  "logo": "https://logo.m3uassets.com/travelchannel.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/304024.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
  },
  {
   "name": "TV Perú Noticias HD",
@@ -3671,7 +7736,8 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/688400.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": false
  },
  {
   "name": "Ultra Cine HD",
@@ -3682,7 +7748,32 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/716755.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
+ },
+ {
+  "name": "UNIANDES Radio TV HD",
+  "slug": "uniandes-radio-tv-hd",
+  "category": "musica",
+  "country": "Ecuador",
+  "logo": "https://logo.m3uassets.com/uniandestv.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/683412.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": true
+ },
+ {
+  "name": "Universal Kids",
+  "slug": "universal-kids",
+  "category": "infantil",
+  "country": "Puerto Rico",
+  "logo": "https://logo.m3uassets.com/universalkids.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/303520.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
  },
  {
   "name": "Univision Noticias",
@@ -3693,6 +7784,103 @@
   "url": "http://iptvgo.cc/live/Will1/Will1/3390.m3u8",
   "ua": "",
   "ref": "",
-  "unverified": false
+  "unverified": true,
+  "playlistOk": true
+ },
+ {
+  "name": "Vintage Musica TV HD",
+  "slug": "vintage-musica-tv-hd",
+  "category": "musica",
+  "country": "Costa Rica",
+  "logo": "https://www.qmusica.tv/img/logo_avatar.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/688515.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": true
+ },
+ {
+  "name": "Visión Noticias Perú (VNP) HD",
+  "slug": "vision-noticias-peru-vnp-hd",
+  "category": "noticias",
+  "country": "Perú",
+  "logo": "https://logo.m3uassets.com/univisionnoticias.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/688263.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
+ },
+ {
+  "name": "Visión Noticias VNP FHD",
+  "slug": "vision-noticias-vnp-fhd",
+  "category": "noticias",
+  "country": "Perú",
+  "logo": "https://logo.m3uassets.com/univisionnoticias.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/688278.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
+ },
+ {
+  "name": "VNP TV (Noticias) SDT",
+  "slug": "vnp-tv-noticias-sdt",
+  "category": "noticias",
+  "country": "Perú",
+  "logo": "https://pbs.twimg.com/profile_images/1422217356932222981/7x6h0HiY_400x400.jpg",
+  "url": "http://iptvgo.cc/live/Will1/Will1/688383.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
+ },
+ {
+  "name": "Voz de Poder (HD)",
+  "slug": "voz-de-poder-hd",
+  "category": "religion",
+  "country": "Chile",
+  "logo": "",
+  "url": "http://iptvgo.cc/live/Will1/Will1/687935.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": true
+ },
+ {
+  "name": "Voz de Poder Televisión",
+  "slug": "voz-de-poder-television",
+  "category": "religion",
+  "country": "Chile",
+  "logo": "https://4.bp.blogspot.com/-FBrwdKFc0nA/V_hKp2bmwNI/AAAAAAAAA4Q/yTl6it4C6QcXJ4SB8S21NSrwZ8sifqTjgCLcB/s1600/V%25C3%25ADa%2BX%2B%25281994%2529.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/688044.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
+ },
+ {
+  "name": "Zee Cinema",
+  "slug": "zee-cinema",
+  "category": "cine",
+  "country": "Puerto Rico",
+  "logo": "https://logo.m3uassets.com/zeecinema.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/303772.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
+ },
+ {
+  "name": "Zol FM",
+  "slug": "zol-fm",
+  "category": "musica",
+  "country": "Rep. Dominicana",
+  "logo": "https://mytuner.global.ssl.fastly.net/media/tvos_radios/Ubk7TuBu8T.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/688622.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
  }
 ]

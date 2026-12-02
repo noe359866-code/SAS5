@@ -65,4 +65,17 @@ describe('liveChannelFilter: descarte de canales malos', () => {
     assert.equal(isValidHlsManifest('#EXTM3U\n#EXT-X-VERSION:3\n'), false);
     assert.equal(isValidHlsManifest('<html>404 Not Found</html>'), false);
   });
+
+  test('una playlist truncada por la lectura acotada cuenta si ya anuncia entradas', () => {
+    // La sonda lee solo los primeros bytes: puede no llegar a la primera URI.
+    assert.equal(isValidHlsManifest('#EXTM3U\n#EXT-X-VERSION:3\n#EXT-X-TARGETDURATION:6\n#EXTINF:6.0,'), true);
+    assert.equal(isValidHlsManifest('#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=2000000,RESOLUTION=1280x720'), true);
+    assert.equal(isValidHlsManifest('#EXTM3U\n#EXT-X-PART:DURATION=1.0,URI="seg1.mp4"'), true);
+    // Un manifiesto con BOM (algunos paneles lo añaden) también vale.
+    assert.equal(isValidHlsManifest('\uFEFF#EXTM3U\n#EXTINF:6,\nseg1.ts\n'), true);
+    // Pero una playlist vacía de verdad (solo MAP, sin segmentos) no es una emisión.
+    assert.equal(isValidHlsManifest('#EXTM3U\n#EXT-X-VERSION:6\n#EXT-X-MAP:URI="init.mp4"\n#EXT-X-ENDLIST\n'), false);
+    assert.equal(isValidHlsManifest('#EXTM3U\n#EXT-X-ENDLIST\n'), false);
+    assert.equal(isValidHlsManifest(''), false);
+  });
 });

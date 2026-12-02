@@ -482,13 +482,13 @@ describe('SpinFlix (spinoff.link/pelis/): películas, series y anime', () => {
       assert.match(serieRes.streams[0].title, /📺 Power Rangers · T1 · Ep\. 1/);
       assert.match(serieRes.streams[0].title, /Opción 1/);
       assert.ok(serieRes.streams.some((s) => s.name === '720p HD\n⚡ MP4 · Lat' && s.url === okMp4 && /MP4 Directo/.test(s.title)));
-      assert.ok(serieRes.streams.some((s) => s.name === 'HD\n▶ HLS · Sub' && /master\.m3u8/.test(s.url)));
+      assert.ok(serieRes.streams.some((s) => s.name === 'Auto\n▶ HLS · Sub' && /master\.m3u8/.test(s.url)));
       assert.ok(serieRes.streams.some((s) => s.infoHash === btHash && s.name === '1080p FHD\n🧲 P2P · Dual' && /Torrent P2P/.test(s.title)));
 
       const animeRes = await core.handleStream('series', 'spfx:anime:solo-leveling-2024:1:1');
       for (const s of animeRes.streams) assertNoProviderLeak(s);
-      assert.ok(animeRes.streams.some((s) => s.name === 'HD\n⚡ MP4 · Lat' && s.url === mp4UploadVideo && /⛩️ Solo Leveling · T1 · Ep\. 1/.test(s.title)));
-      assert.ok(animeRes.streams.some((s) => s.name === 'HD\n▶ HLS · Lat' && s.url === zillaHls && /HLS Streaming/.test(s.title)));
+      assert.ok(animeRes.streams.some((s) => s.name === 'Auto\n⚡ MP4 · Lat' && s.url === mp4UploadVideo && /⛩️ Solo Leveling · T1 · Ep\. 1/.test(s.title)));
+      assert.ok(animeRes.streams.some((s) => s.name === 'Auto\n▶ HLS · Lat' && s.url === zillaHls && /HLS Streaming/.test(s.title)));
     });
   });
 });

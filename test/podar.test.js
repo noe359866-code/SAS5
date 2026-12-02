@@ -33,7 +33,7 @@ function configure(extra = {}) {
   config.reload({
     SUPABASE_URL: 'https://ejemplo.supabase.co',
     SUPABASE_ANON_KEY: 'anon-de-prueba',
-    SUPABASE_SECRET_KEY: 'sb_secret_de_prueba',
+    SUPABASE_SECRET_KEY: 'sb_secret_x',
     ...extra,
   });
 }
@@ -103,7 +103,7 @@ test('el borrado lleva el filtro del bot y devuelve lo que borró', async (t) =>
   assert.match(borrado.url, /status=eq\.rejected/);
   assert.match(borrado.url, /moderated_kind=eq\.bot/);
   assert.equal(borrado.options.headers.Prefer, 'count=exact');
-  assert.equal(borrado.options.headers.apikey, 'sb_secret_de_prueba',
+  assert.equal(borrado.options.headers.apikey, 'sb_secret_x',
     'el borrado usa la clave secreta, nunca la pública');
 });
 

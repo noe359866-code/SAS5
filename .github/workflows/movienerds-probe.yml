@@ -1,0 +1,23 @@
+name: Sonda MovieNerds
+on:
+  push:
+    branches: ['arena/**']
+    paths:
+      - '.github/workflows/movienerds-probe.yml'
+      - 'scripts/movienerds-probe.mjs'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - name: Inicio de diagnóstico
+        run: echo "Sonda de MovieNerds en GitHub Actions"
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Consultar película y episodio sin publicar URLs
+        run: node scripts/movienerds-probe.mjs

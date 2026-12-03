@@ -31,10 +31,9 @@ jobs:
       - name: Pruebas de los adaptadores (sin red)
         run: node --test test/siteExtractors.test.js test/mediaParse.test.js
       - name: Adaptadores contra los sitios reales
-        # `--json` escribe también `.probe/sites-live.{json,md}`, que es lo que
-        # devuelve a la rama el paso siguiente: sin él la medición solo queda en
-        # el log del runner y se pierde en cuanto caduca.
-        run: node scripts/sites-live.js ${{ inputs.providers }} --json
+        # La sonda escribe Markdown y JSON desde las mismas filas; el siguiente
+        # paso debe versionar ambos para conservar un par comparable.
+        run: node scripts/sites-live.js ${{ inputs.providers }}
       - name: Alcance de episodios (One Piece hasta el último cap)
         run: node scripts/anime-reach-probe.mjs || true
       - name: Buscador crudo de películas (títulos que no aparecen)
@@ -49,7 +48,7 @@ jobs:
           # material de diagnóstico y no tienen por qué viajar en el PR. `-f`
           # porque `.probe/` está en .gitignore; el push va por refspec
           # explícita para que funcione también con el checkout en HEAD separado.
-          git add -f .probe/sites-live.md .probe/anime-reach.md .probe/movies-reach.md 2>/dev/null || true
+          git add -f .probe/sites-live.md .probe/sites-live.json .probe/anime-reach.md .probe/movies-reach.md 2>/dev/null || true
           git diff --cached --quiet || git commit -m "sonda: adaptadores de sitios $(date -u +%FT%TZ) [skip ci]"
           # La sonda de descubrimiento empuja cada pocos minutos: sin rebasar,
           # el push de este job se rechazaba en silencio y el resumen se perdía.

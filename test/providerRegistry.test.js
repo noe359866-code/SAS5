@@ -42,6 +42,19 @@ test('la sonda comparable incluye MovieNerds desde el registro activo', () => {
   assert.match(probe, /const REGISTRY = \['fanpelis', 'spinflix', 'movienerds'\]/);
   assert.match(probe, /sites-live\.json/);
   assert.match(probe, /sites-live\.md/);
+  assert.match(probe, /TMDB consultado/);
+  const controls = probe.split('const CONTROLS = [')[1].split('\n];')[0];
+  const controlCount = [...controls.matchAll(/\{ type: '(?:movie|series)'/g)].length;
+  const tmdbControlCount = [...controls.matchAll(/\btmdb:\s*\d+/g)].length;
+  assert.equal(controlCount, 18, 'la matriz amplia mantiene 18 controles estables');
+  assert.equal(tmdbControlCount, controlCount,
+    'cada control lleva TMDB para que MovieNerds no tenga filas no medidas');
+
+  const workflow = fs.readFileSync(path.join(__dirname, '..', '.github', 'workflows', 'sites-live.yml'), 'utf8');
+  assert.match(workflow, /git add -f[^\n]*\.probe\/sites-live\.md[^\n]*\.probe\/sites-live\.json/,
+    'el workflow persiste ambos formatos de la misma ejecución');
+  assert.doesNotMatch(workflow, /sites-live\.js .*--json/,
+    'el generador ya escribe el par y no depende de una bandera sin efecto');
 });
 
 test('cada opción VOD del configurador tiene una ruta en el fan-out ejecutado', () => {

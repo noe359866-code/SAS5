@@ -51,6 +51,21 @@ test('Pomfy está registrada en las cuatro listas, en su grupo y con sus idiomas
   assert.equal(streams.PROVIDER_NAMES.pomfy, 'Pomfy (dublado PT-BR)');
 });
 
+test('Pelis182 está registrado como fuente en español latino sin reproductor Vimeos', () => {
+  assert.ok(streams.PROVIDER_KEYS.includes('pelis182'));
+  assert.equal(typeof streams.SEARCHERS.pelis182, 'function');
+  assert.deepEqual(choice.PROVIDER_LANGUAGES.pelis182, ['lat']);
+  assert.ok(core.STREAM_PROVIDERS_LIST.includes('pelis182'));
+  const entry = userConfig.VOD_PROVIDERS.find((provider) => provider.key === 'pelis182');
+  assert.equal(entry.group, 'otros');
+  assert.equal(streams.PROVIDER_NAMES.pelis182, 'Pelis182');
+  const spinoff = fs.readFileSync(path.join(__dirname, '..', 'lib', 'spinoffAddon.js'), 'utf8');
+  assert.match(spinoff, /searchPelis182\(effectiveResolved\.title/, 'la fuente participa en el fan-out real del addon');
+  const adapter = fs.readFileSync(path.join(__dirname, '..', 'lib', 'sites', 'pelis182.js'), 'utf8');
+  assert.match(adapter, /paulinito\.com/i);
+  assert.doesNotMatch(adapter, /vimeos?\.net/i, 'el adaptador no abre Vimeos/Vimeus');
+});
+
 test('el portugués es un idioma del addon: se reconoce, se filtra y se puede preferir', () => {
   assert.ok(choice.LANGUAGES.includes('pt'), 'sin «pt» un enlace doblado se descartaría siempre');
   assert.deepEqual(choice.hitLanguages({ audioLabel: 'Dublado' }), ['pt']);

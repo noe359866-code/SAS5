@@ -3,12 +3,15 @@
 
 // Live probe for the Pelis182 adapter. It deliberately logs only provider,
 // host, format, and status—not media URLs or signed query parameters.
-const fs = require('node:fs');
-const { searchPelis182 } = require('../lib/sites/pelis182');
-const { UA } = require('../lib/extractors');
+import fs from 'node:fs';
+import { createRequire } from 'node:module';
+
+const require = createRequire(import.meta.url);
+const { searchPelis182 } = require('../lib/sites/pelis182.js');
+const { UA } = require('../lib/extractors.js');
 
 const samples = [
-  { title: 'Street Fighter', year: 2026, mediaType: 'movie' },
+  { title: 'La caída de la ballena', mediaType: 'movie' },
   { title: 'Black Mirror', year: 2025, mediaType: 'series', season: 7, episode: 1 },
 ];
 

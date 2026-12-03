@@ -8,6 +8,8 @@ const { pathToFileURL } = require('node:url');
 const cache = require('../lib/cache');
 const config = require('../lib/config');
 const core = require('../lib/core');
+const userConfig = require('../lib/userConfig');
+const spinoff = require('../lib/spinoffAddon');
 const { languageToken } = require('../lib/spinflix');
 
 const API_BASE = 'https://lamoviebot.tvymas.workers.dev';
@@ -51,6 +53,84 @@ describe('SpinFlix (spinoff.link/pelis/): películas, series y anime', () => {
   beforeEach(() => {
     cache.deletePrefix('');
     config.reload({});
+  });
+
+  test('la selección vacía no hace consultas y un nicho opt-in solo consulta su propio sitio', async (t) => {
+    t.after(() => config.reload({}));
+    const cfg = userConfig.normalize({ providers: [] });
+    const resolved = { title: 'Serie de prueba', mediaType: 'series', season: 1, episode: 1 };
+
+    await withMockFetch({}, async (calls) => {
+      assert.deepEqual(await spinoff.fanOutSecondaryProviders(resolved, null, null, { cfg }), []);
+      assert.deepEqual(calls, [], 'no debe consultar y después filtrar las fuentes apagadas');
+    });
+
+    config.reload({});
+    const nicheCfg = userConfig.normalize({ providers: ['seriesbl'] });
+    await withMockFetch({}, async (calls) => {
+      assert.deepEqual(await spinoff.fanOutSecondaryProviders(resolved, null, null, { cfg: nicheCfg }), []);
+      assert.ok(calls.length > 0, 'la fuente seleccionada sí se consulta');
+      assert.ok(calls.every((raw) => new URL(raw).hostname === 'seriesbl.net'),
+        'no se lanzan búsquedas en proveedores desmarcados');
+    });
+  });
+
+  test('el allowlist de despliegue también limita el fan-out real', (t) => {
+    t.after(() => config.reload({}));
+    const cfg = userConfig.normalize({ providers: ['spinflix', 'seriesbl', 'fuegocine'] });
+
+    config.reload({ STREAM_PROVIDERS: 'spinflix,seriesbl' });
+    assert.deepEqual(spinoff.activeVodProviders(cfg), ['spinflix', 'seriesbl']);
+    config.reload({ STREAM_PROVIDERS: 'off' });
+    assert.deepEqual(spinoff.activeVodProviders(cfg), []);
+    config.reload({ STREAM_PROVIDERS: 'retired-provider' });
+    assert.deepEqual(spinoff.activeVodProviders(cfg), ['spinflix', 'seriesbl', 'fuegocine'],
+      'un allowlist viejo sin claves vigentes conserva el fallback histórico');
+  });
+
+  test('una ruta ID de SpinFlix no consulta SpinFlix si la fuente está desmarcada', async () => {
+    const cfg = userConfig.normalize({ providers: ['allcalidad'] });
+    await withMockFetch({}, async (calls) => {
+      const result = await spinoff.handleSpinFlixStream('movie', 'spfx:pelicula:film-2020', cfg);
+      assert.deepEqual(result.streams, []);
+      assert.deepEqual(calls, [], 'ni el slug ni su ficha se leen desde SpinFlix cuando está desmarcada');
+    });
+  });
+
+  test('MovieNerds es opt-in, exige TMDB y se normaliza solo en el fan-out', async (t) => {
+    t.after(() => config.reload({}));
+    const { resetKeyCache } = require('../lib/sites/movienerds');
+    resetKeyCache();
+    const routes = {
+      '/': () => new Response('<script src="/assets/index-abc123.js"></script>', {
+        status: 200, headers: { 'content-type': 'text/html' },
+      }),
+      'https://movienerds.site/assets/index-abc123.js': () => new Response(
+        'const h={"x-app-key":"pub_test_key_123"};',
+        { status: 200, headers: { 'content-type': 'application/javascript' } },
+      ),
+      'https://api.movienerds.online/api/stream': (url) => {
+        assert.equal(url.searchParams.get('tmdbId'), '550');
+        assert.equal(url.searchParams.get('type'), 'movie');
+        return Response.json({ sources: [
+          { url: 'https://cdn.example.com/fight-club.m3u8', isDirect: true, language: 'lat', quality: '1080p' },
+          { url: 'https://cdn.example.com/unknown.mp4', isDirect: true, language: 'xx', quality: '720p' },
+          { url: 'https://embed.example.com/e/123', isDirect: false, language: 'es' },
+        ] });
+      },
+    };
+
+    const cfg = userConfig.normalize({ providers: ['movienerds'] });
+    const resolved = { title: 'Fight Club', year: '1999', tmdbId: 550, mediaType: 'movie' };
+    await withMockFetch(routes, async (calls) => {
+      const hits = await spinoff.fanOutSecondaryProviders(resolved, null, null, { cfg });
+      assert.equal(hits.length, 2, 'solo se aceptan los dos medios directos');
+      assert.ok(hits.every((hit) => hit.provider === 'movienerds'));
+      assert.equal(hits[0].audioLabel, 'Latino');
+      assert.equal(hits[0].resolution, '1080p');
+      assert.equal(hits[1].audioLabel, undefined, 'el idioma desconocido no se inventa como latino');
+      assert.ok(calls.every((raw) => /movienerds|api\.movienerds/.test(new URL(raw).hostname)));
+    });
   });
 
   test('separa correctamente el idioma del subtítulo en anime («japonés - subtítulos latino»)', () => {

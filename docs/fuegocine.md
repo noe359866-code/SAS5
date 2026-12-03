@@ -85,3 +85,18 @@ El adaptador buscaba el título en el sitemap, con portada y listado como respal
 - [Sonda 44232301577](https://github.com/noe359866-code/SAS5/actions/runs/44232301577): se localizaron seis visores de películas y dos visores de episodios; ninguno se convirtió en un medio directo compatible. Los dos episodios enlazaron a Stream Origin sin vídeo directo visible en la respuesta. UnLimPlay agotó el plazo en esta ejecución.
 
 Las respuestas observadas son del runner de GitHub; no comprueban reproducción ni idioma en Stremio. El adaptador no publicó un iframe ni un enlace no verificado de esas sondas como vídeo.
+
+## Revisión de la sonda amplia (03-12-2026)
+
+En `.probe/sites-live.md`, FuegoCine tiene **0 hits aceptados en 18 controles**:
+`Spider-Man: Un nuevo día`, `La Odisea` y `VisionQuest` terminan en
+`no-extractable-embed`; los otros 15 controles, en `no-match`. Por ello se
+mantiene registrado, pero opt-in y apagado por defecto hasta que una nueva
+medición confirme que el adaptador vuelve a entregar medios directos.
+
+El `.probe/sites-live.json` local no cubre FuegoCine: tiene 48 filas de solo
+tres proveedores y 16 controles, mientras que el Markdown tiene 180 filas de
+diez proveedores y 18 controles. Son artefactos de ejecuciones/coberturas
+distintas; no se usan como una comparación del mismo lote. La medición positiva
+del 19-11 que aparece arriba sigue siendo histórica y no invalida el resultado
+actual de cero hits aceptados.

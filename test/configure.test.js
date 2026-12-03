@@ -506,6 +506,13 @@ describe('la página de configuración funciona en el navegador', () => {
     assert.equal(doc.getElementById('installBtn').getAttribute('href'), 'stremio://ramdonlatam.example/manifest.json');
     assert.equal(doc.querySelectorAll('#groupPicker input:checked').length, ALL_IDS.length);
     assert.equal(doc.getElementById('statGroups').textContent, `${ALL_IDS.length} / ${ALL_IDS.length}`);
+    assert.equal(
+      doc.querySelectorAll('#providerPicker input:checked').length,
+      userConfig.DEFAULT_PROVIDER_KEYS.length,
+      'los proveedores de nicho/experimental se muestran apagados por defecto',
+    );
+    assert.equal(doc.getElementById('statProviders').textContent,
+      `${userConfig.DEFAULT_PROVIDER_KEYS.length} / ${userConfig.PROVIDER_KEYS.length}`);
     assert.equal(doc.getElementById('addonTitle').textContent, 'RamdonLatam');
   });
 
@@ -582,9 +589,32 @@ describe('la página de configuración funciona en el navegador', () => {
     provider.checked = false;
     fire(provider, 'change');
     const cfg = configOf(doc);
-    assert.equal(cfg.providers.length, userConfig.PROVIDER_KEYS.length - 1);
+    assert.equal(cfg.providers.length, userConfig.DEFAULT_PROVIDER_KEYS.length - 1);
     assert.ok(!cfg.providers.includes('vimeus'));
-    assert.deepEqual(userConfig.compact(cfg).omitProviders, ['vimeus'], 'lista corta');
+    assert.deepEqual(
+      userConfig.compact(cfg).omitProviders.slice().sort(),
+      ['vimeus', ...userConfig.DEFAULT_DISABLED_PROVIDER_KEYS].sort(),
+      'la lista corta conserva también los opt-in apagados por defecto',
+    );
+  });
+
+  test('las fuentes opt-in no se serializan por defecto y se puede elegir ninguna', () => {
+    const { doc } = boot();
+    assert.match(doc.body.textContent, /las fuentes se respetan de forma estricta/i,
+      'la página no promete streams de fuentes que el usuario desmarcó');
+    assert.equal(segmentOf(doc), '', 'las casillas por defecto no inventan una selección explícita');
+    for (const key of userConfig.DEFAULT_DISABLED_PROVIDER_KEYS) {
+      assert.equal(input(doc, `#providerPicker input[value="${key}"]`).checked, false, `${key} es opt-in`);
+    }
+
+    const providerInputs = [...doc.querySelectorAll('#providerPicker input[type="checkbox"]')];
+    providerInputs.forEach((checkbox) => { checkbox.checked = false; });
+    fire(providerInputs[0], 'change');
+    assert.deepEqual(configOf(doc).providers, [], 'una selección vacía no vuelve a activar todas');
+
+    doc.getElementById('resetTop').click();
+    assert.equal(segmentOf(doc), '', 'restablecer regresa al conjunto por defecto');
+    assert.equal(doc.querySelectorAll('#providerPicker input:checked').length, userConfig.DEFAULT_PROVIDER_KEYS.length);
   });
 
   test('atajos: LatAm, temáticas, ninguno, todos y restablecer', () => {

@@ -148,7 +148,7 @@ const SEARCHERS = {
 
 // Proveedores del registro que no son «sitios»: se miden con el mismo control
 // para decidir con datos, en el mismo JSON, si siguen aportando algo.
-const REGISTRY = ['fanpelis', 'spinflix'];
+const REGISTRY = ['fanpelis', 'spinflix', 'movienerds'];
 for (const key of REGISTRY) {
   if (streams.SEARCHERS[key]) SEARCHERS[key] = (resolved) => streams.SEARCHERS[key](null, resolved, resolved.title, 9000);
 }

@@ -14,8 +14,9 @@ ni una línea de su propio script (referenciaba `typesEl`, `platformsEl` y
    y con respaldo para navegadores sin `TextEncoder` ni `:has()`.
 3. **Que el addon aplique lo elegido.** Antes el prefijo `/<segmento>/…` se
    recortaba y se tiraba: cualquier configuración devolvía el mismo manifest.
-4. **Que no se pueda romper la reproducción.** Ningún filtro deja cero opciones
-   si había alguna.
+4. **Que los filtros sean predecibles.** El tope de calidad conserva el respaldo
+   de resultados; la selección de fuentes es estricta y una lista explícita vacía
+   puede dejar la respuesta sin streams, si eso eligió la persona.
 
 ## Ruta de la configuración
 
@@ -43,17 +44,38 @@ las claves que cambian algo, y de cada lista se publica la variante más corta:
 | `sort` | `default` \| `name` \| `verified` | orden dentro de cada estante |
 | `perPage` | 24 \| 50 \| 100 \| 200 | canales por página (`skip` sigue paginando) |
 | `signals` | 1–8 | señales alternativas por canal |
-| `audio` | `all` \| `lat` \| `cast` \| `sub` \| `pt` | idioma preferido en VOD (reordena, no descarta). `pt` es el doblaje brasileño, desde el 29-11-2026 ([pomfy.md](pomfy.md)) |
+| `audio` | `all` \| `lat` \| `cast` \| `sub` \| `pt` \| `en` \| `other` | idioma preferido en VOD (reordena, no descarta). `pt` es el doblaje brasileño; `en` prioriza inglés y `other`, otros idiomas |
 | `quality` | `all` \| `1080p` \| `720p` \| `480p` | tope de calidad en VOD (con respaldo) |
 | `providers` / `omitProviders` | claves de `VOD_PROVIDERS` | webs VOD consultadas para `tt…`, `tmdb:…`, `kitsu:…`, `spfx:…` |
 | `vod` | claves de estante (`netflix`, `genero_drama`, `tendencias`…) | estantes de películas/series publicados en el manifest. Vacío = ninguno |
 
-Claves desconocidas (`lang`, `region`, `platforms`, `studios`, `streams` de
-versiones retiradas) se ignoran: el enlace sigue instalando el addon completo.
+Se conservan aliases históricos: `streams` / `sources` valen como selección de
+fuentes y `lang` / `language` como preferencia de audio. Campos que ya no tienen
+uso —por ejemplo `region`, `platforms`, `studios`, `streamTypes` o
+`streamLanguages`— se ignoran para mantener compatibles los enlaces antiguos.
 
 La clave se llama `vod` y no `shelves` porque `shelves` ya era un alias histórico
 de `groups` (los estantes de países de la lista M3U): reutilizarla se comía la
 selección de países.
+
+### Selección VOD y valores por defecto
+
+`providers: null` (sin selección en la URL) significa el conjunto normal del
+addon. `seriesbl`, `fuegocine`, `doramasyt` y `movienerds` quedan fuera de ese
+conjunto y solo se consultan al activarlas expresamente: SeriesBL y DoramasYT
+son catálogos de nicho; FuegoCine no obtuvo hits aceptados en el informe amplio
+actual; MovieNerds requiere un TMDB ID y es experimental hasta confirmar medios
+directos estables en una sonda en vivo.
+
+Una lista explícita `providers: []` significa **ninguna fuente**. Se serializa y
+se conserva en la URL; no equivale a «sin configuración». El botón **Restablecer**
+borra esa selección y vuelve al conjunto predeterminado, no a «todas las fuentes».
+
+La selección se aplica antes de iniciar las consultas a cada proveedor y luego
+se vuelve a aplicar al filtrar los resultados. También se cruza con el allowlist
+del despliegue (`STREAM_PROVIDERS`); `STREAM_PROVIDERS=off` apaga todas las
+fuentes. Así, una fuente desmarcada no consume peticiones de búsqueda, incluidas
+las rutas de IDs directos de SpinFlix.
 
 ## Estantes de películas y series (TMDB)
 

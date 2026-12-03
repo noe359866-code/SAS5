@@ -1,4 +1,4 @@
-# Pelis182 (español latino; reproductor distinto de Vimeos)
+# Pelis182 (audio multilenguaje; reproductor distinto de Vimeos)
 
 Añadido el 3-12-2026 como proveedor opcional de películas, series y anime.
 El sitio consultado es [`pelis182.net`](https://pelis182.net/). La extensión
@@ -26,10 +26,20 @@ común lo rechaza y el proveedor no entrega enlaces.
 
 - Adaptador: `lib/sites/pelis182.js`; se registra en los proveedores, el
   configurador, `healthz` y el fan-out real de `lib/spinoffAddon.js`.
-- Audio mostrado: Latino, de acuerdo con el idioma regional `mx` con que la
-  extensión del sitio declara el proveedor. No se deduce la resolución: se toma
-  de la etiqueta de cada fuente cuando aparece. Los subtítulos del player se
-  conservan, excluyendo pistas de miniaturas.
+- El audio se etiqueta solo a partir de declaraciones explícitas: nombre/idioma
+  del botón del servidor, campos del player (`audioLanguage`, `language`, `lang`,
+  etc.) o pistas `#EXT-X-MEDIA:TYPE=AUDIO` del manifiesto HLS (solo en hosts
+  medidos `9bg.net`/`paulinito.com`, no en URLs arbitrarias). Se normalizan
+  Latino, Castellano, Inglés y otros códigos/nombres comunes; un servidor sin
+  metadatos queda sin `audioLabel` (no se le asigna Latino por defecto) y el
+  filtro estricto no lo presenta como idioma conocido. Si el manifiesto lista
+  varias pistas, se conserva su lista en la etiqueta. No se deduce la resolución:
+  se toma de la etiqueta de cada fuente cuando aparece. Se conservan subtítulos
+  del player, excluyendo miniaturas.
+- Las páginas de Pelis182 consultadas no expusieron metadatos multilingües
+  verificables. Por eso, los casos de varios idiomas en `test/pelis182.test.js`
+  usan fixtures sintéticos: prueban el formato de declaraciones soportado, no
+  afirman que esas pistas estén disponibles hoy en el sitio.
 - Las temporadas sin correspondencia exacta no se sustituyen por otra. El host
   de player se limita a `paulinito.com`; si el sitio rota a otro host, habrá que
   volver a medirlo antes de aceptarlo.

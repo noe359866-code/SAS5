@@ -62,6 +62,16 @@ const seriesDetail = `<!doctype html><main id="main-content"><article class="wat
   </div></section>
 </article></main>`;
 
+const multiLanguageMovieDetail = `<!doctype html><main id="main-content"><article class="watch-page">
+  <p class="watch-kicker">PELÍCULA</p><h1 class="watch-title">Street Fighter</h1>
+  <section id="p182-theater"><div class="server-row">
+    <button class="server-button" data-lang="es-MX" data-iframe="https://paulinito.com/player/latino/">Servidor Latino</button>
+    <button class="server-button" data-lang="es-ES" data-iframe="https://paulinito.com/player/castellano/">Servidor Castellano</button>
+    <button class="server-button" data-lang="en" data-iframe="https://paulinito.com/player/english/">Servidor Inglés</button>
+    <button class="server-button" data-lang="fr" data-iframe="https://paulinito.com/player/french/">Servidor Francés</button>
+  </div></section>
+</article></main>`;
+
 test('Pelis182 construye búsqueda paginada y analiza tarjetas sin recomendaciones', () => {
   assert.equal(pelis.buildSearchUrl('Street Fighter'), `${BASE}/?s=Street%20Fighter`);
   assert.equal(pelis.buildSearchUrl('Black Mirror', 2), `${BASE}/page/2/?s=Black%20Mirror`);
@@ -93,7 +103,7 @@ test('Pelis182 selecciona el tipo y temporada correctos para el título', () => 
 test('Pelis182 encuentra el player de Paulinito y selecciona el episodio pedido', () => {
   const movie = pelis.parseDetail(movieDetail, `${BASE}/street-fighter/`);
   assert.equal(movie.isSeries, false);
-  assert.deepEqual(movie.movieEmbeds, [{ url: PLAYER, label: 'Pelis182' }]);
+  assert.deepEqual(movie.movieEmbeds, [{ url: PLAYER, label: 'Pelis182', audioLabel: null }]);
 
   const series = pelis.parseDetail(seriesDetail, `${BASE}/black-mirror-temporada-7/`);
   assert.equal(series.isSeries, true);
@@ -101,6 +111,20 @@ test('Pelis182 encuentra el player de Paulinito y selecciona el episodio pedido'
   assert.equal(pelis.pickEpisode(series.episodes, { season: 7, episode: 1 }).url, PLAYER);
   assert.equal(pelis.pickEpisode(series.episodes, { season: 6, episode: 1 }), null);
   assert.deepEqual(pelis.parseEpisodeNumbers('T7X4', 1, 1), { season: 7, episode: 4 });
+});
+
+test('Pelis182 canonicaliza etiquetas cortas, variantes regionales y otros idiomas', () => {
+  assert.equal(pelis.normalizeAudioLabel('lat'), 'Latino');
+  assert.equal(pelis.normalizeAudioLabel('Cast'), 'Castellano');
+  assert.equal(pelis.normalizeAudioLabel('Esp'), 'Castellano');
+  assert.equal(pelis.normalizeAudioLabel('Ing'), 'Inglés');
+  assert.equal(pelis.normalizeAudioLabel('es-MX'), 'Latino');
+  assert.equal(pelis.normalizeAudioLabel('es-AR'), 'Latino');
+  assert.equal(pelis.normalizeAudioLabel('es-ES'), 'Castellano');
+  assert.equal(pelis.normalizeAudioLabel('Español', 'es-MX'), 'Latino');
+  assert.equal(pelis.normalizeAudioLabel('Español', 'es-ES'), 'Castellano');
+  assert.equal(pelis.normalizeAudioLabel('Français'), 'Francés');
+  assert.equal(pelis.normalizeAudioLabel('Deutsch'), 'Alemán');
 });
 
 test('Pelis182 decodifica JuicyCodes, extrae HLS/MP4 y omite thumbnails', () => {
@@ -115,6 +139,24 @@ test('Pelis182 decodifica JuicyCodes, extrae HLS/MP4 y omite thumbnails', () => 
   assert.equal(config.subtitles.length, 1);
   assert.equal(config.subtitles[0].lang, 'es');
   assert.equal(config.sources.every((item) => isDirectMedia(item.url)), true);
+
+  const withLanguage = pelis.parsePaulinitoConfig(
+    `const p={sources:[{file:'https://cdn.example/video/en.mp4',label:'1080p',language:'en'}]};`, PLAYER,
+  );
+  assert.equal(withLanguage.sources[0].audioLabel, 'Inglés', 'también lee el idioma declarado por el player');
+  const withSeparateAudioLanguage = pelis.parsePaulinitoConfig(
+    `const p={sources:[{file:'https://cdn.example/video/fr.mp4',label:'1080p',audioLanguage:'fr'}]};`, PLAYER,
+  );
+  assert.equal(withSeparateAudioLanguage.sources[0].audioLabel, 'Francés');
+});
+
+test('Pelis182 lee solo los idiomas de pistas AUDIO declaradas en el manifiesto HLS', () => {
+  const manifest = `#EXTM3U
+#EXT-X-MEDIA:TYPE=AUDIO,GROUP-ID="main",NAME="Español Latino",LANGUAGE="es-419",DEFAULT=YES,URI="lat.m3u8"
+#EXT-X-MEDIA:TYPE=AUDIO,GROUP-ID="main",NAME="English",LANGUAGE="en",DEFAULT=NO,URI="en.m3u8"
+#EXT-X-MEDIA:TYPE=SUBTITLES,GROUP-ID="subs",NAME="Español",LANGUAGE="es",URI="es.vtt"`;
+  assert.equal(pelis.parseHlsAudioLabel(manifest), 'Latino + Inglés');
+  assert.equal(pelis.parseHlsAudioLabel('#EXTM3U\n#EXT-X-MEDIA:TYPE=SUBTITLES,NAME="English",LANGUAGE="en"'), '');
 });
 
 test('Pelis182 película: búsqueda → ficha → Paulinito → fuentes directas con Referer adecuado', async () => {
@@ -129,10 +171,77 @@ test('Pelis182 película: búsqueda → ficha → Paulinito → fuentes directas
     }, 'Street Fighter', 5000);
     assert.equal(out.hits.length, 2);
     assert.deepEqual(out.hits.map((hit) => hit.resolution), ['1080p', '720p']);
-    assert.ok(out.hits.every((hit) => hit.provider === 'pelis182' && hit.audioLabel === 'Latino'));
+    assert.ok(out.hits.every((hit) => hit.provider === 'pelis182' && !hit.audioLabel),
+      'el player de este fixture no declara audio y no se etiqueta por defecto');
     assert.ok(out.hits.every((hit) => hit.playbackOrigin === 'https://paulinito.com'));
     assert.ok(out.hits.every((hit) => /Pelis182$/.test(hit.title)));
     assert.ok(mock.calls.some((url) => url.startsWith(PLAYER)));
+    assert.ok(!mock.calls.some((url) => url.startsWith('https://cdn.example.net/')),
+      'no consulta manifiestos en un host no verificado');
+  } finally { mock.restore(); }
+});
+
+test('Pelis182 usa las pistas de audio del manifiesto HLS antes de etiquetar el stream', async () => {
+  const manifest = `#EXTM3U
+#EXT-X-MEDIA:TYPE=AUDIO,GROUP-ID="main",NAME="Español Latino",LANGUAGE="es-419",URI="lat.m3u8"
+#EXT-X-MEDIA:TYPE=AUDIO,GROUP-ID="main",NAME="English",LANGUAGE="en",URI="en.m3u8"`;
+  const player = html(`<script>const p={sources:[{file:'https://9bg.net/video/master.m3u8',label:'1080p'}]};</script>`);
+  const mock = stub([
+    ['/?s=Street%20Fighter', html(movieSearch)],
+    ['/street-fighter/', html(movieDetail)],
+    [PLAYER, player],
+    ['https://9bg.net/video/master.m3u8', html(manifest)],
+  ]);
+  try {
+    const out = await pelis.searchPelis182('Street Fighter', {
+      title: 'Street Fighter', year: 2026, mediaType: 'movie',
+    }, 'Street Fighter', 5000);
+    assert.equal(out.hits.length, 1);
+    assert.equal(out.hits[0].audioLabel, 'Latino + Inglés');
+    assert.ok(mock.calls.includes('https://9bg.net/video/master.m3u8'));
+  } finally { mock.restore(); }
+});
+
+test('Pelis182 devuelve variantes etiquetadas en Latino, Castellano, Inglés y otros idiomas', async () => {
+  const playerPage = (file) => html(`<script>const p={sources:[{file:"${file}",label:"1080p",type:"video/mp4"}]};</script>`);
+  const mock = stub([
+    ['/?s=Street%20Fighter', html(movieSearch)],
+    ['/street-fighter/', html(multiLanguageMovieDetail)],
+    ['/player/latino/', playerPage('https://cdn.example/latino.mp4')],
+    ['/player/castellano/', playerPage('https://cdn.example/castellano.mp4')],
+    ['/player/english/', playerPage('https://cdn.example/english.mp4')],
+    ['/player/french/', playerPage('https://cdn.example/french.mp4')],
+  ]);
+  try {
+    const out = await pelis.searchPelis182('Street Fighter', {
+      title: 'Street Fighter', year: 2026, mediaType: 'movie',
+    }, 'Street Fighter', 5000);
+    assert.equal(out.hits.length, 4);
+    assert.deepEqual(out.hits.map((hit) => hit.audioLabel).sort(), [
+      'Castellano', 'Francés', 'Inglés', 'Latino',
+    ].sort());
+    assert.ok(mock.calls.some((url) => url.includes('/player/latino/')));
+    assert.ok(mock.calls.some((url) => url.includes('/player/castellano/')));
+    assert.ok(mock.calls.some((url) => url.includes('/player/english/')));
+    assert.ok(mock.calls.some((url) => url.includes('/player/french/')));
+  } finally { mock.restore(); }
+});
+
+test('Pelis182 conserva reproductores válidos si falla uno de los servidores', async () => {
+  const playerPage = (file) => html(`<script>const p={sources:[{file:"${file}",label:"1080p",type:"video/mp4"}]};</script>`);
+  const mock = stub([
+    ['/?s=Street%20Fighter', html(movieSearch)],
+    ['/street-fighter/', html(multiLanguageMovieDetail)],
+    ['/player/latino/', html('', 403)],
+    ['/player/castellano/', playerPage('https://cdn.example/castellano.mp4')],
+    ['/player/english/', playerPage('https://cdn.example/english.mp4')],
+    ['/player/french/', playerPage('https://cdn.example/french.mp4')],
+  ]);
+  try {
+    const out = await pelis.searchPelis182('Street Fighter', {
+      title: 'Street Fighter', year: 2026, mediaType: 'movie',
+    }, 'Street Fighter', 5000);
+    assert.deepEqual(out.hits.map((hit) => hit.audioLabel).sort(), ['Castellano', 'Francés', 'Inglés']);
   } finally { mock.restore(); }
 });
 

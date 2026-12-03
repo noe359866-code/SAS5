@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
     inputs:
       providers:
-        description: 'Adaptadores (cuevanas3 animeflv fuegocine pelisjuanita); vacío = todos'
+        description: 'Adaptadores (p. ej. movienerds, allpeliculas, lamovie, animeav1); vacío = todos'
         required: false
         default: ''
   push:

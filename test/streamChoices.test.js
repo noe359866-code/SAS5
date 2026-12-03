@@ -17,7 +17,7 @@ test('audio: solo marca Latino explícito y reconoce el inglés para rechazarlo'
   assert.deepEqual(choice.hitLanguages({ url: 'https://example.org/a', provider: 'spinflix' }), ['unknown']);
 });
 
-test('filtro obligatorio: admite latino, castellano y subtitulado; bloquea inglés, dual y desconocido', () => {
+test('el filtro general bloquea inglés/dual/desconocido y Pelis182 admite sus idiomas declarados', () => {
   const latino = { title: 'Movie 1080p Latino', titles: ['Movie'] };
   const dual = { title: 'Movie 1080p Latino English', titles: ['Movie'] };
   const english = { title: 'Movie 1080p English', titles: ['Movie'] };
@@ -32,6 +32,13 @@ test('filtro obligatorio: admite latino, castellano y subtitulado; bloquea ingl�
   assert.equal(choice.hitMatches({ audioLabel: 'Subtitulado' }, null), true);
   assert.equal(choice.hitMatches(unknown, null), false);
   assert.equal(choice.hitMatches({ ...directLatino, audioLabel: 'Latino + Inglés' }, null), false);
+  assert.equal(choice.hitMatches({ provider: 'pelis182', audioLabel: 'Inglés' }, null), true);
+  assert.equal(choice.hitMatches({ provider: 'pelis182', audioLabel: 'Francés' }, null), true);
+  assert.equal(choice.hitMatches({ provider: 'pelis182', audioLabel: 'Deutsch' }, null), true);
+  assert.equal(choice.hitMatches({ provider: 'pelis182', url: 'https://cdn.example/unknown.m3u8' }, null), false,
+    'sin idioma declarado Pelis182 no recibe una etiqueta inventada ni pasa el filtro');
+  assert.equal(choice.hitMatches({ provider: 'spinflix', audioLabel: 'Inglés' }, null), false);
+  assert.deepEqual(choice.hitLanguages({ audioLabel: 'fr-CA' }), ['fr']);
   assert.equal(choice.hitMatches(directLatino, null), true);
   assert.equal(choice.hitMatches(unverifiableDirect, null), false);
   assert.equal(choice.hitMatches(latino, { streamLanguages: [] }), false);
@@ -41,10 +48,9 @@ test('filtro obligatorio: admite latino, castellano y subtitulado; bloquea ingl�
 });
 
 test('configuración: solo las fuentes directas y sin selectores de tipo/idioma', () => {
-  // El selector de idioma por usuario se retiró con el rediseño del
-  // configurador: el addon entrega siempre español latino y el idioma se
-  // prefiere (`audio`), no se filtra. `normalize` no conserva claves que no
-  // conoce, así que una URL antigua con `lang` o `streamLanguages` no las cuela.
+  // El filtro del proveedor no se configura desde la URL; `audio` solo cambia
+  // el orden. `normalize` ignora claves antiguas/desconocidas, como `lang` o
+  // `streamLanguages`, para no alterar esa política desde un enlace instalado.
   const cfg = user.normalize({ lang: 'en', providers: ['fanpelis', 'retired-indexer'], streamLanguages: ['en'] });
   assert.equal('lang' in cfg, false);
   assert.deepEqual(cfg.providers, ['fanpelis'], 'una fuente retirada no se reactiva');
@@ -66,16 +72,14 @@ test('las fuentes vigentes siguen activas por defecto; se respetan las listas ex
   // 'comunidad' no está: sin SUPABASE_URL/SUPABASE_ANON_KEY se quita del
   // fan-out para no gastar una llamada por título en devolver «no configurado».
   assert.deepEqual(streams.activeProviders(null), ['fanpelis', 'spinflix',
-    'cuevanas3', 'allpeliculas', 'lamovie', 'hackstore', 'allcalidad', 'movienerds', 'pelis182',
-    'animeflv', 'animeav1', 'otakustv', 'seriesbl', 'fuegocine', 'pelisjuanita', 'doramasyt', 'videoapi',
-    'pomfy']);
+    'cuevanas3', 'allpeliculas', 'lamovie', 'hackstore', 'allcalidad', 'pelis182',
+    'animeflv', 'animeav1', 'otakustv', 'pelisjuanita', 'videoapi', 'pomfy']);
   assert.deepEqual(streams.activeProviders({ streams: [] }), []);
   assert.deepEqual(streams.activeProviders({ streams: ['pelisjuanita'] }), ['pelisjuanita']);
   config.reload({ STREAM_PROVIDERS: 'all', FANPELIS: 'off' });
   assert.deepEqual(streams.activeProviders(null), ['spinflix',
-    'cuevanas3', 'allpeliculas', 'lamovie', 'hackstore', 'allcalidad', 'movienerds', 'pelis182',
-    'animeflv', 'animeav1', 'otakustv', 'seriesbl', 'fuegocine', 'pelisjuanita', 'doramasyt', 'videoapi',
-    'pomfy']);
+    'cuevanas3', 'allpeliculas', 'lamovie', 'hackstore', 'allcalidad', 'pelis182',
+    'animeflv', 'animeav1', 'otakustv', 'pelisjuanita', 'videoapi', 'pomfy']);
   assert.deepEqual(streams.activeProviders({ streams: ['fanpelis'] }), []);
   config.reload({ STREAM_PROVIDERS: 'fanpelis,spinflix' });
   assert.deepEqual(streams.activeProviders(null), ['fanpelis', 'spinflix']);
@@ -124,11 +128,10 @@ test('los enlaces antiguos conservan su selección válida y nunca reactivan una
   assert.deepEqual(streams.activeProviders(decode(sinAlias)), ['spinflix']);
   config.reload({ STREAM_PROVIDERS: sinAlias.join(',') });
   assert.deepEqual(streams.activeProviders(decode(sinAlias)), ['fanpelis', 'spinflix',
-    'cuevanas3', 'allpeliculas', 'lamovie', 'hackstore', 'allcalidad', 'movienerds', 'pelis182',
-    'animeflv', 'animeav1', 'otakustv', 'seriesbl', 'fuegocine', 'pelisjuanita', 'doramasyt', 'videoapi',
-    'pomfy']);
-  assert.equal(decode([]).providers, null);
-  assert.deepEqual(streams.activeProviders(decode([])), streams.activeProviders(null));
+    'cuevanas3', 'allpeliculas', 'lamovie', 'hackstore', 'allcalidad', 'pelis182',
+    'animeflv', 'animeav1', 'otakustv', 'pelisjuanita', 'videoapi', 'pomfy']);
+  assert.deepEqual(decode([]).providers, [], 'una lista vacía explícita apaga todas las fuentes');
+  assert.deepEqual(streams.activeProviders(decode([])), [], 'la lista vacía no vuelve al conjunto por defecto');
   config.reload({ STREAM_PROVIDERS: 'off' });
   assert.deepEqual(streams.activeProviders(decode(sinAlias)), []);
 });

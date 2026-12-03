@@ -18,5 +18,7 @@ jobs:
       - uses: actions/setup-node@v5
         with:
           node-version: '22'
+      - name: Instalar dependencias de extracción
+        run: npm ci --no-audit --no-fund
       - name: Probar extracción en película y episodio
         run: node scripts/pelis182-probe.mjs

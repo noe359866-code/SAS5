@@ -1,39 +1,52 @@
 #!/usr/bin/env node
-// Sonda de diagnóstico para flixlatam.com en GitHub Actions.
+// Sonda de diagnóstico ampliada para flixlatam.com en GitHub Actions.
 const fs = require('node:fs');
 
 const BASE = 'https://flixlatam.com';
-const SAMPLE = `${BASE}/serie/trinity-YL3Mgt`;
-const headers = { 'User-Agent': 'Mozilla/5.0', Accept: 'text/html,*/*' };
+const URLS = [
+  `${BASE}/`,
+  `${BASE}/serie/trinity-YL3Mgt`,
+  `${BASE}/wp-json/`,
+  `${BASE}/api/`,
+];
 
-async function get(url) {
-  return fetch(url, { headers, signal: AbortSignal.timeout(30000) });
-}
+const headers = {
+  'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36',
+  Accept: 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
+  'Accept-Language': 'es-ES,es;q=0.9,en;q=0.8',
+};
 
-async function main() {
-  const res = await get(SAMPLE);
-  const html = await res.text();
-  const scripts = [...html.matchAll(/<script[^>]+src=["']([^"']+)["']/gi)].map(m => m[1]);
-  const apiHints = [...new Set((html.match(/\/(?:api|wp-api|wp-json|player|embed)[^"'\s<)]*/gi) || []))].slice(0, 20);
-  const dataAttrs = [...new Set((html.match(/data-(?:id|post|tmdb|imdb|episode|season|url|src|embed)=["'][^"']+["']/gi) || []))].slice(0, 20);
-
-  const summary = {
-    status: res.status,
-    htmlLength: html.length,
-    scriptsCount: scripts.length,
-    scriptsSample: scripts.slice(0, 10),
-    apiHints,
-    dataAttrs,
-  };
-
-  const text = JSON.stringify(summary, null, 2);
-  console.log(text);
-  if (process.env.GITHUB_STEP_SUMMARY) {
-    fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, `### Sonda FlixLatam\n\`\`\`json\n${text}\n\`\`\`\n`);
+async function probeUrl(url) {
+  try {
+    const res = await fetch(url, { headers, signal: AbortSignal.timeout(20000) });
+    const text = await res.text();
+    const scripts = [...text.matchAll(/<script[^>]+src=["']([^"']+)["']/gi)].map(m => m[1]).slice(0, 10);
+    const apiHints = [...new Set((text.match(/\/(?:api|wp-api|wp-json|player|embed)[^"'\s<)]*/gi) || []))].slice(0, 15);
+    return {
+      url,
+      status: res.status,
+      server: res.headers.get('server'),
+      cfMitigated: res.headers.get('cf-mitigated'),
+      contentType: res.headers.get('content-type'),
+      length: text.length,
+      scripts,
+      apiHints,
+    };
+  } catch (err) {
+    return { url, error: err.message };
   }
 }
 
-main().catch(err => {
-  console.error('Sonda FlixLatam fallida:', err.message);
-  process.exitCode = 1;
-});
+async function main() {
+  const results = [];
+  for (const url of URLS) {
+    results.push(await probeUrl(url));
+  }
+  const out = JSON.stringify(results, null, 2);
+  console.log(out);
+  if (process.env.GITHUB_STEP_SUMMARY) {
+    fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, `### Sonda FlixLatam\n\`\`\`json\n${out}\n\`\`\`\n`);
+  }
+}
+
+main();

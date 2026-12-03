@@ -1,52 +1,12 @@
 {
  "version": 1,
- "updatedAt": "2026-12-02T22:47:20.729Z",
+ "updatedAt": "2026-12-03T21:32:02.987Z",
  "urls": {
-  "http://170.247.204.9:8000/play/a0cc/index.m3u8": {
-   "strikes": 1,
-   "last": "dead",
-   "kind": "hard",
-   "reason": "maestra-http-404",
-   "status": 404,
-   "lastFailAt": "2026-12-02T22:47:20.729Z",
-   "lastSeenAt": "2026-12-02T22:47:20.729Z",
-   "firstFailAt": "2026-12-02T22:47:20.729Z"
-  },
   "https://vd01.streaminghd.net.ar:3113/hybrid/play.m3u8": {
    "strikes": 1,
    "last": "dead",
    "kind": "hard",
    "reason": "maestra-http-404",
-   "status": 404,
-   "lastFailAt": "2026-12-02T22:47:20.729Z",
-   "lastSeenAt": "2026-12-02T22:47:20.729Z",
-   "firstFailAt": "2026-12-02T22:47:20.729Z"
-  },
-  "http://k4.usastreams.com/limontv1/limontv1/playlist.m3u8": {
-   "strikes": 1,
-   "last": "dead",
-   "kind": "hard",
-   "reason": "maestra-http-404",
-   "status": 404,
-   "lastFailAt": "2026-12-02T22:47:20.729Z",
-   "lastSeenAt": "2026-12-02T22:47:20.729Z",
-   "firstFailAt": "2026-12-02T22:47:20.729Z"
-  },
-  "https://kiiroilabs.ddns.net/magickids/stream/stream.m3u8": {
-   "strikes": 1,
-   "last": "dead",
-   "kind": "hard",
-   "reason": "segmento-http-404",
-   "status": 404,
-   "lastFailAt": "2026-12-02T22:47:20.729Z",
-   "lastSeenAt": "2026-12-02T22:47:20.729Z",
-   "firstFailAt": "2026-12-02T22:47:20.729Z"
-  },
-  "https://redirector.dps.live/hls/turno/playlist.m3u8": {
-   "strikes": 1,
-   "last": "dead",
-   "kind": "hard",
-   "reason": "segmento-http-404",
    "status": 404,
    "lastFailAt": "2026-12-02T22:47:20.729Z",
    "lastSeenAt": "2026-12-02T22:47:20.729Z",
@@ -59,38 +19,49 @@
    "reason": "segmento-http-404",
    "status": 404,
    "lastFailAt": "2026-12-02T22:47:20.729Z",
-   "lastSeenAt": "2026-12-02T22:47:20.729Z",
-   "firstFailAt": "2026-12-02T22:47:20.729Z"
+   "lastSeenAt": "2026-12-03T21:32:02.987Z",
+   "firstFailAt": "2026-12-02T22:47:20.729Z",
+   "lastUnknownReason": "confirmacion-discrepante:ok"
   },
-  "http://m3u.tvcluboficial.com/free/ReachBot/Kip/662.m3u8": {
+  "https://videostream.shockmedia.com.ar:19360/quanticatv/quanticatv.m3u8": {
    "strikes": 1,
    "last": "dead",
    "kind": "hard",
    "reason": "segmento-http-404",
    "status": 404,
-   "lastFailAt": "2026-12-02T22:47:20.729Z",
-   "lastSeenAt": "2026-12-02T22:47:20.729Z",
-   "firstFailAt": "2026-12-02T22:47:20.729Z"
+   "lastFailAt": "2026-12-03T21:32:02.987Z",
+   "lastSeenAt": "2026-12-03T21:32:02.987Z",
+   "firstFailAt": "2026-12-03T21:32:02.987Z"
   },
-  "http://m3u.tvcluboficial.com/free/ReachBot/Kip/906.m3u8": {
+  "https://play.cdn.enetres.net/9E9557EFCEBB43A89CEC8FBD3C500247022/028/playlist.m3u8": {
+   "strikes": 1,
+   "last": "dead",
+   "kind": "soft",
+   "reason": "maestra-http-401",
+   "status": 401,
+   "lastFailAt": "2026-12-03T21:32:02.987Z",
+   "lastSeenAt": "2026-12-03T21:32:02.987Z",
+   "firstFailAt": "2026-12-03T21:32:02.987Z"
+  },
+  "https://redirector.rudo.video/hls-video/931b584451fa6dd1313ee66efbfd5802e3f3bcea/adntv/adntv.smil/.m3u8": {
    "strikes": 1,
    "last": "dead",
    "kind": "hard",
-   "reason": "segmento-http-404",
+   "reason": "maestra-http-404",
    "status": 404,
-   "lastFailAt": "2026-12-02T22:47:20.729Z",
-   "lastSeenAt": "2026-12-02T22:47:20.729Z",
-   "firstFailAt": "2026-12-02T22:47:20.729Z"
+   "lastFailAt": "2026-12-03T21:32:02.987Z",
+   "lastSeenAt": "2026-12-03T21:32:02.987Z",
+   "firstFailAt": "2026-12-03T21:32:02.987Z"
   },
-  "http://m3u.tvcluboficial.com/free/ReachBot/Kip/1152.m3u8": {
+  "https://redirector.rudo.video/hls-video/931b584451fa6dd1313ee66efbfd5802e3f3bcea/adntv/adntv.smil/playlist.m3u8": {
    "strikes": 1,
    "last": "dead",
    "kind": "hard",
-   "reason": "segmento-http-404",
+   "reason": "maestra-http-404",
    "status": 404,
-   "lastFailAt": "2026-12-02T22:47:20.729Z",
-   "lastSeenAt": "2026-12-02T22:47:20.729Z",
-   "firstFailAt": "2026-12-02T22:47:20.729Z"
+   "lastFailAt": "2026-12-03T21:32:02.987Z",
+   "lastSeenAt": "2026-12-03T21:32:02.987Z",
+   "firstFailAt": "2026-12-03T21:32:02.987Z"
   }
  }
 }

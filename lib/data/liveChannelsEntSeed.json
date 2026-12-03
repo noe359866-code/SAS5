@@ -230,7 +230,7 @@
   "topic": "entretenimiento",
   "country": "ENT",
   "logo": "https://arc.cms.elektamedia.com/media/uploads/channel/a3505eb4-dd18-4e9a-a06f-121c6317dc80/channel-icon/2026/03/08/1773008328214-m22o95-tlmas_santa_ana.png",
-  "url": "https://cdn.40mediagroup.com/live/c7eds/TLMasSV_SantaAna/SA_LIVE_hls_enc/master.m3u8",
+  "url": "https://cdn.40mediagroup.com/live/c7eds/TLMasSV_SantaAna/SA_LIVE_hls_enc/tracks-v1a1/mono.ts.m3u8",
   "unverified": false
  },
  {
@@ -239,7 +239,7 @@
   "topic": "entretenimiento",
   "country": "ENT",
   "logo": "https://arc.cms.elektamedia.com/media/uploads/channel/a3505eb4-dd18-4e9a-a06f-121c6317dc80/channel-icon/2026/03/08/1773008328214-m22o95-tlmas_santa_ana.png",
-  "url": "https://cdn.global.elektamedia.com/live/c7eds/TLMasSV_SantaAna/SA_LIVE_hls_enc/master.m3u8",
+  "url": "https://cdn.global.elektamedia.com/live/c7eds/TLMasSV_SantaAna/SA_LIVE_hls_enc/tracks-v1a1/mono.ts.m3u8",
   "unverified": false
  },
  {
@@ -558,12 +558,12 @@
   "unverified": false
  },
  {
-  "name": "Magic Kids",
-  "slug": "magic-kids",
-  "topic": "infantil",
+  "name": "Sicardi TV",
+  "slug": "sicardi-tv",
+  "topic": "entretenimiento",
   "country": "ENT",
-  "logo": "https://magickids.site/favicon.ico",
-  "url": "https://kiiroilabs.ddns.net/magickids/stream/stream.m3u8",
+  "logo": "https://neotv.energeek.cl/assets/img/channels/sicardi-tv.png",
+  "url": "https://vivo.solumedia.com:19360/sicarditv/sicarditv.m3u8",
   "unverified": false
  },
  {

@@ -1,6 +1,6 @@
 # Semilla iptvgo.cc (SIN VERIFICAR, player_api Xtream)
 
-Fecha: 2026-12-02T22:47:08.993Z
+Fecha: 2026-12-03T21:31:54.353Z
 
 login: HTTP 200 · status Active
 panel: 33249 canales · 356 categorías

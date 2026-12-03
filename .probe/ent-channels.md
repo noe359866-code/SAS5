@@ -1,6 +1,6 @@
 # Sonda ampliada ENT Pack · 40media Group · Elektamedia · NeoTV
 
-Fecha: 2026-12-02T22:46:23.723Z
+Fecha: 2026-12-03T21:31:14.907Z
 
 ## 1. Red oficial 40media Group / Elektamedia
 
@@ -44,7 +44,7 @@ Canales oficiales verificados: **17/20**
 - ✅ **Parentesis TV** (musica)
 - ✅ **Canal 5 del Pueblo** (entretenimiento)
 - ✅ **Voice Over Radio TV** (musica)
-- ✅ **Magic Kids** (infantil)
+- ✅ **Sicardi TV** (entretenimiento)
 - ✅ **ClickTV** (entretenimiento)
 - ✅ **TeleMAX** (entretenimiento)
 - ✅ **UCV Television** (entretenimiento)
@@ -53,4 +53,4 @@ Canales oficiales verificados: **17/20**
 - ✅ **Next HD** (entretenimiento)
 
 Resumen total ENT: **40** canales únicos (**17** red 40media/Elektamedia + **0** autodescubiertos + **20** socios Elektamedia/NeoTV) · **69** señales verificadas
-semilla ENT escrita: 63 -> 69 filas
+semilla ENT escrita: 69 -> 69 filas

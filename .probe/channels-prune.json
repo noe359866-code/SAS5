@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-02T22:47:20.729Z",
+ "generatedAt": "2026-12-03T21:32:02.987Z",
  "dryRun": false,
  "policy": {
   "strikesHard": 2,
@@ -21,7 +21,7 @@
  "sports": {
   "listsOk": 8,
   "candidates": 37,
-  "previous": 19,
+  "previous": 20,
   "next": 20,
   "alive": 15,
   "written": true,
@@ -165,25 +165,25 @@
  "direct": {
   "suspect": null,
   "downHosts": [],
-  "probedUrls": 3345,
+  "probedUrls": 28009,
   "seeds": [
    {
     "path": "lib/data/liveChannelsSeed.json",
-    "before": 3107,
-    "after": 3107,
+    "before": 3139,
+    "after": 3139,
     "written": true,
     "guard": {
      "ok": true,
      "reason": ""
     },
     "stats": {
-     "total": 3107,
-     "kept": 3107,
+     "total": 3139,
+     "kept": 3139,
      "static": 0,
      "dead": 0,
-     "pending": 6,
-     "alive": 3083,
-     "unknown": 18,
+     "pending": 4,
+     "alive": 3124,
+     "unknown": 11,
      "unprobed": 0,
      "hostDown": 0
     },
@@ -191,20 +191,20 @@
    },
    {
     "path": "lib/data/liveChannelsTvclubSeed.json",
-    "before": 337,
-    "after": 337,
+    "before": 24999,
+    "after": 24999,
     "written": true,
     "guard": {
      "ok": true,
      "reason": ""
     },
     "stats": {
-     "total": 337,
-     "kept": 337,
+     "total": 24999,
+     "kept": 24999,
      "static": 0,
      "dead": 0,
-     "pending": 3,
-     "alive": 334,
+     "pending": 0,
+     "alive": 24999,
      "unknown": 0,
      "unprobed": 0,
      "hostDown": 0
@@ -225,9 +225,9 @@
      "kept": 69,
      "static": 0,
      "dead": 0,
-     "pending": 1,
-     "alive": 52,
-     "unknown": 16,
+     "pending": 0,
+     "alive": 69,
+     "unknown": 0,
      "unprobed": 0,
      "hostDown": 0
     },
@@ -236,18 +236,18 @@
   ]
  },
  "iptvgo": {
-  "totalUniqueUrls": 11002,
+  "totalUniqueUrls": 10735,
   "httpStats": {
-   "total": 11002,
-   "probed": 1097,
-   "alive": 614,
+   "total": 10735,
+   "probed": 1147,
+   "alive": 673,
    "dead": 0,
-   "unknown": 483,
-   "unprobed": 9905,
+   "unknown": 474,
+   "unprobed": 9588,
    "canaries": 3,
    "maxWorkers": 24,
    "stops": [
-    "presupuesto-tiempo (1096 sondeadas)"
+    "presupuesto-tiempo (1146 sondeadas)"
    ]
   },
   "suspect": null,
@@ -268,8 +268,8 @@
      "static": 0,
      "dead": 0,
      "pending": 0,
-     "alive": 359,
-     "unknown": 298,
+     "alive": 409,
+     "unknown": 248,
      "unprobed": 0,
      "hostDown": 0
     },
@@ -277,22 +277,22 @@
    },
    {
     "path": "lib/data/liveChannelsMegaSeed.json",
-    "before": 10995,
-    "after": 10995,
+    "before": 10732,
+    "after": 10732,
     "written": true,
     "guard": {
      "ok": true,
      "reason": ""
     },
     "stats": {
-     "total": 10995,
-     "kept": 10995,
+     "total": 10732,
+     "kept": 10732,
      "static": 0,
      "dead": 0,
      "pending": 0,
-     "alive": 612,
-     "unknown": 478,
-     "unprobed": 9905,
+     "alive": 671,
+     "unknown": 473,
+     "unprobed": 9588,
      "hostDown": 0
     },
     "discarded": []
@@ -304,9 +304,9 @@
   "path": ".probe/channels-quarantine.json"
  },
  "ledger": {
-  "urls": 9,
+  "urls": 6,
   "path": ".probe/channels-health.json"
  },
  "warnings": [],
- "durationMs": 665688
+ "durationMs": 997220
 }

@@ -63,9 +63,10 @@ selección de países.
 `providers: null` (sin selección en la URL) significa el conjunto normal del
 addon. `seriesbl`, `fuegocine`, `doramasyt` y `movienerds` quedan fuera de ese
 conjunto y solo se consultan al activarlas expresamente: SeriesBL y DoramasYT
-son catálogos de nicho; FuegoCine no obtuvo hits aceptados en el informe amplio
-actual; MovieNerds requiere un TMDB ID y es experimental hasta confirmar medios
-directos estables en una sonda en vivo.
+son catálogos de nicho y no se midieron en la última sonda amplia; FuegoCine no
+obtuvo hits aceptados en sus 18 controles. MovieNerds requiere un TMDB ID y
+sigue experimental: el 03-12 devolvió candidatos en 18/18 controles, pero el
+primer medio de Naruto, Ao Ashi S2 y Black Clover S2 respondió HTTP 404.
 
 Una lista explícita `providers: []` significa **ninguna fuente**. Se serializa y
 se conserva en la URL; no equivale a «sin configuración». El botón **Restablecer**

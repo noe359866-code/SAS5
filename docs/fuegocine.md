@@ -88,15 +88,16 @@ Las respuestas observadas son del runner de GitHub; no comprueban reproducción 
 
 ## Revisión de la sonda amplia (03-12-2026)
 
-En `.probe/sites-live.md`, FuegoCine tiene **0 hits aceptados en 18 controles**:
+En el lote completo de la [sonda del 03-12](https://github.com/noe359866-code/SAS5/actions/runs/47017273657), FuegoCine tuvo **0 hits aceptados en 18 controles**:
 `Spider-Man: Un nuevo día`, `La Odisea` y `VisionQuest` terminan en
-`no-extractable-embed`; los otros 15 controles, en `no-match`. Por ello se
-mantiene registrado, pero opt-in y apagado por defecto hasta que una nueva
-medición confirme que el adaptador vuelve a entregar medios directos.
+`no-extractable-embed`; los otros 15 controles, en `no-match`. Se mantiene
+registrado, pero opt-in y apagado por defecto hasta que otra medición confirme
+que el adaptador vuelve a entregar medios directos.
 
-El `.probe/sites-live.json` local no cubre FuegoCine: tiene 48 filas de solo
-tres proveedores y 16 controles, mientras que el Markdown tiene 180 filas de
-diez proveedores y 18 controles. Son artefactos de ejecuciones/coberturas
-distintas; no se usan como una comparación del mismo lote. La medición positiva
-del 19-11 que aparece arriba sigue siendo histórica y no invalida el resultado
-actual de cero hits aceptados.
+Ahora `.probe/sites-live.md` y `.probe/sites-live.json` son el par de una misma
+ejecución: 198 filas, 11 proveedores y 18 controles en cada archivo. La sonda
+fija TMDB IDs para toda la matriz y el workflow versiona ambas salidas. El par
+anterior —180 filas/10 proveedores en Markdown y 48/3/16 en JSON— correspondía
+a coberturas distintas y no se usó como si fuera una sola medición. La
+medición positiva del 19-11 que aparece arriba sigue siendo histórica y no
+invalida el resultado actual de cero hits aceptados.

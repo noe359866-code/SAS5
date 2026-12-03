@@ -378,6 +378,11 @@ describe('Ecosistema Vimeus y webs Vimeos', () => {
     const allcalidadMaster = 'https://s8.vimeos.net/hls2/02/00008/matrixallcal_,n,h,.urlset/master.m3u8';
 
     await withStubFetch((url) => {
+      if (url === 'https://v3-cinemeta.strem.io/meta/movie/tt0133093.json') {
+        return jsonRes({ meta: {
+          imdb_id: 'tt0133093', moviedb_id: 603, name: 'Matrix', year: '1999', type: 'movie',
+        } });
+      }
       if (url.startsWith('https://vimeus.net/e/movie?tmdb=603')) {
         return htmlRes(vimeusHtml({
           type: 'movie',
@@ -395,11 +400,11 @@ describe('Ecosistema Vimeus y webs Vimeos', () => {
       }
       if (url === 'https://vimeos.net/embed-matrixallcal.html') return htmlRes(packedVimeosEmbed(allcalidadMaster));
       return null;
-    }, async () => {
-      const send = (cfg) => {
+    }, async (calls) => {
+      const send = (cfg, id = 'tt0133093') => {
         const segment = cfg ? `/${userConfig.encodeConfig(userConfig.normalize(cfg))}` : '';
         return worker.fetch(
-          new Request(`${base}${segment}/stream/movie/tmdb%3Amovie%3A603.json`),
+          new Request(`${base}${segment}/stream/movie/${encodeURIComponent(id)}.json`),
           {},
           { waitUntil() {} },
         ).then(async (res) => ({ status: res.status, body: await res.json() }));
@@ -410,11 +415,23 @@ describe('Ecosistema Vimeus y webs Vimeos', () => {
       assert.equal(full.status, 200);
       assert.deepEqual(urls(full), [allcalidadMaster, vimeusMaster].sort(), 'sin config salen todas las fuentes');
 
+      const beforeOnlyAllcalidad = calls.length;
       const onlyAllcalidad = await send({ providers: ['allcalidad'] });
       assert.deepEqual(urls(onlyAllcalidad), [allcalidadMaster]);
+      const allcalidadCalls = calls.slice(beforeOnlyAllcalidad).map(({ url }) => url);
+      assert.ok(allcalidadCalls.some((url) => url.startsWith('https://allcalidad.re/api/rest/search')));
+      assert.ok(!allcalidadCalls.some((url) => url.startsWith('https://vimeus.net/')),
+        'desmarcar Vimeus impide consultar su endpoint, no solo filtra su stream');
+      assert.ok(!allcalidadCalls.some((url) => url.startsWith('https://lamoviebot.tvymas.workers.dev/')),
+        'desmarcar SpinFlix impide consultar su API');
 
+      const beforeOnlyVimeus = calls.length;
       const onlyVimeus = await send({ providers: ['vimeus'] });
       assert.deepEqual(urls(onlyVimeus), [vimeusMaster], 'la caché no mezcla configuraciones');
+      const vimeusCalls = calls.slice(beforeOnlyVimeus).map(({ url }) => url);
+      assert.ok(vimeusCalls.some((url) => url.startsWith('https://vimeus.net/')));
+      assert.ok(!vimeusCalls.some((url) => url.startsWith('https://allcalidad.re/')),
+        'desmarcar AllCalidad impide consultar su endpoint');
 
       const none = await send({ providers: ['otakustv'] });
       assert.deepEqual(none.body.streams, [], 'una fuente sin enlaces no inventa resultados');

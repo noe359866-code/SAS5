@@ -2,6 +2,7 @@
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const { toDirectStream } = require('../lib/streams');
+const { audioInfoOf } = require('../lib/spinoffAddon');
 const { playlistChannels, playlistStreams } = require('../lib/livePlaylist');
 
 test('la presentación distingue audio, episodio, formato, subtítulos y opciones sin modificar reproducción', () => {
@@ -24,6 +25,25 @@ test('la presentación distingue audio, episodio, formato, subtítulos y opcione
 test('sin audio declarado no se inventa el idioma y sin distintivos se muestra el formato', () => {
   const stream = toDirectStream({ title: 'Obra', titles: ['Obra'], quality: 'MP4', url: 'https://cdn.example/a.mp4' }, { badges: [] });
   assert.equal(stream.title, '🎧 Audio no indicado\nMP4');
+  assert.deepEqual(audioInfoOf({}), { short: '?', full: 'Audio no indicado', slug: 'unknown' });
+});
+
+test('la presentación de streams conserva inglés y otros idiomas declarados', () => {
+  assert.deepEqual(audioInfoOf({ audioLabel: 'Inglés' }), {
+    short: 'EN', full: 'Inglés', slug: 'en',
+  });
+  assert.deepEqual(audioInfoOf({ audioLabel: 'Francés' }), {
+    short: 'FR', full: 'Francés', slug: 'fr',
+  });
+  assert.deepEqual(audioInfoOf({ audioLabel: 'Latino + Francés' }), {
+    short: 'Lat+FR', full: '🇲🇽 Español Latino · Francés', slug: 'lat-fr',
+  });
+  assert.deepEqual(audioInfoOf({ audioLabel: 'Castellano + Inglés' }), {
+    short: 'Dual', full: '🇪🇸 Dual Castellano', slug: 'dual-cast',
+  });
+  assert.deepEqual(audioInfoOf({ audioLabel: 'Español + Inglés' }), {
+    short: 'ES+EN', full: 'Español · Inglés', slug: 'es-en',
+  });
 });
 
 test('las señales en vivo muestran grupo, nivel de comprobación y alternativas', () => {

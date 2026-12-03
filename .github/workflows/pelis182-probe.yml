@@ -1,0 +1,24 @@
+name: Sonda Pelis182
+on:
+  push:
+    branches: ['arena/**']
+    paths:
+      - '.github/workflows/pelis182-probe.yml'
+      - 'scripts/pelis182-probe.mjs'
+      - 'lib/sites/pelis182.js'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+      - name: Instalar dependencias de extracción
+        run: npm ci --no-audit --no-fund
+      - name: Probar extracción en película y episodio
+        run: node scripts/pelis182-probe.mjs

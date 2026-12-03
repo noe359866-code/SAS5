@@ -85,3 +85,19 @@ El adaptador buscaba el título en el sitemap, con portada y listado como respal
 - [Sonda 44232301577](https://github.com/noe359866-code/SAS5/actions/runs/44232301577): se localizaron seis visores de películas y dos visores de episodios; ninguno se convirtió en un medio directo compatible. Los dos episodios enlazaron a Stream Origin sin vídeo directo visible en la respuesta. UnLimPlay agotó el plazo en esta ejecución.
 
 Las respuestas observadas son del runner de GitHub; no comprueban reproducción ni idioma en Stremio. El adaptador no publicó un iframe ni un enlace no verificado de esas sondas como vídeo.
+
+## Revisión de la sonda amplia (03-12-2026)
+
+En el lote completo de la [sonda del 03-12](https://github.com/noe359866-code/SAS5/actions/runs/47017273657), FuegoCine tuvo **0 hits aceptados en 18 controles**:
+`Spider-Man: Un nuevo día`, `La Odisea` y `VisionQuest` terminan en
+`no-extractable-embed`; los otros 15 controles, en `no-match`. Se mantiene
+registrado, pero opt-in y apagado por defecto hasta que otra medición confirme
+que el adaptador vuelve a entregar medios directos.
+
+Ahora `.probe/sites-live.md` y `.probe/sites-live.json` son el par de una misma
+ejecución: 198 filas, 11 proveedores y 18 controles en cada archivo. La sonda
+fija TMDB IDs para toda la matriz y el workflow versiona ambas salidas. El par
+anterior —180 filas/10 proveedores en Markdown y 48/3/16 en JSON— correspondía
+a coberturas distintas y no se usó como si fuera una sola medición. La
+medición positiva del 19-11 que aparece arriba sigue siendo histórica y no
+invalida el resultado actual de cero hits aceptados.

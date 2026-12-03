@@ -131,9 +131,19 @@ sin cabeceras: 200 `application/vnd.apple.mpegurl`.
 | *Intensa-Mente 2* | `pow-budget {difficulty:16}` con el techo de 2 500 ms | 2 851 |
 
 Ese último fallo es el que subió `POW_BUDGET_MS` a 6 000: la prueba tiene cola
-larga y con 2,5 s se perdía una obra de cada cuatro. Los controles sin TMDB
-(*Naruto*, *La Odisea*, *Ao Ashi*…) dan `no-tmdb-id`, que es lo esperado: esta
-fuente no busca por título.
+larga y con 2,5 s se perdía una obra de cada cuatro. En ese run, los controles
+sin TMDB (*Naruto*, *La Odisea*, *Ao Ashi*…) dieron `no-tmdb-id`, que era lo
+esperado: esta fuente no busca por título.
+
+## Actualización de la matriz amplia (03-12-2026)
+
+La [sonda 47017273657](https://github.com/noe359866-code/SAS5/actions/runs/47017273657)
+fija un TMDB ID para cada uno de sus 18 controles. Pomfy devolvió 11 hits en 11
+controles; el primer enlace de cada uno respondió HTTP 200 con tipo HLS. Los
+otros siete controles dieron `no-match`. Esto amplía la cobertura de la prueba
+del 29-11 (cinco hits de siete controles con ID), por lo que no debe leerse
+como una mejora directa entre dos muestras con denominadores distintos. La
+sonda solo comprueba el primer manifiesto, no sus segmentos.
 
 ## Presupuesto
 

@@ -3707,7 +3707,7 @@
   "logo": "https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/CABC2300009KD_20260421T140534SQUARE.png",
   "url": "http://iptvgo.cc/live/Will1/Will1/829510.m3u8",
   "unverified": true,
-  "playlistOk": true
+  "playlistOk": false
  },
  {
   "name": "Radio vs Canada INFO",
@@ -4327,7 +4327,7 @@
   "logo": "https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/CABA3700005AD_20260421T140431SQUARE.png",
   "url": "http://iptvgo.cc/live/Will1/Will1/829448.m3u8",
   "unverified": true,
-  "playlistOk": false
+  "playlistOk": true
  },
  {
   "name": "Fear Factor",
@@ -8207,7 +8207,7 @@
   "logo": "https://logo.m3uassets.com/laliga.png",
   "url": "http://iptvgo.cc/live/Will1/Will1/663659.m3u8",
   "unverified": true,
-  "playlistOk": true
+  "playlistOk": false
  },
  {
   "name": "LaLiga Plus FHD",
@@ -8267,7 +8267,7 @@
   "logo": "https://assets.laliga.com/assets/logos/LALIGA_HYPERMOTION_RGB_h_color/LALIGA_HYPERMOTION_RGB_h_color.png",
   "url": "http://iptvgo.cc/live/Will1/Will1/663652.m3u8",
   "unverified": true,
-  "playlistOk": true
+  "playlistOk": false
  },
  {
   "name": "Laliga Hypermotion HD",
@@ -8287,7 +8287,7 @@
   "logo": "https://assets.laliga.com/assets/logos/LALIGA_HYPERMOTION_RGB_h_color/LALIGA_HYPERMOTION_RGB_h_color.png",
   "url": "http://iptvgo.cc/live/Will1/Will1/663650.m3u8",
   "unverified": true,
-  "playlistOk": true
+  "playlistOk": false
  },
  {
   "name": "Laliga Hypermotion 3 FHD",
@@ -8377,7 +8377,7 @@
   "logo": "https://logo.m3uassets.com/movistarlaliga2.png",
   "url": "http://iptvgo.cc/live/Will1/Will1/663641.m3u8",
   "unverified": true,
-  "playlistOk": true
+  "playlistOk": false
  },
  {
   "name": "Movistar LaLiga 2 HD",
@@ -8387,7 +8387,7 @@
   "logo": "https://logo.m3uassets.com/movistarlaliga2.png",
   "url": "http://iptvgo.cc/live/Will1/Will1/663640.m3u8",
   "unverified": true,
-  "playlistOk": true
+  "playlistOk": false
  },
  {
   "name": "Movistar LaLiga 3 FHD",
@@ -8397,7 +8397,7 @@
   "logo": "https://logo.m3uassets.com/movistarlaliga3.png",
   "url": "http://iptvgo.cc/live/Will1/Will1/663639.m3u8",
   "unverified": true,
-  "playlistOk": true
+  "playlistOk": false
  },
  {
   "name": "Movistar LaLiga 3 HD",
@@ -8417,7 +8417,7 @@
   "logo": "https://logo.m3uassets.com/movistarlaliga4.png",
   "url": "http://iptvgo.cc/live/Will1/Will1/663637.m3u8",
   "unverified": true,
-  "playlistOk": true
+  "playlistOk": false
  },
  {
   "name": "Sevilla FC",
@@ -8467,7 +8467,7 @@
   "logo": "https://logo.m3uassets.com/daznf1.png",
   "url": "http://iptvgo.cc/live/Will1/Will1/663631.m3u8",
   "unverified": true,
-  "playlistOk": true
+  "playlistOk": false
  },
  {
   "name": "Dazn F1",
@@ -8477,7 +8477,7 @@
   "logo": "https://logo.m3uassets.com/daznf1.png",
   "url": "http://iptvgo.cc/live/Will1/Will1/663630.m3u8",
   "unverified": true,
-  "playlistOk": true
+  "playlistOk": false
  },
  {
   "name": "Dazn 1 FHD",
@@ -8487,7 +8487,7 @@
   "logo": "https://logo.m3uassets.com/dazn1.png",
   "url": "http://iptvgo.cc/live/Will1/Will1/663629.m3u8",
   "unverified": true,
-  "playlistOk": true
+  "playlistOk": false
  },
  {
   "name": "Dazn 1 HD",
@@ -8557,7 +8557,7 @@
   "logo": "https://logo.m3uassets.com/daznlaliga.png",
   "url": "http://iptvgo.cc/live/Will1/Will1/663622.m3u8",
   "unverified": true,
-  "playlistOk": true
+  "playlistOk": false
  },
  {
   "name": "DAZN La Liga 2 FHD",
@@ -9117,7 +9117,7 @@
   "logo": "https://logo.m3uassets.com/movistarplus.png",
   "url": "http://iptvgo.cc/live/Will1/Will1/663566.m3u8",
   "unverified": true,
-  "playlistOk": true
+  "playlistOk": false
  },
  {
   "name": "Movistar Plus+ 2 FHD",
@@ -10857,7 +10857,7 @@
   "logo": "https://logo.m3uassets.com/hbo2.png",
   "url": "http://iptvgo.cc/live/Will1/Will1/716702.m3u8",
   "unverified": true,
-  "playlistOk": true
+  "playlistOk": false
  },
  {
   "name": "HBO Family FHD",
@@ -11917,7 +11917,7 @@
   "logo": "https://logo.m3uassets.com/amc.png",
   "url": "http://iptvgo.cc/live/Will1/Will1/716726.m3u8",
   "unverified": true,
-  "playlistOk": true
+  "playlistOk": false
  },
  {
   "name": "AMC HD",
@@ -11927,7 +11927,7 @@
   "logo": "https://logo.m3uassets.com/amc.png",
   "url": "http://iptvgo.cc/live/Will1/Will1/716725.m3u8",
   "unverified": true,
-  "playlistOk": true
+  "playlistOk": false
  },
  {
   "name": "AXN",
@@ -11957,7 +11957,7 @@
   "logo": "https://logo.m3uassets.com/cinecanal.png",
   "url": "http://iptvgo.cc/live/Will1/Will1/716719.m3u8",
   "unverified": true,
-  "playlistOk": true
+  "playlistOk": false
  },
  {
   "name": "Cinemax",
@@ -11967,7 +11967,7 @@
   "logo": "https://logo.m3uassets.com/cinemax.png",
   "url": "http://iptvgo.cc/live/Will1/Will1/716718.m3u8",
   "unverified": true,
-  "playlistOk": true
+  "playlistOk": false
  },
  {
   "name": "Comedy Central",
@@ -12037,7 +12037,7 @@
   "logo": "https://logo.m3uassets.com/fx.png",
   "url": "http://iptvgo.cc/live/Will1/Will1/716710.m3u8",
   "unverified": true,
-  "playlistOk": true
+  "playlistOk": false
  },
  {
   "name": "Golden Premier 1",
@@ -12117,7 +12117,7 @@
   "logo": "https://www.izzigo.tv/images/repository/148/6723148-LOGO-m.png",
   "url": "http://iptvgo.cc/live/Will1/Will1/716682.m3u8",
   "unverified": true,
-  "playlistOk": true
+  "playlistOk": false
  },
  {
   "name": "HBO Xtreme HD",
@@ -12137,7 +12137,7 @@
   "logo": "https://www.izzigo.tv/images/repository/173/16975173-LOGO-m.png",
   "url": "http://iptvgo.cc/live/Will1/Will1/716679.m3u8",
   "unverified": true,
-  "playlistOk": true
+  "playlistOk": false
  },
  {
   "name": "HBO Mundi HD",
@@ -12167,7 +12167,7 @@
   "logo": "https://logo.m3uassets.com/hbo.png",
   "url": "http://iptvgo.cc/live/Will1/Will1/716676.m3u8",
   "unverified": true,
-  "playlistOk": true
+  "playlistOk": false
  },
  {
   "name": "Golden Plus HD",
@@ -12187,7 +12187,7 @@
   "logo": "https://logo.m3uassets.com/sonychannel.png",
   "url": "http://iptvgo.cc/live/Will1/Will1/716669.m3u8",
   "unverified": true,
-  "playlistOk": true
+  "playlistOk": false
  },
  {
   "name": "Sony Movies FHD",
@@ -12197,7 +12197,7 @@
   "logo": "https://logo.m3uassets.com/sonymovies.png",
   "url": "http://iptvgo.cc/live/Will1/Will1/716667.m3u8",
   "unverified": true,
-  "playlistOk": true
+  "playlistOk": false
  },
  {
   "name": "Space FHD",
@@ -12207,7 +12207,7 @@
   "logo": "https://logo.m3uassets.com/space.png",
   "url": "http://iptvgo.cc/live/Will1/Will1/716665.m3u8",
   "unverified": true,
-  "playlistOk": true
+  "playlistOk": false
  },
  {
   "name": "STAR Channel FHD",
@@ -12217,7 +12217,7 @@
   "logo": "https://logo.m3uassets.com/starchannel.png",
   "url": "http://iptvgo.cc/live/Will1/Will1/716664.m3u8",
   "unverified": true,
-  "playlistOk": true
+  "playlistOk": false
  },
  {
   "name": "Star Cinema FHD",
@@ -12257,7 +12257,7 @@
   "logo": "https://logo.m3uassets.com/tntseries.png",
   "url": "http://iptvgo.cc/live/Will1/Will1/716656.m3u8",
   "unverified": true,
-  "playlistOk": true
+  "playlistOk": false
  },
  {
   "name": "EL Gourmet FHD",
@@ -12707,7 +12707,7 @@
   "logo": "https://www.izzigo.tv/images/repository/895/15603895-LOGO-m.png",
   "url": "http://iptvgo.cc/live/Will1/Will1/7903.m3u8",
   "unverified": true,
-  "playlistOk": true
+  "playlistOk": false
  },
  {
   "name": "Cartoon Network",
@@ -48797,7 +48797,7 @@
   "logo": "https://logo.m3uassets.com/telefenoticias.png",
   "url": "http://iptvgo.cc/live/Will1/Will1/671005.m3u8",
   "unverified": true,
-  "playlistOk": false
+  "playlistOk": true
  },
  {
   "name": "Canal E",
@@ -50757,7 +50757,7 @@
   "logo": "https://logo.m3uassets.com/espn.png",
   "url": "http://iptvgo.cc/live/Will1/Will1/725300.m3u8",
   "unverified": true,
-  "playlistOk": true
+  "playlistOk": false
  },
  {
   "name": "cPREMIUM HD",
@@ -50787,7 +50787,7 @@
   "logo": "https://logo.m3uassets.com/eurosports1.png",
   "url": "http://iptvgo.cc/live/Will1/Will1/725297.m3u8",
   "unverified": true,
-  "playlistOk": false
+  "playlistOk": true
  },
  {
   "name": "Eventos Star+ HD",
@@ -51837,7 +51837,7 @@
   "logo": "https://logo.m3uassets.com/canal8.png",
   "url": "http://iptvgo.cc/live/Will1/Will1/688764.m3u8",
   "unverified": true,
-  "playlistOk": false
+  "playlistOk": true
  },
  {
   "name": "Canal CDN23 HD",
@@ -51847,7 +51847,7 @@
   "logo": "https://logo.m3uassets.com/canalc.png",
   "url": "http://iptvgo.cc/live/Will1/Will1/688763.m3u8",
   "unverified": true,
-  "playlistOk": true
+  "playlistOk": false
  },
  {
   "name": "Canal 13 HD",
@@ -51887,7 +51887,7 @@
   "logo": "https://www.vostv.com.ni/static/images/logo-footer.png",
   "url": "http://iptvgo.cc/live/Will1/Will1/688759.m3u8",
   "unverified": true,
-  "playlistOk": true
+  "playlistOk": false
  },
  {
   "name": "Canal 6 HD",
@@ -51937,7 +51937,7 @@
   "logo": "https://pbs.twimg.com/profile_images/1413772637067689984/QQS6mBuR_400x400.jpg",
   "url": "http://iptvgo.cc/live/Will1/Will1/688754.m3u8",
   "unverified": true,
-  "playlistOk": true
+  "playlistOk": false
  },
  {
   "name": "Canal Vos TV FHD",
@@ -52667,7 +52667,7 @@
   "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6c/A%2B_Guate_logo2023.webp/640px-A%2B_Guate_logo2023.webp.png",
   "url": "http://iptvgo.cc/live/Will1/Will1/688677.m3u8",
   "unverified": true,
-  "playlistOk": false
+  "playlistOk": true
  },
  {
   "name": "PENIEL Musical (HD)",
@@ -53497,7 +53497,7 @@
   "logo": "https://cdndeportes.com.do/wp-content/uploads/2020/01/cdndeportes-logo.png",
   "url": "http://iptvgo.cc/live/Will1/Will1/688593.m3u8",
   "unverified": true,
-  "playlistOk": false
+  "playlistOk": true
  },
  {
   "name": "Teleunion",
@@ -53937,7 +53937,7 @@
   "logo": "https://logo.m3uassets.com/radiocanal.png",
   "url": "http://iptvgo.cc/live/Will1/Will1/688546.m3u8",
   "unverified": true,
-  "playlistOk": false
+  "playlistOk": true
  },
  {
   "name": "Canal de la Música HD",
@@ -54687,7 +54687,7 @@
   "logo": "https://logo.m3uassets.com/anzoateguitv.png",
   "url": "http://iptvgo.cc/live/Will1/Will1/688469.m3u8",
   "unverified": true,
-  "playlistOk": false
+  "playlistOk": true
  },
  {
   "name": "Corazón Llanero TV (HD)",
@@ -55257,7 +55257,7 @@
   "logo": "https://logo.m3uassets.com/cultura24.png",
   "url": "http://iptvgo.cc/live/Will1/Will1/688408.m3u8",
   "unverified": true,
-  "playlistOk": true
+  "playlistOk": false
  },
  {
   "name": "Panamericana HD",
@@ -56887,7 +56887,7 @@
   "logo": "https://logo.m3uassets.com/seotv4peliculas.png",
   "url": "http://iptvgo.cc/live/Will1/Will1/688209.m3u8",
   "unverified": true,
-  "playlistOk": true
+  "playlistOk": false
  },
  {
   "name": "Deportes TIGO Liga HD",
@@ -58547,7 +58547,7 @@
   "logo": "https://logo.m3uassets.com/alternativatv.png",
   "url": "http://iptvgo.cc/live/Will1/Will1/688014.m3u8",
   "unverified": true,
-  "playlistOk": true
+  "playlistOk": false
  },
  {
   "name": "Antofagasta TV (ATV) (UHD)",
@@ -58717,7 +58717,7 @@
   "logo": "",
   "url": "http://iptvgo.cc/live/Will1/Will1/687995.m3u8",
   "unverified": true,
-  "playlistOk": false
+  "playlistOk": true
  },
  {
   "name": "Energee 1 (CSTV) (HD)",
@@ -59577,7 +59577,7 @@
   "logo": "https://logo.m3uassets.com/espn2.png",
   "url": "http://iptvgo.cc/live/Will1/Will1/687919.m3u8",
   "unverified": true,
-  "playlistOk": false
+  "playlistOk": true
  },
  {
   "name": "ESPN 3 Primera HD",
@@ -59587,7 +59587,7 @@
   "logo": "https://logo.m3uassets.com/espn3.png",
   "url": "http://iptvgo.cc/live/Will1/Will1/687918.m3u8",
   "unverified": true,
-  "playlistOk": false
+  "playlistOk": true
  },
  {
   "name": "ESPN 4 Primera FHD",
@@ -66647,7 +66647,7 @@
   "logo": "https://bostonglobe-prod.cdn.arcpublishing.com/resizer/Bd5dGQpgq11xtNELGWUhAiM0r7Y=/960x0/arc-anglerfish-arc2-prod-bostonglobe.s3.amazonaws.com/public/VW4KDLVCKII6JFOT2S7WAIOUGA.jpg",
   "url": "http://iptvgo.cc/live/Will1/Will1/3387.m3u8",
   "unverified": true,
-  "playlistOk": true
+  "playlistOk": false
  },
  {
   "name": "Orlando · Univision 43 WVEN-TV",
@@ -68397,7 +68397,7 @@
   "logo": "https://image.xumo.com/v1/channels/channel/99951225/168x168.webp?type=color_onBlack",
   "url": "http://iptvgo.cc/live/Will1/Will1/830255.m3u8",
   "unverified": true,
-  "playlistOk": false
+  "playlistOk": true
  },
  {
   "name": "Latin Telemundo Noticias Florida",
@@ -68437,7 +68437,7 @@
   "logo": "https://provider-static.plex.tv/epg/cms/production/9150537f-f9e4-4f21-b5e2-bc57b7a5ea35/RCN_NOTICIAS_WHITE_-_JuanMa_VelasquezRDX.png",
   "url": "http://iptvgo.cc/live/Will1/Will1/830250.m3u8",
   "unverified": true,
-  "playlistOk": true
+  "playlistOk": false
  },
  {
   "name": "Latin Telemundo Noticias Noreste",
@@ -78937,7 +78937,7 @@
   "logo": "https://logo.m3uassets.com/allrealitybywetv.png",
   "url": "http://iptvgo.cc/live/Will1/Will1/623324.m3u8",
   "unverified": true,
-  "playlistOk": true
+  "playlistOk": false
  },
  {
   "name": "PAWN STARS by HISTORY FHD",
@@ -79527,7 +79527,7 @@
   "logo": "https://logo.m3uassets.com/history.png",
   "url": "http://iptvgo.cc/live/Will1/Will1/623261.m3u8",
   "unverified": true,
-  "playlistOk": false
+  "playlistOk": true
  },
  {
   "name": "FORGED IN FIRE By HISTORY FHD",
@@ -84997,7 +84997,7 @@
   "logo": "https://logo.m3uassets.com/3abn.png",
   "url": "http://iptvgo.cc/live/Will1/Will1/280213.m3u8",
   "unverified": true,
-  "playlistOk": false
+  "playlistOk": true
  },
  {
   "name": "ARTS",
@@ -102897,7 +102897,7 @@
   "logo": "https://logo.iptveditor.com/aljazeeraeng.png",
   "url": "http://iptvgo.cc/live/Will1/Will1/304061.m3u8",
   "unverified": true,
-  "playlistOk": true
+  "playlistOk": false
  },
  {
   "name": "Dccle",
@@ -103007,7 +103007,7 @@
   "logo": "https://logo.m3uassets.com/discoverykids.png",
   "url": "http://iptvgo.cc/live/Will1/Will1/304049.m3u8",
   "unverified": true,
-  "playlistOk": true
+  "playlistOk": false
  },
  {
   "name": "Discovery Home & Health",
@@ -103357,7 +103357,7 @@
   "logo": "https://logo.m3uassets.com/abc.png",
   "url": "http://iptvgo.cc/live/Will1/Will1/304007.m3u8",
   "unverified": true,
-  "playlistOk": false
+  "playlistOk": true
  },
  {
   "name": "FSR",
@@ -103697,7 +103697,7 @@
   "logo": "https://logo.m3uassets.com/espnu.png",
   "url": "http://iptvgo.cc/live/Will1/Will1/303971.m3u8",
   "unverified": true,
-  "playlistOk": false
+  "playlistOk": true
  },
  {
   "name": "VH1",
@@ -104107,7 +104107,7 @@
   "logo": "https://logo.m3uassets.com/abstv.png",
   "url": "http://iptvgo.cc/live/Will1/Will1/303929.m3u8",
   "unverified": true,
-  "playlistOk": false
+  "playlistOk": true
  },
  {
   "name": "IBN (TG)",
@@ -104377,7 +104377,7 @@
   "logo": "https://logo.m3uassets.com/cookingchannel.png",
   "url": "http://iptvgo.cc/live/Will1/Will1/303891.m3u8",
   "unverified": true,
-  "playlistOk": true
+  "playlistOk": false
  },
  {
   "name": "CTV Comedy",
@@ -105797,7 +105797,7 @@
   "logo": "https://logo.m3uassets.com/animalplanet.png",
   "url": "http://iptvgo.cc/live/Will1/Will1/303695.m3u8",
   "unverified": true,
-  "playlistOk": true
+  "playlistOk": false
  },
  {
   "name": "ATV (ANGUILLA TV)",
@@ -106217,7 +106217,7 @@
   "logo": "https://www.kindpng.com/picc/m/130-1309971_unnamed-ewtn-global-catholic-network-hd-png-download.png",
   "url": "http://iptvgo.cc/live/Will1/Will1/303629.m3u8",
   "unverified": true,
-  "playlistOk": true
+  "playlistOk": false
  },
  {
   "name": "Rush Extra 7",

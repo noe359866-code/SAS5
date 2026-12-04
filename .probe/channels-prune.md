@@ -1,6 +1,6 @@
 # Auditoría y descarte de canales
 
-Fecha: 2026-12-03T21:32:02.987Z
+Fecha: 2026-12-04T06:47:29.179Z
 Modo: normal
 Política: 2 strikes para muerte dura · 3 para muerte blanda · tope de descarte 20 % · presupuesto 20 min
 
@@ -11,11 +11,11 @@ Política: 2 strikes para muerte dura · 3 para muerte blanda · tope de descart
 | Fase | Antes | Después | Vivos | En observación | Sin veredicto | No sondeados | Descartados | Escrita |
 |---|---:|---:|---:|---:|---:|---:|---:|---|
 | Deportes curados | 20 | **20** | 15 | — | 5 | — | 0 | sí |
-| `lib/data/liveChannelsSeed.json` | 3139 | **3139** | 3124 | 4 | 11 | 0 | 0 | sí |
+| `lib/data/liveChannelsSeed.json` | 3164 | **3164** | 3148 | 2 | 14 | 0 | 0 | sí |
 | `lib/data/liveChannelsTvclubSeed.json` | 24999 | **24999** | 24999 | 0 | 0 | 0 | 0 | sí |
 | `lib/data/liveChannelsEntSeed.json` | 69 | **69** | 69 | 0 | 0 | 0 | 0 | sí |
-| `lib/data/liveChannelsUnverifiedSeed.json` | 657 | **657** | 409 | 0 | 248 | 0 | 0 | sí |
-| `lib/data/liveChannelsMegaSeed.json` | 10732 | **10732** | 671 | 0 | 473 | 9588 | 0 | sí |
+| `lib/data/liveChannelsUnverifiedSeed.json` | 657 | **657** | 397 | 0 | 260 | 0 | 0 | sí |
+| `lib/data/liveChannelsMegaSeed.json` | 10732 | **10732** | 645 | 0 | 490 | 9597 | 0 | sí |
 
 «En observación» = la sonda lo vio muerto, pero aún no acumula los strikes necesarios para descartarlo.
 
@@ -44,14 +44,14 @@ Política: 2 strikes para muerte dura · 3 para muerte blanda · tope de descart
 
 - URLs únicas tras la limpieza estática: **10735**
 - Canarios vivos: **3** · workers máximos: **24**
-- URLs sondeadas: **1147** (playlist viva: **673** · muertas: **0** · sin veredicto: **474** · no sondeadas: 9588)
-- Nota de sondeo: presupuesto-tiempo (1146 sondeadas)
-- `lib/data/liveChannelsUnverifiedSeed.json`: 657 → **657** (estáticos: 0 · muertos descartados: 0 · en observación: 0 · sin veredicto: 248)
-- `lib/data/liveChannelsMegaSeed.json`: 10732 → **10732** (estáticos: 0 · muertos descartados: 0 · en observación: 0 · sin veredicto: 473)
+- URLs sondeadas: **1138** (playlist viva: **647** · muertas: **0** · sin veredicto: **491** · no sondeadas: 9597)
+- Nota de sondeo: presupuesto-tiempo (1137 sondeadas)
+- `lib/data/liveChannelsUnverifiedSeed.json`: 657 → **657** (estáticos: 0 · muertos descartados: 0 · en observación: 0 · sin veredicto: 260)
+- `lib/data/liveChannelsMegaSeed.json`: 10732 → **10732** (estáticos: 0 · muertos descartados: 0 · en observación: 0 · sin veredicto: 490)
 
 ## Cuarentena
 
 - Entradas en `.probe/channels-quarantine.json`: **0** (cada una con su entrada original; `node scripts/channels-quarantine.mjs restore` las devuelve)
-- URLs con strikes pendientes en `.probe/channels-health.json`: **6**
+- URLs con strikes pendientes en `.probe/channels-health.json`: **5**
 
-Duración total de la auditoría: **997.2 s**
+Duración total de la auditoría: **943.8 s**

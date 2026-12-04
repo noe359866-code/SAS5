@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-03T21:32:02.987Z",
+ "generatedAt": "2026-12-04T06:47:29.179Z",
  "dryRun": false,
  "policy": {
   "strikesHard": 2,
@@ -165,25 +165,25 @@
  "direct": {
   "suspect": null,
   "downHosts": [],
-  "probedUrls": 28009,
+  "probedUrls": 28031,
   "seeds": [
    {
     "path": "lib/data/liveChannelsSeed.json",
-    "before": 3139,
-    "after": 3139,
+    "before": 3164,
+    "after": 3164,
     "written": true,
     "guard": {
      "ok": true,
      "reason": ""
     },
     "stats": {
-     "total": 3139,
-     "kept": 3139,
+     "total": 3164,
+     "kept": 3164,
      "static": 0,
      "dead": 0,
-     "pending": 4,
-     "alive": 3124,
-     "unknown": 11,
+     "pending": 2,
+     "alive": 3148,
+     "unknown": 14,
      "unprobed": 0,
      "hostDown": 0
     },
@@ -239,15 +239,15 @@
   "totalUniqueUrls": 10735,
   "httpStats": {
    "total": 10735,
-   "probed": 1147,
-   "alive": 673,
+   "probed": 1138,
+   "alive": 647,
    "dead": 0,
-   "unknown": 474,
-   "unprobed": 9588,
+   "unknown": 491,
+   "unprobed": 9597,
    "canaries": 3,
    "maxWorkers": 24,
    "stops": [
-    "presupuesto-tiempo (1146 sondeadas)"
+    "presupuesto-tiempo (1137 sondeadas)"
    ]
   },
   "suspect": null,
@@ -268,8 +268,8 @@
      "static": 0,
      "dead": 0,
      "pending": 0,
-     "alive": 409,
-     "unknown": 248,
+     "alive": 397,
+     "unknown": 260,
      "unprobed": 0,
      "hostDown": 0
     },
@@ -290,9 +290,9 @@
      "static": 0,
      "dead": 0,
      "pending": 0,
-     "alive": 671,
-     "unknown": 473,
-     "unprobed": 9588,
+     "alive": 645,
+     "unknown": 490,
+     "unprobed": 9597,
      "hostDown": 0
     },
     "discarded": []
@@ -304,9 +304,9 @@
   "path": ".probe/channels-quarantine.json"
  },
  "ledger": {
-  "urls": 6,
+  "urls": 5,
   "path": ".probe/channels-health.json"
  },
  "warnings": [],
- "durationMs": 997220
+ "durationMs": 943804
 }

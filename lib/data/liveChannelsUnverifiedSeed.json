@@ -189,7 +189,7 @@
   "ua": "",
   "ref": "",
   "unverified": true,
-  "playlistOk": false
+  "playlistOk": true
  },
  {
   "name": "48 Hours",
@@ -405,7 +405,7 @@
   "ua": "",
   "ref": "",
   "unverified": true,
-  "playlistOk": false
+  "playlistOk": true
  },
  {
   "name": "A24",
@@ -429,7 +429,7 @@
   "ua": "",
   "ref": "",
   "unverified": true,
-  "playlistOk": false
+  "playlistOk": true
  },
  {
   "name": "ABC Localish HD",
@@ -501,7 +501,7 @@
   "ua": "",
   "ref": "",
   "unverified": true,
-  "playlistOk": false
+  "playlistOk": true
  },
  {
   "name": "ACC Digital Network FHD",
@@ -849,7 +849,7 @@
   "ua": "",
   "ref": "",
   "unverified": true,
-  "playlistOk": true
+  "playlistOk": false
  },
  {
   "name": "ALL Babies Channel HD",
@@ -873,7 +873,7 @@
   "ua": "",
   "ref": "",
   "unverified": true,
-  "playlistOk": true
+  "playlistOk": false
  },
  {
   "name": "ALL Sports (BR) SD",
@@ -921,7 +921,7 @@
   "ua": "",
   "ref": "",
   "unverified": true,
-  "playlistOk": false
+  "playlistOk": true
  },
  {
   "name": "Alternativa TV (Huasco) (HD)",
@@ -933,7 +933,7 @@
   "ua": "",
   "ref": "",
   "unverified": true,
-  "playlistOk": true
+  "playlistOk": false
  },
  {
   "name": "Alternativa TV (SDT)",
@@ -1113,7 +1113,7 @@
   "ua": "",
   "ref": "",
   "unverified": true,
-  "playlistOk": true
+  "playlistOk": false
  },
  {
   "name": "AMC Series HD",
@@ -1125,7 +1125,7 @@
   "ua": "",
   "ref": "",
   "unverified": true,
-  "playlistOk": true
+  "playlistOk": false
  },
  {
   "name": "AMC: ANIME x HIDIVE FHD ▪PLEx▪",
@@ -1365,7 +1365,7 @@
   "ua": "",
   "ref": "",
   "unverified": true,
-  "playlistOk": true
+  "playlistOk": false
  },
  {
   "name": "Animation+",
@@ -1509,7 +1509,7 @@
   "ua": "",
   "ref": "",
   "unverified": true,
-  "playlistOk": false
+  "playlistOk": true
  },
  {
   "name": "Apple TV+ Series 1",
@@ -1917,7 +1917,7 @@
   "ua": "",
   "ref": "",
   "unverified": true,
-  "playlistOk": true
+  "playlistOk": false
  },
  {
   "name": "Atlanta · Univision WUVG",
@@ -2433,7 +2433,7 @@
   "ua": "",
   "ref": "",
   "unverified": true,
-  "playlistOk": false
+  "playlistOk": true
  },
  {
   "name": "Canal Radio Teletica HD",
@@ -2553,7 +2553,7 @@
   "ua": "",
   "ref": "",
   "unverified": true,
-  "playlistOk": false
+  "playlistOk": true
  },
  {
   "name": "CDN Deportes",
@@ -2673,7 +2673,7 @@
   "ua": "",
   "ref": "",
   "unverified": true,
-  "playlistOk": true
+  "playlistOk": false
  },
  {
   "name": "Cineche",
@@ -2697,7 +2697,7 @@
   "ua": "",
   "ref": "",
   "unverified": true,
-  "playlistOk": true
+  "playlistOk": false
  },
  {
   "name": "Cinemax Latino",
@@ -2841,7 +2841,7 @@
   "ua": "",
   "ref": "",
   "unverified": true,
-  "playlistOk": true
+  "playlistOk": false
  },
  {
   "name": "Cultura 24",
@@ -2853,7 +2853,7 @@
   "ua": "",
   "ref": "",
   "unverified": true,
-  "playlistOk": true
+  "playlistOk": false
  },
  {
   "name": "Cultura 24 SD",
@@ -3225,7 +3225,7 @@
   "ua": "",
   "ref": "",
   "unverified": true,
-  "playlistOk": true
+  "playlistOk": false
  },
  {
   "name": "Discovery Kids FHD",
@@ -3717,7 +3717,7 @@
   "ua": "",
   "ref": "",
   "unverified": true,
-  "playlistOk": false
+  "playlistOk": true
  },
  {
   "name": "ESPN 2 SUR SD",
@@ -3789,7 +3789,7 @@
   "ua": "",
   "ref": "",
   "unverified": true,
-  "playlistOk": false
+  "playlistOk": true
  },
  {
   "name": "ESPN 3 SUR SD",
@@ -3825,7 +3825,7 @@
   "ua": "",
   "ref": "",
   "unverified": true,
-  "playlistOk": true
+  "playlistOk": false
  },
  {
   "name": "ESPN 4 HD",
@@ -4041,7 +4041,7 @@
   "ua": "",
   "ref": "",
   "unverified": true,
-  "playlistOk": true
+  "playlistOk": false
  },
  {
   "name": "ESPN Plus",
@@ -4197,7 +4197,7 @@
   "ua": "",
   "ref": "",
   "unverified": true,
-  "playlistOk": false
+  "playlistOk": true
  },
  {
   "name": "Esports MAX HD",
@@ -4293,7 +4293,7 @@
   "ua": "",
   "ref": "",
   "unverified": true,
-  "playlistOk": false
+  "playlistOk": true
  },
  {
   "name": "EWTN",
@@ -4329,7 +4329,7 @@
   "ua": "",
   "ref": "",
   "unverified": true,
-  "playlistOk": true
+  "playlistOk": false
  },
  {
   "name": "Excélsior TV",
@@ -4785,7 +4785,7 @@
   "ua": "",
   "ref": "",
   "unverified": true,
-  "playlistOk": true
+  "playlistOk": false
  },
  {
   "name": "Gol TV HD",
@@ -5229,7 +5229,7 @@
   "ua": "",
   "ref": "",
   "unverified": true,
-  "playlistOk": true
+  "playlistOk": false
  },
  {
   "name": "HBO 2 HD",
@@ -5385,7 +5385,7 @@
   "ua": "",
   "ref": "",
   "unverified": true,
-  "playlistOk": true
+  "playlistOk": false
  },
  {
   "name": "HBO Mundi",
@@ -5469,7 +5469,7 @@
   "ua": "",
   "ref": "",
   "unverified": true,
-  "playlistOk": true
+  "playlistOk": false
  },
  {
   "name": "HBO POP",
@@ -5541,7 +5541,7 @@
   "ua": "",
   "ref": "",
   "unverified": true,
-  "playlistOk": true
+  "playlistOk": false
  },
  {
   "name": "HBO West",
@@ -5709,7 +5709,7 @@
   "ua": "",
   "ref": "",
   "unverified": true,
-  "playlistOk": false
+  "playlistOk": true
  },
  {
   "name": "Latin A3Cine",
@@ -6153,7 +6153,7 @@
   "ua": "",
   "ref": "",
   "unverified": true,
-  "playlistOk": true
+  "playlistOk": false
  },
  {
   "name": "Latin Sala de Emergencias Historias Inéditas",
@@ -6213,7 +6213,7 @@
   "ua": "",
   "ref": "",
   "unverified": true,
-  "playlistOk": false
+  "playlistOk": true
  },
  {
   "name": "Latin Telemundo Noticias Florida",
@@ -7353,7 +7353,7 @@
   "ua": "",
   "ref": "",
   "unverified": true,
-  "playlistOk": true
+  "playlistOk": false
  },
  {
   "name": "SKY News",
@@ -7377,7 +7377,7 @@
   "ua": "",
   "ref": "",
   "unverified": true,
-  "playlistOk": true
+  "playlistOk": false
  },
  {
   "name": "Sony Movies",
@@ -7401,7 +7401,7 @@
   "ua": "",
   "ref": "",
   "unverified": true,
-  "playlistOk": true
+  "playlistOk": false
  },
  {
   "name": "Space",
@@ -7425,7 +7425,7 @@
   "ua": "",
   "ref": "",
   "unverified": true,
-  "playlistOk": true
+  "playlistOk": false
  },
  {
   "name": "Star Channel",
@@ -7449,7 +7449,7 @@
   "ua": "",
   "ref": "",
   "unverified": true,
-  "playlistOk": true
+  "playlistOk": false
  },
  {
   "name": "Star Cinema FHD",
@@ -7497,7 +7497,7 @@
   "ua": "",
   "ref": "",
   "unverified": true,
-  "playlistOk": false
+  "playlistOk": true
  },
  {
   "name": "Telehit Música",
@@ -7665,7 +7665,7 @@
   "ua": "",
   "ref": "",
   "unverified": true,
-  "playlistOk": true
+  "playlistOk": false
  },
  {
   "name": "Todo Noticias HD",

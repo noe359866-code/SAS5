@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-03T21:32:02.987Z",
+ "updatedAt": "2026-12-04T06:47:29.179Z",
  "urls": {
   "https://vd01.streaminghd.net.ar:3113/hybrid/play.m3u8": {
    "strikes": 1,
@@ -11,17 +11,6 @@
    "lastFailAt": "2026-12-02T22:47:20.729Z",
    "lastSeenAt": "2026-12-02T22:47:20.729Z",
    "firstFailAt": "2026-12-02T22:47:20.729Z"
-  },
-  "https://vtm1.msinteractiva.com./globaltv/globaltv/playlist.m3u8": {
-   "strikes": 1,
-   "last": "dead",
-   "kind": "hard",
-   "reason": "segmento-http-404",
-   "status": 404,
-   "lastFailAt": "2026-12-02T22:47:20.729Z",
-   "lastSeenAt": "2026-12-03T21:32:02.987Z",
-   "firstFailAt": "2026-12-02T22:47:20.729Z",
-   "lastUnknownReason": "confirmacion-discrepante:ok"
   },
   "https://videostream.shockmedia.com.ar:19360/quanticatv/quanticatv.m3u8": {
    "strikes": 1,
@@ -43,25 +32,25 @@
    "lastSeenAt": "2026-12-03T21:32:02.987Z",
    "firstFailAt": "2026-12-03T21:32:02.987Z"
   },
-  "https://redirector.rudo.video/hls-video/931b584451fa6dd1313ee66efbfd5802e3f3bcea/adntv/adntv.smil/.m3u8": {
+  "https://tv.streamcasthd.com:3031/live/neoxtvlive.m3u8": {
    "strikes": 1,
    "last": "dead",
    "kind": "hard",
    "reason": "maestra-http-404",
    "status": 404,
-   "lastFailAt": "2026-12-03T21:32:02.987Z",
-   "lastSeenAt": "2026-12-03T21:32:02.987Z",
-   "firstFailAt": "2026-12-03T21:32:02.987Z"
+   "lastFailAt": "2026-12-04T06:47:29.179Z",
+   "lastSeenAt": "2026-12-04T06:47:29.179Z",
+   "firstFailAt": "2026-12-04T06:47:29.179Z"
   },
-  "https://redirector.rudo.video/hls-video/931b584451fa6dd1313ee66efbfd5802e3f3bcea/adntv/adntv.smil/playlist.m3u8": {
+  "https://redirector.rudo.video/hls-video/c54ac2799874375c81c1672abb700870537c5223/ecuavisa/ecuavisa.smil/playlist_dvr.m3u8?did=b2163355050067fdfde47773e": {
    "strikes": 1,
    "last": "dead",
    "kind": "hard",
-   "reason": "maestra-http-404",
+   "reason": "segmento-http-404",
    "status": 404,
-   "lastFailAt": "2026-12-03T21:32:02.987Z",
-   "lastSeenAt": "2026-12-03T21:32:02.987Z",
-   "firstFailAt": "2026-12-03T21:32:02.987Z"
+   "lastFailAt": "2026-12-04T06:47:29.179Z",
+   "lastSeenAt": "2026-12-04T06:47:29.179Z",
+   "firstFailAt": "2026-12-04T06:47:29.179Z"
   }
  }
 }

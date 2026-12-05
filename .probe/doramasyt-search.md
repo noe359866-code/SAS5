@@ -1,6 +1,6 @@
 | Paso | HTTP | Tamaño | Detalle |
 |---|---|---|---|
-| GET /?s= | 200 | 98973 B | text/html; charset=utf-8 |
+| GET /?s= | 200 | 98602 B | text/html; charset=utf-8 |
 | enlaces en resultados | — | 65 | ?s=secretary+kim · / · /doramas · /peliculas · /emision · /login · /ver/whats-wrong-with-secretary-kim-latino-episodio-16 · /ver/whats-wrong-with-secretary-kim-latino-episodio-15 · /ver/whats-wrong-with-secretary-kim-latino-episodio-14 · /ver/whats-wrong-with-secretary-kim-latino-episodio-13 · /ver/whats-wrong-with-secretary-kim-latino-episodio-12 · /ver/whats-wrong-with-secretary-kim-latino-episodio-11 · /ver/whats-wrong-with-secretary-kim-latino-episodio-10 · /ver/whats-wrong-with-secretary-kim-latino-episodio-9 · /ver/whats-wrong-with-secretary-kim-latino-episodio-8 · /ver/whats-wrong-with-secretary-kim-latino-episodio-7 · /ver/whats-wrong-with-secretary-kim-latino-episodio-6 · /ver/whats-wrong-with-secretary-kim-latino-episodio-5 · /ver/whats-wrong-with-secretary-kim-latino-episodio-4 · /ver/whats-wrong-with-secretary-kim-latino-episodio-3 · /ver/whats-wrong-with-secretary-kim-latino |
 | GET /wp-json/wp/v2/search | 404 | 17300 B | <!doctype html>
 <html lang="es" data-bs-theme="dark">

@@ -2,7 +2,7 @@
 |---|---|---|---|---|
 | doramasflix.in | portada | 200 | OK | 0 urls, 0 iframes, 0 data-*, señales=latino,castellano,sub,jsonld,nextData |
 | doramasflix.in | buscador | 404 | HTML | 0 urls, 0 iframes, 0 data-*, señales=nextData |
-| doramasflix.in | fichas | — | 1 | doramasflix.in/temporadas/the-blue-road-1 |
+| doramasflix.in | fichas | — | 0 | — |
 | doramasflix.in | episodios | — | 0 | — |
 | doramasyt.com | portada | 200 | OK | 0 urls, 0 iframes, 0 data-*, señales=latino,sub,jsonld |
 | doramasyt.com | buscador | 200 | HTML | 0 urls, 0 iframes, 0 data-*, señales=latino,sub,jsonld |
@@ -13,9 +13,9 @@
 | doramasyt.com | · visor | — | señal | www.doramasyt.com/reproductor?(7 B) |
 | doramasmp4.io | portada | 200 | OK | 8 urls, 0 iframes, 0 data-*, señales=latino,castellano,sub,jsonld,nextData |
 | doramasmp4.io | buscador | 200 | HTML | 8 urls, 0 iframes, 0 data-*, señales=latino,castellano,sub,jsonld,nextData |
-| doramasmp4.io | fichas | — | 1 | doramasmp4.io/doramas/the-blue-road |
-| doramasmp4.io | episodios | — | 2 | doramasmp4.io/capitulos/fool-in-love-1x14 doramasmp4.io/capitulos/love-in-disguise-1x12 |
-| doramasmp4.io | episodio | 200 | 8 urls, 0 iframes, 0 data-*, señales=latino,castellano,sub,jsonld,nextData | doramasmp4.io/capitulos/fool-in-love-1x14 |
+| doramasmp4.io | fichas | — | 0 | — |
+| doramasmp4.io | episodios | — | 2 | doramasmp4.io/capitulos/the-melody-of-love-1x12 doramasmp4.io/capitulos/desire-in-reverie-1x6 |
+| doramasmp4.io | episodio | 200 | 8 urls, 0 iframes, 0 data-*, señales=latino,castellano,sub,jsonld,nextData | doramasmp4.io/capitulos/the-melody-of-love-1x12 |
 | doramasmp4.io | · visor | — | señal | doramasmp4.io/ |
 | doramasmp4.io | · visor | — | señal | assets.seriesapi.co/brands/doramasmp4/logo/logo-1782339627025.png |
 | doramasmp4.io | · visor | — | señal | doramasmp4.io/ |
@@ -24,19 +24,19 @@
 | doramasflix.co | portada | 403 | sin-portada | 0 urls, 0 iframes, 0 data-*, señales=— |
 | doramasflix.io | portada | 200 | OK | 0 urls, 0 iframes, 0 data-*, señales=latino,castellano,sub,jsonld,nextData |
 | doramasflix.io | buscador | 200 | HTML | 0 urls, 0 iframes, 0 data-*, señales=latino,castellano,sub,jsonld,nextData |
-| doramasflix.io | fichas | — | 1 | doramasflix.io/doramas/the-blue-road |
-| doramasflix.io | episodios | — | 2 | doramasflix.io/capitulos/fool-in-love-1x14 doramasflix.io/capitulos/love-in-disguise-1x12 |
-| doramasflix.io | episodio | 200 | 3 urls, 0 iframes, 0 data-*, señales=latino,castellano,sub,jsonld,nextData | doramasflix.io/capitulos/fool-in-love-1x14 |
+| doramasflix.io | fichas | — | 0 | — |
+| doramasflix.io | episodios | — | 2 | doramasflix.io/capitulos/the-melody-of-love-1x12 doramasflix.io/capitulos/desire-in-reverie-1x6 |
+| doramasflix.io | episodio | 200 | 3 urls, 0 iframes, 0 data-*, señales=latino,castellano,sub,jsonld,nextData | doramasflix.io/capitulos/the-melody-of-love-1x12 |
 | doramasflix.io | · visor | — | señal | embedshortener.co/e/eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJsaW5rIjoiYUhSMGNITTZMeTl3Y21sdFpXeHZZ |
-| doramasflix.io | · visor | — | señal | embedshortener.co/e/eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJsaW5rIjoiYUhSMGNITTZMeTlpZVhObFpuVnFa |
 | doramasflix.io | · visor | — | señal | embedshortener.co/e/eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJsaW5rIjoiYUhSMGNITTZMeTkyYjJVdWMzZ3Za |
+| doramasflix.io | · visor | — | señal | embedshortener.co/e/eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJsaW5rIjoiYUhSMGNITTZMeTlrYnpkbmJ5NWpi |
 | doramastv.to | portada | 0 | TypeError | 0 urls, 0 iframes, 0 data-*, señales=— |
 | doramasqueen.com | portada | 200 | OK | 0 urls, 0 iframes, 0 data-*, señales=— |
 | doramasqueen.com | buscador | 200 | corto | 0 urls, 0 iframes, 0 data-*, señales=— |
 | doramasqueen.com | fichas | — | 0 | — |
 | doramasqueen.com | episodios | — | 0 | — |
-| doramedplay.com | portada | 200 | OK | 0 urls, 0 iframes, 0 data-*, señales=latino,sub,ajax,jsonld |
-| doramedplay.com | buscador | 200 | HTML | 0 urls, 0 iframes, 0 data-*, señales=latino,sub,ajax,jsonld |
+| doramedplay.com | portada | 200 | OK | 0 urls, 0 iframes, 0 data-*, señales=latino,jsonld |
+| doramedplay.com | buscador | 200 | HTML | 0 urls, 0 iframes, 0 data-*, señales=latino,jsonld |
 | doramedplay.com | fichas | — | 0 | — |
 | doramedplay.com | episodios | — | 0 | — |
 | comamosramen.org | portada | 200 | OK | 0 urls, 0 iframes, 0 data-*, señales=latino,sub,jsonld |

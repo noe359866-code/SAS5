@@ -13,12 +13,12 @@
       "200 https://v3-cinemeta.strem.io/meta/movie/tt33033798.json",
       "200 https://cuevanas3.pro/wp-api/v1/search?q=Spider-Man%3A+Un+nuevo+d%C3%ADa&page=1&postType=any&postsPerPage=18",
       "200 https://cuevanas3.pro/wp-api/v1/player?postId=57851",
-      "200 https://cuevanas3.pro/player.php?t=UPpMjmp9NZ-w-KTKtVYbOfL-RJFizIW9ykd5WXBZ4C-TiiLvifsnPNM4zsRz3gbwbKiCODDVa31SmAW9kgTNsw&server=vimeos",
+      "200 https://cuevanas3.pro/player.php?t=aRQ1NWwSJXHEUqbCq1K3HoExeIA0mzo-wVW7RTFwHZ3MlxaVvR7RpuClE98WMiHJXJ8Wk_XOijk4-_5thNDZ3A&server=vimeos",
       "200 https://vimeos.net/embed-ymt48z3cajt0.html",
-      "200 https://cuevanas3.pro/player.php?t=QR5XNWxkpg5FK0bWIGXNyT5FOgrzEiT1XhXIZ8fL0bFRF7D2ilObuWsj10J7OTZ0iERU_07abjsNCxi8zHUUug&server=videoapp"
+      "200 https://cuevanas3.pro/player.php?t=HZf2ZtHNFV4lQBgeNm3spMBx61TEjTziNHR1aEUjr_B0J5Ug4sNnCHnaxR2XL9iBRY9dNrzb76O_2Nh9id53nA&server=videoapp"
     ],
     "media": [],
-    "ms": 1543,
+    "ms": 1337,
     "quality": [],
     "audio": [],
     "hosts": [],
@@ -36,14 +36,14 @@
     "hits": 0,
     "trace": [
       "200 https://cuevanas3.pro/wp-api/v1/player?postId=57851",
-      "200 https://cuevanas3.pro/player.php?t=UPpMjmp9NZ-w-KTKtVYbOfL-RJFizIW9ykd5WXBZ4C-TiiLvifsnPNM4zsRz3gbwbKiCODDVa31SmAW9kgTNsw&server=vimeos",
+      "200 https://cuevanas3.pro/player.php?t=aRQ1NWwSJXHEUqbCq1K3HoExeIA0mzo-wVW7RTFwHZ3MlxaVvR7RpuClE98WMiHJXJ8Wk_XOijk4-_5thNDZ3A&server=vimeos",
       "200 https://vimeos.net/embed-ymt48z3cajt0.html",
-      "200 https://cuevanas3.pro/player.php?t=QR5XNWxkpg5FK0bWIGXNyT5FOgrzEiT1XhXIZ8fL0bFRF7D2ilObuWsj10J7OTZ0iERU_07abjsNCxi8zHUUug&server=videoapp",
+      "200 https://cuevanas3.pro/player.php?t=HZf2ZtHNFV4lQBgeNm3spMBx61TEjTziNHR1aEUjr_B0J5Ug4sNnCHnaxR2XL9iBRY9dNrzb76O_2Nh9id53nA&server=videoapp",
       "404 https://animeflv.or.at/anime/spider-man-un-nuevo-dia/ h1=\"Página no encontrada\"",
       "200 https://animeflv.or.at/search/spider-man-un-nuevo-dia/ h1=\"Search Results for \"spider-man-un-nuevo-\""
     ],
     "media": [],
-    "ms": 978,
+    "ms": 650,
     "quality": [],
     "audio": [],
     "hosts": [],
@@ -68,7 +68,7 @@
       "404 https://animeav1.com/media/spider-man-un-nuevo-dia h1=\"Titulo no encontrado\""
     ],
     "media": [],
-    "ms": 1546,
+    "ms": 1647,
     "quality": [],
     "audio": [],
     "hosts": [],
@@ -90,10 +90,10 @@
       "404 https://animeav1.com/media/spider-man-un-nuevo-dia h1=\"Titulo no encontrado\"",
       "200 https://fuegocine.com/search_elastic?s=Spider-Man%3A%20Un%20nuevo%20d%C3%ADa",
       "200 https://fuegocine.com/movies/watch/spider-man-un-nuevo-d%C3%ADa/140",
-      "200 https://unlimplay.com/f/embed/movie/969681"
+      "403 https://unlimplay.com/f/embed/movie/969681 h1=\"Sorry, you have been blocked\""
     ],
     "media": [],
-    "ms": 1906,
+    "ms": 859,
     "quality": [],
     "audio": [],
     "hosts": [],
@@ -112,13 +112,13 @@
     "trace": [
       "200 https://fuegocine.com/search_elastic?s=Spider-Man%3A%20Un%20nuevo%20d%C3%ADa",
       "200 https://fuegocine.com/movies/watch/spider-man-un-nuevo-d%C3%ADa/140",
-      "200 https://unlimplay.com/f/embed/movie/969681",
+      "403 https://unlimplay.com/f/embed/movie/969681 h1=\"Sorry, you have been blocked\"",
       "200 https://pelisjuanita.org/api/rest/v1/search?q=Spider-Man%3A%20Un%20nuevo%20d%C3%ADa&page=1",
       "200 https://videoapp.mov/e/movie/969681",
       "200 https://vimeos.net/embed-ymt48z3cajt0.html?cf=eyJhbGciOiJIUzI1NiIsImtpZCI6Im1haW4iLCJ0eXAiOiJWSURBUEktQ0YifQ.eyJhZHMiOjEsImFvIjpbImh0dHBzOi8vdmlkZW9hc"
     ],
     "media": [],
-    "ms": 1500,
+    "ms": 864,
     "quality": [],
     "audio": [],
     "hosts": [],
@@ -143,7 +143,7 @@
       "200 https://vimeos.net/embed-ymt48z3cajt0.html?cf=eyJhbGciOiJIUzI1NiIsImtpZCI6Im1haW4iLCJ0eXAiOiJWSURBUEktQ0YifQ.eyJhZHMiOjEsImFvIjpbImh0dHBzOi8vdmlkZW9hc"
     ],
     "media": [],
-    "ms": 1782,
+    "ms": 1651,
     "quality": [],
     "audio": [],
     "hosts": [],
@@ -168,7 +168,7 @@
       "200 https://vimeos.net/embed-ymt48z3cajt0.html?cf=eyJhbGciOiJIUzI1NiIsImtpZCI6Im1haW4iLCJ0eXAiOiJWSURBUEktQ0YifQ.eyJhZHMiOjEsImFvIjpbImh0dHBzOi8vdmlkZW9hc"
     ],
     "media": [],
-    "ms": 1733,
+    "ms": 1348,
     "quality": [],
     "audio": [],
     "hosts": [],
@@ -190,12 +190,12 @@
       "200 https://pomfy-cdn.shop/api/videos/7fx25nm8eqqd/embed/captcha/verify",
       "200 byse-api: playback{algorithm,iv,payload,key_parts,version,expires_at algo=AES-256-GCM parts=30 ivLen=16 payloadLen=744",
       "200 https://pomfy-cdn.shop/api/videos/7fx25nm8eqqd/embed/playback",
-      "200 https://edge1-frankfurt-sprintcdn.owphbf24.com/hls2/10/12176/7fx25nm8eqqd_x/master.m3u8?t=sW0fAIpnkdUnSXWliR5KaGWCTKTN4TygBc3xeZqGY4s&s=1796477581&e=1"
+      "200 https://edge1-frankfurt-sprintcdn.owphbf24.com/hls2/10/12176/7fx25nm8eqqd_x/master.m3u8?t=kjGh81G4yGC7drgAiL2wLdwWmyN4knRR-WmT31PHoFk&s=1796478002&e=1"
     ],
     "media": [
       "UA: HTTP 200 application/vnd.apple.mpegurl tipo=HLS → "
     ],
-    "ms": 2448,
+    "ms": 2792,
     "quality": [
       "HLS"
     ],
@@ -226,7 +226,7 @@
       "200 https://fanpelis.to/api/rest/search?query=Spider%20Man%20Un%20nuevo%20d%C3%ADa&post_type=movies&posts_per_page=24"
     ],
     "media": [],
-    "ms": 2124,
+    "ms": 2028,
     "quality": [],
     "audio": [],
     "hosts": [],
@@ -251,7 +251,7 @@
       "200 https://lamoviebot.tvymas.workers.dev/search?q=Un%20nuevo%20d%C3%ADa&page=1"
     ],
     "media": [],
-    "ms": 3835,
+    "ms": 5070,
     "quality": [],
     "audio": [],
     "hosts": [],
@@ -278,7 +278,7 @@
     "media": [
       "UA: HTTP 200 application/vnd.apple.mpegurl tipo=HLS → "
     ],
-    "ms": 920,
+    "ms": 1372,
     "quality": [
       "HLS",
       "HLS",
@@ -330,7 +330,7 @@
       "200 https://cuevanas3.pro/wp-api/v1/search?q=Inception&page=2&postType=any&postsPerPage=18"
     ],
     "media": [],
-    "ms": 545,
+    "ms": 651,
     "quality": [],
     "audio": [],
     "hosts": [],
@@ -355,7 +355,7 @@
       "200 https://animeflv.or.at/search/inception/ h1=\"Search Results for \"inception\"\""
     ],
     "media": [],
-    "ms": 552,
+    "ms": 710,
     "quality": [],
     "audio": [],
     "hosts": [],
@@ -380,7 +380,7 @@
       "404 https://animeav1.com/media/inception h1=\"Titulo no encontrado\""
     ],
     "media": [],
-    "ms": 485,
+    "ms": 564,
     "quality": [],
     "audio": [],
     "hosts": [],
@@ -405,7 +405,7 @@
       "200 https://fuegocine.com/search_elastic?s=Inception"
     ],
     "media": [],
-    "ms": 386,
+    "ms": 339,
     "quality": [],
     "audio": [],
     "hosts": [],
@@ -430,7 +430,7 @@
       "200 https://vimeos.net/embed-uog0l1cy08dd.html?cf=eyJhbGciOiJIUzI1NiIsImtpZCI6Im1haW4iLCJ0eXAiOiJWSURBUEktQ0YifQ.eyJhZHMiOjEsImFvIjpbImh0dHBzOi8vdmlkZW9hc"
     ],
     "media": [],
-    "ms": 1014,
+    "ms": 991,
     "quality": [],
     "audio": [],
     "hosts": [],
@@ -455,7 +455,7 @@
       "200 https://allpeliculas.la/wp-api/v1/search?q=Inception&page=2&postType=any&postsPerPage=18"
     ],
     "media": [],
-    "ms": 665,
+    "ms": 795,
     "quality": [],
     "audio": [],
     "hosts": [],
@@ -480,7 +480,7 @@
       "200 https://lamovie.org/wp-api/v1/search?q=Inception&page=2&postType=any&postsPerPage=18"
     ],
     "media": [],
-    "ms": 780,
+    "ms": 906,
     "quality": [],
     "audio": [],
     "hosts": [],
@@ -505,7 +505,7 @@
       "404 https://pomfy.my/api/watch-sources?id=27205&tipo=filme"
     ],
     "media": [],
-    "ms": 203,
+    "ms": 167,
     "quality": [],
     "audio": [],
     "hosts": [],
@@ -530,7 +530,7 @@
       "200 https://fanpelis.to/api/rest/search?query=Inception&post_type=movies&posts_per_page=24"
     ],
     "media": [],
-    "ms": 455,
+    "ms": 310,
     "quality": [],
     "audio": [],
     "hosts": [],
@@ -555,7 +555,7 @@
       "200 https://lamoviebot.tvymas.workers.dev/search?q=Inception&page=1"
     ],
     "media": [],
-    "ms": 354,
+    "ms": 345,
     "quality": [],
     "audio": [],
     "hosts": [],
@@ -570,7 +570,7 @@
     "season": null,
     "episode": null,
     "provider": "movienerds",
-    "hits": 6,
+    "hits": 4,
     "trace": [
       "200 https://lamovie.org/wp-api/v1/search?q=Inception&page=1&postType=any&postsPerPage=18",
       "200 https://lamovie.org/wp-api/v1/search?q=Inception&page=2&postType=any&postsPerPage=18",
@@ -582,10 +582,8 @@
     "media": [
       "UA: HTTP 200 application/vnd.apple.mpegurl tipo=HLS → "
     ],
-    "ms": 246,
+    "ms": 574,
     "quality": [
-      "HLS",
-      "HLS",
       "HLS",
       "HLS",
       "HLS",
@@ -595,9 +593,7 @@
       "Subtitulado",
       "Subtitulado",
       "Subtitulado",
-      "Subtitulado",
-      "Subtitulado",
-      "—"
+      "Subtitulado"
     ],
     "hosts": [
       "https://api.movienerds.online/api/stream/proxy.m3u8",
@@ -607,7 +603,7 @@
       "https://api.movienerds.online/api/stream/proxy.m3u8",
       "https://api.movienerds.online/api/stream/proxy.m3u8"
     ],
-    "verdict": "HLS/Subtitulado https://api.movienerds.online/api/stream/proxy.m3u8 · HLS/Subtitulado https://s5.phim1280.tv/20240911/qTL6xlyr/index.m3u8 · HLS/Subtitulado https://api.movienerds.online/api/stream/proxy.m3u8 · HLS/Subtitulado https://api.movienerds.online/api/stream/proxy.m3u8 · HLS/Subtitulado https://api.movienerds.online/api/stream/proxy.m3u8 · HLS https://api.movienerds.online/api/stream/proxy.m3u8"
+    "verdict": "HLS/Subtitulado https://api.movienerds.online/api/stream/proxy.m3u8 · HLS/Subtitulado https://s5.phim1280.tv/20240911/qTL6xlyr/index.m3u8 · HLS/Subtitulado https://api.movienerds.online/api/stream/proxy.m3u8 · HLS/Subtitulado https://api.movienerds.online/api/stream/proxy.m3u8"
   },
   {
     "control": "tt0903747:1:1",
@@ -623,12 +619,12 @@
       "200 https://cuevanas3.pro/wp-api/v1/search?q=Breaking+Bad&page=1&postType=any&postsPerPage=18",
       "200 https://cuevanas3.pro/wp-api/v1/single/episodes/list?_id=73&season=1&page=1&postsPerPage=50",
       "200 https://cuevanas3.pro/wp-api/v1/player?postId=76",
-      "200 https://cuevanas3.pro/player.php?t=skzSd21_oELOu31P2h2XKz_Q52eC6I4KK9f9q7IxmT9cDD20oYLexQ5AmCVTjxZi7VvDUrPzZxs8Ig_66bPEgw&server=vimeos",
+      "200 https://cuevanas3.pro/player.php?t=sdfQWKjIiLuVJuOI3VhTlMvdeTdqXX4-77nUBzRBUW79MPd2xrmlJ2kY2EaSHd-rQODn8OvikXwytDnzPz7ChA&server=vimeos",
       "200 https://vimeos.net/embed-ccjygcfxujhd.html",
-      "200 https://cuevanas3.pro/player.php?t=NDVytd3mVf9RNOO1ypblQoTcSjq3mI5934yt4AODNhH7gI0VpUTo6E_cFogUTbOx7EPyGMbN_X1BeNS8CYcS4A&server=videoapp"
+      "200 https://cuevanas3.pro/player.php?t=_82sDklv255RqhwLRhmUY07LxSPy4grchqsfwVqjDCONqz9altd3pr6JrQPvFMBfsC0j9sS99I8XuJ1I3Hr_gg&server=videoapp"
     ],
     "media": [],
-    "ms": 1271,
+    "ms": 1499,
     "quality": [],
     "audio": [],
     "hosts": [],
@@ -646,9 +642,9 @@
     "hits": 0,
     "trace": [
       "200 https://cuevanas3.pro/wp-api/v1/player?postId=76",
-      "200 https://cuevanas3.pro/player.php?t=skzSd21_oELOu31P2h2XKz_Q52eC6I4KK9f9q7IxmT9cDD20oYLexQ5AmCVTjxZi7VvDUrPzZxs8Ig_66bPEgw&server=vimeos",
+      "200 https://cuevanas3.pro/player.php?t=sdfQWKjIiLuVJuOI3VhTlMvdeTdqXX4-77nUBzRBUW79MPd2xrmlJ2kY2EaSHd-rQODn8OvikXwytDnzPz7ChA&server=vimeos",
       "200 https://vimeos.net/embed-ccjygcfxujhd.html",
-      "200 https://cuevanas3.pro/player.php?t=NDVytd3mVf9RNOO1ypblQoTcSjq3mI5934yt4AODNhH7gI0VpUTo6E_cFogUTbOx7EPyGMbN_X1BeNS8CYcS4A&server=videoapp",
+      "200 https://cuevanas3.pro/player.php?t=_82sDklv255RqhwLRhmUY07LxSPy4grchqsfwVqjDCONqz9altd3pr6JrQPvFMBfsC0j9sS99I8XuJ1I3Hr_gg&server=videoapp",
       "404 https://animeflv.or.at/anime/breaking-bad/ h1=\"Página no encontrada\"",
       "200 https://animeflv.or.at/search/breaking-bad/ h1=\"Search Results for \"breaking-bad\"\""
     ],
@@ -671,14 +667,14 @@
     "hits": 0,
     "trace": [
       "200 https://vimeos.net/embed-ccjygcfxujhd.html",
-      "200 https://cuevanas3.pro/player.php?t=NDVytd3mVf9RNOO1ypblQoTcSjq3mI5934yt4AODNhH7gI0VpUTo6E_cFogUTbOx7EPyGMbN_X1BeNS8CYcS4A&server=videoapp",
+      "200 https://cuevanas3.pro/player.php?t=_82sDklv255RqhwLRhmUY07LxSPy4grchqsfwVqjDCONqz9altd3pr6JrQPvFMBfsC0j9sS99I8XuJ1I3Hr_gg&server=videoapp",
       "404 https://animeflv.or.at/anime/breaking-bad/ h1=\"Página no encontrada\"",
       "200 https://animeflv.or.at/search/breaking-bad/ h1=\"Search Results for \"breaking-bad\"\"",
       "200 https://animeav1.com/catalogo?search=Breaking%20Bad h1=\"Catalogo de Animes\"",
       "404 https://animeav1.com/media/breaking-bad h1=\"Titulo no encontrado\""
     ],
     "media": [],
-    "ms": 448,
+    "ms": 552,
     "quality": [],
     "audio": [],
     "hosts": [],
@@ -695,7 +691,7 @@
     "provider": "fuegocine",
     "hits": 0,
     "trace": [
-      "200 https://cuevanas3.pro/player.php?t=NDVytd3mVf9RNOO1ypblQoTcSjq3mI5934yt4AODNhH7gI0VpUTo6E_cFogUTbOx7EPyGMbN_X1BeNS8CYcS4A&server=videoapp",
+      "200 https://cuevanas3.pro/player.php?t=_82sDklv255RqhwLRhmUY07LxSPy4grchqsfwVqjDCONqz9altd3pr6JrQPvFMBfsC0j9sS99I8XuJ1I3Hr_gg&server=videoapp",
       "404 https://animeflv.or.at/anime/breaking-bad/ h1=\"Página no encontrada\"",
       "200 https://animeflv.or.at/search/breaking-bad/ h1=\"Search Results for \"breaking-bad\"\"",
       "200 https://animeav1.com/catalogo?search=Breaking%20Bad h1=\"Catalogo de Animes\"",
@@ -703,7 +699,7 @@
       "200 https://fuegocine.com/search_elastic?s=Breaking%20Bad"
     ],
     "media": [],
-    "ms": 388,
+    "ms": 692,
     "quality": [],
     "audio": [],
     "hosts": [],
@@ -728,7 +724,7 @@
       "200 https://vimeos.net/embed-ccjygcfxujhd.html?cf=eyJhbGciOiJIUzI1NiIsImtpZCI6Im1haW4iLCJ0eXAiOiJWSURBUEktQ0YifQ.eyJhZHMiOjEsImFvIjpbImh0dHBzOi8vdmlkZW9hc"
     ],
     "media": [],
-    "ms": 1113,
+    "ms": 1362,
     "quality": [],
     "audio": [],
     "hosts": [],
@@ -753,7 +749,7 @@
       "200 https://vimeos.net/embed-ccjygcfxujhd.html?cf=eyJhbGciOiJIUzI1NiIsImtpZCI6Im1haW4iLCJ0eXAiOiJWSURBUEktQ0YifQ.eyJhZHMiOjEsImFvIjpbImh0dHBzOi8vdmlkZW9hc"
     ],
     "media": [],
-    "ms": 1564,
+    "ms": 2783,
     "quality": [],
     "audio": [],
     "hosts": [],
@@ -778,7 +774,7 @@
       "200 https://vimeos.net/embed-ccjygcfxujhd.html?cf=eyJhbGciOiJIUzI1NiIsImtpZCI6Im1haW4iLCJ0eXAiOiJWSURBUEktQ0YifQ.eyJhZHMiOjEsImFvIjpbImh0dHBzOi8vdmlkZW9hc"
     ],
     "media": [],
-    "ms": 1551,
+    "ms": 1773,
     "quality": [],
     "audio": [],
     "hosts": [],
@@ -798,14 +794,14 @@
       "200 https://pomfy-cdn.shop/api/videos/yyd28sf1yssp/embed/captcha",
       "200 byse-api: keys=status,token,expires_in",
       "200 https://pomfy-cdn.shop/api/videos/yyd28sf1yssp/embed/captcha/verify",
-      "200 byse-api: playback{algorithm,iv,payload,key_parts,version,expires_at algo=AES-256-GCM parts=30 ivLen=16 payloadLen=811",
+      "200 byse-api: playback{algorithm,iv,payload,key_parts,version,expires_at algo=AES-256-GCM parts=30 ivLen=16 payloadLen=810",
       "200 https://pomfy-cdn.shop/api/videos/yyd28sf1yssp/embed/playback",
-      "200 https://edge2-waw-sprintcdn.r66nv9ed.com/hls2/01/10982/,yyd28sf1yssp_x,lang/por/yyd28sf1yssp_por,.urlset/master.m3u8?t=859nhV7Dj0gQ7pcprrIAeJn-Oe-90Ky"
+      "200 https://edge2-waw-sprintcdn.r66nv9ed.com/hls2/01/10982/,yyd28sf1yssp_x,lang/por/yyd28sf1yssp_por,.urlset/master.m3u8?t=uSFJ_a9Vlek9-A5d_dPSS_9dytv9XW4"
     ],
     "media": [
       "UA: HTTP 200 application/vnd.apple.mpegurl tipo=HLS → "
     ],
-    "ms": 3048,
+    "ms": 4846,
     "quality": [
       "HLS"
     ],
@@ -836,7 +832,7 @@
       "200 https://vimeos.net/embed-ccjygcfxujhd.html"
     ],
     "media": [],
-    "ms": 1408,
+    "ms": 1643,
     "quality": [],
     "audio": [],
     "hosts": [],
@@ -861,7 +857,7 @@
       "200 https://vimeos.net/embed-ccjygcfxujhd.html"
     ],
     "media": [],
-    "ms": 2607,
+    "ms": 2172,
     "quality": [],
     "audio": [],
     "hosts": [],
@@ -888,7 +884,7 @@
     "media": [
       "UA: HTTP 200 application/vnd.apple.mpegurl tipo=HLS → "
     ],
-    "ms": 253,
+    "ms": 726,
     "quality": [
       "HLS",
       "HLS",
@@ -923,12 +919,12 @@
       "200 https://v3-cinemeta.strem.io/meta/movie/tt18412256.json",
       "200 https://cuevanas3.pro/wp-api/v1/search?q=Alien%3A+Romulus&page=1&postType=any&postsPerPage=18",
       "200 https://cuevanas3.pro/wp-api/v1/player?postId=45223",
-      "200 https://cuevanas3.pro/player.php?t=tOEuM__yhsFC1CQVZ5E0mhuxYUf6o36xZepVB4V7V_FR1gqtFhW081FWqd6kA3XjKs7u7TiPGQLZfgVjA_BR3g&server=vimeos",
+      "200 https://cuevanas3.pro/player.php?t=_ApEnv8YA4NgI0oTF4y-E_hPACYxPzOh0pu0A4iU6lrDU4ehcPW4wpfwXBlEEke_ma-Wl-mlgU6XHpwkgvcjFg&server=vimeos",
       "200 https://vimeos.net/embed-uhuu5myzvdub.html",
-      "200 https://cuevanas3.pro/player.php?t=JSwVhKiIfGZY4Hcxlulz67QJxCByiJ1l7nI7gLJ1yHK--esDrWCkp2mN33yFiuMrpvgmyVDqXywFTt6uu0JHDA&server=videoapp"
+      "200 https://cuevanas3.pro/player.php?t=FjDPstka4T6xLLQg5LB4tTeEecKS55tuZNzXSGGWBm9_Fk4-sK1P1lyy4VaattEyuW9P89HioBVPmKDFa02UfA&server=videoapp"
     ],
     "media": [],
-    "ms": 1100,
+    "ms": 1331,
     "quality": [],
     "audio": [],
     "hosts": [],
@@ -946,14 +942,14 @@
     "hits": 0,
     "trace": [
       "200 https://cuevanas3.pro/wp-api/v1/player?postId=45223",
-      "200 https://cuevanas3.pro/player.php?t=tOEuM__yhsFC1CQVZ5E0mhuxYUf6o36xZepVB4V7V_FR1gqtFhW081FWqd6kA3XjKs7u7TiPGQLZfgVjA_BR3g&server=vimeos",
+      "200 https://cuevanas3.pro/player.php?t=_ApEnv8YA4NgI0oTF4y-E_hPACYxPzOh0pu0A4iU6lrDU4ehcPW4wpfwXBlEEke_ma-Wl-mlgU6XHpwkgvcjFg&server=vimeos",
       "200 https://vimeos.net/embed-uhuu5myzvdub.html",
-      "200 https://cuevanas3.pro/player.php?t=JSwVhKiIfGZY4Hcxlulz67QJxCByiJ1l7nI7gLJ1yHK--esDrWCkp2mN33yFiuMrpvgmyVDqXywFTt6uu0JHDA&server=videoapp",
+      "200 https://cuevanas3.pro/player.php?t=FjDPstka4T6xLLQg5LB4tTeEecKS55tuZNzXSGGWBm9_Fk4-sK1P1lyy4VaattEyuW9P89HioBVPmKDFa02UfA&server=videoapp",
       "404 https://animeflv.or.at/anime/alien-romulus/ h1=\"Página no encontrada\"",
       "200 https://animeflv.or.at/search/alien-romulus/ h1=\"Search Results for \"alien-romulus\"\""
     ],
     "media": [],
-    "ms": 595,
+    "ms": 557,
     "quality": [],
     "audio": [],
     "hosts": [],
@@ -978,7 +974,7 @@
       "404 https://animeav1.com/media/alien h1=\"Titulo no encontrado\""
     ],
     "media": [],
-    "ms": 1371,
+    "ms": 1613,
     "quality": [],
     "audio": [],
     "hosts": [],
@@ -1003,7 +999,7 @@
       "200 https://fuegocine.com/search_elastic?s=Alien%3A%20Romulus"
     ],
     "media": [],
-    "ms": 445,
+    "ms": 428,
     "quality": [],
     "audio": [],
     "hosts": [],
@@ -1028,7 +1024,7 @@
       "200 https://vimeos.net/embed-uhuu5myzvdub.html?cf=eyJhbGciOiJIUzI1NiIsImtpZCI6Im1haW4iLCJ0eXAiOiJWSURBUEktQ0YifQ.eyJhZHMiOjEsImFvIjpbImh0dHBzOi8vdmlkZW9hc"
     ],
     "media": [],
-    "ms": 662,
+    "ms": 806,
     "quality": [],
     "audio": [],
     "hosts": [],
@@ -1053,7 +1049,7 @@
       "200 https://vimeos.net/embed-uhuu5myzvdub.html?cf=eyJhbGciOiJIUzI1NiIsImtpZCI6Im1haW4iLCJ0eXAiOiJWSURBUEktQ0YifQ.eyJhZHMiOjEsImFvIjpbImh0dHBzOi8vdmlkZW9hc"
     ],
     "media": [],
-    "ms": 1266,
+    "ms": 1561,
     "quality": [],
     "audio": [],
     "hosts": [],
@@ -1078,7 +1074,7 @@
       "200 https://vimeos.net/embed-uhuu5myzvdub.html?cf=eyJhbGciOiJIUzI1NiIsImtpZCI6Im1haW4iLCJ0eXAiOiJWSURBUEktQ0YifQ.eyJhZHMiOjEsImFvIjpbImh0dHBzOi8vdmlkZW9hc"
     ],
     "media": [],
-    "ms": 1332,
+    "ms": 1584,
     "quality": [],
     "audio": [],
     "hosts": [],
@@ -1103,7 +1099,7 @@
       "404 https://pomfy.my/api/watch-sources?id=945961&tipo=filme"
     ],
     "media": [],
-    "ms": 167,
+    "ms": 282,
     "quality": [],
     "audio": [],
     "hosts": [],
@@ -1128,7 +1124,7 @@
       "200 https://fanpelis.to/api/rest/search?query=Alien%20Romulus&post_type=movies&posts_per_page=24"
     ],
     "media": [],
-    "ms": 1900,
+    "ms": 2193,
     "quality": [],
     "audio": [],
     "hosts": [],
@@ -1153,7 +1149,7 @@
       "200 https://lamoviebot.tvymas.workers.dev/search?q=Alien&page=1"
     ],
     "media": [],
-    "ms": 2723,
+    "ms": 4026,
     "quality": [],
     "audio": [],
     "hosts": [],
@@ -1180,7 +1176,7 @@
     "media": [
       "UA: HTTP 200 application/vnd.apple.mpegurl tipo=HLS → "
     ],
-    "ms": 1711,
+    "ms": 545,
     "quality": [
       "HLS",
       "HLS",
@@ -1215,12 +1211,12 @@
       "200 https://cuevanas3.pro/wp-api/v1/search?q=Deadpool+Wolverine&page=1&postType=any&postsPerPage=18",
       "200 https://cuevanas3.pro/wp-api/v1/search?q=Deadpool&page=1&postType=any&postsPerPage=18",
       "200 https://cuevanas3.pro/wp-api/v1/player?postId=39639",
-      "200 https://cuevanas3.pro/player.php?t=nWPh0Lv6jB0Tjgsmx-RW8V_SnkoNlf7p4EawRcuBfO3agHb6wFUl3b4cEsbTsog1kcXvbtTxVQuojVTlirupHg&server=vimeos",
+      "200 https://cuevanas3.pro/player.php?t=_TnCqeDHjV4dYXPrtn5P1X0Fs8d63C0WFk5lvJtKHjs-IIPi0PgyGlEIrS7O6B_d80mxMJOFWl6eTycODnZWpQ&server=vimeos",
       "200 https://vimeos.net/embed-tmbjqufb955w.html",
-      "200 https://cuevanas3.pro/player.php?t=3LmDwaV2DqtW6dKFgr2JdXX-RWWATAGqW_8NUx0O3rqAOLTzqxoz10sJDbMOQr-x3kr8hRcthmqOf20LZX2VFg&server=videoapp"
+      "200 https://cuevanas3.pro/player.php?t=m7xEykU-QsRhoGjsA1OXmnsV-RmNZageiSECZrYWArd9JyH2J6E_AOXPk9qFWV8Dia-ZjWkoJYQlVLfE0tIFwg&server=videoapp"
     ],
     "media": [],
-    "ms": 1598,
+    "ms": 1980,
     "quality": [],
     "audio": [],
     "hosts": [],
@@ -1238,14 +1234,14 @@
     "hits": 0,
     "trace": [
       "200 https://cuevanas3.pro/wp-api/v1/player?postId=39639",
-      "200 https://cuevanas3.pro/player.php?t=nWPh0Lv6jB0Tjgsmx-RW8V_SnkoNlf7p4EawRcuBfO3agHb6wFUl3b4cEsbTsog1kcXvbtTxVQuojVTlirupHg&server=vimeos",
+      "200 https://cuevanas3.pro/player.php?t=_TnCqeDHjV4dYXPrtn5P1X0Fs8d63C0WFk5lvJtKHjs-IIPi0PgyGlEIrS7O6B_d80mxMJOFWl6eTycODnZWpQ&server=vimeos",
       "200 https://vimeos.net/embed-tmbjqufb955w.html",
-      "200 https://cuevanas3.pro/player.php?t=3LmDwaV2DqtW6dKFgr2JdXX-RWWATAGqW_8NUx0O3rqAOLTzqxoz10sJDbMOQr-x3kr8hRcthmqOf20LZX2VFg&server=videoapp",
+      "200 https://cuevanas3.pro/player.php?t=m7xEykU-QsRhoGjsA1OXmnsV-RmNZageiSECZrYWArd9JyH2J6E_AOXPk9qFWV8Dia-ZjWkoJYQlVLfE0tIFwg&server=videoapp",
       "404 https://animeflv.or.at/anime/deadpool-wolverine/ h1=\"Página no encontrada\"",
       "200 https://animeflv.or.at/search/deadpool-wolverine/ h1=\"Search Results for \"deadpool-wolverine\"\""
     ],
     "media": [],
-    "ms": 576,
+    "ms": 534,
     "quality": [],
     "audio": [],
     "hosts": [],
@@ -1270,7 +1266,7 @@
       "404 https://animeav1.com/media/deadpool-wolverine h1=\"Titulo no encontrado\""
     ],
     "media": [],
-    "ms": 860,
+    "ms": 1079,
     "quality": [],
     "audio": [],
     "hosts": [],
@@ -1295,7 +1291,7 @@
       "200 https://fuegocine.com/search_elastic?s=Deadpool%20%26%20Wolverine"
     ],
     "media": [],
-    "ms": 382,
+    "ms": 321,
     "quality": [],
     "audio": [],
     "hosts": [],
@@ -1320,7 +1316,7 @@
       "200 https://vimeos.net/embed-tmbjqufb955w.html?cf=eyJhbGciOiJIUzI1NiIsImtpZCI6Im1haW4iLCJ0eXAiOiJWSURBUEktQ0YifQ.eyJhZHMiOjEsImFvIjpbImh0dHBzOi8vdmlkZW9hc"
     ],
     "media": [],
-    "ms": 675,
+    "ms": 794,
     "quality": [],
     "audio": [],
     "hosts": [],
@@ -1345,7 +1341,7 @@
       "200 https://vimeos.net/embed-tmbjqufb955w.html?cf=eyJhbGciOiJIUzI1NiIsImtpZCI6Im1haW4iLCJ0eXAiOiJWSURBUEktQ0YifQ.eyJhZHMiOjEsImFvIjpbImh0dHBzOi8vdmlkZW9hc"
     ],
     "media": [],
-    "ms": 1965,
+    "ms": 2221,
     "quality": [],
     "audio": [],
     "hosts": [],
@@ -1370,7 +1366,7 @@
       "200 https://vimeos.net/embed-tmbjqufb955w.html?cf=eyJhbGciOiJIUzI1NiIsImtpZCI6Im1haW4iLCJ0eXAiOiJWSURBUEktQ0YifQ.eyJhZHMiOjEsImFvIjpbImh0dHBzOi8vdmlkZW9hc"
     ],
     "media": [],
-    "ms": 1262,
+    "ms": 1542,
     "quality": [],
     "audio": [],
     "hosts": [],
@@ -1390,14 +1386,14 @@
       "200 https://pomfy-cdn.shop/api/videos/01ej3a86077f/embed/captcha",
       "200 byse-api: keys=status,token,expires_in",
       "200 https://pomfy-cdn.shop/api/videos/01ej3a86077f/embed/captcha/verify",
-      "200 byse-api: playback{algorithm,iv,payload,key_parts,version,expires_at algo=AES-256-GCM parts=30 ivLen=16 payloadLen=739",
+      "200 byse-api: playback{algorithm,iv,payload,key_parts,version,expires_at algo=AES-256-GCM parts=30 ivLen=16 payloadLen=740",
       "200 https://pomfy-cdn.shop/api/videos/01ej3a86077f/embed/playback",
-      "200 https://edge1-madrid-sprintcdn.r66nv9ed.com/hls2/03/10987/01ej3a86077f_x/master.m3u8?t=WDPVi1Jn7h1GTnmqNQsKMrE6Gwe-rEhK1MWH4mQkzHI&s=1796477667&e=1080"
+      "200 https://edge1-madrid-sprintcdn.r66nv9ed.com/hls2/03/10987/01ej3a86077f_x/master.m3u8?t=oIu2t9GCLt0i78MyURalnvA0eVPlHYs81yfeh_8rKKw&s=1796478094&e=1080"
     ],
     "media": [
       "UA: HTTP 200 application/vnd.apple.mpegurl tipo=HLS → "
     ],
-    "ms": 5685,
+    "ms": 2976,
     "quality": [
       "HLS"
     ],
@@ -1421,14 +1417,14 @@
     "hits": 0,
     "trace": [
       "200 https://pomfy-cdn.shop/api/videos/01ej3a86077f/embed/captcha/verify",
-      "200 byse-api: playback{algorithm,iv,payload,key_parts,version,expires_at algo=AES-256-GCM parts=30 ivLen=16 payloadLen=739",
+      "200 byse-api: playback{algorithm,iv,payload,key_parts,version,expires_at algo=AES-256-GCM parts=30 ivLen=16 payloadLen=740",
       "200 https://pomfy-cdn.shop/api/videos/01ej3a86077f/embed/playback",
-      "200 https://edge1-madrid-sprintcdn.r66nv9ed.com/hls2/03/10987/01ej3a86077f_x/master.m3u8?t=WDPVi1Jn7h1GTnmqNQsKMrE6Gwe-rEhK1MWH4mQkzHI&s=1796477667&e=1080",
+      "200 https://edge1-madrid-sprintcdn.r66nv9ed.com/hls2/03/10987/01ej3a86077f_x/master.m3u8?t=oIu2t9GCLt0i78MyURalnvA0eVPlHYs81yfeh_8rKKw&s=1796478094&e=1080",
       "200 https://fanpelis.to/api/rest/search?query=Deadpool%20%26%20Wolverine&post_type=movies&posts_per_page=24",
       "200 https://fanpelis.to/api/rest/search?query=Deadpool%20Wolverine&post_type=movies&posts_per_page=24"
     ],
     "media": [],
-    "ms": 696,
+    "ms": 834,
     "quality": [],
     "audio": [],
     "hosts": [],
@@ -1453,7 +1449,7 @@
       "200 https://lamoviebot.tvymas.workers.dev/search?q=%26%20Wolverine&page=1"
     ],
     "media": [],
-    "ms": 1964,
+    "ms": 2102,
     "quality": [],
     "audio": [],
     "hosts": [],
@@ -1480,7 +1476,7 @@
     "media": [
       "UA: HTTP 200 application/vnd.apple.mpegurl tipo=HLS → "
     ],
-    "ms": 288,
+    "ms": 908,
     "quality": [
       "HLS",
       "HLS",
@@ -1520,7 +1516,7 @@
       "200 https://cuevanas3.pro/wp-api/v1/search?q=Inside+Out+2&page=2&postType=any&postsPerPage=18"
     ],
     "media": [],
-    "ms": 1196,
+    "ms": 1073,
     "quality": [],
     "audio": [],
     "hosts": [],
@@ -1545,7 +1541,7 @@
       "200 https://animeflv.or.at/search/inside-out-2/ h1=\"Search Results for \"inside-out-2\"\""
     ],
     "media": [],
-    "ms": 544,
+    "ms": 560,
     "quality": [],
     "audio": [],
     "hosts": [],
@@ -1570,7 +1566,7 @@
       "404 https://animeav1.com/media/inside-out-2 h1=\"Titulo no encontrado\""
     ],
     "media": [],
-    "ms": 449,
+    "ms": 545,
     "quality": [],
     "audio": [],
     "hosts": [],
@@ -1595,7 +1591,7 @@
       "200 https://fuegocine.com/search_elastic?s=Inside%20Out%202"
     ],
     "media": [],
-    "ms": 353,
+    "ms": 341,
     "quality": [],
     "audio": [],
     "hosts": [],
@@ -1620,7 +1616,7 @@
       "200 https://vimeos.net/embed-q61bcyylnprb.html?cf=eyJhbGciOiJIUzI1NiIsImtpZCI6Im1haW4iLCJ0eXAiOiJWSURBUEktQ0YifQ.eyJhZHMiOjEsImFvIjpbImh0dHBzOi8vdmlkZW9hc"
     ],
     "media": [],
-    "ms": 684,
+    "ms": 829,
     "quality": [],
     "audio": [],
     "hosts": [],
@@ -1645,7 +1641,7 @@
       "200 https://allpeliculas.la/wp-api/v1/search?q=Inside+Out+2&page=2&postType=any&postsPerPage=18"
     ],
     "media": [],
-    "ms": 1012,
+    "ms": 1198,
     "quality": [],
     "audio": [],
     "hosts": [],
@@ -1670,7 +1666,7 @@
       "200 https://lamovie.org/wp-api/v1/search?q=Inside+Out+2&page=2&postType=any&postsPerPage=18"
     ],
     "media": [],
-    "ms": 1100,
+    "ms": 1244,
     "quality": [],
     "audio": [],
     "hosts": [],
@@ -1692,12 +1688,12 @@
       "200 https://pomfy-cdn.shop/api/videos/r01e2w5yzhxl/embed/captcha/verify",
       "200 byse-api: playback{algorithm,iv,payload,key_parts,version,expires_at algo=AES-256-GCM parts=30 ivLen=16 payloadLen=740",
       "200 https://pomfy-cdn.shop/api/videos/r01e2w5yzhxl/embed/playback",
-      "200 https://edge1-moscow-sprintcdn.owphbf24.com/hls2/08/12033/r01e2w5yzhxl_x/master.m3u8?t=fQl--deC2OFrbSa6Q_s9aTgZmpJM037m8RWcKvE8-MY&s=1796477685&e=1080"
+      "200 https://edge1-moscow-sprintcdn.owphbf24.com/hls2/08/12033/r01e2w5yzhxl_x/master.m3u8?t=dPhpf4hXqZhYZRySXHkTrtAwIAUbva6jxEMkl3URiFM&s=1796478116&e=1080"
     ],
     "media": [
       "UA: HTTP 200 application/vnd.apple.mpegurl tipo=HLS → "
     ],
-    "ms": 2193,
+    "ms": 3941,
     "quality": [
       "HLS"
     ],
@@ -1724,11 +1720,11 @@
       "200 https://pomfy-cdn.shop/api/videos/r01e2w5yzhxl/embed/captcha/verify",
       "200 byse-api: playback{algorithm,iv,payload,key_parts,version,expires_at algo=AES-256-GCM parts=30 ivLen=16 payloadLen=740",
       "200 https://pomfy-cdn.shop/api/videos/r01e2w5yzhxl/embed/playback",
-      "200 https://edge1-moscow-sprintcdn.owphbf24.com/hls2/08/12033/r01e2w5yzhxl_x/master.m3u8?t=fQl--deC2OFrbSa6Q_s9aTgZmpJM037m8RWcKvE8-MY&s=1796477685&e=1080",
+      "200 https://edge1-moscow-sprintcdn.owphbf24.com/hls2/08/12033/r01e2w5yzhxl_x/master.m3u8?t=dPhpf4hXqZhYZRySXHkTrtAwIAUbva6jxEMkl3URiFM&s=1796478116&e=1080",
       "200 https://fanpelis.to/api/rest/search?query=Inside%20Out%202&post_type=movies&posts_per_page=24"
     ],
     "media": [],
-    "ms": 445,
+    "ms": 517,
     "quality": [],
     "audio": [],
     "hosts": [],
@@ -1747,13 +1743,13 @@
     "trace": [
       "200 byse-api: playback{algorithm,iv,payload,key_parts,version,expires_at algo=AES-256-GCM parts=30 ivLen=16 payloadLen=740",
       "200 https://pomfy-cdn.shop/api/videos/r01e2w5yzhxl/embed/playback",
-      "200 https://edge1-moscow-sprintcdn.owphbf24.com/hls2/08/12033/r01e2w5yzhxl_x/master.m3u8?t=fQl--deC2OFrbSa6Q_s9aTgZmpJM037m8RWcKvE8-MY&s=1796477685&e=1080",
+      "200 https://edge1-moscow-sprintcdn.owphbf24.com/hls2/08/12033/r01e2w5yzhxl_x/master.m3u8?t=dPhpf4hXqZhYZRySXHkTrtAwIAUbva6jxEMkl3URiFM&s=1796478116&e=1080",
       "200 https://fanpelis.to/api/rest/search?query=Inside%20Out%202&post_type=movies&posts_per_page=24",
       "200 https://lamoviebot.tvymas.workers.dev/search?q=Inside%20Out%202&page=1",
       "200 https://lamoviebot.tvymas.workers.dev/search?q=Out%202&page=1"
     ],
     "media": [],
-    "ms": 751,
+    "ms": 695,
     "quality": [],
     "audio": [],
     "hosts": [],
@@ -1771,7 +1767,7 @@
     "hits": 6,
     "trace": [
       "200 https://pomfy-cdn.shop/api/videos/r01e2w5yzhxl/embed/playback",
-      "200 https://edge1-moscow-sprintcdn.owphbf24.com/hls2/08/12033/r01e2w5yzhxl_x/master.m3u8?t=fQl--deC2OFrbSa6Q_s9aTgZmpJM037m8RWcKvE8-MY&s=1796477685&e=1080",
+      "200 https://edge1-moscow-sprintcdn.owphbf24.com/hls2/08/12033/r01e2w5yzhxl_x/master.m3u8?t=dPhpf4hXqZhYZRySXHkTrtAwIAUbva6jxEMkl3URiFM&s=1796478116&e=1080",
       "200 https://fanpelis.to/api/rest/search?query=Inside%20Out%202&post_type=movies&posts_per_page=24",
       "200 https://lamoviebot.tvymas.workers.dev/search?q=Inside%20Out%202&page=1",
       "200 https://lamoviebot.tvymas.workers.dev/search?q=Out%202&page=1",
@@ -1780,7 +1776,7 @@
     "media": [
       "UA: HTTP 200 application/vnd.apple.mpegurl tipo=HLS → "
     ],
-    "ms": 3760,
+    "ms": 860,
     "quality": [
       "HLS",
       "HLS",
@@ -1821,12 +1817,12 @@
       "200 https://api.movienerds.online/api/stream?tmdbId=1022789&type=movie&lang=es&fast=1",
       "200 https://cuevanas3.pro/wp-api/v1/search?q=El+reino+prohibido&page=1&postType=any&postsPerPage=18",
       "200 https://cuevanas3.pro/wp-api/v1/player?postId=56111",
-      "200 https://cuevanas3.pro/player.php?t=9A3rAhjrP1L-Yg33cs8UCVyEA3C2IiOu92PZUlGA_wyXm3D1iuKCRGwKnbymDKAFWT3onql8JQfI2ttEtp7UEA&server=vimeos",
+      "200 https://cuevanas3.pro/player.php?t=yJRpSYrqS-X-S8q2J7yV4DrVCPjELmXjXDj7gDFfKfAUwWQ4gCaCRPgUw92df50AFknfP-uz9Xqv9unDveg6Ig&server=vimeos",
       "200 https://vimeos.net/embed-o0unqe46z0g7.html",
-      "200 https://cuevanas3.pro/player.php?t=CoF857rSyvYgk-oz8sBpUL6Dn6tn44E1T9zeH3U8Bz_BTj_hJLPWmVA-CTJSyv49L1WC-60katIqx4ZU5VbseQ&server=videoapp"
+      "200 https://cuevanas3.pro/player.php?t=Ys3xL_Jyo5iCc-sQ2bLB0A7JHN8GsH4D0wvLW9iT_MtpRu7DHivACIUhpYOsc_IRGfZyH_MBoS9dgK1HMwdyEA&server=videoapp"
     ],
     "media": [],
-    "ms": 1102,
+    "ms": 1455,
     "quality": [],
     "audio": [],
     "hosts": [],
@@ -1844,14 +1840,14 @@
     "hits": 0,
     "trace": [
       "200 https://cuevanas3.pro/wp-api/v1/player?postId=56111",
-      "200 https://cuevanas3.pro/player.php?t=9A3rAhjrP1L-Yg33cs8UCVyEA3C2IiOu92PZUlGA_wyXm3D1iuKCRGwKnbymDKAFWT3onql8JQfI2ttEtp7UEA&server=vimeos",
+      "200 https://cuevanas3.pro/player.php?t=yJRpSYrqS-X-S8q2J7yV4DrVCPjELmXjXDj7gDFfKfAUwWQ4gCaCRPgUw92df50AFknfP-uz9Xqv9unDveg6Ig&server=vimeos",
       "200 https://vimeos.net/embed-o0unqe46z0g7.html",
-      "200 https://cuevanas3.pro/player.php?t=CoF857rSyvYgk-oz8sBpUL6Dn6tn44E1T9zeH3U8Bz_BTj_hJLPWmVA-CTJSyv49L1WC-60katIqx4ZU5VbseQ&server=videoapp",
+      "200 https://cuevanas3.pro/player.php?t=Ys3xL_Jyo5iCc-sQ2bLB0A7JHN8GsH4D0wvLW9iT_MtpRu7DHivACIUhpYOsc_IRGfZyH_MBoS9dgK1HMwdyEA&server=videoapp",
       "404 https://animeflv.or.at/anime/el-reino-prohibido/ h1=\"Página no encontrada\"",
       "200 https://animeflv.or.at/search/el-reino-prohibido/ h1=\"Search Results for \"el-reino-prohibido\"\""
     ],
     "media": [],
-    "ms": 540,
+    "ms": 541,
     "quality": [],
     "audio": [],
     "hosts": [],
@@ -1876,7 +1872,7 @@
       "404 https://animeav1.com/media/reino-prohibido h1=\"Titulo no encontrado\""
     ],
     "media": [],
-    "ms": 1055,
+    "ms": 1292,
     "quality": [],
     "audio": [],
     "hosts": [],
@@ -1901,7 +1897,7 @@
       "200 https://fuegocine.com/search_elastic?s=El%20reino%20prohibido"
     ],
     "media": [],
-    "ms": 486,
+    "ms": 414,
     "quality": [],
     "audio": [],
     "hosts": [],
@@ -1926,7 +1922,7 @@
       "200 https://vimeos.net/embed-o0unqe46z0g7.html?cf=eyJhbGciOiJIUzI1NiIsImtpZCI6Im1haW4iLCJ0eXAiOiJWSURBUEktQ0YifQ.eyJhZHMiOjEsImFvIjpbImh0dHBzOi8vdmlkZW9hc"
     ],
     "media": [],
-    "ms": 660,
+    "ms": 826,
     "quality": [],
     "audio": [],
     "hosts": [],
@@ -1951,7 +1947,7 @@
       "200 https://vimeos.net/embed-o0unqe46z0g7.html?cf=eyJhbGciOiJIUzI1NiIsImtpZCI6Im1haW4iLCJ0eXAiOiJWSURBUEktQ0YifQ.eyJhZHMiOjEsImFvIjpbImh0dHBzOi8vdmlkZW9hc"
     ],
     "media": [],
-    "ms": 1332,
+    "ms": 1519,
     "quality": [],
     "audio": [],
     "hosts": [],
@@ -1976,7 +1972,7 @@
       "200 https://vimeos.net/embed-o0unqe46z0g7.html?cf=eyJhbGciOiJIUzI1NiIsImtpZCI6Im1haW4iLCJ0eXAiOiJWSURBUEktQ0YifQ.eyJhZHMiOjEsImFvIjpbImh0dHBzOi8vdmlkZW9hc"
     ],
     "media": [],
-    "ms": 1292,
+    "ms": 1599,
     "quality": [],
     "audio": [],
     "hosts": [],
@@ -2001,7 +1997,7 @@
       "404 https://pomfy.my/api/watch-sources?id=1729&tipo=filme"
     ],
     "media": [],
-    "ms": 153,
+    "ms": 162,
     "quality": [],
     "audio": [],
     "hosts": [],
@@ -2026,7 +2022,7 @@
       "200 https://vimeos.net/embed-o0unqe46z0g7.html"
     ],
     "media": [],
-    "ms": 1134,
+    "ms": 1258,
     "quality": [],
     "audio": [],
     "hosts": [],
@@ -2051,7 +2047,7 @@
       "200 https://lamoviebot.tvymas.workers.dev/search?q=reino%20prohibido&page=1"
     ],
     "media": [],
-    "ms": 2170,
+    "ms": 2252,
     "quality": [],
     "audio": [],
     "hosts": [],
@@ -2078,7 +2074,7 @@
     "media": [
       "UA: HTTP 200 application/vnd.apple.mpegurl tipo=HLS → "
     ],
-    "ms": 1264,
+    "ms": 703,
     "quality": [
       "HLS",
       "HLS",
@@ -2119,12 +2115,12 @@
       "200 https://cuevanas3.pro/wp-api/v1/search?q=Naruto&page=1&postType=any&postsPerPage=18",
       "200 https://cuevanas3.pro/wp-api/v1/single/episodes/list?_id=20794&season=1&page=1&postsPerPage=50",
       "200 https://cuevanas3.pro/wp-api/v1/player?postId=20797",
-      "200 https://cuevanas3.pro/player.php?t=x354F1iY28c2L_E2lxUflfcrCGIo6Kve_huFkZWm1dc300cjSzio-c2AvhIIXNNQpZJn67BD6ESat8XspMprqA&server=vimeos",
+      "200 https://cuevanas3.pro/player.php?t=hf88hs29lSz8HLEeJERq4YSXS7V0NRyYMm-BufbeCRB_kIJM_cHX-D4Rem4MIWdCezhOaXCZ00E6zUiedC086w&server=vimeos",
       "200 https://vimeos.net/embed-wa2r4s768i9k.html",
-      "200 https://cuevanas3.pro/player.php?t=8inqrAyahfnNd1IrdAS8phdFOreAA54rx835jlyxFex92reAYCyDKJzH_ISp7wWwU8lBVs3Eya9C4NmwLeVOIw&server=videoapp"
+      "200 https://cuevanas3.pro/player.php?t=8fxwyVoeqFt7nz4e0ZmTs6k3P3k_iIGmA0pMzFemNV19WRBky5SZR6bVr8z803QakdS1IvZuOLgVLOB10Jd2hw&server=videoapp"
     ],
     "media": [],
-    "ms": 1280,
+    "ms": 1727,
     "quality": [],
     "audio": [],
     "hosts": [],
@@ -2142,14 +2138,14 @@
     "hits": 0,
     "trace": [
       "200 https://cuevanas3.pro/wp-api/v1/player?postId=20797",
-      "200 https://cuevanas3.pro/player.php?t=x354F1iY28c2L_E2lxUflfcrCGIo6Kve_huFkZWm1dc300cjSzio-c2AvhIIXNNQpZJn67BD6ESat8XspMprqA&server=vimeos",
+      "200 https://cuevanas3.pro/player.php?t=hf88hs29lSz8HLEeJERq4YSXS7V0NRyYMm-BufbeCRB_kIJM_cHX-D4Rem4MIWdCezhOaXCZ00E6zUiedC086w&server=vimeos",
       "200 https://vimeos.net/embed-wa2r4s768i9k.html",
-      "200 https://cuevanas3.pro/player.php?t=8inqrAyahfnNd1IrdAS8phdFOreAA54rx835jlyxFex92reAYCyDKJzH_ISp7wWwU8lBVs3Eya9C4NmwLeVOIw&server=videoapp",
+      "200 https://cuevanas3.pro/player.php?t=8fxwyVoeqFt7nz4e0ZmTs6k3P3k_iIGmA0pMzFemNV19WRBky5SZR6bVr8z803QakdS1IvZuOLgVLOB10Jd2hw&server=videoapp",
       "404 https://animeflv.or.at/anime/naruto/ h1=\"Página no encontrada\"",
       "200 https://animeflv.or.at/search/naruto/ h1=\"Search Results for \"naruto\"\""
     ],
     "media": [],
-    "ms": 568,
+    "ms": 565,
     "quality": [],
     "audio": [],
     "hosts": [],
@@ -2176,7 +2172,7 @@
     "media": [
       "UA: HTTP 200 application/x-mpegURL tipo=HLS → "
     ],
-    "ms": 2359,
+    "ms": 2437,
     "quality": [
       "HLS",
       "HLS"
@@ -2210,7 +2206,7 @@
       "200 https://fuegocine.com/search_elastic?s=Naruto"
     ],
     "media": [],
-    "ms": 386,
+    "ms": 322,
     "quality": [],
     "audio": [],
     "hosts": [],
@@ -2235,7 +2231,7 @@
       "200 https://vimeos.net/embed-wa2r4s768i9k.html?cf=eyJhbGciOiJIUzI1NiIsImtpZCI6Im1haW4iLCJ0eXAiOiJWSURBUEktQ0YifQ.eyJhZHMiOjEsImFvIjpbImh0dHBzOi8vdmlkZW9hc"
     ],
     "media": [],
-    "ms": 1115,
+    "ms": 1323,
     "quality": [],
     "audio": [],
     "hosts": [],
@@ -2260,7 +2256,7 @@
       "200 https://allpeliculas.la/wp-api/v1/player?postId=11279"
     ],
     "media": [],
-    "ms": 1531,
+    "ms": 1146,
     "quality": [],
     "audio": [],
     "hosts": [],
@@ -2285,7 +2281,7 @@
       "200 https://vimeos.net/embed-wa2r4s768i9k.html?cf=eyJhbGciOiJIUzI1NiIsImtpZCI6Im1haW4iLCJ0eXAiOiJWSURBUEktQ0YifQ.eyJhZHMiOjEsImFvIjpbImh0dHBzOi8vdmlkZW9hc"
     ],
     "media": [],
-    "ms": 1604,
+    "ms": 1893,
     "quality": [],
     "audio": [],
     "hosts": [],
@@ -2310,7 +2306,7 @@
       "404 https://pomfy.my/api/watch-sources?id=46260&tipo=serie&temporada=1&episodio=1"
     ],
     "media": [],
-    "ms": 181,
+    "ms": 244,
     "quality": [],
     "audio": [],
     "hosts": [],
@@ -2335,7 +2331,7 @@
       "200 https://vimeos.net/embed-wa2r4s768i9k.html"
     ],
     "media": [],
-    "ms": 1037,
+    "ms": 990,
     "quality": [],
     "audio": [],
     "hosts": [],
@@ -2360,7 +2356,7 @@
       "200 https://vimeos.net/embed-wa2r4s768i9k.html"
     ],
     "media": [],
-    "ms": 2931,
+    "ms": 3906,
     "quality": [],
     "audio": [],
     "hosts": [],
@@ -2387,7 +2383,7 @@
     "media": [
       "UA: HTTP 404 text/html tipo=HTML → <!DOCTYPE html>"
     ],
-    "ms": 2368,
+    "ms": 796,
     "quality": [
       "HLS",
       "HLS",
@@ -2424,7 +2420,7 @@
       "200 https://cuevanas3.pro/wp-api/v1/search?q=Ao+Ashi+Season+2&page=2&postType=any&postsPerPage=18"
     ],
     "media": [],
-    "ms": 1044,
+    "ms": 1067,
     "quality": [],
     "audio": [],
     "hosts": [],
@@ -2451,7 +2447,7 @@
     "media": [
       "UA: HTTP 200 application/x-mpegURL tipo=HLS → "
     ],
-    "ms": 792,
+    "ms": 1018,
     "quality": [
       "HLS"
     ],
@@ -2484,7 +2480,7 @@
     "media": [
       "UA: HTTP 200 application/x-mpegURL tipo=HLS → "
     ],
-    "ms": 1525,
+    "ms": 1707,
     "quality": [
       "HLS"
     ],
@@ -2515,7 +2511,7 @@
       "200 https://fuegocine.com/search_elastic?s=Ao%20Ashi%20Season%202"
     ],
     "media": [],
-    "ms": 412,
+    "ms": 356,
     "quality": [],
     "audio": [],
     "hosts": [],
@@ -2540,7 +2536,7 @@
       "200 https://pelisjuanita.org/api/rest/v1/search?q=Ao%20Ashi%20Season%202&page=1"
     ],
     "media": [],
-    "ms": 240,
+    "ms": 292,
     "quality": [],
     "audio": [],
     "hosts": [],
@@ -2565,7 +2561,7 @@
       "200 https://allpeliculas.la/wp-api/v1/search?q=Ao+Ashi+Season+2&page=2&postType=any&postsPerPage=18"
     ],
     "media": [],
-    "ms": 1036,
+    "ms": 1219,
     "quality": [],
     "audio": [],
     "hosts": [],
@@ -2590,7 +2586,7 @@
       "200 https://lamovie.org/wp-api/v1/search?q=Ao+Ashi+Season+2&page=2&postType=any&postsPerPage=18"
     ],
     "media": [],
-    "ms": 1311,
+    "ms": 1655,
     "quality": [],
     "audio": [],
     "hosts": [],
@@ -2615,7 +2611,7 @@
       "404 https://pomfy.my/api/watch-sources?id=126437&tipo=serie&temporada=2&episodio=7"
     ],
     "media": [],
-    "ms": 131,
+    "ms": 165,
     "quality": [],
     "audio": [],
     "hosts": [],
@@ -2640,7 +2636,7 @@
       "200 https://fanpelis.to/api/rest/search?query=Ao%20Ashi%20Season%202&post_type=tvshows%2Canimes&posts_per_page=24"
     ],
     "media": [],
-    "ms": 378,
+    "ms": 282,
     "quality": [],
     "audio": [],
     "hosts": [],
@@ -2665,7 +2661,7 @@
       "200 https://lamoviebot.tvymas.workers.dev/search?q=Ashi%20Season%202&page=1"
     ],
     "media": [],
-    "ms": 1074,
+    "ms": 1044,
     "quality": [],
     "audio": [],
     "hosts": [],
@@ -2692,7 +2688,7 @@
     "media": [
       "UA: HTTP 404 text/html tipo=HTML → <!DOCTYPE html>"
     ],
-    "ms": 4528,
+    "ms": 2031,
     "quality": [
       "HLS",
       "HLS"
@@ -2726,7 +2722,7 @@
       "200 https://cuevanas3.pro/wp-api/v1/search?q=Black+Clover+2nd+Season&page=2&postType=any&postsPerPage=18"
     ],
     "media": [],
-    "ms": 892,
+    "ms": 1291,
     "quality": [],
     "audio": [],
     "hosts": [],
@@ -2753,7 +2749,7 @@
     "media": [
       "UA: HTTP 200 application/x-mpegURL tipo=HLS → "
     ],
-    "ms": 765,
+    "ms": 1095,
     "quality": [
       "HLS"
     ],
@@ -2786,7 +2782,7 @@
     "media": [
       "UA: HTTP 200 application/x-mpegURL tipo=HLS → "
     ],
-    "ms": 1614,
+    "ms": 1861,
     "quality": [
       "HLS"
     ],
@@ -2817,7 +2813,7 @@
       "200 https://fuegocine.com/search_elastic?s=Black%20Clover%202nd%20Season"
     ],
     "media": [],
-    "ms": 443,
+    "ms": 386,
     "quality": [],
     "audio": [],
     "hosts": [],
@@ -2842,7 +2838,7 @@
       "200 https://pelisjuanita.org/api/rest/v1/search?q=Black%20Clover%202nd%20Season&page=1"
     ],
     "media": [],
-    "ms": 248,
+    "ms": 283,
     "quality": [],
     "audio": [],
     "hosts": [],
@@ -2867,7 +2863,7 @@
       "200 https://allpeliculas.la/wp-api/v1/search?q=Black+Clover+2nd+Season&page=2&postType=any&postsPerPage=18"
     ],
     "media": [],
-    "ms": 1046,
+    "ms": 1345,
     "quality": [],
     "audio": [],
     "hosts": [],
@@ -2892,7 +2888,7 @@
       "200 https://lamovie.org/wp-api/v1/search?q=Black+Clover+2nd+Season&page=2&postType=any&postsPerPage=18"
     ],
     "media": [],
-    "ms": 1186,
+    "ms": 1097,
     "quality": [],
     "audio": [],
     "hosts": [],
@@ -2917,7 +2913,7 @@
       "404 https://pomfy.my/api/watch-sources?id=73223&tipo=serie&temporada=2&episodio=7"
     ],
     "media": [],
-    "ms": 144,
+    "ms": 177,
     "quality": [],
     "audio": [],
     "hosts": [],
@@ -2942,7 +2938,7 @@
       "200 https://fanpelis.to/api/rest/search?query=Black%20Clover%202nd%20Season&post_type=tvshows%2Canimes&posts_per_page=24"
     ],
     "media": [],
-    "ms": 420,
+    "ms": 295,
     "quality": [],
     "audio": [],
     "hosts": [],
@@ -2967,7 +2963,7 @@
       "200 https://lamoviebot.tvymas.workers.dev/search?q=Clover%202nd%20Season&page=1"
     ],
     "media": [],
-    "ms": 1139,
+    "ms": 1115,
     "quality": [],
     "audio": [],
     "hosts": [],
@@ -2982,7 +2978,7 @@
     "season": 2,
     "episode": 7,
     "provider": "movienerds",
-    "hits": 2,
+    "hits": 3,
     "trace": [
       "404 https://pomfy.my/api/watch-sources?id=73223&tipo=serie&temporada=2&episodio=7",
       "200 https://fanpelis.to/api/rest/search?query=Black%20Clover%202nd%20Season&post_type=tvshows%2Canimes&posts_per_page=24",
@@ -2994,20 +2990,23 @@
     "media": [
       "UA: HTTP 404 text/html tipo=HTML → <!DOCTYPE html>"
     ],
-    "ms": 4210,
+    "ms": 696,
     "quality": [
+      "HLS",
       "HLS",
       "HLS"
     ],
     "audio": [
       "—",
+      "—",
       "Subtitulado"
     ],
     "hosts": [
       "https://a.kvp1202.com/20261116/1gx4rwsE/index.m3u8",
+      "https://api.movienerds.online/api/stream/proxy.m3u8",
       "https://api.movienerds.online/api/stream/proxy.m3u8"
     ],
-    "verdict": "HLS https://a.kvp1202.com/20261116/1gx4rwsE/index.m3u8 · HLS/Subtitulado https://api.movienerds.online/api/stream/proxy.m3u8"
+    "verdict": "HLS https://a.kvp1202.com/20261116/1gx4rwsE/index.m3u8 · HLS https://api.movienerds.online/api/stream/proxy.m3u8 · HLS/Subtitulado https://api.movienerds.online/api/stream/proxy.m3u8"
   },
   {
     "control": "La Odisea",
@@ -3023,12 +3022,12 @@
       "200 https://api.movienerds.online/api/stream?tmdbId=73223&type=tv&lang=es&fast=1&season=2&episode=7",
       "200 https://cuevanas3.pro/wp-api/v1/search?q=La+Odisea&page=1&postType=any&postsPerPage=18",
       "200 https://cuevanas3.pro/wp-api/v1/player?postId=53108",
-      "200 https://cuevanas3.pro/player.php?t=5kKVsznPOauOk0sIITmwIVyxH_BXS-ZGyOw1qJeJmXsROCYK5uTi6nLijxQb_riYDbrbJoiwkxW3qJOnuVlM5w&server=vimeos",
+      "200 https://cuevanas3.pro/player.php?t=jnNJvKn7T1pryNvLzVW6CMlMIT4RxT9SfLjjYYA7iH8rmHpc2Eq4h0Ykm_FkFR5g3z0P-tooTQpo7lxWVdTScw&server=vimeos",
       "200 https://vimeos.net/embed-oal7xdj7st0c.html",
-      "200 https://cuevanas3.pro/player.php?t=Dq1cpgAZMnTb22bMJRvdVekcpPfJzdyXrTab2aBDMhpZF1QR30XkBZrB8V6k4z8kjmu0K3wab-L3av_nu6vtQg&server=videoapp"
+      "200 https://cuevanas3.pro/player.php?t=OfJdTAZYLRc-ypUj2UCNmjSkmw18Sm3QIZ7x1UqL3o2I1jZ5Ynm0cOrdolZx8Qc8Pa5am_RwRABC6VD6TdyxIw&server=videoapp"
     ],
     "media": [],
-    "ms": 1463,
+    "ms": 1440,
     "quality": [],
     "audio": [],
     "hosts": [],
@@ -3046,14 +3045,14 @@
     "hits": 0,
     "trace": [
       "200 https://cuevanas3.pro/wp-api/v1/player?postId=53108",
-      "200 https://cuevanas3.pro/player.php?t=5kKVsznPOauOk0sIITmwIVyxH_BXS-ZGyOw1qJeJmXsROCYK5uTi6nLijxQb_riYDbrbJoiwkxW3qJOnuVlM5w&server=vimeos",
+      "200 https://cuevanas3.pro/player.php?t=jnNJvKn7T1pryNvLzVW6CMlMIT4RxT9SfLjjYYA7iH8rmHpc2Eq4h0Ykm_FkFR5g3z0P-tooTQpo7lxWVdTScw&server=vimeos",
       "200 https://vimeos.net/embed-oal7xdj7st0c.html",
-      "200 https://cuevanas3.pro/player.php?t=Dq1cpgAZMnTb22bMJRvdVekcpPfJzdyXrTab2aBDMhpZF1QR30XkBZrB8V6k4z8kjmu0K3wab-L3av_nu6vtQg&server=videoapp",
+      "200 https://cuevanas3.pro/player.php?t=OfJdTAZYLRc-ypUj2UCNmjSkmw18Sm3QIZ7x1UqL3o2I1jZ5Ynm0cOrdolZx8Qc8Pa5am_RwRABC6VD6TdyxIw&server=videoapp",
       "404 https://animeflv.or.at/anime/la-odisea/ h1=\"Página no encontrada\"",
       "200 https://animeflv.or.at/search/la-odisea/ h1=\"Search Results for \"la-odisea\"\""
     ],
     "media": [],
-    "ms": 550,
+    "ms": 573,
     "quality": [],
     "audio": [],
     "hosts": [],
@@ -3078,7 +3077,7 @@
       "404 https://animeav1.com/media/odisea h1=\"Titulo no encontrado\""
     ],
     "media": [],
-    "ms": 1043,
+    "ms": 1343,
     "quality": [],
     "audio": [],
     "hosts": [],
@@ -3103,7 +3102,7 @@
       "403 https://unlimplay.com/f/embed/movie/1368337 h1=\"Sorry, you have been blocked\""
     ],
     "media": [],
-    "ms": 1106,
+    "ms": 939,
     "quality": [],
     "audio": [],
     "hosts": [],
@@ -3128,7 +3127,7 @@
       "200 https://vimeos.net/embed-oal7xdj7st0c.html?cf=eyJhbGciOiJIUzI1NiIsImtpZCI6Im1haW4iLCJ0eXAiOiJWSURBUEktQ0YifQ.eyJhZHMiOjEsImFvIjpbImh0dHBzOi8vdmlkZW9hc"
     ],
     "media": [],
-    "ms": 691,
+    "ms": 774,
     "quality": [],
     "audio": [],
     "hosts": [],
@@ -3153,7 +3152,7 @@
       "200 https://vimeos.net/embed-oal7xdj7st0c.html?cf=eyJhbGciOiJIUzI1NiIsImtpZCI6Im1haW4iLCJ0eXAiOiJWSURBUEktQ0YifQ.eyJhZHMiOjEsImFvIjpbImh0dHBzOi8vdmlkZW9hc"
     ],
     "media": [],
-    "ms": 1613,
+    "ms": 1592,
     "quality": [],
     "audio": [],
     "hosts": [],
@@ -3178,7 +3177,7 @@
       "200 https://vimeos.net/embed-oal7xdj7st0c.html?cf=eyJhbGciOiJIUzI1NiIsImtpZCI6Im1haW4iLCJ0eXAiOiJWSURBUEktQ0YifQ.eyJhZHMiOjEsImFvIjpbImh0dHBzOi8vdmlkZW9hc"
     ],
     "media": [],
-    "ms": 1291,
+    "ms": 1581,
     "quality": [],
     "audio": [],
     "hosts": [],
@@ -3200,12 +3199,12 @@
       "200 https://pomfy-cdn.shop/api/videos/jta6sa28utne/embed/captcha/verify",
       "200 byse-api: playback{algorithm,iv,payload,key_parts,version,expires_at algo=AES-256-GCM parts=30 ivLen=16 payloadLen=736",
       "200 https://pomfy-cdn.shop/api/videos/jta6sa28utne/embed/playback",
-      "200 https://edge2-waw-sprintcdn.r66nv9ed.com/hls2/05/12535/jta6sa28utne_x/master.m3u8?t=lm1M2O_zV3AK8Z8AOcwi1hLQuiAAf4T6CtZ-hwQ-MM4&s=1796477791&e=10800&f"
+      "200 https://edge2-waw-sprintcdn.r66nv9ed.com/hls2/05/12535/jta6sa28utne_x/master.m3u8?t=vdJ7UdENQerBs9cQU2Jto8QYxRTZNncitoFAWfVB5dE&s=1796478217&e=10800&f"
     ],
     "media": [
       "UA: HTTP 200 application/vnd.apple.mpegurl tipo=HLS → "
     ],
-    "ms": 3239,
+    "ms": 3401,
     "quality": [
       "HLS"
     ],
@@ -3229,14 +3228,14 @@
     "hits": 0,
     "trace": [
       "200 https://pomfy-cdn.shop/api/videos/jta6sa28utne/embed/playback",
-      "200 https://edge2-waw-sprintcdn.r66nv9ed.com/hls2/05/12535/jta6sa28utne_x/master.m3u8?t=lm1M2O_zV3AK8Z8AOcwi1hLQuiAAf4T6CtZ-hwQ-MM4&s=1796477791&e=10800&f",
+      "200 https://edge2-waw-sprintcdn.r66nv9ed.com/hls2/05/12535/jta6sa28utne_x/master.m3u8?t=vdJ7UdENQerBs9cQU2Jto8QYxRTZNncitoFAWfVB5dE&s=1796478217&e=10800&f",
       "200 https://fanpelis.to/api/rest/search?query=La%20Odisea&post_type=movies&posts_per_page=24",
       "200 https://fanpelis.to/api/rest/player?post_id=58646&_any=1",
       "200 https://vimeos.net/embed-oal7xdj7st0c.html",
       "200 https://fanpelis.to/api/rest/search?query=Odisea&post_type=movies&posts_per_page=24"
     ],
     "media": [],
-    "ms": 1216,
+    "ms": 1401,
     "quality": [],
     "audio": [],
     "hosts": [],
@@ -3261,7 +3260,7 @@
       "200 https://lamoviebot.tvymas.workers.dev/search?q=Odisea&page=1"
     ],
     "media": [],
-    "ms": 2001,
+    "ms": 1877,
     "quality": [],
     "audio": [],
     "hosts": [],
@@ -3288,7 +3287,7 @@
     "media": [
       "UA: HTTP 200 application/vnd.apple.mpegurl tipo=HLS → "
     ],
-    "ms": 310,
+    "ms": 623,
     "quality": [
       "HLS",
       "HLS",
@@ -3338,12 +3337,12 @@
       "200 https://cuevanas3.pro/wp-api/v1/search?q=VisionQuest&page=1&postType=any&postsPerPage=18",
       "200 https://cuevanas3.pro/wp-api/v1/single/episodes/list?_id=65144&season=1&page=1&postsPerPage=50",
       "200 https://cuevanas3.pro/wp-api/v1/player?postId=65146",
-      "200 https://cuevanas3.pro/player.php?t=QR13RLu8wl3pVtbTnneEh9LLFoSuDAbjpbYXhxiWKAO24VKDNGS3q2EOjiO6UiEm_Gq3il6jGfbTSmxlPlO4Mg&server=vimeos",
+      "200 https://cuevanas3.pro/player.php?t=Rtk1yN_jSxC1PaeQXnJ4JCnZm46w3-Ibx7grrc7rKZOn3l-nde3r5tUSqEuklzsQyMFR78HQ73XvVRVmsCmz-A&server=vimeos",
       "200 https://vimeos.net/embed-hc7i1n95d4vx.html",
-      "200 https://cuevanas3.pro/player.php?t=1buRgpdbDyPpJcHIlg5NSLIxmXdstJqhNbzJqybQD_toeWRx3kErMeb26nV7-TwzN0Q_7JEIgqZC_BOaNS62_A&server=videoapp"
+      "200 https://cuevanas3.pro/player.php?t=0KwARbCat0Ck6YumvPXhYonSXzSmYd2S00j4aoE6rxw9eiEG9MWWA4bc9wkepAuowaQtQopcmwS_vAUxWvkisA&server=videoapp"
     ],
     "media": [],
-    "ms": 1290,
+    "ms": 1627,
     "quality": [],
     "audio": [],
     "hosts": [],
@@ -3361,14 +3360,14 @@
     "hits": 0,
     "trace": [
       "200 https://cuevanas3.pro/wp-api/v1/player?postId=65146",
-      "200 https://cuevanas3.pro/player.php?t=QR13RLu8wl3pVtbTnneEh9LLFoSuDAbjpbYXhxiWKAO24VKDNGS3q2EOjiO6UiEm_Gq3il6jGfbTSmxlPlO4Mg&server=vimeos",
+      "200 https://cuevanas3.pro/player.php?t=Rtk1yN_jSxC1PaeQXnJ4JCnZm46w3-Ibx7grrc7rKZOn3l-nde3r5tUSqEuklzsQyMFR78HQ73XvVRVmsCmz-A&server=vimeos",
       "200 https://vimeos.net/embed-hc7i1n95d4vx.html",
-      "200 https://cuevanas3.pro/player.php?t=1buRgpdbDyPpJcHIlg5NSLIxmXdstJqhNbzJqybQD_toeWRx3kErMeb26nV7-TwzN0Q_7JEIgqZC_BOaNS62_A&server=videoapp",
+      "200 https://cuevanas3.pro/player.php?t=0KwARbCat0Ck6YumvPXhYonSXzSmYd2S00j4aoE6rxw9eiEG9MWWA4bc9wkepAuowaQtQopcmwS_vAUxWvkisA&server=videoapp",
       "404 https://animeflv.or.at/anime/visionquest/ h1=\"Página no encontrada\"",
       "200 https://animeflv.or.at/search/visionquest/ h1=\"Search Results for \"visionquest\"\""
     ],
     "media": [],
-    "ms": 522,
+    "ms": 528,
     "quality": [],
     "audio": [],
     "hosts": [],
@@ -3386,14 +3385,14 @@
     "hits": 0,
     "trace": [
       "200 https://vimeos.net/embed-hc7i1n95d4vx.html",
-      "200 https://cuevanas3.pro/player.php?t=1buRgpdbDyPpJcHIlg5NSLIxmXdstJqhNbzJqybQD_toeWRx3kErMeb26nV7-TwzN0Q_7JEIgqZC_BOaNS62_A&server=videoapp",
+      "200 https://cuevanas3.pro/player.php?t=0KwARbCat0Ck6YumvPXhYonSXzSmYd2S00j4aoE6rxw9eiEG9MWWA4bc9wkepAuowaQtQopcmwS_vAUxWvkisA&server=videoapp",
       "404 https://animeflv.or.at/anime/visionquest/ h1=\"Página no encontrada\"",
       "200 https://animeflv.or.at/search/visionquest/ h1=\"Search Results for \"visionquest\"\"",
       "200 https://animeav1.com/catalogo?search=VisionQuest h1=\"Catalogo de Animes\"",
       "404 https://animeav1.com/media/visionquest h1=\"Titulo no encontrado\""
     ],
     "media": [],
-    "ms": 459,
+    "ms": 531,
     "quality": [],
     "audio": [],
     "hosts": [],
@@ -3418,7 +3417,7 @@
       "403 https://unlimplay.com/f/embed/tv/213375/1/1 h1=\"Sorry, you have been blocked\""
     ],
     "media": [],
-    "ms": 2594,
+    "ms": 1897,
     "quality": [],
     "audio": [],
     "hosts": [],
@@ -3443,7 +3442,7 @@
       "200 https://vimeos.net/embed-hc7i1n95d4vx.html?cf=eyJhbGciOiJIUzI1NiIsImtpZCI6Im1haW4iLCJ0eXAiOiJWSURBUEktQ0YifQ.eyJhZHMiOjEsImFvIjpbImh0dHBzOi8vdmlkZW9hc"
     ],
     "media": [],
-    "ms": 1116,
+    "ms": 1312,
     "quality": [],
     "audio": [],
     "hosts": [],
@@ -3468,7 +3467,7 @@
       "200 https://vimeos.net/embed-hc7i1n95d4vx.html?cf=eyJhbGciOiJIUzI1NiIsImtpZCI6Im1haW4iLCJ0eXAiOiJWSURBUEktQ0YifQ.eyJhZHMiOjEsImFvIjpbImh0dHBzOi8vdmlkZW9hc"
     ],
     "media": [],
-    "ms": 1481,
+    "ms": 1812,
     "quality": [],
     "audio": [],
     "hosts": [],
@@ -3493,7 +3492,7 @@
       "200 https://vimeos.net/embed-hc7i1n95d4vx.html?cf=eyJhbGciOiJIUzI1NiIsImtpZCI6Im1haW4iLCJ0eXAiOiJWSURBUEktQ0YifQ.eyJhZHMiOjEsImFvIjpbImh0dHBzOi8vdmlkZW9hc"
     ],
     "media": [],
-    "ms": 1458,
+    "ms": 1785,
     "quality": [],
     "audio": [],
     "hosts": [],
@@ -3515,12 +3514,12 @@
       "200 https://pomfy-cdn.shop/api/videos/3eb50bixekqi/embed/captcha/verify",
       "200 byse-api: playback{algorithm,iv,payload,key_parts,version,expires_at algo=AES-256-GCM parts=30 ivLen=16 payloadLen=736",
       "200 https://pomfy-cdn.shop/api/videos/3eb50bixekqi/embed/playback",
-      "200 https://edge2-waw-sprintcdn.r66nv9ed.com/hls2/04/12239/3eb50bixekqi_x/master.m3u8?t=VKgUrpDSNDHMZ5k8sjcB842nzfXNbobpzpNh4ez5ieU&s=1796477814&e=10800&f"
+      "200 https://edge2-waw-sprintcdn.r66nv9ed.com/hls2/04/12239/3eb50bixekqi_x/master.m3u8?t=1B2hbgd7ibs-pd95R7d1AoA_5eykCLVT7LnQ5kNANXM&s=1796478243&e=10800&f"
     ],
     "media": [
       "UA: HTTP 200 application/vnd.apple.mpegurl tipo=HLS → "
     ],
-    "ms": 2032,
+    "ms": 5468,
     "quality": [
       "HLS"
     ],
@@ -3544,14 +3543,14 @@
     "hits": 0,
     "trace": [
       "200 https://pomfy-cdn.shop/api/videos/3eb50bixekqi/embed/playback",
-      "200 https://edge2-waw-sprintcdn.r66nv9ed.com/hls2/04/12239/3eb50bixekqi_x/master.m3u8?t=VKgUrpDSNDHMZ5k8sjcB842nzfXNbobpzpNh4ez5ieU&s=1796477814&e=10800&f",
+      "200 https://edge2-waw-sprintcdn.r66nv9ed.com/hls2/04/12239/3eb50bixekqi_x/master.m3u8?t=1B2hbgd7ibs-pd95R7d1AoA_5eykCLVT7LnQ5kNANXM&s=1796478243&e=10800&f",
       "200 https://fanpelis.to/api/rest/search?query=VisionQuest&post_type=tvshows%2Canimes&posts_per_page=24",
       "200 https://fanpelis.to/api/rest/episodes?post_id=69826",
       "200 https://fanpelis.to/api/rest/player?post_id=69828&_any=1",
       "200 https://vimeos.net/embed-hc7i1n95d4vx.html"
     ],
     "media": [],
-    "ms": 1000,
+    "ms": 1624,
     "quality": [],
     "audio": [],
     "hosts": [],
@@ -3576,7 +3575,7 @@
       "200 https://vimeos.net/embed-hc7i1n95d4vx.html"
     ],
     "media": [],
-    "ms": 2207,
+    "ms": 2370,
     "quality": [],
     "audio": [],
     "hosts": [],
@@ -3603,7 +3602,7 @@
     "media": [
       "UA: HTTP 200 application/vnd.apple.mpegurl tipo=HLS → "
     ],
-    "ms": 252,
+    "ms": 504,
     "quality": [
       "HLS",
       "HLS",
@@ -3647,12 +3646,12 @@
       "200 https://cuevanas3.pro/wp-api/v1/search?q=Intensa-Mente+2&page=1&postType=any&postsPerPage=18",
       "200 https://cuevanas3.pro/wp-api/v1/search?q=IntensaMente+2&page=1&postType=any&postsPerPage=18",
       "200 https://cuevanas3.pro/wp-api/v1/player?postId=45601",
-      "200 https://cuevanas3.pro/player.php?t=rk1BpNhna3u4brS4LUpCMTz8-jRuP8hOCJVMILgiCVFDqoqWCHVBA-L1WGqWlGN3LKG5Rj4a6k7RL5Ddb86w2Q&server=vimeos",
+      "200 https://cuevanas3.pro/player.php?t=p3BBac17CyvORnz0feSEpj9sk9iJnAUu38j0QWNO11meEG0IFeEFbrgxRTDwXyI_RVMgQyeONfL9lX2UuSqSpg&server=vimeos",
       "200 https://vimeos.net/embed-q61bcyylnprb.html",
-      "200 https://cuevanas3.pro/player.php?t=xulw0PgVLpM3zwaRpQVQCdYT3CAjZZzVNMmWUTjLqb08YJ1mw1zkShAebOU4QH11QYf2ChKVBEMs_gNwRw_WAw&server=videoapp"
+      "200 https://cuevanas3.pro/player.php?t=kodjwRXHMD4ig7WE5OrPYY8I77X2o1hf8Cltct3D0wvXe_z0R5k_0i6nONnGs1zQ0zX9YFqOctQbzUPWD1FXGw&server=videoapp"
     ],
     "media": [],
-    "ms": 1355,
+    "ms": 8418,
     "quality": [],
     "audio": [],
     "hosts": [],
@@ -3670,14 +3669,14 @@
     "hits": 0,
     "trace": [
       "200 https://cuevanas3.pro/wp-api/v1/player?postId=45601",
-      "200 https://cuevanas3.pro/player.php?t=rk1BpNhna3u4brS4LUpCMTz8-jRuP8hOCJVMILgiCVFDqoqWCHVBA-L1WGqWlGN3LKG5Rj4a6k7RL5Ddb86w2Q&server=vimeos",
+      "200 https://cuevanas3.pro/player.php?t=p3BBac17CyvORnz0feSEpj9sk9iJnAUu38j0QWNO11meEG0IFeEFbrgxRTDwXyI_RVMgQyeONfL9lX2UuSqSpg&server=vimeos",
       "200 https://vimeos.net/embed-q61bcyylnprb.html",
-      "200 https://cuevanas3.pro/player.php?t=xulw0PgVLpM3zwaRpQVQCdYT3CAjZZzVNMmWUTjLqb08YJ1mw1zkShAebOU4QH11QYf2ChKVBEMs_gNwRw_WAw&server=videoapp",
+      "200 https://cuevanas3.pro/player.php?t=kodjwRXHMD4ig7WE5OrPYY8I77X2o1hf8Cltct3D0wvXe_z0R5k_0i6nONnGs1zQ0zX9YFqOctQbzUPWD1FXGw&server=videoapp",
       "404 https://animeflv.or.at/anime/intensa-mente-2/ h1=\"Página no encontrada\"",
       "200 https://animeflv.or.at/search/intensa-mente-2/ h1=\"Search Results for \"intensa-mente-2\"\""
     ],
     "media": [],
-    "ms": 532,
+    "ms": 546,
     "quality": [],
     "audio": [],
     "hosts": [],
@@ -3702,7 +3701,7 @@
       "404 https://animeav1.com/media/intensa-mente-2 h1=\"Titulo no encontrado\""
     ],
     "media": [],
-    "ms": 1315,
+    "ms": 1592,
     "quality": [],
     "audio": [],
     "hosts": [],
@@ -3727,7 +3726,7 @@
       "200 https://fuegocine.com/search_elastic?s=Intensa-Mente%202"
     ],
     "media": [],
-    "ms": 470,
+    "ms": 380,
     "quality": [],
     "audio": [],
     "hosts": [],
@@ -3752,7 +3751,7 @@
       "200 https://pelisjuanita.org/api/rest/v1/search?q=Intensa-Mente%202&page=1"
     ],
     "media": [],
-    "ms": 245,
+    "ms": 275,
     "quality": [],
     "audio": [],
     "hosts": [],
@@ -3777,7 +3776,7 @@
       "200 https://vimeos.net/embed-q61bcyylnprb.html?cf=eyJhbGciOiJIUzI1NiIsImtpZCI6Im1haW4iLCJ0eXAiOiJWSURBUEktQ0YifQ.eyJhZHMiOjEsImFvIjpbImh0dHBzOi8vdmlkZW9hc"
     ],
     "media": [],
-    "ms": 1555,
+    "ms": 2057,
     "quality": [],
     "audio": [],
     "hosts": [],
@@ -3802,7 +3801,7 @@
       "200 https://vimeos.net/embed-q61bcyylnprb.html?cf=eyJhbGciOiJIUzI1NiIsImtpZCI6Im1haW4iLCJ0eXAiOiJWSURBUEktQ0YifQ.eyJhZHMiOjEsImFvIjpbImh0dHBzOi8vdmlkZW9hc"
     ],
     "media": [],
-    "ms": 1700,
+    "ms": 1909,
     "quality": [],
     "audio": [],
     "hosts": [],
@@ -3824,12 +3823,12 @@
       "200 https://pomfy-cdn.shop/api/videos/r01e2w5yzhxl/embed/captcha/verify",
       "200 byse-api: playback{algorithm,iv,payload,key_parts,version,expires_at algo=AES-256-GCM parts=30 ivLen=16 payloadLen=740",
       "200 https://pomfy-cdn.shop/api/videos/r01e2w5yzhxl/embed/playback",
-      "200 https://edge1-moscow-sprintcdn.owphbf24.com/hls2/08/12033/r01e2w5yzhxl_x/master.m3u8?t=D9JQxWeI4UXr8-3sR5_vUGCquScwGWh_XqR_JGTYql4&s=1796477834&e=1080"
+      "200 https://edge1-moscow-sprintcdn.owphbf24.com/hls2/08/12033/r01e2w5yzhxl_x/master.m3u8?t=UjQJIaXqXJ4giZgBqsYKQycqJMcV4scKrR8lXMJBbOI&s=1796478273&e=1080"
     ],
     "media": [
       "UA: HTTP 200 application/vnd.apple.mpegurl tipo=HLS → "
     ],
-    "ms": 2173,
+    "ms": 2433,
     "quality": [
       "HLS"
     ],
@@ -3852,7 +3851,7 @@
     "provider": "fanpelis",
     "hits": 0,
     "trace": [
-      "200 https://edge1-moscow-sprintcdn.owphbf24.com/hls2/08/12033/r01e2w5yzhxl_x/master.m3u8?t=D9JQxWeI4UXr8-3sR5_vUGCquScwGWh_XqR_JGTYql4&s=1796477834&e=1080",
+      "200 https://edge1-moscow-sprintcdn.owphbf24.com/hls2/08/12033/r01e2w5yzhxl_x/master.m3u8?t=UjQJIaXqXJ4giZgBqsYKQycqJMcV4scKrR8lXMJBbOI&s=1796478273&e=1080",
       "200 https://fanpelis.to/api/rest/search?query=Intensa-Mente%202&post_type=movies&posts_per_page=24",
       "200 https://fanpelis.to/api/rest/search?query=IntensaMente%202&post_type=movies&posts_per_page=24",
       "200 https://fanpelis.to/api/rest/player?post_id=17094&_any=1",
@@ -3860,7 +3859,7 @@
       "200 https://fanpelis.to/api/rest/search?query=Intensa%20Mente%202&post_type=movies&posts_per_page=24"
     ],
     "media": [],
-    "ms": 1382,
+    "ms": 1692,
     "quality": [],
     "audio": [],
     "hosts": [],
@@ -3885,7 +3884,7 @@
       "200 https://lamoviebot.tvymas.workers.dev/search?q=Intensa%20Mente%202&page=1"
     ],
     "media": [],
-    "ms": 2249,
+    "ms": 2077,
     "quality": [],
     "audio": [],
     "hosts": [],
@@ -3912,7 +3911,7 @@
     "media": [
       "UA: HTTP 200 application/vnd.apple.mpegurl tipo=HLS → "
     ],
-    "ms": 96,
+    "ms": 342,
     "quality": [
       "HLS",
       "HLS",
@@ -3953,12 +3952,12 @@
       "200 https://api.movienerds.online/api/stream?tmdbId=1022789&type=movie&lang=es&fast=1",
       "200 https://cuevanas3.pro/wp-api/v1/search?q=El+Origen&page=1&postType=any&postsPerPage=18",
       "200 https://cuevanas3.pro/wp-api/v1/player?postId=22027",
-      "200 https://cuevanas3.pro/player.php?t=WDwfHr0eWEZ0samVmHeCduxvjodyNKam7ZVy_8vhflqkfVic0aEqHU7-aSMVOuvgaPKIa3MqekHv3YBYy_5mmg&server=vimeos",
+      "200 https://cuevanas3.pro/player.php?t=vyogyJ8Q6dVO6t9Hc60oOfbEylwopxVnBhzpwV6mWQNcGQL95ly90sEtslu62ZZvSTKSxNh7nH3KLBnH9MVqGA&server=vimeos",
       "200 https://vimeos.net/embed-uog0l1cy08dd.html",
-      "200 https://cuevanas3.pro/player.php?t=Vn2AlMWMT6tzf_0_avv_1UX5SsqrE3rKWtPjVCUQ0HaAx68U6QutG9Emt_zqCGlGNGsZU3kY_hSsVWepEUtg0Q&server=videoapp"
+      "200 https://cuevanas3.pro/player.php?t=hzv-OwA-mZ4MxT96H1EwqyJSlNG3yo1FAgEXmvQBAvivaQkYhRIXA8hOPC3u877z63Txd39jAjD7BtiVVfyD-w&server=videoapp"
     ],
     "media": [],
-    "ms": 1605,
+    "ms": 1453,
     "quality": [],
     "audio": [],
     "hosts": [],
@@ -3976,14 +3975,14 @@
     "hits": 0,
     "trace": [
       "200 https://cuevanas3.pro/wp-api/v1/player?postId=22027",
-      "200 https://cuevanas3.pro/player.php?t=WDwfHr0eWEZ0samVmHeCduxvjodyNKam7ZVy_8vhflqkfVic0aEqHU7-aSMVOuvgaPKIa3MqekHv3YBYy_5mmg&server=vimeos",
+      "200 https://cuevanas3.pro/player.php?t=vyogyJ8Q6dVO6t9Hc60oOfbEylwopxVnBhzpwV6mWQNcGQL95ly90sEtslu62ZZvSTKSxNh7nH3KLBnH9MVqGA&server=vimeos",
       "200 https://vimeos.net/embed-uog0l1cy08dd.html",
-      "200 https://cuevanas3.pro/player.php?t=Vn2AlMWMT6tzf_0_avv_1UX5SsqrE3rKWtPjVCUQ0HaAx68U6QutG9Emt_zqCGlGNGsZU3kY_hSsVWepEUtg0Q&server=videoapp",
+      "200 https://cuevanas3.pro/player.php?t=hzv-OwA-mZ4MxT96H1EwqyJSlNG3yo1FAgEXmvQBAvivaQkYhRIXA8hOPC3u877z63Txd39jAjD7BtiVVfyD-w&server=videoapp",
       "404 https://animeflv.or.at/anime/el-origen/ h1=\"Página no encontrada\"",
       "200 https://animeflv.or.at/search/el-origen/ h1=\"Search Results for \"el-origen\"\""
     ],
     "media": [],
-    "ms": 658,
+    "ms": 530,
     "quality": [],
     "audio": [],
     "hosts": [],
@@ -4008,7 +4007,7 @@
       "404 https://animeav1.com/media/origen h1=\"Titulo no encontrado\""
     ],
     "media": [],
-    "ms": 1055,
+    "ms": 1449,
     "quality": [],
     "audio": [],
     "hosts": [],
@@ -4033,7 +4032,7 @@
       "200 https://fuegocine.com/search_elastic?s=El%20Origen"
     ],
     "media": [],
-    "ms": 699,
+    "ms": 327,
     "quality": [],
     "audio": [],
     "hosts": [],
@@ -4058,7 +4057,7 @@
       "200 https://vimeos.net/embed-uog0l1cy08dd.html?cf=eyJhbGciOiJIUzI1NiIsImtpZCI6Im1haW4iLCJ0eXAiOiJWSURBUEktQ0YifQ.eyJhZHMiOjEsImFvIjpbImh0dHBzOi8vdmlkZW9hc"
     ],
     "media": [],
-    "ms": 646,
+    "ms": 1237,
     "quality": [],
     "audio": [],
     "hosts": [],
@@ -4083,7 +4082,7 @@
       "200 https://vimeos.net/embed-uog0l1cy08dd.html?cf=eyJhbGciOiJIUzI1NiIsImtpZCI6Im1haW4iLCJ0eXAiOiJWSURBUEktQ0YifQ.eyJhZHMiOjEsImFvIjpbImh0dHBzOi8vdmlkZW9hc"
     ],
     "media": [],
-    "ms": 1316,
+    "ms": 1807,
     "quality": [],
     "audio": [],
     "hosts": [],
@@ -4108,7 +4107,7 @@
       "200 https://vimeos.net/embed-uog0l1cy08dd.html?cf=eyJhbGciOiJIUzI1NiIsImtpZCI6Im1haW4iLCJ0eXAiOiJWSURBUEktQ0YifQ.eyJhZHMiOjEsImFvIjpbImh0dHBzOi8vdmlkZW9hc"
     ],
     "media": [],
-    "ms": 1307,
+    "ms": 1451,
     "quality": [],
     "audio": [],
     "hosts": [],
@@ -4133,7 +4132,7 @@
       "404 https://pomfy.my/api/watch-sources?id=27205&tipo=filme"
     ],
     "media": [],
-    "ms": 138,
+    "ms": 173,
     "quality": [],
     "audio": [],
     "hosts": [],
@@ -4158,7 +4157,7 @@
       "200 https://fanpelis.to/api/rest/search?query=Origen&post_type=movies&posts_per_page=24"
     ],
     "media": [],
-    "ms": 1499,
+    "ms": 1531,
     "quality": [],
     "audio": [],
     "hosts": [],
@@ -4183,7 +4182,7 @@
       "200 https://lamoviebot.tvymas.workers.dev/search?q=Origen&page=1"
     ],
     "media": [],
-    "ms": 3371,
+    "ms": 1826,
     "quality": [],
     "audio": [],
     "hosts": [],
@@ -4210,7 +4209,7 @@
     "media": [
       "UA: HTTP 200 application/vnd.apple.mpegurl tipo=HLS → "
     ],
-    "ms": 224,
+    "ms": 312,
     "quality": [
       "HLS",
       "HLS",
@@ -4245,12 +4244,12 @@
       "200 https://api.movienerds.online/api/stream?tmdbId=27205&type=movie&lang=es&fast=1",
       "200 https://cuevanas3.pro/wp-api/v1/search?q=One+Piece+Film%3A+Red&page=1&postType=any&postsPerPage=18",
       "200 https://cuevanas3.pro/wp-api/v1/player?postId=45034",
-      "200 https://cuevanas3.pro/player.php?t=S4XpvFUcAK2q5R39dZFYKb931ikL1VX3R6YC0bWkshgu6ux-OCCHN41ayEo9I87YKiGiMTdKjqhcdC3Yun9pWQ&server=vimeos",
+      "200 https://cuevanas3.pro/player.php?t=8VHMfb__8uBt0NJwqq1mWA50XQFtdzidEbAg18wAFLu3rO0-CoEELEc-SAhdsQzUa3tdoqKRRfdJzVeKDuK1eA&server=vimeos",
       "200 https://vimeos.net/embed-b3asymr8ta7u.html",
-      "200 https://cuevanas3.pro/player.php?t=NokpqIL278h2YEk7gdkBz--2AsVP4vWQMbdO96tkfGUe35Pg_NXlZ2B1JZW60-5FK1gg4ofAf37EXJ468YS3lQ&server=videoapp"
+      "200 https://cuevanas3.pro/player.php?t=gB470_z_7uH_b-6lgLv1lIPNppGGUpYGaKLgACw0q7IDIcjcmvMColA-DAin1ZdHKBm1j_ua47CMp6PbayAVGQ&server=videoapp"
     ],
     "media": [],
-    "ms": 1103,
+    "ms": 1374,
     "quality": [],
     "audio": [],
     "hosts": [],
@@ -4268,14 +4267,14 @@
     "hits": 0,
     "trace": [
       "200 https://cuevanas3.pro/wp-api/v1/player?postId=45034",
-      "200 https://cuevanas3.pro/player.php?t=S4XpvFUcAK2q5R39dZFYKb931ikL1VX3R6YC0bWkshgu6ux-OCCHN41ayEo9I87YKiGiMTdKjqhcdC3Yun9pWQ&server=vimeos",
+      "200 https://cuevanas3.pro/player.php?t=8VHMfb__8uBt0NJwqq1mWA50XQFtdzidEbAg18wAFLu3rO0-CoEELEc-SAhdsQzUa3tdoqKRRfdJzVeKDuK1eA&server=vimeos",
       "200 https://vimeos.net/embed-b3asymr8ta7u.html",
-      "200 https://cuevanas3.pro/player.php?t=NokpqIL278h2YEk7gdkBz--2AsVP4vWQMbdO96tkfGUe35Pg_NXlZ2B1JZW60-5FK1gg4ofAf37EXJ468YS3lQ&server=videoapp",
+      "200 https://cuevanas3.pro/player.php?t=gB470_z_7uH_b-6lgLv1lIPNppGGUpYGaKLgACw0q7IDIcjcmvMColA-DAin1ZdHKBm1j_ua47CMp6PbayAVGQ&server=videoapp",
       "404 https://animeflv.or.at/anime/one-piece-film-red/ h1=\"Página no encontrada\"",
       "200 https://animeflv.or.at/search/one-piece-film-red/ h1=\"Search Results for \"one-piece-film-red\"\""
     ],
     "media": [],
-    "ms": 547,
+    "ms": 616,
     "quality": [],
     "audio": [],
     "hosts": [],
@@ -4302,7 +4301,7 @@
     "media": [
       "UA: HTTP 200 application/x-mpegURL tipo=HLS → "
     ],
-    "ms": 2074,
+    "ms": 2466,
     "quality": [
       "HLS",
       "HLS"
@@ -4336,7 +4335,7 @@
       "200 https://fuegocine.com/search_elastic?s=One%20Piece%20Film%3A%20Red"
     ],
     "media": [],
-    "ms": 376,
+    "ms": 342,
     "quality": [],
     "audio": [],
     "hosts": [],
@@ -4361,7 +4360,7 @@
       "200 https://vimeos.net/embed-b3asymr8ta7u.html?cf=eyJhbGciOiJIUzI1NiIsImtpZCI6Im1haW4iLCJ0eXAiOiJWSURBUEktQ0YifQ.eyJhZHMiOjEsImFvIjpbImh0dHBzOi8vdmlkZW9hc"
     ],
     "media": [],
-    "ms": 715,
+    "ms": 915,
     "quality": [],
     "audio": [],
     "hosts": [],
@@ -4386,7 +4385,7 @@
       "200 https://vimeos.net/embed-b3asymr8ta7u.html?cf=eyJhbGciOiJIUzI1NiIsImtpZCI6Im1haW4iLCJ0eXAiOiJWSURBUEktQ0YifQ.eyJhZHMiOjEsImFvIjpbImh0dHBzOi8vdmlkZW9hc"
     ],
     "media": [],
-    "ms": 1251,
+    "ms": 1719,
     "quality": [],
     "audio": [],
     "hosts": [],
@@ -4411,7 +4410,7 @@
       "200 https://vimeos.net/embed-b3asymr8ta7u.html?cf=eyJhbGciOiJIUzI1NiIsImtpZCI6Im1haW4iLCJ0eXAiOiJWSURBUEktQ0YifQ.eyJhZHMiOjEsImFvIjpbImh0dHBzOi8vdmlkZW9hc"
     ],
     "media": [],
-    "ms": 1244,
+    "ms": 1597,
     "quality": [],
     "audio": [],
     "hosts": [],
@@ -4433,12 +4432,12 @@
       "200 https://pomfy-cdn.shop/api/videos/pbfihhf5dvbl/embed/captcha/verify",
       "200 byse-api: playback{algorithm,iv,payload,key_parts,version,expires_at algo=AES-256-GCM parts=30 ivLen=16 payloadLen=815",
       "200 https://pomfy-cdn.shop/api/videos/pbfihhf5dvbl/embed/playback",
-      "200 https://edge1-madrid-sprintcdn.r66nv9ed.com/hls2/03/11377/,pbfihhf5dvbl_x,lang/por/pbfihhf5dvbl_por,.urlset/master.m3u8?t=IknPCC93UEV4T3DVMKcK-oikAMt-"
+      "200 https://edge1-madrid-sprintcdn.r66nv9ed.com/hls2/03/11377/,pbfihhf5dvbl_x,lang/por/pbfihhf5dvbl_por,.urlset/master.m3u8?t=C4-HkXswT5NqifRAu5wmAUW-uTOt"
     ],
     "media": [
       "UA: HTTP 200 application/vnd.apple.mpegurl tipo=HLS → "
     ],
-    "ms": 2871,
+    "ms": 4380,
     "quality": [
       "HLS"
     ],
@@ -4461,7 +4460,7 @@
     "provider": "fanpelis",
     "hits": 0,
     "trace": [
-      "200 https://edge1-madrid-sprintcdn.r66nv9ed.com/hls2/03/11377/,pbfihhf5dvbl_x,lang/por/pbfihhf5dvbl_por,.urlset/master.m3u8?t=IknPCC93UEV4T3DVMKcK-oikAMt-",
+      "200 https://edge1-madrid-sprintcdn.r66nv9ed.com/hls2/03/11377/,pbfihhf5dvbl_x,lang/por/pbfihhf5dvbl_por,.urlset/master.m3u8?t=C4-HkXswT5NqifRAu5wmAUW-uTOt",
       "200 https://fanpelis.to/api/rest/search?query=One%20Piece%20Film&post_type=movies&posts_per_page=24",
       "200 https://fanpelis.to/api/rest/player?post_id=16560&_any=1",
       "200 https://vimeos.net/embed-b3asymr8ta7u.html",
@@ -4469,7 +4468,7 @@
       "200 https://fanpelis.to/api/rest/search?query=One%20Piece%20Film%20Red&post_type=movies&posts_per_page=24"
     ],
     "media": [],
-    "ms": 1355,
+    "ms": 1659,
     "quality": [],
     "audio": [],
     "hosts": [],
@@ -4494,7 +4493,7 @@
       "200 https://lamoviebot.tvymas.workers.dev/search?q=Piece%20Film%3A%20Red&page=1"
     ],
     "media": [],
-    "ms": 2987,
+    "ms": 3023,
     "quality": [],
     "audio": [],
     "hosts": [],
@@ -4521,7 +4520,7 @@
     "media": [
       "UA: HTTP 404 text/html tipo=HTML → <!DOCTYPE html>"
     ],
-    "ms": 4961,
+    "ms": 1204,
     "quality": [
       "HLS",
       "HLS",
@@ -4556,12 +4555,12 @@
       "200 https://api.movienerds.online/api/stream?tmdbId=900667&type=movie&lang=es&fast=1",
       "200 https://cuevanas3.pro/wp-api/v1/search?q=Jujutsu+Kaisen+0&page=1&postType=any&postsPerPage=18",
       "200 https://cuevanas3.pro/wp-api/v1/player?postId=44520",
-      "200 https://cuevanas3.pro/player.php?t=_9OguCxt5qDvnD74ivFScvDp1L5hxTZ7zmZLrMYJOSNWw8O1kFpkFhNSNRL6_k6bdMYdsq3aih20NdpbddgH4A&server=vimeos",
+      "200 https://cuevanas3.pro/player.php?t=0KYr9JPT44PQcIVA-Se8U083NEiW8IRF0eQeoMlrHdcxOYMsWFXhhiKAJ1Ww_eSrtZO-8xDbcGDSBwOJ2w9wKg&server=vimeos",
       "200 https://vimeos.net/embed-33i37yyx29fp.html",
-      "200 https://cuevanas3.pro/player.php?t=E2KwkIyytnJFhXRVQwogkXGCc7TGAIW9AriWDxcaY1bUG9xFtlbaHF4o8NBY7GPi__UnuL95lApVIpUs0jGacA&server=videoapp"
+      "200 https://cuevanas3.pro/player.php?t=YSNZDMyiCDpdN_QNGRNUijeunRxXvCYDljksp2ttnc1WpKWe7lu4L5nla9dHtutT5PnE7kJsBf20CU8sdws14A&server=videoapp"
     ],
     "media": [],
-    "ms": 1114,
+    "ms": 2782,
     "quality": [],
     "audio": [],
     "hosts": [],
@@ -4579,14 +4578,14 @@
     "hits": 0,
     "trace": [
       "200 https://cuevanas3.pro/wp-api/v1/player?postId=44520",
-      "200 https://cuevanas3.pro/player.php?t=_9OguCxt5qDvnD74ivFScvDp1L5hxTZ7zmZLrMYJOSNWw8O1kFpkFhNSNRL6_k6bdMYdsq3aih20NdpbddgH4A&server=vimeos",
+      "200 https://cuevanas3.pro/player.php?t=0KYr9JPT44PQcIVA-Se8U083NEiW8IRF0eQeoMlrHdcxOYMsWFXhhiKAJ1Ww_eSrtZO-8xDbcGDSBwOJ2w9wKg&server=vimeos",
       "200 https://vimeos.net/embed-33i37yyx29fp.html",
-      "200 https://cuevanas3.pro/player.php?t=E2KwkIyytnJFhXRVQwogkXGCc7TGAIW9AriWDxcaY1bUG9xFtlbaHF4o8NBY7GPi__UnuL95lApVIpUs0jGacA&server=videoapp",
+      "200 https://cuevanas3.pro/player.php?t=YSNZDMyiCDpdN_QNGRNUijeunRxXvCYDljksp2ttnc1WpKWe7lu4L5nla9dHtutT5PnE7kJsBf20CU8sdws14A&server=videoapp",
       "404 https://animeflv.or.at/anime/jujutsu-kaisen-0/ h1=\"Página no encontrada\"",
       "200 https://animeflv.or.at/search/jujutsu-kaisen-0/ h1=\"Search Results for \"jujutsu-kaisen-0\"\""
     ],
     "media": [],
-    "ms": 707,
+    "ms": 578,
     "quality": [],
     "audio": [],
     "hosts": [],
@@ -4604,14 +4603,14 @@
     "hits": 0,
     "trace": [
       "200 https://vimeos.net/embed-33i37yyx29fp.html",
-      "200 https://cuevanas3.pro/player.php?t=E2KwkIyytnJFhXRVQwogkXGCc7TGAIW9AriWDxcaY1bUG9xFtlbaHF4o8NBY7GPi__UnuL95lApVIpUs0jGacA&server=videoapp",
+      "200 https://cuevanas3.pro/player.php?t=YSNZDMyiCDpdN_QNGRNUijeunRxXvCYDljksp2ttnc1WpKWe7lu4L5nla9dHtutT5PnE7kJsBf20CU8sdws14A&server=videoapp",
       "404 https://animeflv.or.at/anime/jujutsu-kaisen-0/ h1=\"Página no encontrada\"",
       "200 https://animeflv.or.at/search/jujutsu-kaisen-0/ h1=\"Search Results for \"jujutsu-kaisen-0\"\"",
       "200 https://animeav1.com/catalogo?search=Jujutsu%20Kaisen%200 h1=\"Catalogo de Animes\"",
       "404 https://animeav1.com/media/jujutsu-kaisen-0 h1=\"Titulo no encontrado\""
     ],
     "media": [],
-    "ms": 510,
+    "ms": 541,
     "quality": [],
     "audio": [],
     "hosts": [],
@@ -4628,19 +4627,19 @@
     "provider": "fuegocine",
     "hits": 0,
     "trace": [
-      "200 https://cuevanas3.pro/player.php?t=E2KwkIyytnJFhXRVQwogkXGCc7TGAIW9AriWDxcaY1bUG9xFtlbaHF4o8NBY7GPi__UnuL95lApVIpUs0jGacA&server=videoapp",
+      "200 https://cuevanas3.pro/player.php?t=YSNZDMyiCDpdN_QNGRNUijeunRxXvCYDljksp2ttnc1WpKWe7lu4L5nla9dHtutT5PnE7kJsBf20CU8sdws14A&server=videoapp",
       "404 https://animeflv.or.at/anime/jujutsu-kaisen-0/ h1=\"Página no encontrada\"",
       "200 https://animeflv.or.at/search/jujutsu-kaisen-0/ h1=\"Search Results for \"jujutsu-kaisen-0\"\"",
       "200 https://animeav1.com/catalogo?search=Jujutsu%20Kaisen%200 h1=\"Catalogo de Animes\"",
       "404 https://animeav1.com/media/jujutsu-kaisen-0 h1=\"Titulo no encontrado\"",
-      "200 https://fuegocine.com/search_elastic?s=Jujutsu%20Kaisen%200"
+      "429 https://fuegocine.com/search_elastic?s=Jujutsu%20Kaisen%200"
     ],
     "media": [],
-    "ms": 456,
+    "ms": 334,
     "quality": [],
     "audio": [],
     "hosts": [],
-    "verdict": "no-match"
+    "verdict": "error:HTTP 429 al consultar https://fuegocine.com/search_elastic"
   },
   {
     "control": "Jujutsu Kaisen 0",
@@ -4655,13 +4654,13 @@
     "trace": [
       "200 https://animeav1.com/catalogo?search=Jujutsu%20Kaisen%200 h1=\"Catalogo de Animes\"",
       "404 https://animeav1.com/media/jujutsu-kaisen-0 h1=\"Titulo no encontrado\"",
-      "200 https://fuegocine.com/search_elastic?s=Jujutsu%20Kaisen%200",
+      "429 https://fuegocine.com/search_elastic?s=Jujutsu%20Kaisen%200",
       "200 https://pelisjuanita.org/api/rest/v1/search?q=Jujutsu%20Kaisen%200&page=1",
       "200 https://videoapp.mov/e/movie/810693",
       "200 https://vimeos.net/embed-33i37yyx29fp.html?cf=eyJhbGciOiJIUzI1NiIsImtpZCI6Im1haW4iLCJ0eXAiOiJWSURBUEktQ0YifQ.eyJhZHMiOjEsImFvIjpbImh0dHBzOi8vdmlkZW9hc"
     ],
     "media": [],
-    "ms": 784,
+    "ms": 796,
     "quality": [],
     "audio": [],
     "hosts": [],
@@ -4686,7 +4685,7 @@
       "200 https://vimeos.net/embed-33i37yyx29fp.html?cf=eyJhbGciOiJIUzI1NiIsImtpZCI6Im1haW4iLCJ0eXAiOiJWSURBUEktQ0YifQ.eyJhZHMiOjEsImFvIjpbImh0dHBzOi8vdmlkZW9hc"
     ],
     "media": [],
-    "ms": 1723,
+    "ms": 1623,
     "quality": [],
     "audio": [],
     "hosts": [],
@@ -4711,7 +4710,7 @@
       "200 https://vimeos.net/embed-33i37yyx29fp.html?cf=eyJhbGciOiJIUzI1NiIsImtpZCI6Im1haW4iLCJ0eXAiOiJWSURBUEktQ0YifQ.eyJhZHMiOjEsImFvIjpbImh0dHBzOi8vdmlkZW9hc"
     ],
     "media": [],
-    "ms": 1475,
+    "ms": 5690,
     "quality": [],
     "audio": [],
     "hosts": [],
@@ -4731,14 +4730,14 @@
       "200 https://pomfy-cdn.shop/api/videos/yfpsje6uyccu/embed/captcha",
       "200 byse-api: keys=status,token,expires_in",
       "200 https://pomfy-cdn.shop/api/videos/yfpsje6uyccu/embed/captcha/verify",
-      "200 byse-api: playback{algorithm,iv,payload,key_parts,version,expires_at algo=AES-256-GCM parts=30 ivLen=16 payloadLen=815",
+      "200 byse-api: playback{algorithm,iv,payload,key_parts,version,expires_at algo=AES-256-GCM parts=30 ivLen=16 payloadLen=814",
       "200 https://pomfy-cdn.shop/api/videos/yfpsje6uyccu/embed/playback",
-      "200 https://edge1-madrid-sprintcdn.r66nv9ed.com/hls2/08/11077/,yfpsje6uyccu_x,lang/por/yfpsje6uyccu_por,.urlset/master.m3u8?t=_dEtgSnXATK2gWFlNyFUVdCGc_qi"
+      "200 https://edge1-madrid-sprintcdn.r66nv9ed.com/hls2/08/11077/,yfpsje6uyccu_x,lang/por/yfpsje6uyccu_por,.urlset/master.m3u8?t=ORdFD6mGjSahIMgvQYJZHy9C36av"
     ],
     "media": [
       "UA: HTTP 200 application/vnd.apple.mpegurl tipo=HLS → "
     ],
-    "ms": 3034,
+    "ms": 3492,
     "quality": [
       "HLS"
     ],
@@ -4761,15 +4760,15 @@
     "provider": "fanpelis",
     "hits": 0,
     "trace": [
-      "200 byse-api: playback{algorithm,iv,payload,key_parts,version,expires_at algo=AES-256-GCM parts=30 ivLen=16 payloadLen=815",
+      "200 byse-api: playback{algorithm,iv,payload,key_parts,version,expires_at algo=AES-256-GCM parts=30 ivLen=16 payloadLen=814",
       "200 https://pomfy-cdn.shop/api/videos/yfpsje6uyccu/embed/playback",
-      "200 https://edge1-madrid-sprintcdn.r66nv9ed.com/hls2/08/11077/,yfpsje6uyccu_x,lang/por/yfpsje6uyccu_por,.urlset/master.m3u8?t=_dEtgSnXATK2gWFlNyFUVdCGc_qi",
+      "200 https://edge1-madrid-sprintcdn.r66nv9ed.com/hls2/08/11077/,yfpsje6uyccu_x,lang/por/yfpsje6uyccu_por,.urlset/master.m3u8?t=ORdFD6mGjSahIMgvQYJZHy9C36av",
       "200 https://fanpelis.to/api/rest/search?query=Jujutsu%20Kaisen%200&post_type=movies&posts_per_page=24",
       "200 https://fanpelis.to/api/rest/player?post_id=15993&_any=1",
       "200 https://vimeos.net/embed-33i37yyx29fp.html"
     ],
     "media": [],
-    "ms": 945,
+    "ms": 1568,
     "quality": [],
     "audio": [],
     "hosts": [],
@@ -4794,7 +4793,7 @@
       "200 https://lamoviebot.tvymas.workers.dev/search?q=Kaisen%200&page=1"
     ],
     "media": [],
-    "ms": 1624,
+    "ms": 1915,
     "quality": [],
     "audio": [],
     "hosts": [],
@@ -4821,7 +4820,7 @@
     "media": [
       "UA: HTTP 404 text/html tipo=HTML → <!DOCTYPE html>"
     ],
-    "ms": 2441,
+    "ms": 699,
     "quality": [
       "HLS",
       "HLS",
@@ -4856,12 +4855,12 @@
       "200 https://cuevanas3.pro/wp-api/v1/search?q=The+Matrix&page=1&postType=any&postsPerPage=18",
       "200 https://cuevanas3.pro/wp-api/v1/search?q=Matrix&page=1&postType=any&postsPerPage=18",
       "200 https://cuevanas3.pro/wp-api/v1/player?postId=3899",
-      "200 https://cuevanas3.pro/player.php?t=9zvIoj_lLsXnXv68mrzmjsCYH4zEwBhyaFm-c2BhxY1kiZfCdgYz6PENX43ox1xzjpafSKZsHZUXnA8xs2YduQ&server=vimeos",
+      "200 https://cuevanas3.pro/player.php?t=ZF5BxohlZuC-MRUPAN8THLj40EBB1rOg8g1X7mYBXnRpqKigEJKd3fL3n8znuFlyh5PNlWF3DPElXt1YBOkLAQ&server=vimeos",
       "200 https://vimeos.net/embed-n1heuxm4500w.html",
-      "200 https://cuevanas3.pro/player.php?t=PWiNnX0VA6H9cG8eJq_EFLnAkEhm40-E85XEMP27712pUvRS8SU8t6yYtd0SxcyuVlOgaAJK7JZkJc4_V5sR2Q&server=videoapp"
+      "200 https://cuevanas3.pro/player.php?t=CXLzraYSDdN6poOxvwJhRX2F3niF8dADGCC7w0eMlDfAgTZZyFUZbQj37KkUFwHr0JOl-3IYXZ-WYQguihkODw&server=videoapp"
     ],
     "media": [],
-    "ms": 1705,
+    "ms": 1698,
     "quality": [],
     "audio": [],
     "hosts": [],
@@ -4879,14 +4878,14 @@
     "hits": 0,
     "trace": [
       "200 https://cuevanas3.pro/wp-api/v1/player?postId=3899",
-      "200 https://cuevanas3.pro/player.php?t=9zvIoj_lLsXnXv68mrzmjsCYH4zEwBhyaFm-c2BhxY1kiZfCdgYz6PENX43ox1xzjpafSKZsHZUXnA8xs2YduQ&server=vimeos",
+      "200 https://cuevanas3.pro/player.php?t=ZF5BxohlZuC-MRUPAN8THLj40EBB1rOg8g1X7mYBXnRpqKigEJKd3fL3n8znuFlyh5PNlWF3DPElXt1YBOkLAQ&server=vimeos",
       "200 https://vimeos.net/embed-n1heuxm4500w.html",
-      "200 https://cuevanas3.pro/player.php?t=PWiNnX0VA6H9cG8eJq_EFLnAkEhm40-E85XEMP27712pUvRS8SU8t6yYtd0SxcyuVlOgaAJK7JZkJc4_V5sR2Q&server=videoapp",
+      "200 https://cuevanas3.pro/player.php?t=CXLzraYSDdN6poOxvwJhRX2F3niF8dADGCC7w0eMlDfAgTZZyFUZbQj37KkUFwHr0JOl-3IYXZ-WYQguihkODw&server=videoapp",
       "404 https://animeflv.or.at/anime/the-matrix/ h1=\"Página no encontrada\"",
       "200 https://animeflv.or.at/search/the-matrix/ h1=\"Search Results for \"the-matrix\"\""
     ],
     "media": [],
-    "ms": 541,
+    "ms": 706,
     "quality": [],
     "audio": [],
     "hosts": [],
@@ -4911,7 +4910,7 @@
       "404 https://animeav1.com/media/matrix h1=\"Titulo no encontrado\""
     ],
     "media": [],
-    "ms": 1038,
+    "ms": 1286,
     "quality": [],
     "audio": [],
     "hosts": [],
@@ -4933,14 +4932,14 @@
       "404 https://animeav1.com/media/the-matrix h1=\"Titulo no encontrado\"",
       "200 https://animeav1.com/catalogo?search=Matrix h1=\"Catalogo de Animes\"",
       "404 https://animeav1.com/media/matrix h1=\"Titulo no encontrado\"",
-      "200 https://fuegocine.com/search_elastic?s=The%20Matrix"
+      "429 https://fuegocine.com/search_elastic?s=The%20Matrix"
     ],
     "media": [],
-    "ms": 387,
+    "ms": 286,
     "quality": [],
     "audio": [],
     "hosts": [],
-    "verdict": "no-match"
+    "verdict": "error:HTTP 429 al consultar https://fuegocine.com/search_elastic"
   },
   {
     "control": "tt0133093",
@@ -4955,13 +4954,13 @@
     "trace": [
       "200 https://animeav1.com/catalogo?search=Matrix h1=\"Catalogo de Animes\"",
       "404 https://animeav1.com/media/matrix h1=\"Titulo no encontrado\"",
-      "200 https://fuegocine.com/search_elastic?s=The%20Matrix",
+      "429 https://fuegocine.com/search_elastic?s=The%20Matrix",
       "200 https://pelisjuanita.org/api/rest/v1/search?q=The%20Matrix&page=1",
       "200 https://videoapp.mov/e/movie/603",
       "200 https://vimeos.net/embed-n1heuxm4500w.html?cf=eyJhbGciOiJIUzI1NiIsImtpZCI6Im1haW4iLCJ0eXAiOiJWSURBUEktQ0YifQ.eyJhZHMiOjEsImFvIjpbImh0dHBzOi8vdmlkZW9hc"
     ],
     "media": [],
-    "ms": 674,
+    "ms": 818,
     "quality": [],
     "audio": [],
     "hosts": [],
@@ -4986,7 +4985,7 @@
       "200 https://vimeos.net/embed-n1heuxm4500w.html?cf=eyJhbGciOiJIUzI1NiIsImtpZCI6Im1haW4iLCJ0eXAiOiJWSURBUEktQ0YifQ.eyJhZHMiOjEsImFvIjpbImh0dHBzOi8vdmlkZW9hc"
     ],
     "media": [],
-    "ms": 1544,
+    "ms": 1855,
     "quality": [],
     "audio": [],
     "hosts": [],
@@ -5011,7 +5010,7 @@
       "200 https://vimeos.net/embed-n1heuxm4500w.html?cf=eyJhbGciOiJIUzI1NiIsImtpZCI6Im1haW4iLCJ0eXAiOiJWSURBUEktQ0YifQ.eyJhZHMiOjEsImFvIjpbImh0dHBzOi8vdmlkZW9hc"
     ],
     "media": [],
-    "ms": 1580,
+    "ms": 1740,
     "quality": [],
     "audio": [],
     "hosts": [],
@@ -5031,14 +5030,14 @@
       "200 https://pomfy-cdn.shop/api/videos/h3gxdwio2wlo/embed/captcha",
       "200 byse-api: keys=status,token,expires_in",
       "200 https://pomfy-cdn.shop/api/videos/h3gxdwio2wlo/embed/captcha/verify",
-      "200 byse-api: playback{algorithm,iv,payload,key_parts,version,expires_at algo=AES-256-GCM parts=30 ivLen=16 payloadLen=811",
+      "200 byse-api: playback{algorithm,iv,payload,key_parts,version,expires_at algo=AES-256-GCM parts=30 ivLen=16 payloadLen=810",
       "200 https://pomfy-cdn.shop/api/videos/h3gxdwio2wlo/embed/playback",
-      "200 https://edge2-waw-sprintcdn.r66nv9ed.com/hls2/02/12024/,h3gxdwio2wlo_x,lang/por/h3gxdwio2wlo_por,.urlset/master.m3u8?t=b-lAWYIyh04p83fSs0Ia4binXEeCDTI"
+      "200 https://edge2-waw-sprintcdn.r66nv9ed.com/hls2/02/12024/,h3gxdwio2wlo_x,lang/por/h3gxdwio2wlo_por,.urlset/master.m3u8?t=0-tVSqGxS4M7x-mf-QzZLrBxP2YMcYK"
     ],
     "media": [
       "UA: HTTP 200 application/vnd.apple.mpegurl tipo=HLS → "
     ],
-    "ms": 3640,
+    "ms": 4795,
     "quality": [
       "HLS"
     ],
@@ -5062,14 +5061,14 @@
     "hits": 0,
     "trace": [
       "200 https://pomfy-cdn.shop/api/videos/h3gxdwio2wlo/embed/playback",
-      "200 https://edge2-waw-sprintcdn.r66nv9ed.com/hls2/02/12024/,h3gxdwio2wlo_x,lang/por/h3gxdwio2wlo_por,.urlset/master.m3u8?t=b-lAWYIyh04p83fSs0Ia4binXEeCDTI",
+      "200 https://edge2-waw-sprintcdn.r66nv9ed.com/hls2/02/12024/,h3gxdwio2wlo_x,lang/por/h3gxdwio2wlo_por,.urlset/master.m3u8?t=0-tVSqGxS4M7x-mf-QzZLrBxP2YMcYK",
       "200 https://fanpelis.to/api/rest/search?query=The%20Matrix&post_type=movies&posts_per_page=24",
       "200 https://fanpelis.to/api/rest/search?query=Matrix&post_type=movies&posts_per_page=24",
       "200 https://fanpelis.to/api/rest/player?post_id=18507&_any=1",
       "200 https://vimeos.net/embed-n1heuxm4500w.html"
     ],
     "media": [],
-    "ms": 1206,
+    "ms": 1280,
     "quality": [],
     "audio": [],
     "hosts": [],
@@ -5094,7 +5093,7 @@
       "200 https://vimeos.net/embed-n1heuxm4500w.html"
     ],
     "media": [],
-    "ms": 1739,
+    "ms": 2327,
     "quality": [],
     "audio": [],
     "hosts": [],
@@ -5121,7 +5120,7 @@
     "media": [
       "UA: HTTP 200 application/vnd.apple.mpegurl tipo=HLS → "
     ],
-    "ms": 1486,
+    "ms": 812,
     "quality": [
       "HLS",
       "HLS",
@@ -5159,12 +5158,12 @@
       "200 https://cuevanas3.pro/wp-api/v1/search?q=Stranger+Things&page=1&postType=any&postsPerPage=18",
       "200 https://cuevanas3.pro/wp-api/v1/single/episodes/list?_id=3537&season=1&page=1&postsPerPage=50",
       "200 https://cuevanas3.pro/wp-api/v1/player?postId=3547",
-      "200 https://cuevanas3.pro/player.php?t=RmVddDga0csiEm2A7J7x6RHvz-MaI72wR_KXRakLE1ofTNsY5yfBsl6fpJHde0yOrb4lIl8hI9cxKwe8YTTWiA&server=vimeos",
+      "200 https://cuevanas3.pro/player.php?t=qqBgd5CKCsXeKC3ekFUykTlK8wO-J9Rp37m0coCgLDBA8SBbHjYNuEM-I5IemyjtVYhy-PxwPt_Las24SCj5Yw&server=vimeos",
       "200 https://vimeos.net/embed-cyle45f4g4mf.html",
-      "200 https://cuevanas3.pro/player.php?t=L5ABzKu9B_SwhOug7z67kMw-O2owxBvz5IU2x8O_juS1pu3ZNQviMG1VesjxFxpprqAo4Q-rJHrvbbUDhppEIw&server=videoapp"
+      "200 https://cuevanas3.pro/player.php?t=tpzG1oBvybY9zLMT4B5jrQT2d5_lNFaDezDJ-Z4SQlZVOruiwkTRvsT7oliZ7dccVp_aM1XtisJx_S1Zs9qChw&server=videoapp"
     ],
     "media": [],
-    "ms": 1315,
+    "ms": 1686,
     "quality": [],
     "audio": [],
     "hosts": [],
@@ -5182,14 +5181,14 @@
     "hits": 0,
     "trace": [
       "200 https://cuevanas3.pro/wp-api/v1/player?postId=3547",
-      "200 https://cuevanas3.pro/player.php?t=RmVddDga0csiEm2A7J7x6RHvz-MaI72wR_KXRakLE1ofTNsY5yfBsl6fpJHde0yOrb4lIl8hI9cxKwe8YTTWiA&server=vimeos",
+      "200 https://cuevanas3.pro/player.php?t=qqBgd5CKCsXeKC3ekFUykTlK8wO-J9Rp37m0coCgLDBA8SBbHjYNuEM-I5IemyjtVYhy-PxwPt_Las24SCj5Yw&server=vimeos",
       "200 https://vimeos.net/embed-cyle45f4g4mf.html",
-      "200 https://cuevanas3.pro/player.php?t=L5ABzKu9B_SwhOug7z67kMw-O2owxBvz5IU2x8O_juS1pu3ZNQviMG1VesjxFxpprqAo4Q-rJHrvbbUDhppEIw&server=videoapp",
+      "200 https://cuevanas3.pro/player.php?t=tpzG1oBvybY9zLMT4B5jrQT2d5_lNFaDezDJ-Z4SQlZVOruiwkTRvsT7oliZ7dccVp_aM1XtisJx_S1Zs9qChw&server=videoapp",
       "404 https://animeflv.or.at/anime/stranger-things/ h1=\"Página no encontrada\"",
       "200 https://animeflv.or.at/search/stranger-things/ h1=\"Search Results for \"stranger-things\"\""
     ],
     "media": [],
-    "ms": 560,
+    "ms": 539,
     "quality": [],
     "audio": [],
     "hosts": [],
@@ -5207,14 +5206,14 @@
     "hits": 0,
     "trace": [
       "200 https://vimeos.net/embed-cyle45f4g4mf.html",
-      "200 https://cuevanas3.pro/player.php?t=L5ABzKu9B_SwhOug7z67kMw-O2owxBvz5IU2x8O_juS1pu3ZNQviMG1VesjxFxpprqAo4Q-rJHrvbbUDhppEIw&server=videoapp",
+      "200 https://cuevanas3.pro/player.php?t=tpzG1oBvybY9zLMT4B5jrQT2d5_lNFaDezDJ-Z4SQlZVOruiwkTRvsT7oliZ7dccVp_aM1XtisJx_S1Zs9qChw&server=videoapp",
       "404 https://animeflv.or.at/anime/stranger-things/ h1=\"Página no encontrada\"",
       "200 https://animeflv.or.at/search/stranger-things/ h1=\"Search Results for \"stranger-things\"\"",
       "200 https://animeav1.com/catalogo?search=Stranger%20Things h1=\"Catalogo de Animes\"",
       "404 https://animeav1.com/media/stranger-things h1=\"Titulo no encontrado\""
     ],
     "media": [],
-    "ms": 470,
+    "ms": 584,
     "quality": [],
     "audio": [],
     "hosts": [],
@@ -5231,19 +5230,19 @@
     "provider": "fuegocine",
     "hits": 0,
     "trace": [
-      "200 https://cuevanas3.pro/player.php?t=L5ABzKu9B_SwhOug7z67kMw-O2owxBvz5IU2x8O_juS1pu3ZNQviMG1VesjxFxpprqAo4Q-rJHrvbbUDhppEIw&server=videoapp",
+      "200 https://cuevanas3.pro/player.php?t=tpzG1oBvybY9zLMT4B5jrQT2d5_lNFaDezDJ-Z4SQlZVOruiwkTRvsT7oliZ7dccVp_aM1XtisJx_S1Zs9qChw&server=videoapp",
       "404 https://animeflv.or.at/anime/stranger-things/ h1=\"Página no encontrada\"",
       "200 https://animeflv.or.at/search/stranger-things/ h1=\"Search Results for \"stranger-things\"\"",
       "200 https://animeav1.com/catalogo?search=Stranger%20Things h1=\"Catalogo de Animes\"",
       "404 https://animeav1.com/media/stranger-things h1=\"Titulo no encontrado\"",
-      "200 https://fuegocine.com/search_elastic?s=Stranger%20Things"
+      "429 https://fuegocine.com/search_elastic?s=Stranger%20Things"
     ],
     "media": [],
-    "ms": 398,
+    "ms": 282,
     "quality": [],
     "audio": [],
     "hosts": [],
-    "verdict": "no-match"
+    "verdict": "error:HTTP 429 al consultar https://fuegocine.com/search_elastic"
   },
   {
     "control": "tt4574334:1:1",
@@ -5256,7 +5255,7 @@
     "provider": "pelisjuanita",
     "hits": 0,
     "trace": [
-      "200 https://fuegocine.com/search_elastic?s=Stranger%20Things",
+      "429 https://fuegocine.com/search_elastic?s=Stranger%20Things",
       "200 https://pelisjuanita.org/api/rest/v1/search?q=Stranger%20Things&page=1",
       "200 https://pelisjuanita.org/api/rest/v1/episode-seasons?item_id=4836",
       "200 https://pelisjuanita.org/api/rest/v1/episodes?item_id=4836&season=1&limit=30&page=1",
@@ -5264,7 +5263,7 @@
       "200 https://vimeos.net/embed-cyle45f4g4mf.html?cf=eyJhbGciOiJIUzI1NiIsImtpZCI6Im1haW4iLCJ0eXAiOiJWSURBUEktQ0YifQ.eyJhZHMiOjEsImFvIjpbImh0dHBzOi8vdmlkZW9hc"
     ],
     "media": [],
-    "ms": 1416,
+    "ms": 1348,
     "quality": [],
     "audio": [],
     "hosts": [],
@@ -5289,7 +5288,7 @@
       "200 https://vimeos.net/embed-cyle45f4g4mf.html?cf=eyJhbGciOiJIUzI1NiIsImtpZCI6Im1haW4iLCJ0eXAiOiJWSURBUEktQ0YifQ.eyJhZHMiOjEsImFvIjpbImh0dHBzOi8vdmlkZW9hc"
     ],
     "media": [],
-    "ms": 1499,
+    "ms": 1803,
     "quality": [],
     "audio": [],
     "hosts": [],
@@ -5314,7 +5313,7 @@
       "200 https://vimeos.net/embed-cyle45f4g4mf.html?cf=eyJhbGciOiJIUzI1NiIsImtpZCI6Im1haW4iLCJ0eXAiOiJWSURBUEktQ0YifQ.eyJhZHMiOjEsImFvIjpbImh0dHBzOi8vdmlkZW9hc"
     ],
     "media": [],
-    "ms": 1572,
+    "ms": 1806,
     "quality": [],
     "audio": [],
     "hosts": [],
@@ -5336,14 +5335,23 @@
       "200 byse-api: keys=status,token,expires_in",
       "200 https://pomfy-cdn.shop/api/videos/l7lk3koxrwk9/embed/captcha/verify",
       "200 byse-api: playback{algorithm,iv,payload,key_parts,version,expires_at algo=AES-256-GCM parts=30 ivLen=16 payloadLen=1747",
-      "200 https://pomfy-cdn.shop/api/videos/l7lk3koxrwk9/embed/playback"
+      "200 https://pomfy-cdn.shop/api/videos/l7lk3koxrwk9/embed/playback",
+      "200 https://edge1-waw-sprintcdn.r66nv9ed.com/hls2/07/10613/l7lk3koxrwk9_,n,h,x,.urlset/master.m3u8?t=WnfxohtiKypsOrpI2JzD1aFyW7pdMQJGitoKhN-E_3U&s=1796478"
     ],
-    "media": [],
-    "ms": 8655,
-    "quality": [],
-    "audio": [],
-    "hosts": [],
-    "verdict": "hls-unverified"
+    "media": [
+      "UA: HTTP 200 application/vnd.apple.mpegurl tipo=HLS → "
+    ],
+    "ms": 3801,
+    "quality": [
+      "HLS"
+    ],
+    "audio": [
+      "Dublado"
+    ],
+    "hosts": [
+      "https://edge1-waw-sprintcdn.r66nv9ed.com/hls2/07/10613/l7lk3koxrwk9_,n,h,x,.urlset/master.m3u8"
+    ],
+    "verdict": "HLS/Dublado https://edge1-waw-sprintcdn.r66nv9ed.com/hls2/07/10613/l7lk3koxrwk9_,n,h,x,.urlset/master.m3u8"
   },
   {
     "control": "tt4574334:1:1",
@@ -5358,13 +5366,14 @@
     "trace": [
       "200 byse-api: playback{algorithm,iv,payload,key_parts,version,expires_at algo=AES-256-GCM parts=30 ivLen=16 payloadLen=1747",
       "200 https://pomfy-cdn.shop/api/videos/l7lk3koxrwk9/embed/playback",
+      "200 https://edge1-waw-sprintcdn.r66nv9ed.com/hls2/07/10613/l7lk3koxrwk9_,n,h,x,.urlset/master.m3u8?t=WnfxohtiKypsOrpI2JzD1aFyW7pdMQJGitoKhN-E_3U&s=1796478",
       "200 https://fanpelis.to/api/rest/search?query=Stranger%20Things&post_type=tvshows%2Canimes&posts_per_page=24",
       "200 https://fanpelis.to/api/rest/episodes?post_id=930",
       "200 https://fanpelis.to/api/rest/player?post_id=1015&_any=1",
       "200 https://vimeos.net/embed-cyle45f4g4mf.html"
     ],
     "media": [],
-    "ms": 1086,
+    "ms": 1192,
     "quality": [],
     "audio": [],
     "hosts": [],
@@ -5389,7 +5398,7 @@
       "200 https://vimeos.net/embed-cyle45f4g4mf.html"
     ],
     "media": [],
-    "ms": 3251,
+    "ms": 2722,
     "quality": [],
     "audio": [],
     "hosts": [],
@@ -5416,7 +5425,7 @@
     "media": [
       "UA: HTTP 200 application/vnd.apple.mpegurl tipo=HLS → "
     ],
-    "ms": 1317,
+    "ms": 759,
     "quality": [
       "HLS",
       "HLS",

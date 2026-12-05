@@ -1,14 +1,14 @@
 | Paso | Resultado |
 |---|---|
 | — Intensa-Mente 2 (2024) — | · |
-| cuevanas3 «Intensa-Mente 2» | 365ms · 0 resultados · ninguno |
-| cuevanas3 «Intensamente 2» | 331ms · 1 resultados · IntensaMente 2 (2024) [movies/2024] |
-| allpeliculas «Intensa-Mente 2» | 314ms · 0 resultados · ninguno |
-| allpeliculas «Intensamente 2» | 387ms · 1 resultados · IntensaMente 2 (2024) [movies/2024] |
-| lamovie «Intensa-Mente 2» | 362ms · 0 resultados · ninguno |
-| lamovie «Intensamente 2» | 395ms · 1 resultados · IntensaMente 2 (2024) [movies/2024] |
+| cuevanas3 «Intensa-Mente 2» | 638ms · 0 resultados · ninguno |
+| cuevanas3 «Intensamente 2» | 292ms · 1 resultados · IntensaMente 2 (2024) [movies/2024] |
+| allpeliculas «Intensa-Mente 2» | 423ms · 0 resultados · ninguno |
+| allpeliculas «Intensamente 2» | 285ms · 1 resultados · IntensaMente 2 (2024) [movies/2024] |
+| lamovie «Intensa-Mente 2» | 468ms · 0 resultados · ninguno |
+| lamovie «Intensamente 2» | 317ms · 1 resultados · IntensaMente 2 (2024) [movies/2024] |
 | — El Origen (2010) — | · |
-| cuevanas3 «El Origen» | 425ms · 18 resultados · El cartel de los sapos: El origen (2022) [tvshows/2022] · Z-O-M-B-I-E-S 4: El origen de los vampir [movies/2025] · Cementerio de Mascotas: El Origen (2023) [movies/2023] · La Leyenda de la Bruja de Navidad: El Or [movies/2021] · La huérfana: El origen (2022) [movies/2022] |
+| cuevanas3 «El Origen» | 385ms · 18 resultados · El cartel de los sapos: El origen (2022) [tvshows/2022] · Z-O-M-B-I-E-S 4: El origen de los vampir [movies/2025] · Cementerio de Mascotas: El Origen (2023) [movies/2023] · La Leyenda de la Bruja de Navidad: El Or [movies/2021] · La huérfana: El origen (2022) [movies/2022] |
 | allpeliculas «El Origen» | error Timeout de 12000 ms al consultar https://allpeliculas.la/wp-api/v1/sea |
 | allpeliculas «Inception» | error Timeout de 12000 ms al consultar https://allpeliculas.la/wp-api/v1/sea |
 | allpeliculas «Inception» | error Timeout de 12000 ms al consultar https://allpeliculas.la/wp-api/v1/sea |

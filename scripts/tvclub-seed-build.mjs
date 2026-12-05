@@ -39,7 +39,10 @@ const OUT_JSON = 'lib/data/liveChannelsTvclubSeed.json';
 const OUT_MD = '.probe/tvclub-mega.md';
 
 const { cleanChannelName: cleanName } = require('../lib/liveChannelNames');
+const { badChannelReason } = require('../lib/liveChannelFilter');
 const { thematicCategoryOf, countryLabelOf } = require('../lib/liveTopics');
+const { enrichSeedWithLogos, enrichSeedFromLocalLogos } = require('./live-logos.cjs');
+const seedUtil = require('../lib/channelSeed');
 
 const slugOf = (name) => String(name || '')
   .normalize('NFD').replace(/[̀-ͯ]/g, '')
@@ -181,16 +184,22 @@ async function probe(id) {
     const byGroup = new Map();
     let withName = 0;
     let withSlug = 0;
+    let skippedUnnamed = 0;
     const usedKeys = new Set();
     for (const { id, slug } of alive) {
       const k = known.get(id);
-      // Sin nombre conocido, el slug interno del segmento basta («A3Cine»
-      // → «A3 Cine»); sin slug, «tvclub <id>».
-      const rawName = k ? k.name : (humanizeSlug(slug) || `tvclub ${id}`);
+      const slugName = humanizeSlug(slug);
+      // Nunca generar entradas anónimas «tvclub <id>» sin nombre real ni slug interno.
+      if (!k && !slugName) { skippedUnnamed += 1; continue; }
+      const rawName = k ? k.name : slugName;
       const topic = k?.topic || thematicCategoryOf(rawName, '');
-      const name = cleanName(rawName, topic);
-      if (!name || (name.match(/[a-záéíóúñ]/gi) || []).length < 2) continue;
       const country = k?.country || 'Latinoamérica';
+      const name = cleanName(rawName, country || topic);
+      const url = `${BASE}${PATH_PREFIX}${id}.m3u8`;
+      if (!name || badChannelReason({ name, rawName, category: topic, url, unverified: false })) {
+        skippedUnnamed += 1;
+        continue;
+      }
       const key = `${country}|${slugOf(name)}`;
       if (usedKeys.has(key)) continue; // mismo canal en dos ids: gana el menor
       usedKeys.add(key);
@@ -200,13 +209,31 @@ async function probe(id) {
         slug: slugOf(name) || `tvclub-${id}`,
         topic,
         country,
-        logo: k?.logo || '',
-        url: `${BASE}${PATH_PREFIX}${id}.m3u8`,
+        logo: seedUtil.sanitizeLogo(k?.logo || '', { httpsOnly: true }),
+        url,
       });
-      byGroup.set(country, (byGroup.get(country) || 0) + 1);
     }
 
-    say(`con nombre conocido: ${withName} · nombrados por slug interno: ${withSlug} · genéricos: ${picked.length - withName - withSlug}`);
+    const extraSeeds = ['liveChannelsSeed.json', 'liveChannelsUnverifiedSeed.json', 'liveChannelsMegaSeed.json', 'liveChannelsEntSeed.json']
+      .map((f) => { try { return JSON.parse(fs.readFileSync(`lib/data/${f}`, 'utf8')); } catch { return []; } });
+    try {
+      await enrichSeedWithLogos(picked, [], null, { extraSeeds });
+    } catch {
+      enrichSeedFromLocalLogos(picked, extraSeeds);
+    }
+    const beforeLogo = picked.length;
+    const validPicked = picked.filter((entry) => {
+      entry.logo = seedUtil.sanitizeLogo(entry.logo, { httpsOnly: true });
+      return !badChannelReason({
+        name: entry.name, rawName: entry.name, category: entry.topic, url: entry.url, logo: entry.logo, unverified: false, requireLogo: true,
+      });
+    });
+    const skippedNoLogo = beforeLogo - validPicked.length;
+    picked.length = 0;
+    picked.push(...validPicked);
+    for (const entry of picked) byGroup.set(entry.country, (byGroup.get(entry.country) || 0) + 1);
+
+    say(`con nombre conocido: ${withName} · nombrados por slug interno: ${withSlug} · sin nombre omitidos: ${skippedUnnamed} · sin imagen HTTPS omitidos: ${skippedNoLogo}`);
     say('');
     say('## Canales por grupo');
     say('');

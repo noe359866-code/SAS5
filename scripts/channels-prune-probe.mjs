@@ -55,6 +55,8 @@ const { badChannelReason } = require('../lib/liveChannelFilter');
 const { SPORTS_CHANNELS, CHANNEL_LOGOS } = require('../lib/sportsChannels');
 const probe = require('../lib/channelProbe');
 const health = require('../lib/channelHealth');
+const seedUtil = require('../lib/channelSeed');
+const { redactUrl } = probe;
 
 const OUT_MD = '.probe/channels-prune.md';
 const OUT_JSON = '.probe/channels-prune.json';
@@ -123,6 +125,11 @@ function parseArgs(argv) {
     confirmMs: Number(env.CHANNELS_PRUNE_CONFIRM_MS) || 1500,
     skipIptvgoHttp: env.SKIP_IPTVGO_HTTP === '1',
     sportsFallbacks: env.CHANNELS_PRUNE_SPORTS_FALLBACKS !== '0',
+    freshVerdicts: env.FRESH_VERDICTS_PATH || '',
+    freshMaxAgeMs: seedUtil.DEFAULT_FRESH_MAX_AGE_MS,
+    slateMinUrls: health.DEFAULT_SLATE_RULE.minUrls,
+    slateCheckLocal: false,
+    requireLogo: env.CHANNELS_PRUNE_REQUIRE_LOGO === '1',
   };
   for (const raw of argv) {
     if (!raw.startsWith('--')) throw new Error(`argumento desconocido: ${raw}`);
@@ -133,6 +140,8 @@ function parseArgs(argv) {
     switch (flag) {
       case 'dry-run': opts.dryRun = true; break;
       case 'skip-iptvgo-http': opts.skipIptvgoHttp = true; break;
+      case 'slate-check-local': opts.slateCheckLocal = true; break;
+      case 'require-logo': opts.requireLogo = value === undefined ? true : value !== '0' && value !== 'false'; break;
       case 'help': case 'h': opts.help = true; break;
       case 'only': {
         const phases = String(value || '').split(',').map((s) => s.trim()).filter(Boolean);
@@ -153,6 +162,9 @@ function parseArgs(argv) {
       case 'per-host': opts.perHost = num(opts.perHost); break;
       case 'timeout-ms': opts.timeoutMs = num(opts.timeoutMs); break;
       case 'confirm-ms': opts.confirmMs = num(opts.confirmMs); break;
+      case 'fresh-verdicts': opts.freshVerdicts = String(value || '').trim(); break;
+      case 'fresh-max-age-ms': opts.freshMaxAgeMs = num(opts.freshMaxAgeMs); break;
+      case 'slate-min-urls': opts.slateMinUrls = num(opts.slateMinUrls); break;
       default: throw new Error(`argumento desconocido: ${raw}`);
     }
   }
@@ -166,6 +178,8 @@ function parseArgs(argv) {
   opts.perHost = clampInt(opts.perHost, 1, 32, 6);
   opts.timeoutMs = clampInt(opts.timeoutMs, 500, 60_000, 9000);
   opts.confirmMs = clampInt(opts.confirmMs, 0, 60_000, 1500);
+  opts.freshMaxAgeMs = clampInt(opts.freshMaxAgeMs, 60_000, 6 * 3600_000, seedUtil.DEFAULT_FRESH_MAX_AGE_MS);
+  opts.slateMinUrls = clampInt(opts.slateMinUrls, 3, 500, health.DEFAULT_SLATE_RULE.minUrls);
   return opts;
 }
 
@@ -180,37 +194,6 @@ function readJsonSafe(filePath) {
 
 function writeJson(filePath, value) {
   fs.writeFileSync(filePath, `${JSON.stringify(value, null, 1)}\n`);
-}
-
-/** Nunca se imprimen credenciales: `/live/usuario/clave/` se redacta. */
-function redactUrl(raw) {
-  try {
-    const u = new URL(String(raw || ''));
-    const cleanPath = u.pathname.replace(/\/live\/[^/]+\/[^/]+\//i, '/live/<cred>/');
-    return `${u.hostname}${cleanPath.slice(0, 56)}${u.search ? '?…' : ''}`;
-  } catch {
-    return String(raw || '').slice(0, 72);
-  }
-}
-
-function parseSimpleM3U(text) {
-  const entries = [];
-  const lines = String(text || '').split(/\r?\n/);
-  for (let i = 0; i < lines.length; i++) {
-    const line = lines[i].trim();
-    if (!line.startsWith('#EXTINF')) continue;
-    const name = (line.split(',').pop() || '').trim();
-    const logo = (/tvg-logo="([^"]+)"/.exec(line) || [])[1] || '';
-    let url = '';
-    for (let j = i + 1; j < Math.min(i + 5, lines.length); j++) {
-      const l = lines[j].trim();
-      if (!l || l.startsWith('#')) continue;
-      url = l;
-      break;
-    }
-    if (name && /^https?:\/\//i.test(url)) entries.push({ name, logo, url });
-  }
-  return entries;
 }
 
 const VERDICT_RANK = { alive: 3, dead: 2, unknown: 1 };
@@ -235,25 +218,29 @@ function massFailure(verdicts, maxDeadRatio, minProbes = 20) {
   return ratio > maxDeadRatio ? { probed: probed.length, dead, ratio } : null;
 }
 
-function staticReasonOfDirect(item) {
+function staticReasonOfDirect(item, { requireLogo = false } = {}) {
   const clean = cleanChannelName(item.name, item.country || item.category);
   return badChannelReason({
     name: clean,
     rawName: item.name,
     category: item.category,
     url: item.url,
+    logo: item.logo,
     unverified: false,
+    requireLogo,
   });
 }
 
-function staticReasonOfIptvgo(item) {
+function staticReasonOfIptvgo(item, { requireLogo = false } = {}) {
   const clean = cleanChannelName(item.name, item.country || item.category);
   return badChannelReason({
     name: clean,
     rawName: item.name,
     category: item.category,
     url: item.url,
+    logo: item.logo,
     unverified: true,
+    requireLogo,
   });
 }
 
@@ -300,14 +287,14 @@ async function buildSportsSeed(ctx) {
   for (const res of listResults) {
     if (res.status !== 200) continue;
     listsOk += 1;
-    rawEntries.push(...parseSimpleM3U(res.buf.toString('utf8'))
-      .filter((e) => !SKIP_IPTVORG_MARKER.test(e.name)));
+    rawEntries.push(...seedUtil.parseM3U(res.buf.toString('utf8'), { stripLeadingDecor: false })
+      .filter((e) => !SKIP_IPTVORG_MARKER.test(e.name) && !seedUtil.isNonStreamPageUrl(e.url)));
   }
 
   const candidates = [];
   const seen = new Set();
   const add = (cand) => {
-    const key = `${cand.channelKey}|${cand.url.split('?')[0]}`;
+    const key = `${cand.channelKey}|${seedUtil.streamUrlKey(cand.url)}`;
     if (seen.has(key)) return;
     seen.add(key);
     candidates.push(cand);
@@ -321,6 +308,7 @@ async function buildSportsSeed(ctx) {
       name: ch ? ch.name : prev.name,
       logo: (ch && CHANNEL_LOGOS[ch.key]) || prev.logo || '',
       url: prev.url,
+      ua: prev.ua || '',
       ref: prev.ref || '',
       source: 'semilla-previa',
       known: true,
@@ -330,23 +318,21 @@ async function buildSportsSeed(ctx) {
     for (const m of rawEntries.filter((e) => ch.match.test(e.name)).slice(0, 6)) {
       add({
         channelKey: ch.key, name: ch.name, logo: CHANNEL_LOGOS[ch.key] || m.logo || '',
-        url: m.url, ref: '', source: 'iptv-org', known: false,
+        url: m.url, ua: m.ua || '', ref: m.ref || '', source: 'iptv-org', known: false,
       });
     }
     if (ch.fallback && opts.sportsFallbacks) {
       add({
         channelKey: ch.key, name: ch.name, logo: CHANNEL_LOGOS[ch.key] || '',
-        url: ch.fallback, ref: '', source: 'fallback', known: false,
+        url: ch.fallback, ua: '', ref: '', source: 'fallback', known: false,
       });
     }
   }
 
   const verdicts = new Map();
-  await probe.mapLimit(candidates, 12, async (cand) => {
-    if (Date.now() >= deadline) return;
-    verdicts.set(cand.url, await gate.run(cand.url, () => probe.verifyHlsChain(cand.url, {
-      deadline, timeoutMs: opts.timeoutMs, confirmDelayMs: opts.confirmMs,
-    })));
+  await probeChain(candidates, {
+    gate, verdicts, deadline, concurrency: 12,
+    timeoutMs: opts.timeoutMs, confirmMs: opts.confirmMs,
   });
 
   // Las señales que ya estaban se juzgan con la misma política de strikes que
@@ -389,13 +375,27 @@ async function buildSportsSeed(ctx) {
 
   // 1) Las señales vivas primero. Una URL nueva que funciona no puede quedar
   //    fuera porque el canal ya tenga tres señales antiguas sin verificar.
+  //    Tampoco clonamos una URL nueva ya asignada a otro canal distinto.
+  const claimedNewUrls = new Map();
   for (const cand of candidates) {
     if (verdicts.get(cand.url)?.verdict !== 'alive') continue;
+    const uKey = seedUtil.streamUrlKey(cand.url);
+    const owner = claimedNewUrls.get(uKey);
+    if (!cand.known && owner && owner !== cand.channelKey) {
+      drop(cand, `duplicada-de-${owner}`);
+      continue;
+    }
     if (!takeSlot(cand.channelKey) && !cand.known) {
       drop(cand, 'cupo-del-canal: ya hay tres señales para este canal');
       continue;
     }
-    next.push({ ...entryOf(cand), unverified: false });
+    if (!owner) claimedNewUrls.set(uKey, cand.channelKey);
+    const row = { ...entryOf(cand), unverified: false };
+    if (cand.ua || verdicts.get(cand.url)?.uaUsed) {
+      const ua = verdicts.get(cand.url)?.uaUsed || cand.ua;
+      if (ua && ua !== probe.GENERIC_UA) row.ua = ua;
+    }
+    next.push(row);
   }
   // 2) Lo que ya estaba y esta vez no dio veredicto, o cuya muerte aún no
   //    acumula los strikes: se conserva marcado como sin verificar. No se
@@ -477,23 +477,89 @@ async function processDirectSeeds(ctx) {
   const deadline = Math.min(ctx.deadline, Date.now() + Math.max(60_000, Math.round(opts.budgetMs * 0.55)));
   const seeds = DIRECT_SEEDS.map((seed) => ({ ...seed, items: readJsonSafe(seed.path) }));
 
-  const entries = new Map();
+  // Deduplicación por «url + UA + referer»: si dos semillas comparten URL pero
+  // una aporta Referer/UA, se prueban ambos perfiles en vez de descartar el segundo.
+  const profileEntries = new Map();
+  const uniqueUrls = new Set();
   for (const { items } of seeds) {
     for (const item of items) {
-      if (staticReasonOfDirect(item)) continue;
-      if (!entries.has(item.url)) {
-        entries.set(item.url, { url: item.url, ua: item.ua || '', ref: item.ref || '' });
+      if (staticReasonOfDirect(item, { requireLogo: opts.requireLogo })) continue;
+      uniqueUrls.add(item.url);
+      const pKey = `${item.url}\n${item.ua || ''}\n${item.ref || ''}`;
+      if (!profileEntries.has(pKey)) {
+        profileEntries.set(pKey, { url: item.url, ua: item.ua || '', ref: item.ref || '' });
       }
     }
   }
 
+  // Reutilizar veredictos `alive` frescos de los constructores ejecutados
+  // minutos antes en el mismo job de CI (nunca `dead` ni `unknown`).
   const verdicts = new Map();
-  await probeChain([...entries.values()], {
+  const freshCache = opts.freshVerdicts
+    ? seedUtil.loadFreshVerdicts(opts.freshVerdicts, { now, maxAgeMs: opts.freshMaxAgeMs })
+    : new Map();
+  let freshReused = 0;
+  for (const url of uniqueUrls) {
+    const cached = freshCache.get(url);
+    if (cached) {
+      verdicts.set(url, cached);
+      freshReused += 1;
+    }
+  }
+
+  const urlsToProbe = [...uniqueUrls].filter((u) => !verdicts.has(u));
+  const rot = health.rotateWithPriority(urlsToProbe, {
+    ledger,
+    cursorKey: 'direct',
+    interleavePending: true,
+  });
+  const profilesByUrl = new Map();
+  for (const entry of profileEntries.values()) {
+    if (verdicts.has(entry.url)) continue;
+    let list = profilesByUrl.get(entry.url);
+    if (!list) { list = []; profilesByUrl.set(entry.url, list); }
+    list.push(entry);
+  }
+  const orderedEntries = [];
+  for (const url of rot.ordered) {
+    const list = profilesByUrl.get(url);
+    if (list) orderedEntries.push(...list);
+  }
+
+  await probeChain(orderedEntries, {
     gate, verdicts, deadline, concurrency: opts.concurrency,
     timeoutMs: opts.timeoutMs, confirmMs: opts.confirmMs,
   });
 
-  const urls = [...entries.keys()];
+  // Si hubo recorte por presupuesto, avanza el cursor para no re-sondear siempre
+  // el mismo prefijo; si se barrió todo, vuelve a 0.
+  let probedPool = 0;
+  for (const url of rot.ordered) {
+    if (!rot.poolSet.has(url)) continue;
+    const r = verdicts.get(url);
+    if (r && r.reason !== 'presupuesto-agotado') probedPool += 1;
+  }
+  if (rot.poolSize > 0) {
+    if (probedPool >= rot.poolSize) health.advanceCursor(ledger, 'direct', 0, 0, rot.poolSize);
+    else if (probedPool > 0) health.advanceCursor(ledger, 'direct', rot.startCursor, probedPool, rot.poolSize);
+  }
+
+  // Detectar hosts con placa/bucle wildcard (mismo segHash en ≥ slateMinUrls URLs):
+  // sus supuestos `alive` se degradan a `unknown` (`host-bucle-placeholder`) para
+  // no limpiar strikes falsamente ni ocultar un panel caducado.
+  const slateHosts = health.detectSlateHosts(verdicts, {
+    minUrls: opts.slateMinUrls,
+    includeLoopback: opts.slateCheckLocal,
+  });
+  if (slateHosts.size) {
+    for (const [url, res] of verdicts) {
+      if (res?.verdict === 'alive' && slateHosts.has(probe.hostOf(url))) {
+        verdicts.set(url, { ...res, verdict: 'unknown', reason: 'host-bucle-placeholder' });
+      }
+    }
+  }
+
+  const urls = [...uniqueUrls];
   const suspect = massFailure(verdicts, opts.maxDeadRatio);
   const { hosts, down } = health.summarizeHosts(verdicts);
   const decisions = suspect
@@ -507,14 +573,20 @@ async function processDirectSeeds(ctx) {
       continue;
     }
     const { kept, discarded, stats } = health.partitionSeed(seed.items, {
-      decisions, verdicts, staticReasonOf: staticReasonOfDirect, seedPath: seed.path, now,
+      decisions,
+      verdicts,
+      staticReasonOf: (item) => staticReasonOfDirect(item, { requireLogo: opts.requireLogo }),
+      seedPath: seed.path,
+      now,
     });
     const enriched = kept.map((item) => {
       const result = verdicts.get(item.url);
-      // Referer medido por la sonda: la fuente no lo traía y el host lo exige.
-      return result?.verdict === 'alive' && result.refUsed && !item.ref
-        ? { ...item, ref: result.refUsed }
-        : item;
+      const cleanLogo = item.logo ? seedUtil.sanitizeLogo(item.logo, { httpsOnly: true }) : '';
+      const ref = result?.verdict === 'alive' && result.refUsed && !item.ref ? result.refUsed : item.ref;
+      if (cleanLogo === (item.logo || '') && ref === item.ref) return item;
+      const next = { ...item, logo: cleanLogo };
+      if (ref) next.ref = ref;
+      return next;
     });
     const guard = health.writeGuard({
       before: seed.items.length,
@@ -547,7 +619,15 @@ async function processDirectSeeds(ctx) {
     });
   }
 
-  return { seeds: out, hosts, down: [...down], suspect, probedUrls: urls.length };
+  return {
+    seeds: out,
+    hosts,
+    down: [...down],
+    slateHosts: [...slateHosts.entries()].map(([host, info]) => ({ host, ...info })),
+    freshReused,
+    suspect,
+    probedUrls: urls.length,
+  };
 }
 
 /* ── 3. iptvgo.cc ───────────────────────────────────────────────────────── */
@@ -572,7 +652,7 @@ function priorityOfIptvgoItem(item, fromUnverifiedSeed = false) {
  * se conserva. Aquí no hay confirmaciones ni reintentos: cada URL se mira una
  * vez y la acumulación de strikes (dos ejecuciones) hace el resto.
  */
-async function probeIptvgoUrls(urls, { verdicts, deadline, skip }) {
+async function probeIptvgoUrls(urls, { verdicts, deadline, skip, confirmMs = 0, canaryPool = null }) {
   const stats = {
     total: urls.length, probed: 0, alive: 0, dead: 0, unknown: 0, unprobed: 0,
     canaries: 0, maxWorkers: IPTVGO_INITIAL_WORKERS, stops: [],
@@ -584,8 +664,13 @@ async function probeIptvgoUrls(urls, { verdicts, deadline, skip }) {
     return stats;
   }
 
+  const playlistConfirmDelay = Math.min(Math.max(0, confirmMs), 400);
   const check = (url) => probe.verifyPlaylist(url, {
-    timeoutMs: IPTVGO_TIMEOUT_MS, retries: 0, confirmDelayMs: 0, deadline,
+    timeoutMs: IPTVGO_TIMEOUT_MS,
+    retries: 0,
+    confirm: confirmMs > 0,
+    confirmDelayMs: playlistConfirmDelay,
+    deadline,
   });
   const note = (url, result) => {
     verdicts.set(url, result);
@@ -596,13 +681,16 @@ async function probeIptvgoUrls(urls, { verdicts, deadline, skip }) {
   };
 
   // Canarios: hasta 3 playlists vivas antes de abrir concurrencia.
+  // Se buscan primero en el pool sin strikes pendientes para no dar el panel
+  // por caído si hay muchos canales en observación al principio de la cola.
   const canaries = [];
-  const stride = Math.max(1, Math.floor(Math.min(urls.length, 400) / 20));
-  for (let i = 0; i < Math.min(urls.length, 400) && canaries.length < 3; i += stride) {
+  const canarySource = canaryPool && canaryPool.length ? canaryPool : urls;
+  const stride = Math.max(1, Math.floor(Math.min(canarySource.length, 400) / 20));
+  for (let i = 0; i < Math.min(canarySource.length, 400) && canaries.length < 3; i += stride) {
     if (Date.now() >= deadline) break;
-    const result = await check(urls[i]);
-    note(urls[i], result);
-    if (result.verdict === 'alive') canaries.push(urls[i]);
+    const result = await check(canarySource[i]);
+    note(canarySource[i], result);
+    if (result.verdict === 'alive') canaries.push(canarySource[i]);
   }
   stats.canaries = canaries.length;
   if (!canaries.length) {
@@ -691,8 +779,9 @@ async function processIptvgoSeeds(ctx) {
     const out = [];
     let staticCount = 0;
     for (const item of list) {
-      if (staticReasonOfIptvgo(item)) { staticCount += 1; continue; }
-      out.push({ ...item, name: cleanChannelName(item.name, item.country || item.category) });
+      if (staticReasonOfIptvgo(item, { requireLogo: opts.requireLogo })) { staticCount += 1; continue; }
+      const cleanLogo = item.logo ? seedUtil.sanitizeLogo(item.logo, { httpsOnly: true }) : '';
+      out.push({ ...item, name: cleanChannelName(item.name, item.country || item.category), logo: cleanLogo });
     }
     return { items: out, staticCount };
   };
@@ -712,13 +801,45 @@ async function processIptvgoSeeds(ctx) {
   };
   for (const item of unvFiltered) consider(item, true);
   for (const item of megaFiltered) consider(item, false);
-  const orderedUrls = [...urlPriority.keys()].sort((a, b) => urlPriority.get(a) - urlPriority.get(b));
+  // Orden justo con rotación persistida:
+  //   1. URLs con strikes pendientes (se resuelven en la siguiente tanda)
+  //   2. Nicaragua (fijada siempre)
+  //   3. Resto ordenado por prioridad y rotado desde `ledger.cursors.iptvgo`
+  //      para auditar el 100 % del panel en tandas sucesivas.
+  const rot = health.rotateWithPriority([...urlPriority.keys()], {
+    ledger,
+    cursorKey: 'iptvgo',
+    isPinned: (u) => urlPriority.get(u) === 0,
+    tierOf: (u) => urlPriority.get(u),
+  });
+  const orderedUrls = rot.ordered;
 
   const verdicts = new Map();
   const deadline = Math.min(ctx.deadline, Date.now() + opts.iptvgoBudgetMs);
+  const canaryPool = orderedUrls.filter((u) => rot.poolSet.has(u));
   const httpStats = await probeIptvgoUrls(orderedUrls, {
-    verdicts, deadline, skip: opts.skipIptvgoHttp,
+    verdicts, deadline, skip: opts.skipIptvgoHttp, confirmMs: opts.confirmMs, canaryPool,
   });
+
+  // Avanzar cursor de rotación en función del prefijo realmente recorrido del pool
+  // (excluye los canarios salteados al inicio para no saltar bloques sin mirar).
+  let contiguousPool = 0;
+  for (const url of orderedUrls) {
+    if (!rot.poolSet.has(url)) continue;
+    if (!verdicts.has(url)) break;
+    contiguousPool += 1;
+  }
+  const nextCursor = (!opts.skipIptvgoHttp && httpStats.canaries > 0 && contiguousPool > 0)
+    ? health.advanceCursor(ledger, 'iptvgo', rot.startCursor, contiguousPool, rot.poolSize)
+    : rot.startCursor;
+  httpStats.rotation = {
+    pendingCount: rot.pendingCount,
+    pinnedCount: rot.pinnedCount,
+    poolSize: rot.poolSize,
+    startCursor: rot.startCursor,
+    nextCursor,
+    probedPool: contiguousPool,
+  };
 
   const suspect = massFailure(verdicts, opts.maxDeadRatio, IPTVGO_MIN_PROBES_FOR_MASS_CHECK);
   const { down } = health.summarizeHosts(verdicts, { minProbes: 20 });
@@ -730,14 +851,14 @@ async function processIptvgoSeeds(ctx) {
    * Lo que se puede afirmar de iptvgo.cc desde CI es que la playlist responde,
    * no que el vídeo se vea (los segmentos dan 403 desde IPs de datacenter).
    * Por eso el canal sigue «sin verificar» y lo que se anota es `playlistOk`.
+   * Si la playlist acaba de responder `dead`, se limpia el `playlistOk` obsoleto.
    */
   const mark = (item) => {
     const result = verdicts.get(item.url);
-    return {
-      ...item,
-      unverified: true,
-      playlistOk: result?.verdict === 'alive' ? true : item.playlistOk === true,
-    };
+    const playlistOk = result?.verdict === 'alive'
+      ? true
+      : (result?.verdict === 'dead' ? false : item.playlistOk === true);
+    return { ...item, unverified: true, playlistOk };
   };
 
   const seedsOut = [];
@@ -866,6 +987,16 @@ function buildReport(ctx, results) {
   if (direct) {
     say('## 2. Semillas verificadas por segmento HLS');
     say('');
+    if (direct.freshReused) {
+      say(`- Veredictos \`alive\` reutilizados de constructores recientes: **${direct.freshReused}/${direct.probedUrls}**`);
+    }
+    if (direct.slateHosts?.length) {
+      for (const sh of direct.slateHosts) {
+        const msg = `host con placa/bucle wildcard: ${sh.host} (${sh.topCount}/${sh.alive} URLs con segHash ${sh.segHash}); degradado a sin veredicto`;
+        warnings.push(msg);
+        say(`- ⚠️ **${msg}**`);
+      }
+    }
     if (direct.suspect) {
       warnings.push(`semillas directas: tanda sospechosa (${pct(direct.suspect.dead, direct.suspect.probed)} muerto); no se aplicaron strikes`);
       say(`- ⚠️ Tanda sospechosa: ${direct.suspect.dead}/${direct.suspect.probed} URLs muertas (${pct(direct.suspect.dead, direct.suspect.probed)}). No se aplicó ningún strike.`);
@@ -912,6 +1043,10 @@ function buildReport(ctx, results) {
     say(`- URLs únicas tras la limpieza estática: **${iptvgo.totalUniqueUrls}**`);
     say(`- Canarios vivos: **${h.canaries}** · workers máximos: **${h.maxWorkers}**`);
     say(`- URLs sondeadas: **${h.probed}** (playlist viva: **${h.alive}** · muertas: **${h.dead}** · sin veredicto: **${h.unknown}** · no sondeadas: ${h.unprobed})`);
+    if (h.rotation && h.rotation.poolSize > 0) {
+      const r = h.rotation;
+      say(`- Rotación del panel: **${r.pendingCount}** con strikes primero · **${r.pinnedCount}** fijadas (Nicaragua) · cursor \`${r.startCursor} → ${r.nextCursor}\` de **${r.poolSize}**`);
+    }
     for (const stop of h.stops) say(`- Nota de sondeo: ${stop}`);
     if (iptvgo.suspect) {
       warnings.push(`iptvgo: tanda sospechosa (${pct(iptvgo.suspect.dead, iptvgo.suspect.probed)} muerto); no se aplicaron strikes`);
@@ -950,7 +1085,12 @@ function buildReport(ctx, results) {
   say('');
   say(`- Entradas en \`.probe/channels-quarantine.json\`: **${quarantined}** `
     + '(cada una con su entrada original; `node scripts/channels-quarantine.mjs restore` las devuelve)');
-  say(`- URLs con strikes pendientes en \`.probe/channels-health.json\`: **${Object.keys(ctx.ledger.urls).length}**`);
+  const pendingUrls = Object.entries(ctx.ledger.urls);
+  say(`- URLs con strikes pendientes en \`.probe/channels-health.json\`: **${pendingUrls.length}**`);
+  for (const [url, info] of pendingUrls.slice(0, 10)) {
+    say(`  - ${redactUrl(url)} → ${info.lastReason || 'dead'} (strikes: ${info.strikes}${info.hard ? ', dura' : ', blanda'})`);
+  }
+  if (pendingUrls.length > 10) say(`  - … y ${pendingUrls.length - 10} más`);
   say('');
 
   if (warnings.length) {
@@ -978,7 +1118,8 @@ function buildReport(ctx, results) {
       carried: sports.carried.map((d) => ({ name: d.name, url: redactUrl(d.url), reason: d.reason })),
     },
     direct: direct && {
-      suspect: direct.suspect, downHosts: direct.down, probedUrls: direct.probedUrls,
+      suspect: direct.suspect, downHosts: direct.down, slateHosts: direct.slateHosts || [],
+      freshReused: direct.freshReused || 0, probedUrls: direct.probedUrls,
       seeds: direct.seeds.map((s) => ({
         path: s.path, before: s.before, after: s.after, written: s.written, guard: s.guard,
         stats: s.stats,
@@ -1026,6 +1167,10 @@ function usage() {
   --per-host=N              máximo simultáneo por host (6)
   --timeout-ms=N            timeout por petición en semillas directas (9000)
   --confirm-ms=N            pausa antes de confirmar una muerte (1500)
+  --fresh-verdicts=<ruta>   reutiliza veredictos alive recientes de constructores
+  --fresh-max-age-ms=N      antigüedad máxima de la caché fresca (45 min)
+  --slate-min-urls=N        mínimo de URLs con igual segHash para detectar bucle (12)
+  --slate-check-local       activa detección de bucle también en 127.0.0.1/localhost
   --skip-iptvgo-http        solo limpieza estática de iptvgo.cc
 
 Variables de entorno: SKIP_IPTVGO_HTTP=1, IPTVGO_BUDGET_MS,

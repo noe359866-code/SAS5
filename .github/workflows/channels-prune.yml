@@ -18,6 +18,16 @@ on:
         required: false
         type: boolean
         default: false
+      extra_m3u_url:
+        description: 'URL http(s) de una lista M3U adicional para verificar e importar en liveChannelsSeed.json (opcional)'
+        required: false
+        type: string
+        default: ''
+      extra_m3u_category:
+        description: 'Categoría de respaldo para extra_m3u_url (p. ej. nicaragua, cine, deportes)'
+        required: false
+        type: string
+        default: ''
   schedule:
     - cron: '17 6 * * 1,4'
   push:
@@ -26,7 +36,9 @@ on:
       - '.github/workflows/channels-prune.yml'
       - 'scripts/channels-prune-probe.mjs'
       - 'scripts/channels-quarantine.mjs'
+      - 'scripts/channels-add.mjs'
       - 'scripts/live-lists-probe.mjs'
+      - 'scripts/live-logos.cjs'
       - 'scripts/tvclub-mega-probe.mjs'
       - 'scripts/ent-probe.mjs'
       - 'scripts/iptvgo-seed-build.mjs'
@@ -34,6 +46,7 @@ on:
       - 'lib/liveChannelFilter.js'
       - 'lib/channelProbe.js'
       - 'lib/channelHealth.js'
+      - 'lib/channelSeed.js'
 
 concurrency:
   group: channels-prune-${{ github.ref }}
@@ -55,22 +68,50 @@ jobs:
       - run: npm ci --no-audit --no-fund
 
       # Los constructores pueden fallar (panel caído, lista movida): se sigue
-      # con las semillas anteriores. El descarte ya no depende de que esta
-      # tanda salga bien: exige strikes acumulados en dos ejecuciones.
+      # con las semillas anteriores. Comparten sus veredictos `alive` en
+      # `.probe/fresh-verdicts.json` (efímero, no se commitea) para evitar
+      # doble sondeo en el paso de auditoría.
+      - name: Preparar caché efímera de veredictos frescos
+        run: rm -f .probe/fresh-verdicts.json
+
       - name: Actualizar m3u.tvcluboficial.com (cadena HLS + segmento)
         if: ${{ github.event_name != 'push' && inputs.dry_run != true }}
         continue-on-error: true
+        env:
+          FRESH_VERDICTS_PATH: .probe/fresh-verdicts.json
         run: node scripts/tvclub-mega-probe.mjs
 
       - name: Actualizar listas públicas (Magma TV, Cinecity e iptv-org LATAM)
         if: ${{ github.event_name != 'push' && inputs.dry_run != true }}
         continue-on-error: true
+        env:
+          FRESH_VERDICTS_PATH: .probe/fresh-verdicts.json
         run: node scripts/live-lists-probe.mjs
 
       - name: Actualizar ENT Pack / Totalmusic (40media Group)
         if: ${{ github.event_name != 'push' && inputs.dry_run != true }}
         continue-on-error: true
+        env:
+          FRESH_VERDICTS_PATH: .probe/fresh-verdicts.json
         run: node scripts/ent-probe.mjs
+
+      - name: Importar lista M3U adicional (opcional, manual)
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.extra_m3u_url != '' }}
+        continue-on-error: true
+        env:
+          EXTRA_M3U_URL: ${{ inputs.extra_m3u_url }}
+          EXTRA_M3U_CATEGORY: ${{ inputs.extra_m3u_category }}
+          EXTRA_DRY_RUN: ${{ inputs.dry_run && '1' || '0' }}
+          FRESH_VERDICTS_PATH: .probe/fresh-verdicts.json
+        run: |
+          if ! printf '%s' "$EXTRA_M3U_URL" | grep -Eq '^https?://'; then
+            echo "::warning::extra_m3u_url ignorada: debe empezar por http:// o https://"
+            exit 0
+          fi
+          set -- --m3u="$EXTRA_M3U_URL" --seed=direct --verify=chain --enrich-logos
+          [ -n "$EXTRA_M3U_CATEGORY" ] && set -- "$@" --default-category="$EXTRA_M3U_CATEGORY"
+          [ "$EXTRA_DRY_RUN" = "1" ] && set -- "$@" --dry-run
+          node scripts/channels-add.mjs "$@"
 
       - name: Actualizar catálogo del panel iptvgo.cc
         if: ${{ github.event_name != 'push' && inputs.dry_run != true }}
@@ -84,8 +125,9 @@ jobs:
           SKIP_IPTVGO_HTTP: ${{ inputs.skip_iptvgo_http && '1' || '0' }}
           CHANNELS_PRUNE_BUDGET_MS: '1200000'
           IPTVGO_BUDGET_MS: '480000'
+          FRESH_VERDICTS_PATH: .probe/fresh-verdicts.json
         run: |
-          node scripts/channels-prune-probe.mjs \
+          node scripts/channels-prune-probe.mjs --require-logo \
             ${{ (github.event_name == 'push' || inputs.dry_run == true) && '--dry-run' || '' }}
 
       - name: Regenerar lista M3U del repositorio

@@ -358,4 +358,44 @@ describe('channels-prune-probe: deportes curados', () => {
     assert.equal(fs.existsSync(path.join(dir, '.probe', 'channels-quarantine.json')) &&
       JSON.parse(fs.readFileSync(path.join(dir, '.probe', 'channels-quarantine.json'), 'utf8')).items.length > 0, false);
   });
+
+  test('reutiliza --fresh-verdicts sin resondear URLs vivas y degrada hosts con placa (--slate-check-local)', async () => {
+    const dir = workspace();
+    const seedItems = Array.from({ length: 55 }, (_, i) => ({
+      name: `Canal ${i}`, slug: `canal-${i}`, category: 'cine', logo: '',
+      url: `${baseOk}/ok/fresh-${i}/master.m3u8`,
+    }));
+    writeSeed(dir, 'liveChannelsSeed.json', seedItems);
+
+    const freshPath = path.join(dir, '.probe', 'fresh.json');
+    fs.mkdirSync(path.dirname(freshPath), { recursive: true });
+    const entries = {};
+    for (let i = 0; i < 55; i++) {
+      entries[seedItems[i].url] = {
+        verdict: 'alive', reason: 'ok', status: 200,
+        segHash: `uniqhash${String(i).padStart(8, '0')}`,
+        ts: Date.now(), source: 'test',
+      };
+    }
+    fs.writeFileSync(freshPath, JSON.stringify({ version: 1, entries }));
+
+    await prune(dir, [`--fresh-verdicts=${freshPath}`]);
+    const r = report(dir).direct;
+    assert.equal(r.freshReused, 55, 'reutiliza los 55 veredictos frescos sin repetir HTTP');
+    assert.equal(r.seeds.find((s) => s.path === 'lib/data/liveChannelsSeed.json').stats.alive, 55);
+
+    // Ahora probamos detección de placa wildcard con --slate-check-local
+    const slateDir = workspace();
+    const slateItems = Array.from({ length: 55 }, (_, i) => ({
+      name: `Slate ${i}`, slug: `slate-${i}`, category: 'cine', logo: '',
+      url: `${baseOk}/ok/slate-${i}/master.m3u8`,
+    }));
+    writeSeed(slateDir, 'liveChannelsSeed.json', slateItems);
+    await prune(slateDir, ['--slate-check-local', '--slate-min-urls=10']);
+    const rs = report(slateDir).direct;
+    assert.equal(rs.slateHosts.length, 1, 'detecta el host con segHash idéntico');
+    const row = rs.seeds.find((s) => s.path === 'lib/data/liveChannelsSeed.json');
+    assert.equal(row.stats.alive, 0, 'ningún canal del host wildcard se reporta alive');
+    assert.equal(row.stats.unknown, 55, 'se degradan a unknown sin descartar');
+  });
 });

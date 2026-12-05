@@ -19,12 +19,18 @@
 import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
 const fs = require('node:fs');
-const { enrichSeedWithLogos } = require('./live-logos.cjs');
+const { enrichSeedWithLogos, enrichSeedFromLocalLogos } = require('./live-logos.cjs');
 const { cleanChannelName } = require('../lib/liveChannelNames');
-const { badChannelReason, isValidHlsManifest } = require('../lib/liveChannelFilter');
+const { badChannelReason } = require('../lib/liveChannelFilter');
 const { thematicCategoryOf } = require('../lib/liveTopics');
+const probe = require('../lib/channelProbe');
+const health = require('../lib/channelHealth');
+const seedUtil = require('../lib/channelSeed');
 
-const GENERIC_UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
+const QUARANTINE_PATH = '.probe/channels-quarantine.json';
+const LEDGER_PATH = '.probe/channels-health.json';
+const SEED_PATH = 'lib/data/liveChannelsSeed.json';
+
 const TIMEOUT = 7_500;
 const CONCURRENCY = 64;
 
@@ -125,223 +131,76 @@ const slugOf = (name) => String(name || '')
   .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
   .toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60);
 
-const sanitizeLogo = (raw) => {
-  const s = String(raw || '').trim().replace(/^hhttps:\/\//i, 'https://');
-  return /^https:\/\//i.test(s) ? s : '';
-};
-
-function streamUrlKey(rawUrl) {
-  const s = String(rawUrl || '').trim();
-  try {
-    const u = new URL(s);
-    u.searchParams.delete('PlaylistM3UCL');
-    for (const k of [...u.searchParams.keys()]) {
-      if (/^utm_/i.test(k)) u.searchParams.delete(k);
-    }
-    const qs = u.searchParams.toString();
-    return `${u.origin}${u.pathname}${qs ? `?${qs}` : ''}`;
-  } catch {
-    return s.split('?')[0];
-  }
-}
+const sanitizeLogo = (raw) => seedUtil.sanitizeLogo(raw, { httpsOnly: true });
+const { streamUrlKey, cleanStreamUrl, isNonStreamPageUrl } = seedUtil;
 
 const out = [];
 const say = (line = '') => { out.push(line); console.log(line); };
-const redact = (raw) => {
+const redact = probe.redactUrl;
+
+function looksLikeBarePlayUrl(rawUrl) {
   try {
-    const url = new URL(String(raw));
-    const cleanPath = url.pathname.replace(/\/live\/[^/]+\/[^/]+\//i, '/live/<cred>/');
-    return `${url.hostname}${cleanPath.slice(0, 50)}${url.search ? `?(${url.search.length} B)` : ''}`;
-  } catch { return String(raw || '').slice(0, 70); }
-};
-
-async function fetchHeadBytes(url, { headers = {}, maxBytes = 16384, timeoutMs = TIMEOUT, useRange = false } = {}) {
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), timeoutMs);
-  const t0 = Date.now();
-  try {
-    const reqHeaders = { 'User-Agent': GENERIC_UA, ...headers };
-    if (useRange && !reqHeaders.Range) {
-      reqHeaders.Range = `bytes=0-${Math.max(255, maxBytes - 1)}`;
-    }
-    const res = await fetch(url, { redirect: 'follow', signal: controller.signal, headers: reqHeaders });
-    const chunks = [];
-    let total = 0;
-    if (res.body && typeof res.body.getReader === 'function') {
-      const reader = res.body.getReader();
-      try {
-        while (total < maxBytes) {
-          const { done, value } = await reader.read();
-          if (done || !value) break;
-          chunks.push(Buffer.from(value));
-          total += value.byteLength;
-          if (total >= maxBytes) break;
-        }
-      } finally {
-        await reader.cancel().catch(() => {});
-      }
-    } else {
-      const ab = await res.arrayBuffer();
-      chunks.push(Buffer.from(ab).subarray(0, maxBytes));
-    }
-    return {
-      status: res.status,
-      url: res.url || url,
-      contentType: res.headers.get('content-type') || '',
-      buf: Buffer.concat(chunks).subarray(0, maxBytes),
-      ms: Date.now() - t0,
-    };
-  } catch (err) {
-    return {
-      status: 0,
-      url,
-      contentType: '',
-      buf: Buffer.alloc(0),
-      ms: Date.now() - t0,
-      error: `${err?.name || 'err'}:${err?.cause?.code || ''}`,
-    };
-  } finally {
-    clearTimeout(timer);
+    const u = new URL(rawUrl);
+    return /\/play\/[a-z0-9_-]+$/i.test(u.pathname) && !u.search;
+  } catch {
+    return false;
   }
-}
-
-function looksLikeVideoSegment(buf, { encrypted = false, contentType = '' } = {}) {
-  if (!buf || buf.length < 64) return false;
-  const headAscii = buf.subarray(0, 96).toString('utf8').trimStart();
-  if (/^(?:<!doctype\s+html|<html|<head|<body|<\?xml|\{"error")/i.test(headAscii)) return false;
-  if (buf[0] === 0x47) return true;
-  for (let i = 0; i + 188 < Math.min(buf.length, 376); i++) {
-    if (buf[i] === 0x47 && buf[i + 188] === 0x47) return true;
-  }
-  const boxWindow = buf.subarray(0, 32).toString('latin1');
-  if (boxWindow.includes('ftyp') || boxWindow.includes('styp') || boxWindow.includes('moof') || boxWindow.includes('sidx')) {
-    return true;
-  }
-  if (headAscii.startsWith('ID3') || (buf[0] === 0xff && (buf[1] & 0xf0) === 0xf0)) return true;
-  if (encrypted && buf.length >= 128 && !/text\/html|application\/json/i.test(contentType)) return true;
-  return false;
-}
-
-/** Quita marcas de la lista («✔️», banderas, «🎬») del nombre visible. */
-const cleanRawLabel = (name) => String(name || '')
-  .replace(/^(?:[\u{1F1E6}-\u{1F1FF}]{2}|[\u{2600}-\u{27BF}]|[\u{1F300}-\u{1FAFF}]|\u200D|\uFE0F|\s)+/u, '')
-  .replace(/\s+/g, ' ')
-  .trim();
-
-function parseM3U(text, source) {
-  const entries = [];
-  const lines = String(text || '').split(/\r?\n/);
-  let pendingUa = '';
-  for (let i = 0; i < lines.length; i++) {
-    const line = lines[i].trim();
-    if (line.startsWith('#EXTVLCOPT:http-user-agent=')) { pendingUa = line.slice(27).trim(); continue; }
-    if (!line.startsWith('#EXTINF')) continue;
-    const name = (line.split(',').pop() || '').trim();
-    const logo = sanitizeLogo((/tvg-logo="([^"]+)"/.exec(line) || [])[1] || '');
-    const group = (/group-title="([^"]+)"/.exec(line) || [])[1] || '';
-    let url = '', ua = pendingUa;
-    for (let j = i + 1; j < Math.min(i + 5, lines.length); j++) {
-      const l = lines[j].trim();
-      if (!l) continue;
-      if (l.startsWith('#EXTVLCOPT:http-user-agent=')) { ua = l.slice(27).trim(); continue; }
-      if (l.startsWith('#')) continue;
-      url = l;
-      break;
-    }
-    pendingUa = '';
-    if (name && /^https?:\/\//i.test(url)) entries.push({ name: cleanRawLabel(name), logo, group, url, ua, source });
-  }
-  return entries;
 }
 
 /**
- * Verifica cadena completa: maestra → variante → segmento con bytes reales de vídeo/audio.
+ * Verifica cadena completa reutilizando `lib/channelProbe.js` (variantes en
+ * cascada, respaldo del último segmento ante 404 por ventana deslizante,
+ * huella `segHash` y perfiles de cabecera UA/Referer/Origin).
+ * Para URLs `/play/<id>` sin extensión (Astra/Flussonic), prueba además
+ * `${url}/index.m3u8`.
  */
-async function verify(entry) {
-  const tries = entry.ua && entry.ua !== GENERIC_UA
-    ? [{ 'User-Agent': entry.ua }, { 'User-Agent': GENERIC_UA }]
-    : [{ 'User-Agent': GENERIC_UA }];
-  let last = 'sin respuesta';
+async function verify(entry, gate) {
+  const result = await gate.run(entry.url, async () => {
+    const direct = await probe.verifyHlsChain(entry.url, {
+      ua: entry.ua || '',
+      ref: entry.ref || '',
+      timeoutMs: TIMEOUT,
+      retries: 0,
+      confirmDelayMs: 0,
+    });
+    if (direct.verdict === 'alive' || !looksLikeBarePlayUrl(entry.url)) {
+      return { ...direct, resolvedUrl: entry.url };
+    }
+    const hlsUrl = `${entry.url}/index.m3u8`;
+    const viaHls = await probe.verifyHlsChain(hlsUrl, {
+      ua: entry.ua || '',
+      ref: entry.ref || '',
+      timeoutMs: TIMEOUT,
+      retries: 0,
+      confirmDelayMs: 0,
+    });
+    return viaHls.verdict === 'alive'
+      ? { ...viaHls, resolvedUrl: hlsUrl }
+      : { ...direct, resolvedUrl: entry.url };
+  });
 
-  const attempt = async (headers) => {
-    const master = await fetchHeadBytes(entry.url, { headers, maxBytes: 16384, useRange: false });
-    const head = master.buf.toString('utf8');
-    if ((master.status !== 200 && master.status !== 206) || !isValidHlsManifest(head)) {
-      return { status: master.status, fail: `HTTP ${master.status}${master.error ? ` ${master.error}` : ''} · ${master.ms} ms` };
-    }
-
-    let mediaUrl = master.url || entry.url;
-    let body = head;
-    const variants = (head.match(/#EXT-X-STREAM-INF/gi) || []).length;
-    if (variants) {
-      const lines = head.split(/\r?\n/).map((l) => l.trim());
-      const idx = lines.findIndex((l) => /^#EXT-X-STREAM-INF/i.test(l));
-      let rel = '';
-      for (let j = idx + 1; j < lines.length; j++) {
-        if (!lines[j] || lines[j].startsWith('#')) continue;
-        rel = lines[j];
-        break;
-      }
-      if (!rel) return { status: 200, fail: 'maestra sin variante legible' };
-      try { mediaUrl = new URL(rel, mediaUrl).toString(); } catch { return { status: 200, fail: 'variante malformada' }; }
-      const media = await fetchHeadBytes(mediaUrl, { headers, maxBytes: 16384, useRange: false });
-      const mediaText = media.buf.toString('utf8');
-      if ((media.status !== 200 && media.status !== 206) || !isValidHlsManifest(mediaText)) {
-        return { status: media.status, fail: `variante HTTP ${media.status}` };
-      }
-      mediaUrl = media.url || mediaUrl;
-      body = mediaText;
-    }
-
-    const encrypted = /#EXT-X-KEY:[^\n]*METHOD=(?!NONE)/i.test(body);
-    const mediaLines = body.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
-    let segLine = mediaLines.find((l) => !l.startsWith('#')) || '';
-    if (!segLine) {
-      const mapMatch = /#EXT-X-MAP:[^\n]*URI="([^"]+)"/i.exec(body);
-      if (mapMatch) segLine = mapMatch[1];
-    }
-    if (!segLine) return { status: 200, fail: 'playlist sin segmentos' };
-
-    let segUrl;
-    try { segUrl = new URL(segLine, mediaUrl).toString(); } catch { return { status: 200, fail: 'segmento malformado' }; }
-    const seg = await fetchHeadBytes(segUrl, { headers, maxBytes: 1024, useRange: true });
-    if ((seg.status === 200 || seg.status === 206) && looksLikeVideoSegment(seg.buf, { encrypted, contentType: seg.contentType })) {
-      const fmt = seg.buf[0] === 0x47 ? 'TS' : (encrypted ? 'AES' : 'fMP4');
-      return { ok: true, state: `HLS VÁLIDO${variants ? ` ${variants}v` : ''} · ${fmt} · ${master.ms} ms` };
-    }
-    return { status: seg.status, fail: `segmento HTTP ${seg.status} (fantasma)` };
-  };
-
-  for (let i = 0; i < tries.length; i++) {
-    const headers = tries[i];
-    const r = await attempt(headers);
-    if (r.ok) {
-      return {
-        ok: true,
-        ua: headers['User-Agent'] === entry.ua ? entry.ua : '',
-        ref: headers.Referer || '',
-        state: r.state,
-      };
-    }
-    last = r.fail;
-    if (r.status === 403 && !tries.some((t) => t.Referer)) {
-      try { tries.push({ 'User-Agent': headers['User-Agent'], Referer: `${new URL(entry.url).origin}/` }); } catch {}
-    }
+  const resolvedUrl = result?.resolvedUrl || entry.url;
+  if (result?.verdict === 'alive') {
+    const fmt = (result.segFormat || 'hls').toUpperCase();
+    const vars = result.variants ? ` ${result.variants}v` : '';
+    return {
+      ok: true,
+      result,
+      resolvedUrl,
+      ua: result.uaUsed === entry.ua ? entry.ua : '',
+      ref: result.refUsed || entry.ref || '',
+      state: `HLS VÁLIDO${vars} · ${fmt} · ${result.ms} ms`,
+    };
   }
-  return { ok: false, ua: '', ref: '', state: last };
-}
-
-async function mapLimit(items, limit, fn) {
-  const results = new Array(items.length);
-  let idx = 0;
-  const workers = Math.max(1, Math.min(limit, items.length || 1));
-  await Promise.all(Array.from({ length: workers }, async () => {
-    while (idx < items.length) {
-      const i = idx++;
-      results[i] = await fn(items[i], i);
-    }
-  }));
-  return results;
+  const st = result?.status ? `HTTP ${result.status} ` : '';
+  return {
+    ok: false,
+    result,
+    resolvedUrl: entry.url,
+    ua: '',
+    ref: '',
+    state: `${st}${result?.reason || 'sin-respuesta'} · ${result?.ms || 0} ms`,
+  };
 }
 
 (async () => {
@@ -352,8 +211,8 @@ async function mapLimit(items, limit, fn) {
     say('');
 
     // Descargar todas las listas fuente en paralelo controlado
-    const listFetches = await mapLimit(SOURCES, 8, async (src) => {
-      const res = await fetchHeadBytes(src.url, { maxBytes: 4_000_000, timeoutMs: 12_000, useRange: false });
+    const listFetches = await probe.mapLimit(SOURCES, 8, async (src) => {
+      const res = await probe.fetchHead(src.url, { maxBytes: 4_000_000, timeoutMs: 12_000, useRange: false });
       return { src, res };
     });
 
@@ -361,7 +220,7 @@ async function mapLimit(items, limit, fn) {
     for (const { src, res } of listFetches) {
       say(`lista ${src.id}: HTTP ${res.status} · ${res.buf.length} B`);
       if (res.status !== 200) continue;
-      const parsed = parseM3U(res.buf.toString('utf8'), src.id);
+      const parsed = seedUtil.parseM3U(res.buf.toString('utf8'), { source: src.id, httpsLogoOnly: true });
       for (const item of parsed) {
         if (SKIP_IPTVORG_MARKER.test(item.name)) continue;
         if (src.stripNumbering) {
@@ -377,16 +236,18 @@ async function mapLimit(items, limit, fn) {
     // Dedupe por URL normalizada (conservando parámetros de canal como ?network_id=…)
     const seen = new Set();
     const wanted = [];
+    let skippedWebPages = 0;
     for (const e of all) {
       const category = categoryOf(e.group, e.name, { thematicByChannelName: e.thematicByChannelName });
       if (!category) continue;
       let host = '';
       try { host = new URL(e.url).hostname; } catch { continue; }
       if (SKIP_DEDICATED_OR_BLOCKED_HOST.test(host)) continue;
+      if (isNonStreamPageUrl(e.url)) { skippedWebPages += 1; continue; }
       // Descartar credenciales privadas personales embebidas en query
       if (/[?&](?:username|password)=/i.test(e.url)) continue;
       const cleaned = cleanChannelName(e.name, category);
-      if (badChannelReason({ name: cleaned, rawName: e.name, category: e.group || category, url: e.url, unverified: false })) {
+      if (badChannelReason({ name: cleaned, rawName: e.rawName || e.name, category: e.group || category, url: e.url, unverified: false })) {
         continue;
       }
       const key = streamUrlKey(e.url);
@@ -398,23 +259,46 @@ async function mapLimit(items, limit, fn) {
     const byCat = {};
     for (const e of wanted) byCat[e.category] = (byCat[e.category] || 0) + 1;
     say('');
-    say(`canales candidatos a verificar: **${wanted.length}** (de ${all.length} entradas en crudo)`);
+    say(`canales candidatos a verificar: **${wanted.length}** (de ${all.length} entradas en crudo; páginas web omitidas: ${skippedWebPages})`);
     say(`por categoría: ${Object.entries(byCat).map(([k, v]) => `${k}:${v}`).join(' · ')}`);
     say('');
 
-    const checks = await mapLimit(wanted, CONCURRENCY, async (e) => ({ e, r: await verify(e) }));
+    const gate = new probe.HostGate({ maxPerHost: 8, circuitMinProbes: 14 });
+    const checks = await probe.mapLimit(wanted, CONCURRENCY, async (e) => ({ e, r: await verify(e, gate) }));
+
+    // Detectar hosts sirviendo placas/bucles wildcard (segHash repetido) para
+    // no incorporar falsos canales vivos a la semilla.
+    const aliveVerdicts = new Map();
+    for (let i = 0; i < wanted.length; i++) {
+      const c = checks[i].r;
+      if (!c.ok) continue;
+      const cleanUrl = cleanStreamUrl(c.resolvedUrl);
+      aliveVerdicts.set(cleanUrl, c.result);
+    }
+    const slateHosts = health.detectSlateHosts(aliveVerdicts, { minUrls: 12, minShare: 0.8 });
+    if (slateHosts.size) {
+      for (const [host, info] of slateHosts) {
+        say(`⚠️ Host con placa/bucle wildcard omitido: \`${host}\` (${info.topCount}/${info.alive} URLs con segHash \`${info.segHash}\`)`);
+      }
+      say('');
+    }
 
     const valid = [];
+    const freshToSave = new Map();
     const rows = { ok: [], bad: [] };
     for (let i = 0; i < wanted.length; i++) {
       const { category, name, logo, group, source } = wanted[i];
-      const { ok, ua, ref, state } = checks[i].r;
-      const line = `| ${name} | ${category} | ${group || '—'} | ${source} | ${redact(wanted[i].url)} | ${state}${ua ? ' · UA propio' : ''}${ref ? ' · +Referer' : ''} |`;
-      if (ok) rows.ok.push(line);
+      const { ok, ua, ref, state, resolvedUrl, result } = checks[i].r;
+      const cleanUrl = cleanStreamUrl(resolvedUrl);
+      const isSlate = ok && slateHosts.has(probe.hostOf(cleanUrl));
+      const line = `| ${name} | ${category} | ${group || '—'} | ${source} | ${redact(cleanUrl)} | ${isSlate ? 'OMITIDO: host-bucle-placeholder' : state}${ua ? ' · UA propio' : ''}${ref ? ' · +Referer' : ''} |`;
+      if (ok && !isSlate) rows.ok.push(line);
       else if (rows.bad.length < 250) rows.bad.push(line);
-      const isTvclub = /(^|\.)m3u\.tvcluboficial\.com$/.test(new URL(wanted[i].url).hostname);
-      const cleanUrl = wanted[i].url.replace(/[?&]PlaylistM3UCL\b/g, '');
-      if (ok) valid.push({ name, slug: slugOf(name), category, logo, url: cleanUrl, ua: isTvclub ? '' : (ua || ''), ref: ref || '' });
+      if (ok && !isSlate) {
+        const isTvclub = /(^|\.)m3u\.tvcluboficial\.com$/.test(new URL(cleanUrl).hostname);
+        valid.push({ name, slug: slugOf(name), category, logo, url: cleanUrl, ua: isTvclub ? '' : (ua || ''), ref: ref || '' });
+        freshToSave.set(cleanUrl, result);
+      }
     }
 
     say(`## Válidos verificados por segmento (${rows.ok.length})`);
@@ -446,17 +330,62 @@ async function mapLimit(items, limit, fn) {
       return true;
     });
 
+    let prev = [];
+    try { prev = JSON.parse(fs.readFileSync(SEED_PATH, 'utf8')); } catch {}
+
+    // Fusión incremental: nunca sobrescribir destructivamente canales previos
+    // que hayan fallado una vez o cuya lista fuente diera 503; los retira
+    // `channels-prune-probe.mjs` con strikes, confirmación y cuarentena.
+    const quarantinedUrls = seedUtil.loadQuarantineUrlSet(QUARANTINE_PATH);
+    const mergeRes = seedUtil.mergeSeedEntries(prev, seed, {
+      preserveMissing: true,
+      preferIncoming: true,
+      quarantinedUrls,
+      allowRevive: true,
+      keepExisting: (item) => {
+        if (!item?.url) return false;
+        try {
+          if (SKIP_DEDICATED_OR_BLOCKED_HOST.test(new URL(item.url).hostname)) return false;
+        } catch { return false; }
+        return !badChannelReason({
+          name: cleanChannelName(item.name, item.category),
+          rawName: item.name,
+          category: item.category,
+          url: item.url,
+          unverified: false,
+        });
+      },
+    });
+    let finalSeed = mergeRes.merged;
+
     try {
-      let prev = [];
-      try { prev = JSON.parse(fs.readFileSync('lib/data/liveChannelsSeed.json', 'utf8')); } catch {}
-      const withLogo = await enrichSeedWithLogos(seed, prev);
-      for (const s of seed) s.logo = sanitizeLogo(s.logo);
+      const extraSeeds = ['liveChannelsSportsSeed.json', 'liveChannelsEntSeed.json', 'liveChannelsUnverifiedSeed.json', 'liveChannelsMegaSeed.json']
+        .map((f) => { try { return JSON.parse(fs.readFileSync(`lib/data/${f}`, 'utf8')); } catch { return []; } });
+      const withLogo = await enrichSeedWithLogos(finalSeed, prev, null, { extraSeeds });
       say('');
-      say(`logos iptv-org: ${withLogo}/${seed.length} canales con logo`);
+      say(`logos iptv-org/locales: ${withLogo}/${finalSeed.length} canales con logo HTTPS`);
     } catch (err) {
+      const extraSeeds = ['liveChannelsSportsSeed.json', 'liveChannelsEntSeed.json', 'liveChannelsUnverifiedSeed.json', 'liveChannelsMegaSeed.json']
+        .map((f) => { try { return JSON.parse(fs.readFileSync(`lib/data/${f}`, 'utf8')); } catch { return []; } });
+      const withLogo = enrichSeedFromLocalLogos(finalSeed, [prev, ...extraSeeds]);
       say('');
-      say(`logos iptv-org: no disponibles (${err && err.message})`);
+      say(`logos iptv-org: no disponibles (${err && err.message}); respaldo local: ${withLogo}/${finalSeed.length}`);
     }
+    const beforeLogoFilter = finalSeed.length;
+    finalSeed = finalSeed.filter((s) => {
+      s.logo = sanitizeLogo(s.logo);
+      return !badChannelReason({
+        name: s.name,
+        rawName: s.name,
+        category: s.category,
+        url: s.url,
+        logo: s.logo,
+        unverified: false,
+        requireLogo: true,
+      });
+    });
+    const droppedNoLogo = beforeLogoFilter - finalSeed.length;
+    if (droppedNoLogo > 0) say(`descartados sin nombre/imagen HTTPS válida: ${droppedNoLogo}`);
 
     const CAT_ORDER = [
       'deportes', 'entretenimiento', 'cine', 'infantil', 'anime', 'musica', 'noticias', 'documentales', 'religion',
@@ -467,14 +396,19 @@ async function mapLimit(items, limit, fn) {
       const i = CAT_ORDER.indexOf(c);
       return i === -1 ? 999 : i;
     };
-    seed.sort((a, b) => orderIdx(a.category) - orderIdx(b.category)
+    finalSeed.sort((a, b) => orderIdx(a.category) - orderIdx(b.category)
       || String(a.name).localeCompare(String(b.name), 'es'));
 
-    fs.writeFileSync('.probe/live-channels.json', JSON.stringify(seed, null, 1) + '\n');
-    console.log(`\n.probe/live-channels.json (${seed.length} canales válidos)`);
+    fs.writeFileSync('.probe/live-channels.json', `${JSON.stringify(finalSeed, null, 1)}\n`);
+    console.log(`\n.probe/live-channels.json (${finalSeed.length} canales con nombre e imagen HTTPS · ${seed.length} sondeados en esta pasada)`);
     if (seed.length >= 80) {
-      fs.writeFileSync('lib/data/liveChannelsSeed.json', JSON.stringify(seed, null, 1) + '\n');
-      console.log(`lib/data/liveChannelsSeed.json actualizada (${seed.length} canales verificados)`);
+      fs.writeFileSync(SEED_PATH, `${JSON.stringify(finalSeed, null, 1)}\n`);
+      seedUtil.reviveFromHealth(mergeRes.revivedUrls, { ledgerPath: LEDGER_PATH, quarantinePath: QUARANTINE_PATH });
+      if (process.env.FRESH_VERDICTS_PATH && freshToSave.size) {
+        seedUtil.saveFreshVerdicts(process.env.FRESH_VERDICTS_PATH, freshToSave, { source: 'live-lists' });
+      }
+      say(`fusión incremental: ${prev.length} → ${finalSeed.length} (+${mergeRes.added} nuevos · ${mergeRes.updated} verificados · ${mergeRes.preserved} preservados)`);
+      console.log(`${SEED_PATH} actualizada (${prev.length} → ${finalSeed.length}, +${mergeRes.added} nuevos, ${mergeRes.preserved} preservados)`);
     }
   } catch (err) {
     say(`\nERROR de sonda: ${err && err.message}`);

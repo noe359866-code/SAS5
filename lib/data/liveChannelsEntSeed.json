@@ -454,7 +454,7 @@
   "slug": "mytime-movie-network",
   "topic": "cine",
   "country": "ENT",
-  "logo": "",
+  "logo": "https://i.imgur.com/aiGQtzI.png",
   "url": "https://appletree-mytime-samsungmexico.amagi.tv/playlist720_p.m3u8",
   "unverified": false
  },
@@ -465,15 +465,6 @@
   "country": "ENT",
   "logo": "https://www.vivalivetv.com/public/files/shows/0/1/2405-640x360-FFFFFF.jpg",
   "url": "https://edge.essastream.com/orbittv/tracks-v1a1/mono.m3u8",
-  "unverified": false
- },
- {
-  "name": "Megacine TV",
-  "slug": "megacine-tv",
-  "topic": "cine",
-  "country": "ENT",
-  "logo": "",
-  "url": "https://cnn.hostlagarto.com/megacinetv/playlist.m3u8",
   "unverified": false
  },
  {
@@ -490,7 +481,7 @@
   "slug": "xtrema-accion",
   "topic": "cine",
   "country": "ENT",
-  "logo": "",
+  "logo": "https://i.imgur.com/z5NwizH.png",
   "url": "https://stmv6.voxtvhd.com.br/cineaccion/cineaccion/playlist.m3u8",
   "unverified": false
  },
@@ -499,7 +490,7 @@
   "slug": "xtrema-cartoons",
   "topic": "infantil",
   "country": "ENT",
-  "logo": "",
+  "logo": "https://i.imgur.com/X2d8y4e.png",
   "url": "https://stmv6.voxtvhd.com.br/xtremacartoons/xtremacartoons/playlist.m3u8",
   "unverified": false
  },

@@ -81,3 +81,19 @@ test('sufijo de país según la categoría del canal', () => {
   assert.equal(cleanChannelName('Bandamax UHD', 'mexico'), 'Bandamax UHD'); // sin país: intacto
   assert.equal(cleanChannelName('ELIMINATORIAs 2026 HD · Bolivia (solo eventos)', 'deportes'), 'Eliminatorias 2026 HD · Bolivia (solo eventos)');
 });
+
+test('no mutila canales nacionales cuyo nombre quedaría en un genérico («TV», «FM»)', () => {
+  assert.equal(cleanChannelName('TV Peru', 'peru'), 'TV Peru');
+  assert.equal(cleanChannelName('TV Perú', 'Perú'), 'TV Perú');
+  assert.equal(cleanChannelName('TV Brasil', 'brasil'), 'TV Brasil');
+  assert.equal(cleanChannelName('Bolivia TV HD', 'bolivia'), 'Bolivia TV HD');
+  assert.equal(cleanChannelName('Bolivia TV [Opc.3]', 'bolivia'), 'Bolivia TV [Opc.3]');
+  assert.equal(cleanChannelName('Paraguay TV HD', 'paraguay'), 'Paraguay TV HD');
+  assert.equal(cleanChannelName('Ecuador TV HD (Nacional)', 'ecuador'), 'Ecuador TV HD (Nacional)');
+  assert.equal(cleanChannelName('Guatemala TV (UHD)', 'Guatemala'), 'Guatemala TV (UHD)');
+  assert.equal(cleanChannelName('Costa Rica Channel HD (Internacional)', 'costarica'), 'Costa Rica Channel HD (Internacional)');
+  assert.equal(cleanChannelName('Honduras FM', 'Honduras'), 'Honduras FM');
+  assert.equal(cleanChannelName('PER TV', 'peru'), 'PER TV');
+  assert.equal(cleanChannelName('BRA: Globo TV Bauru FHD', 'Brasil'), 'Globo TV Bauru FHD');
+  assert.equal(cleanChannelName('BRA: TV HD', 'Brasil'), 'BRA: TV HD');
+});

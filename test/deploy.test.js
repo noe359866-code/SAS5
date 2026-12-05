@@ -119,4 +119,23 @@ describe('despliegue Cloudflare Workers (plan gratuito)', () => {
     const worker = fs.readFileSync(path.join(__dirname, '..', 'worker.mjs'), 'utf8');
     assert.match(worker, /net\.ramdonlatam\.catalogos/, 'worker.mjs debe anunciar el addon net.ramdonlatam.catalogos');
   });
+
+  test('semillas de canales caben en el límite gzip de Cloudflare Workers (1 MiB) y sin relleno wildcard', () => {
+    const zlib = require('node:zlib');
+    const dataDir = path.join(__dirname, '..', 'lib', 'data');
+    const files = fs.readdirSync(dataDir).filter((f) => /^liveChannels.*Seed\.json$/.test(f));
+    assert.ok(files.length >= 6);
+    let combined = '';
+    for (const f of files) {
+      const raw = fs.readFileSync(path.join(dataDir, f), 'utf8');
+      combined += raw;
+      const rows = JSON.parse(raw);
+      const generic = rows.filter((r) => /^tvclub\s+\d+$/i.test(String(r?.name || '').trim())).length;
+      assert.equal(generic, 0, `${f} no debe contener nombres anónimos «tvclub N» (encontrados: ${generic})`);
+    }
+    const gzKiB = zlib.gzipSync(Buffer.from(combined, 'utf8')).length / 1024;
+    // El Worker + dependencias ocupa ~373 KiB gzip; tope de 630 KiB para semillas
+    // mantiene la subida total por debajo del límite gratuito de 1024 KiB.
+    assert.ok(gzKiB < 630, `semillas demasiado grandes: ${gzKiB.toFixed(1)} KiB gzip (límite de seguridad 630 KiB)`);
+  });
 });

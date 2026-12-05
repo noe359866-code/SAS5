@@ -5,7 +5,9 @@ y por qué un canal solo se borra cuando hay evidencia de sobra.
 
 - Sonda: [`lib/channelProbe.js`](../lib/channelProbe.js)
 - Política de descarte: [`lib/channelHealth.js`](../lib/channelHealth.js)
-- Script: [`scripts/channels-prune-probe.mjs`](../scripts/channels-prune-probe.mjs)
+- Ingesta y fusión de semillas: [`lib/channelSeed.js`](../lib/channelSeed.js)
+- Verificador y poda: [`scripts/channels-prune-probe.mjs`](../scripts/channels-prune-probe.mjs)
+- Añadir canales (manual / M3U): [`scripts/channels-add.mjs`](../scripts/channels-add.mjs)
 - Cuarentena: [`scripts/channels-quarantine.mjs`](../scripts/channels-quarantine.mjs)
 - Workflow: [`.github/workflows/channels-prune.yml`](../.github/workflows/channels-prune.yml)
 
@@ -43,8 +45,27 @@ geográfico o de WAF que no afecta a quien ve el canal desde su casa. Por eso,
 antes de darlo por perdido, se prueba con el UA/referer declarados, con uno
 genérico y con `Origin`+`Referer` del propio host.
 
-Si la primera variante de la maestra falla, se prueba la siguiente: una
-variante caída no condemna al canal.
+Si la primera variante de la maestra falla (en su playlist **o** en su
+segmento), se prueba la siguiente: una variante caída no condena al canal.
+En directos con ventana deslizante, si el primer segmento da 404/410 se prueba
+el último segmento listado antes de considerar muerto el canal. Además se
+respeta `Retry-After` en 429/503 y la cabecera `cf-mitigated: challenge` de
+Cloudflare se clasifica siempre como `unknown` en maestra, variante y segmento.
+
+### Protección contra paneles wildcard / placas en bucle
+
+Cada respuesta `alive` guarda una huella corta SHA-256 (`segHash`) de los
+primeros bytes del segmento. Si un mismo host devuelve exactamente la misma
+huella en muchas URLs distintas (por defecto ≥ 12 URLs y ≥ 80 % de sus
+respuestas vivas), se marca como **placa/bucle wildcard** (`host-bucle-placeholder`):
+
+- Los constructores (`tvclub-mega-probe.mjs`, `live-lists-probe.mjs`) y
+  `channels-add.mjs` bloquean la entrada de canales falsos de ese host.
+- `tvclub-mega-probe.mjs` comprueba primero 3 IDs imposibles (`999991`, `999997`,
+  `888883`), frena la expansión si ≥ 25 % de centinelas responden, nunca emite
+  nombres anónimos `tvclub <id>` y aplica tope de crecimiento (`maxGrowthFactor`).
+- En `channels-prune-probe.mjs`, sus veredictos `alive` se degradan a `unknown`
+  para no limpiar strikes falsamente y se emite un aviso `::warning::`.
 
 ## Cuándo se descarta
 
@@ -98,22 +119,59 @@ desde su fuente.
 
 ```sh
 node scripts/channels-quarantine.mjs list
+node scripts/channels-quarantine.mjs list --seed=lib/data/liveChannelsSeed.json --reason=dns
 node scripts/channels-quarantine.mjs restore --seed=lib/data/liveChannelsSeed.json
+node scripts/channels-quarantine.mjs restore --reason=maestra-dns
 node scripts/channels-quarantine.mjs restore --all --dry-run
 node scripts/channels-quarantine.mjs purge --older-than-days=60
 ```
 
 `restore` reinserta la entrada en su semilla (si la URL no está ya y no vuelve
 a caer en un filtro estático) y borra sus strikes, para que la próxima
-auditoría lo juzgue desde cero. También cubre los canales de deportes.
+auditoría lo juzgue desde cero. También cubre los canales de deportes. Acepta
+tanto `--flag=valor` como `--flag valor`.
+
+## Añadir y actualizar canales
+
+- **Alta manual o por lotes M3U**:
+  ```sh
+  npm run channels:add -- --name="Canal 10" --url="https://host/live.m3u8" --logo="https://img/c10.png" --category=nicaragua --export
+  npm run channels:add -- --m3u=mi-lista.m3u --default-category=nicaragua --enrich-logos --export
+  npm run channels:add -- --m3u=https://ejemplo.com/lista.m3u --dry-run
+  ```
+  Exige nombre válido (no vacío, no genérico como `TV`/`FM`/`Sin nombre`/`tvclub N`
+  ni URLs) e imagen `https://` válida (tras intentar completarla con logos locales
+  de las semillas y, con `--enrich-logos`, desde `iptv-org/database`; rechaza
+  `http://`, `data:image;base64` y texto no-URL; usa `--allow-no-logo` solo para
+  excepciones manuales). Todos los constructores de CI y la poda (`--require-logo`)
+  aplican la misma regla. Limpia nombres y parámetros de seguimiento (`PlaylistM3UCL`, `utm_*`),
+  soporta comas en el nombre, `#EXTGRP:`, `#EXTVLCOPT:` y cabeceras en línea
+  estilo Kodi (`url|User-Agent=...&Referer=...`), descarta páginas web no HLS
+  (`twitch.tv`, `dailymotion.com`, `youtube.com`…), promociona rutas
+  `/play/<id>` a `/play/<id>/index.m3u8`, verifica con `lib/channelProbe.js`,
+  bloquea hosts wildcard y limpia cuarentena/strikes cuando una URL revive.
+  También puede dispararse desde GitHub Actions con `extra_m3u_url` en
+  `workflow_dispatch`.
+- **Fusión incremental**: los constructores (`live-lists-probe`, `ent-probe`,
+  `tvclub-mega-probe`) fusionan de forma aditiva sin borrar canales previos
+  ante fallos puntuales; `iptvgo-seed-build` e `iptvgo-mega-build` conservan
+  `playlistOk: true` y omiten URLs actualmente en cuarentena.
+- **Caché de veredictos frescos** (`FRESH_VERDICTS_PATH=.probe/fresh-verdicts.json`):
+  los constructores comparten sus `alive` recientes (con `segHash`) dentro de
+  la misma ejecución de CI para que `channels-prune-probe.mjs` no resondee dos
+  veces las mismas señales vivas. `dead` y `unknown` nunca se cachean.
 
 ## `iptvgo.cc`: playlist comprobada ≠ señal verificada
 
 Desde CI los segmentos del panel dan 403, así que lo único que se puede
 comprobar es que la playlist responda con un manifiesto HLS con entradas. Por
 eso esas semillas siguen marcadas `unverified: true` y lo que se anota es
-`playlistOk: true`:
+`playlistOk: true` (y si la playlist responde `dead`, se limpia a `false`):
 
+- Las URLs se sondean con **rotación justa** persistida en `ledger.cursors.iptvgo`:
+  primero las URLs con strikes pendientes, luego Nicaragua (fijada siempre) y
+  después la siguiente ventana del panel, de modo que el 100 % del catálogo se
+  audita en tandas sucesivas en vez de repetir siempre las mismas ~1.100 URLs.
 - En la lista M3U y en los catálogos, un canal con `playlistOk` ordena por
   delante de los que no se han mirado, pero **no** cuenta como «señal
   verificada» ni entra en el filtro «solo señales verificadas».

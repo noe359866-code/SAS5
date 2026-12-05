@@ -20,6 +20,10 @@
 import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
 const fs = require('node:fs');
+const seedUtil = require('../lib/channelSeed');
+
+const QUARANTINE_PATH = '.probe/channels-quarantine.json';
+const SEED_PATH = 'lib/data/liveChannelsUnverifiedSeed.json';
 
 const GENERIC_UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
 const TIMEOUT = 30_000;
@@ -72,6 +76,7 @@ const slugOf = (name) => String(name || '')
 const { cleanChannelName: cleanName } = require('../lib/liveChannelNames');
 const { badChannelReason } = require('../lib/liveChannelFilter');
 const { thematicCategoryOf } = require('../lib/liveTopics');
+const { enrichSeedWithLogos, enrichSeedFromLocalLogos } = require('./live-logos.cjs');
 
 /** Filas decorativas del panel («===|||-Puerto Rico-|||===», «▂ ▄ ☆ PAÍS ☆ ▄ ▂»). */
 const BANNER = /[☆▁▂▄▅▆▇█▀]|={3,}|\|{3,}|-{4,}/;
@@ -150,7 +155,7 @@ async function api(action = '') {
       slug: slugOf(name),
       category,
       country,
-      logo: /^https?:\/\//.test(ch.stream_icon || '') ? ch.stream_icon : '',
+      logo: seedUtil.sanitizeLogo(ch.stream_icon || '', { httpsOnly: true }),
       url,
       ua: '',
       ref: '',
@@ -158,10 +163,28 @@ async function api(action = '') {
     });
   }
 
+  let prev = [];
+  try { prev = JSON.parse(fs.readFileSync(SEED_PATH, 'utf8')); } catch {}
+  const extraSeeds = ['liveChannelsSeed.json', 'liveChannelsEntSeed.json', 'liveChannelsMegaSeed.json']
+    .map((f) => { try { return JSON.parse(fs.readFileSync(`lib/data/${f}`, 'utf8')); } catch { return []; } });
+  try {
+    await enrichSeedWithLogos(picked, prev, null, { extraSeeds });
+  } catch {
+    enrichSeedFromLocalLogos(picked, [prev, ...extraSeeds]);
+  }
+  const beforeLogo = picked.length;
+  const pickedWithLogo = picked.filter((c) => {
+    c.logo = seedUtil.sanitizeLogo(c.logo, { httpsOnly: true });
+    return !badChannelReason({
+      name: c.name, rawName: c.name, category: c.category, url: c.url, logo: c.logo, unverified: true, requireLogo: true,
+    });
+  });
+  say(`sin imagen HTTPS omitidos: ${beforeLogo - pickedWithLogo.length}`);
+
   // Tope por categoría, orden alfabético
   const perCat = new Map();
   const seed = [];
-  for (const ch of picked.sort((a, b) => a.name.localeCompare(b.name, 'es'))) {
+  for (const ch of pickedWithLogo.sort((a, b) => a.name.localeCompare(b.name, 'es'))) {
     const n = perCat.get(ch.category) || 0;
     if (n >= CAP_PER_CATEGORY) continue;
     perCat.set(ch.category, n + 1);
@@ -176,11 +199,22 @@ async function api(action = '') {
   for (const [cat, n] of Object.entries(byCat).sort((a, b) => b[1] - a[1])) say(`- ${cat}: ${n}`);
   say(`- total: ${seed.length}`);
 
-  fs.writeFileSync('.probe/iptvgo-channels.json', JSON.stringify(seed, null, 1) + '\n');
-  console.log(`\n.probe/iptvgo-channels.json (${seed.length} canales sin verificar)`);
-  if (seed.length >= 200) {
-    fs.writeFileSync('lib/data/liveChannelsUnverifiedSeed.json', JSON.stringify(seed, null, 1) + '\n');
-    console.log(`lib/data/liveChannelsUnverifiedSeed.json actualizada (${seed.length} canales)`);
+  const quarantinedUrls = seedUtil.loadQuarantineUrlSet(QUARANTINE_PATH);
+  const mergeRes = seedUtil.mergeSeedEntries(prev, seed, {
+    preserveMissing: false,
+    preservePlaylistOk: true,
+    preferIncoming: true,
+    quarantinedUrls,
+    allowRevive: false,
+  });
+  const finalSeed = mergeRes.merged;
+  const keptOk = finalSeed.filter((e) => e.playlistOk).length;
+  say(`cuarentena omitida: ${mergeRes.skippedQuarantined} · playlistOk preservados: ${keptOk}`);
+  fs.writeFileSync('.probe/iptvgo-channels.json', `${JSON.stringify(finalSeed, null, 1)}\n`);
+  console.log(`\n.probe/iptvgo-channels.json (${finalSeed.length} canales sin verificar)`);
+  if (finalSeed.length >= 200) {
+    fs.writeFileSync(SEED_PATH, `${JSON.stringify(finalSeed, null, 1)}\n`);
+    console.log(`${SEED_PATH} actualizada (${prev.length} → ${finalSeed.length} canales · ${keptOk} playlistOk preservados · ${mergeRes.skippedQuarantined} en cuarentena omitidos)`);
   }
  } catch (err) {
   say(`\nERROR: ${err && err.message}`);

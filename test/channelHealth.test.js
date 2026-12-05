@@ -266,3 +266,69 @@ describe('scripts del verificador: interfaz', () => {
     assert.match(out, /vacía|No hay nada/);
   });
 });
+
+describe('channelHealth: rotación justa, detección de placa y maxGrowthFactor', () => {
+  test('rotateWithPriority prioriza strikes pendientes, luego fijadas y rota el resto con wrap-around', () => {
+    const urls = ['u1', 'u2', 'u3', 'u4', 'u5', 'u6'];
+    const ledger = health.emptyLedger();
+    ledger.urls.u5 = { strikes: 1, hard: true };
+    const isPinned = (u) => u === 'u2';
+
+    const r1 = health.rotateWithPriority(urls, { ledger, cursorKey: 'iptvgo', isPinned });
+    assert.deepEqual(r1.ordered, ['u5', 'u2', 'u1', 'u3', 'u4', 'u6']);
+    assert.equal(r1.pendingCount, 1);
+    assert.equal(r1.pinnedCount, 1);
+    assert.equal(r1.poolSize, 4);
+
+    health.advanceCursor(ledger, 'iptvgo', r1.startCursor, 2, r1.poolSize);
+    assert.equal(ledger.cursors.iptvgo, 2);
+
+    const r2 = health.rotateWithPriority(urls, { ledger, cursorKey: 'iptvgo', isPinned });
+    assert.deepEqual(r2.ordered, ['u5', 'u2', 'u4', 'u6', 'u1', 'u3']);
+
+    // Persiste cursors al guardar y cargar el libro mayor
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'rl-cur-'));
+    try {
+      const f = path.join(dir, 'ledger.json');
+      health.saveLedger(f, ledger);
+      const reloaded = health.loadLedger(f);
+      assert.equal(reloaded.cursors.iptvgo, 2);
+    } finally {
+      fs.rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
+  test('detectSlateHosts marca un host con segHash idéntico masivo e ignora espejos aislados y loopback', () => {
+    const verdicts = new Map();
+    for (let i = 0; i < 12; i++) {
+      verdicts.set(`http://panel.example/free/${i}.m3u8`, { verdict: 'alive', segHash: 'deadbeef00000001' });
+    }
+    // Un host legítimo con un par de espejos iguales y el resto únicos
+    for (let i = 0; i < 12; i++) {
+      verdicts.set(`http://real.example/${i}.m3u8`, {
+        verdict: 'alive',
+        segHash: i < 2 ? 'same000000000001' : `uniq0000000000${String(i).padStart(2, '0')}`,
+      });
+    }
+    // Loopback ignorado por defecto
+    for (let i = 0; i < 12; i++) {
+      verdicts.set(`http://127.0.0.1:9999/${i}.m3u8`, { verdict: 'alive', segHash: 'localmock0000001' });
+    }
+    const found = health.detectSlateHosts(verdicts, { minUrls: 10, minShare: 0.8 });
+    assert.equal(found.has('panel.example'), true);
+    assert.equal(found.has('real.example'), false);
+    assert.equal(found.has('127.0.0.1:9999'), false);
+
+    const withLocal = health.detectSlateHosts(verdicts, { minUrls: 10, minShare: 0.8, includeLoopback: true });
+    assert.equal(withLocal.has('127.0.0.1:9999'), true);
+  });
+
+  test('writeGuard bloquea crecimiento anómalo cuando maxGrowthFactor está definido', () => {
+    const ok = health.writeGuard({ before: 337, after: 420, discarded: 0, minFloor: 80, maxGrowthFactor: 4 });
+    assert.equal(ok.ok, true);
+    const bad = health.writeGuard({ before: 337, after: 24999, discarded: 0, minFloor: 80, maxGrowthFactor: 4 });
+    assert.equal(bad.ok, false);
+    assert.match(bad.reason, /crecimiento anómalo/);
+  });
+});
+

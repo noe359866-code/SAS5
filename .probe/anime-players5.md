@@ -5,7 +5,7 @@
 | animeonline.ninja | embed 1 | 200 | MEDIO-DIRECTO | sin-extractor · host=saidochesto.top · media=7 (streamtape.com,hexload.com,www.mp4) · iframes=0 () |
 | animeonline.ninja | ajax 2 | 200 | OK | sin-extractor · saidochesto.top/embed.php?… |
 | animeonline.ninja | embed 2 | 200 | MEDIO-DIRECTO | sin-extractor · host=saidochesto.top · media=3 (streamtape.com,hexload.com,www.mp4) · iframes=0 () |
-| otakustv2.com | buscador | 200 | OK | 25 enlaces · otakustv2.com/anime/one-piece otakustv2.com/anime/detective-conan otakustv2.com/anime/cardfight-vanguard-divinez-unmei-seisen-hen |
+| otakustv2.com | buscador | 200 | OK | 27 enlaces · otakustv2.com/anime/one-piece otakustv2.com/anime/detective-conan otakustv2.com/anime/cardfight-vanguard-divinez-unmei-seisen-hen |
 | otakustv2.com | ficha | 200 | sin-servidores | ajax=0 · iframe=0 ·  |
 | otakustv2.com | episodio | 200 | sin-servidores | ajax=0 ·  · otakustv2.com/ver/one-piece-1180 |
 | animeflv.one | buscador | 200 | OK | 155 enlaces · vww.animeflv.one/anime/one-piece vww.animeflv.one/anime/demons-crest vww.animeflv.one/anime/dark-machine-the-animation |

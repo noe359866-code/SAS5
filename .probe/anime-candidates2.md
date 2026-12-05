@@ -7,7 +7,7 @@
 | animeonline.ninja | visor image.tmdb.org | — | desconocido | sin extractor · https://image.tmdb.org/t/p/w300/r3SDXWQxc5PqZ5yvcwerJq2DgEe.jpg |
 | animeonline.ninja | visor image.tmdb.org | — | desconocido | sin extractor · https://image.tmdb.org/t/p/w300/pjXeHfeyHoYG8DX3YvvYd1hATgL.jpg |
 | animeonline.ninja | visor image.tmdb.org | — | desconocido | sin extractor · https://image.tmdb.org/t/p/w300/c04nIQWHaLZxt6xW3LPhtsW4nUH.jpg |
-| otakustv2.com | buscador | 200 | OK | 44 enlaces · /animes /anime/one-piece |
+| otakustv2.com | buscador | 200 | OK | 46 enlaces · /animes /anime/one-piece |
 | otakustv2.com | ficha | 200 | con-visores | iframe=0 data-player=20 media=0 data-post=0 admin-ajax=0 doo_player=0 latino=10 sub=4 cast=0 next=0 challenge=0 · /animes |
 | otakustv2.com | error | — | error | Cannot read properties of undefined (reading 'test') |
 | animeflv.one | buscador | 200 | OK | 158 enlaces · /animes /animes |

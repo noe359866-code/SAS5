@@ -61,6 +61,13 @@ test('mediaParse.allPacked desempaqueta múltiples bloques y no corrompe secuenc
   assert.equal(blocks[0], 'foo="bar"');
   assert.equal(blocks[1], 'price="$&$$$1"');
   assert.equal(fromPacker(html), 'foo="bar"');
+
+  // Embed Vimeos grande (> 8M count*payload) y HTML > 512 KiB con parser O(n)
+  const bigPayload = `${'x '.repeat(12000)}0="1"`;
+  const bigPacked = `eval(function(p,a,c,k,e,d){return p}('${bigPayload}',62,600,'file|https://s9.vimeos.net/hls2/01/00001/big_,n,h,.urlset/master.m3u8'.split('|'),0,{}))`;
+  const bigHtml = `${' '.repeat(550 * 1024)}<script>${bigPacked}</script>`;
+  const extracted = extractFromEmbedHtml(bigHtml);
+  assert.equal(extracted.hls[0], 'https://s9.vimeos.net/hls2/01/00001/big_,n,h,.urlset/master.m3u8');
 });
 
 test('tmdb.getDetails resuelve película y anime en una petición con external_ids', async () => {

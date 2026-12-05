@@ -25,16 +25,26 @@ const fs = require('node:fs');
 
 const { cleanChannelName } = require('../lib/liveChannelNames');
 const { badChannelReason } = require('../lib/liveChannelFilter');
+const { redactUrl } = require('../lib/channelProbe');
+const { readCliArg } = require('../lib/channelSeed');
 const health = require('../lib/channelHealth');
 
-const QUARANTINE_PATH = '.probe/channels-quarantine.json';
-const LEDGER_PATH = '.probe/channels-health.json';
+const DEFAULT_QUARANTINE_PATH = '.probe/channels-quarantine.json';
+const DEFAULT_LEDGER_PATH = '.probe/channels-health.json';
 
-function argOf(argv, name, fallback = null) {
-  const index = argv.indexOf(`--${name}`);
-  if (index < 0) return fallback;
-  const value = argv[index + 1];
-  return value && !value.startsWith('--') ? value : true;
+function hasFlag(argv, name) {
+  return argv.includes(`--${name}`) || argv.some((a) => a.startsWith(`--${name}=true`));
+}
+
+function findCommand(argv) {
+  const valueFlags = new Set(['--seed', '--url', '--reason', '--older-than-days', '--quarantine', '--ledger']);
+  for (let i = 0; i < argv.length; i++) {
+    const a = argv[i];
+    if (valueFlags.has(a)) { i += 1; continue; }
+    if (a.startsWith('--')) continue;
+    return a;
+  }
+  return 'list';
 }
 
 function readJsonSafe(filePath) {
@@ -43,16 +53,6 @@ function readJsonSafe(filePath) {
     return Array.isArray(parsed) ? parsed : [];
   } catch {
     return [];
-  }
-}
-
-function redactUrl(raw) {
-  try {
-    const u = new URL(String(raw || ''));
-    const cleanPath = u.pathname.replace(/\/live\/[^/]+\/[^/]+\//i, '/live/<cred>/');
-    return `${u.hostname}${cleanPath.slice(0, 56)}${u.search ? '?…' : ''}`;
-  } catch {
-    return String(raw || '').slice(0, 72);
   }
 }
 
@@ -70,8 +70,12 @@ function staticReasonOf(item, seedPath) {
   });
 }
 
-function list(quarantine, { seed }) {
-  const items = seed ? quarantine.items.filter((q) => q.seed === seed) : quarantine.items;
+function list(quarantine, { seed, reason }) {
+  const reasonNeedle = reason ? String(reason).toLowerCase() : null;
+  const items = quarantine.items.filter((q) => (
+    (!seed || q.seed === seed)
+    && (!reasonNeedle || String(q.reason || '').toLowerCase().includes(reasonNeedle))
+  ));
   if (!items.length) {
     console.log('La cuarentena está vacía.');
     return;
@@ -89,10 +93,14 @@ function list(quarantine, { seed }) {
   if (items.length > 200) console.log(`… y ${items.length - 200} más`);
 }
 
-function restore(quarantine, ledger, { seed, url, all, dryRun }) {
-  const filter = { seed: all ? null : seed, url: all ? null : url };
-  if (!all && !seed && !url) {
-    console.error('restore necesita --seed=…, --url=… o --all');
+function restore(quarantine, ledger, { seed, url, reason, all, dryRun, quarantinePath, ledgerPath }) {
+  const filter = {
+    seed: all ? null : seed,
+    url: all ? null : url,
+    reason: all ? null : reason,
+  };
+  if (!all && !seed && !url && !reason) {
+    console.error('restore necesita --seed=…, --url=…, --reason=… o --all');
     process.exit(2);
   }
   const taken = health.quarantineTake(quarantine, filter);
@@ -141,13 +149,13 @@ function restore(quarantine, ledger, { seed, url, all, dryRun }) {
     quarantine.items = [...quarantine.items, ...taken];
     return;
   }
-  health.saveQuarantine(QUARANTINE_PATH, quarantine);
-  health.saveLedger(LEDGER_PATH, ledger);
+  health.saveQuarantine(quarantinePath, quarantine);
+  health.saveLedger(ledgerPath, ledger);
   console.log('Sus strikes se han borrado: la próxima auditoría los juzga desde cero.');
   console.log('Si la lista M3U depende de esas semillas, regenérala: node scripts/m3u-export.mjs');
 }
 
-function purge(quarantine, { olderThanDays, dryRun }) {
+function purge(quarantine, { olderThanDays, dryRun, quarantinePath }) {
   const days = Number(olderThanDays);
   if (!Number.isFinite(days) || days < 1) {
     console.error('purge necesita --older-than-days=N (N ≥ 1)');
@@ -163,30 +171,42 @@ function purge(quarantine, { olderThanDays, dryRun }) {
   console.log(`${dryRun ? 'DRY-RUN: ' : ''}entradas de más de ${days} días: ${removed} (quedan ${keep.length})`);
   if (!dryRun && removed) {
     quarantine.items = keep;
-    health.saveQuarantine(QUARANTINE_PATH, quarantine);
+    health.saveQuarantine(quarantinePath, quarantine);
   }
 }
 
 const argv = process.argv.slice(2);
-const command = argv.find((a) => !a.startsWith('--')) || 'list';
-const dryRun = Boolean(argOf(argv, 'dry-run', false));
-const quarantine = health.loadQuarantine(QUARANTINE_PATH);
-const ledger = health.loadLedger(LEDGER_PATH);
+const command = findCommand(argv);
+const dryRun = hasFlag(argv, 'dry-run');
+const quarantinePath = readCliArg(argv, 'quarantine', DEFAULT_QUARANTINE_PATH);
+const ledgerPath = readCliArg(argv, 'ledger', DEFAULT_LEDGER_PATH);
+const quarantine = health.loadQuarantine(quarantinePath);
+const ledger = health.loadLedger(ledgerPath);
 
 switch (command) {
   case 'list':
-    list(quarantine, { seed: argOf(argv, 'seed') });
+    list(quarantine, {
+      seed: readCliArg(argv, 'seed'),
+      reason: readCliArg(argv, 'reason'),
+    });
     break;
   case 'restore':
     restore(quarantine, ledger, {
-      seed: argOf(argv, 'seed'),
-      url: argOf(argv, 'url'),
-      all: Boolean(argOf(argv, 'all', false)),
+      seed: readCliArg(argv, 'seed'),
+      url: readCliArg(argv, 'url'),
+      reason: readCliArg(argv, 'reason'),
+      all: hasFlag(argv, 'all'),
       dryRun,
+      quarantinePath,
+      ledgerPath,
     });
     break;
   case 'purge':
-    purge(quarantine, { olderThanDays: argOf(argv, 'older-than-days'), dryRun });
+    purge(quarantine, {
+      olderThanDays: readCliArg(argv, 'older-than-days'),
+      dryRun,
+      quarantinePath,
+    });
     break;
   default:
     console.error(`comando desconocido: ${command} (usa list, restore o purge)`);

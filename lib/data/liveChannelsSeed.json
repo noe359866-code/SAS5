@@ -99,15 +99,6 @@
   "ref": ""
  },
  {
-  "name": "Cantinflas",
-  "slug": "cantinflas",
-  "category": "deportes",
-  "logo": "",
-  "url": "http://m3u.tvcluboficial.com/free/ReachBot/Kip/123.m3u8",
-  "ua": "",
-  "ref": ""
- },
- {
   "name": "Claro Sports",
   "slug": "claro-sports",
   "category": "deportes",
@@ -759,7 +750,7 @@
   "name": "ESPN 7 HD",
   "slug": "espn-7-hd",
   "category": "deportes",
-  "logo": "",
+  "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/ESPN_wordmark.svg/960px-ESPN_wordmark.svg.png",
   "url": "http://m3u.tvcluboficial.com/free/ReachBot/Kip/1106.m3u8",
   "ua": "",
   "ref": ""
@@ -831,7 +822,7 @@
   "name": "ESPN Plus",
   "slug": "espn-plus",
   "category": "deportes",
-  "logo": "",
+  "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/ESPN_wordmark.svg/960px-ESPN_wordmark.svg.png",
   "url": "http://m3u.tvcluboficial.com/free/ReachBot/Kip/404.m3u8",
   "ua": "",
   "ref": ""
@@ -840,7 +831,7 @@
   "name": "ESPN Plus HD",
   "slug": "espn-plus-hd",
   "category": "deportes",
-  "logo": "",
+  "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/ESPN_wordmark.svg/960px-ESPN_wordmark.svg.png",
   "url": "http://m3u.tvcluboficial.com/free/ReachBot/Kip/405.m3u8",
   "ua": "",
   "ref": ""
@@ -932,15 +923,6 @@
   "category": "deportes",
   "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/ESPN_wordmark.svg/960px-ESPN_wordmark.svg.png",
   "url": "http://181.224.255.210:8001/play/a0m5/index.m3u8?hls",
-  "ua": "",
-  "ref": ""
- },
- {
-  "name": "Eventos Deportivos",
-  "slug": "eventos-deportivos",
-  "category": "deportes",
-  "logo": "",
-  "url": "http://m3u.tvcluboficial.com/free/ReachBot/Kip/1131.m3u8",
   "ua": "",
   "ref": ""
  },
@@ -1065,7 +1047,7 @@
   "name": "FOX Sports 2 (Sur)",
   "slug": "fox-sports-2-sur",
   "category": "deportes",
-  "logo": "",
+  "logo": "https://imgx.fubo.tv/station_logos/fs2_c.png",
   "url": "http://m3u.tvcluboficial.com/free/ReachBot/Kip/436.m3u8",
   "ua": "",
   "ref": ""
@@ -1164,7 +1146,7 @@
   "name": "FOX Sports Sur",
   "slug": "fox-sports-sur",
   "category": "deportes",
-  "logo": "",
+  "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0c/FOX_Sports_logo.svg/960px-FOX_Sports_logo.svg.png",
   "url": "http://m3u.tvcluboficial.com/free/ReachBot/Kip/465.m3u8",
   "ua": "",
   "ref": ""
@@ -1830,7 +1812,7 @@
   "name": "UFC",
   "slug": "ufc",
   "category": "deportes",
-  "logo": "",
+  "logo": "https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/CA2900012S9_20260421T141245SQUARE.png",
   "url": "https://jmp2.uk/plu-67a52cd4ec91870008a62164.m3u8",
   "ua": "",
   "ref": ""
@@ -1839,7 +1821,7 @@
   "name": "UFC",
   "slug": "ufc",
   "category": "deportes",
-  "logo": "",
+  "logo": "https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/CA2900012S9_20260421T141245SQUARE.png",
   "url": "https://jmp2.uk/plu-67921b873de7c8cf94233f52.m3u8",
   "ua": "",
   "ref": ""
@@ -1971,51 +1953,6 @@
   "ref": ""
  },
  {
-  "name": "Águila Roja",
-  "slug": "aguila-roja",
-  "category": "entretenimiento",
-  "logo": "",
-  "url": "https://jmp2.uk/plu-6812206e1b3e3be031a5c363.m3u8",
-  "ua": "",
-  "ref": ""
- },
- {
-  "name": "Al Ritmo del Jaripeo",
-  "slug": "al-ritmo-del-jaripeo",
-  "category": "entretenimiento",
-  "logo": "",
-  "url": "https://jmp2.uk/plu-68ba0910e1d03fec7d5c084f.m3u8",
-  "ua": "",
-  "ref": ""
- },
- {
-  "name": "Al salir de clase",
-  "slug": "al-salir-de-clase",
-  "category": "entretenimiento",
-  "logo": "",
-  "url": "https://jmp2.uk/plu-65b91e530d9ab40008340d8d.m3u8",
-  "ua": "",
-  "ref": ""
- },
- {
-  "name": "Alaska y Mario",
-  "slug": "alaska-y-mario",
-  "category": "entretenimiento",
-  "logo": "",
-  "url": "https://jmp2.uk/plu-69c51060ed1b1f1acb5092dc.m3u8",
-  "ua": "",
-  "ref": ""
- },
- {
-  "name": "Alice Nevers",
-  "slug": "alice-nevers",
-  "category": "entretenimiento",
-  "logo": "",
-  "url": "https://jmp2.uk/plu-66d71f8ee5de930008016f83.m3u8",
-  "ua": "",
-  "ref": ""
- },
- {
   "name": "Always Funny",
   "slug": "always-funny",
   "category": "entretenimiento",
@@ -2138,15 +2075,6 @@
   "category": "entretenimiento",
   "logo": "https://i.ibb.co/sdPVkJQP/Apanines-TV.png",
   "url": "https://183.giatvcdn.com/ssh101/ssh101/apaninestv2025/playlist.m3u8",
-  "ua": "",
-  "ref": ""
- },
- {
-  "name": "Archivos Extraterrestres",
-  "slug": "archivos-extraterrestres",
-  "category": "entretenimiento",
-  "logo": "",
-  "url": "https://jmp2.uk/plu-645d1abbe1979c0008779d5a.m3u8",
   "ua": "",
   "ref": ""
  },
@@ -2289,7 +2217,7 @@
   "name": "Azteca UNO -1 hora",
   "slug": "azteca-uno-1-hora",
   "category": "entretenimiento",
-  "logo": "",
+  "logo": "https://i.imgur.com/rRxgBtI.png",
   "url": "https://jmp2.uk/plu-646ccc7a2858cb0008127367.m3u8",
   "ua": "",
   "ref": ""
@@ -2331,15 +2259,6 @@
   "ref": ""
  },
  {
-  "name": "Barbie & Friends",
-  "slug": "barbie-friends",
-  "category": "entretenimiento",
-  "logo": "",
-  "url": "https://jmp2.uk/plu-688892172928933015abe479.m3u8",
-  "ua": "",
-  "ref": ""
- },
- {
   "name": "BBC Series (España)",
   "slug": "bbc-series-espana",
   "category": "entretenimiento",
@@ -2367,28 +2286,10 @@
   "ref": ""
  },
  {
-  "name": "Boruto: Naruto Next Generations",
-  "slug": "boruto-naruto-next-generations",
-  "category": "entretenimiento",
-  "logo": "",
-  "url": "https://jmp2.uk/plu-656f37f257fe4a000884dfee.m3u8",
-  "ua": "",
-  "ref": ""
- },
- {
-  "name": "Bromas Gags Just for Laughs",
-  "slug": "bromas-gags-just-for-laughs",
-  "category": "entretenimiento",
-  "logo": "",
-  "url": "https://jmp2.uk/plu-678029c654f43dad4b5c1ec0.m3u8",
-  "ua": "",
-  "ref": ""
- },
- {
   "name": "C4 en Alerta",
   "slug": "c4-en-alerta",
   "category": "entretenimiento",
-  "logo": "",
+  "logo": "https://raw.githubusercontent.com/CINECITY2023/cinecity/refs/heads/cinecity.net/logos/noticias-internacionales/CHc4enalerta.png",
   "url": "https://jmp2.uk/plu-673f7446030a2c0008231bc3.m3u8",
   "ua": "",
   "ref": ""
@@ -2399,15 +2300,6 @@
   "category": "entretenimiento",
   "logo": "https://i.imgur.com/2312Luq.png",
   "url": "https://5ab772334c39c.streamlock.net/live-calitv/_definst_/calitv1/playlist.m3u8",
-  "ua": "",
-  "ref": ""
- },
- {
-  "name": "Call the Midwife",
-  "slug": "call-the-midwife",
-  "category": "entretenimiento",
-  "logo": "",
-  "url": "https://jmp2.uk/plu-65dded6966eec80008947157.m3u8",
   "ua": "",
   "ref": ""
  },
@@ -2496,7 +2388,7 @@
   "name": "Canal 6 CdMX",
   "slug": "canal-6-cdmx",
   "category": "entretenimiento",
-  "logo": "",
+  "logo": "https://logo.iptveditor.com/canal6.png",
   "url": "https://jmp2.uk/plu-652e91fd6208700008dcaf7b.m3u8",
   "ua": "",
   "ref": ""
@@ -2655,29 +2547,11 @@
   "ref": ""
  },
  {
-  "name": "Cazasubastas",
-  "slug": "cazasubastas",
-  "category": "entretenimiento",
-  "logo": "",
-  "url": "https://jmp2.uk/plu-6335a6b6e6f7a600076e589e.m3u8",
-  "ua": "",
-  "ref": ""
- },
- {
   "name": "CGTN Spanish",
   "slug": "cgtn-spanish",
   "category": "entretenimiento",
   "logo": "https://i.imgur.com/Poz3xfi.png",
   "url": "https://amg01314-cgtn-amg01314c3-rakuten-uk-1318.playouts.now.amagi.tv/cgtn-es-rakuten/playlist.m3u8",
-  "ua": "",
-  "ref": ""
- },
- {
-  "name": "Chapulín Colorado",
-  "slug": "chapulin-colorado",
-  "category": "entretenimiento",
-  "logo": "",
-  "url": "http://m3u.tvcluboficial.com/free/ReachBot/Kip/152.m3u8",
   "ua": "",
   "ref": ""
  },
@@ -2691,19 +2565,10 @@
   "ref": ""
  },
  {
-  "name": "Cherif",
-  "slug": "cherif",
-  "category": "entretenimiento",
-  "logo": "",
-  "url": "https://jmp2.uk/plu-66d71c656b63480008cf0427.m3u8",
-  "ua": "",
-  "ref": ""
- },
- {
   "name": "Chespirito",
   "slug": "chespirito",
   "category": "entretenimiento",
-  "logo": "",
+  "logo": "https://www.arra.mx/cdn/shop/collections/banner--chespirito--brand-web.png",
   "url": "http://m3u.tvcluboficial.com/free/ReachBot/Kip/153.m3u8",
   "ua": "",
   "ref": ""
@@ -2732,15 +2597,6 @@
   "category": "entretenimiento",
   "logo": "https://static.wikia.nocookie.net/logopedia/images/e/ed/Citytv_2009.svg/revision/latest?cb=20250922183431",
   "url": "http://152.231.29.139:8000/play/a0fr/index.m3u8",
-  "ua": "",
-  "ref": ""
- },
- {
-  "name": "Ciudadanos por el mundo",
-  "slug": "ciudadanos-por-el-mundo",
-  "category": "entretenimiento",
-  "logo": "",
-  "url": "https://jmp2.uk/plu-622f42b831233300078658cc.m3u8",
   "ua": "",
   "ref": ""
  },
@@ -2835,38 +2691,11 @@
   "ref": ""
  },
  {
-  "name": "Crímenes Reales",
-  "slug": "crimenes-reales",
-  "category": "entretenimiento",
-  "logo": "",
-  "url": "https://amg01796-amg01796c13-rakuten-gb-6739.playouts.now.amagi.tv/playlist.m3u8",
-  "ua": "",
-  "ref": ""
- },
- {
-  "name": "Crom TV (Rep. Dominicana)",
-  "slug": "crom-tv-rep-dominicana",
-  "category": "entretenimiento",
-  "logo": "",
-  "url": "https://fox.hostlagarto.com:8081/cromtv/index.m3u8",
-  "ua": "",
-  "ref": ""
- },
- {
   "name": "CSI: Miami BR",
   "slug": "csi-miami-br",
   "category": "entretenimiento",
   "logo": "https://images.pluto.tv/channels/63eb9c5351f5d000085e8d7e/colorLogoPNG.png",
   "url": "https://jmp2.uk/plu-63eb9c5351f5d000085e8d7e.m3u8",
-  "ua": "",
-  "ref": ""
- },
- {
-  "name": "Cuando los Ángeles Caen",
-  "slug": "cuando-los-angeles-caen",
-  "category": "entretenimiento",
-  "logo": "",
-  "url": "https://jmp2.uk/plu-699769fa19ac123965833fd3.m3u8",
   "ua": "",
   "ref": ""
  },
@@ -2885,15 +2714,6 @@
   "category": "entretenimiento",
   "logo": "https://images.seeklogo.com/logo-png/46/1/vivo-tv-logo-png_seeklogo-463353.png",
   "url": "https://183.giatvcdn.com/giatv/giatv-DELESTEENVIVO/DELESTEENVIVO/playlist.m3u8",
-  "ua": "",
-  "ref": ""
- },
- {
-  "name": "Desafío Super Humanos",
-  "slug": "desafio-super-humanos",
-  "category": "entretenimiento",
-  "logo": "",
-  "url": "https://jmp2.uk/plu-6495af324c014a000842e923.m3u8",
   "ua": "",
   "ref": ""
  },
@@ -2970,74 +2790,11 @@
   "ref": ""
  },
  {
-  "name": "Dog el cazarrecompensas",
-  "slug": "dog-el-cazarrecompensas",
-  "category": "entretenimiento",
-  "logo": "",
-  "url": "https://jmp2.uk/plu-5f9992c685a2a80007fa414a.m3u8",
-  "ua": "",
-  "ref": ""
- },
- {
-  "name": "Dr. G",
-  "slug": "dr-g",
-  "category": "entretenimiento",
-  "logo": "",
-  "url": "https://jmp2.uk/plu-697c9bc2a7ce9d5a3d83504a.m3u8",
-  "ua": "",
-  "ref": ""
- },
- {
-  "name": "Dragon Ball",
-  "slug": "dragon-ball",
-  "category": "entretenimiento",
-  "logo": "",
-  "url": "https://jmp2.uk/plu-685a996c7c4f2ad40cb4f276.m3u8",
-  "ua": "",
-  "ref": ""
- },
- {
-  "name": "Dragon Ball Z",
-  "slug": "dragon-ball-z",
-  "category": "entretenimiento",
-  "logo": "",
-  "url": "https://jmp2.uk/plu-68e8fd7c3ede4398bc69af93.m3u8",
-  "ua": "",
-  "ref": ""
- },
- {
   "name": "Drone TV (AirVuz)",
   "slug": "drone-tv-airvuz",
   "category": "entretenimiento",
   "logo": "https://i.ibb.co/S71C9RJC/dronetv.webp",
   "url": "https://airvuz-dronetv-1-eu.xiaomi.wurl.tv/playlist.m3u8",
-  "ua": "",
-  "ref": ""
- },
- {
-  "name": "Dulce by elGourmet",
-  "slug": "dulce-by-elgourmet",
-  "category": "entretenimiento",
-  "logo": "",
-  "url": "https://jmp2.uk/plu-6894fc3f66f164e402f4fd14.m3u8",
-  "ua": "",
-  "ref": ""
- },
- {
-  "name": "El Chavo del 8",
-  "slug": "el-chavo-del-8",
-  "category": "entretenimiento",
-  "logo": "",
-  "url": "https://m3u.tvcluboficial.com/free/ReachBot/Kip/344.m3u8",
-  "ua": "",
-  "ref": ""
- },
- {
-  "name": "El Chavo del 8 HD",
-  "slug": "el-chavo-del-8-hd",
-  "category": "entretenimiento",
-  "logo": "",
-  "url": "http://m3u.tvcluboficial.com/free/ReachBot/Kip/1173.m3u8",
   "ua": "",
   "ref": ""
  },
@@ -3056,15 +2813,6 @@
   "category": "entretenimiento",
   "logo": "https://i.imgur.com/XYt8utn.png",
   "url": "https://jmp2.uk/plu-60c343007bcabe0007242aa6.m3u8",
-  "ua": "",
-  "ref": ""
- },
- {
-  "name": "El Detective Endeavour",
-  "slug": "el-detective-endeavour",
-  "category": "entretenimiento",
-  "logo": "",
-  "url": "https://jmp2.uk/plu-619b9f16b8fee4000832d447.m3u8",
   "ua": "",
   "ref": ""
  },
@@ -3114,29 +2862,11 @@
   "ref": ""
  },
  {
-  "name": "Elementary",
-  "slug": "elementary",
-  "category": "entretenimiento",
-  "logo": "",
-  "url": "http://m3u.tvcluboficial.com/free/ReachBot/Kip/363.m3u8",
-  "ua": "",
-  "ref": ""
- },
- {
   "name": "ElGourmet",
   "slug": "elgourmet",
   "category": "entretenimiento",
   "logo": "https://upload.wikimedia.org/wikipedia/commons/b/b2/El_Gourmet_logo.png",
   "url": "https://iptv.bitred.cl/ELGOURMET_HD/index.m3u8",
-  "ua": "",
-  "ref": ""
- },
- {
-  "name": "Embrujadas",
-  "slug": "embrujadas",
-  "category": "entretenimiento",
-  "logo": "",
-  "url": "https://jmp2.uk/plu-657868a7a620e30008fdbfeb.m3u8",
   "ua": "",
   "ref": ""
  },
@@ -3168,15 +2898,6 @@
   "ref": ""
  },
  {
-  "name": "Enchufe.TV",
-  "slug": "enchufe-tv",
-  "category": "entretenimiento",
-  "logo": "",
-  "url": "https://jmp2.uk/plu-699763d184235f26d5056002.m3u8",
-  "ua": "",
-  "ref": ""
- },
- {
   "name": "Energy TV DJ",
   "slug": "energy-tv-dj",
   "category": "entretenimiento",
@@ -3200,15 +2921,6 @@
   "category": "entretenimiento",
   "logo": "https://img-evg3.tv360.bitel.com.pe/peru-image/2026/02/10/06/1770678354917/163a846ac13f_480_270.png",
   "url": "https://live-evg10.tv360.bitel.com.pe/bitel/epatv/playlist.m3u8",
-  "ua": "",
-  "ref": ""
- },
- {
-  "name": "Érase una vez",
-  "slug": "erase-una-vez",
-  "category": "entretenimiento",
-  "logo": "",
-  "url": "https://jmp2.uk/plu-63c69c87808b740007599fe1.m3u8",
   "ua": "",
   "ref": ""
  },
@@ -3312,24 +3024,6 @@
   "ref": ""
  },
  {
-  "name": "Failarmy International",
-  "slug": "failarmy-international",
-  "category": "entretenimiento",
-  "logo": "",
-  "url": "https://failarmy-international-mx.samsung.wurl.tv/playlist.m3u8",
-  "ua": "",
-  "ref": ""
- },
- {
-  "name": "Family Guy (Padre de Familia)",
-  "slug": "family-guy-padre-de-familia",
-  "category": "entretenimiento",
-  "logo": "",
-  "url": "http://m3u.tvcluboficial.com/free/ReachBot/Kip/747.m3u8",
-  "ua": "",
-  "ref": ""
- },
- {
   "name": "Fifa+",
   "slug": "fifa",
   "category": "entretenimiento",
@@ -3375,24 +3069,6 @@
   "ref": ""
  },
  {
-  "name": "Game of Thrones",
-  "slug": "game-of-thrones",
-  "category": "entretenimiento",
-  "logo": "",
-  "url": "http://m3u.tvcluboficial.com/free/ReachBot/Kip/484.m3u8",
-  "ua": "",
-  "ref": ""
- },
- {
-  "name": "Gata salvaje",
-  "slug": "gata-salvaje",
-  "category": "entretenimiento",
-  "logo": "",
-  "url": "https://jmp2.uk/plu-69c5100c3d2597380f0f6422.m3u8",
-  "ua": "",
-  "ref": ""
- },
- {
   "name": "Gen TV",
   "slug": "gen-tv",
   "category": "entretenimiento",
@@ -3407,51 +3083,6 @@
   "category": "entretenimiento",
   "logo": "https://i.imgur.com/s4eGYEP.jpg",
   "url": "https://pubgfc.teleosmedia.com/linear/globalfashionchannel/globalfashionchannel/playlist.m3u8",
-  "ua": "",
-  "ref": ""
- },
- {
-  "name": "Grjngo Spain",
-  "slug": "grjngo-spain",
-  "category": "entretenimiento",
-  "logo": "",
-  "url": "https://amogo-networx-grjngopelculasdeloeste-1-es.rakuten.wurl.tv/playlist.m3u8",
-  "ua": "",
-  "ref": ""
- },
- {
-  "name": "Hechiceras",
-  "slug": "hechiceras",
-  "category": "entretenimiento",
-  "logo": "",
-  "url": "https://jmp2.uk/plu-67f95fa76b11614ab0caaef3.m3u8",
-  "ua": "",
-  "ref": ""
- },
- {
-  "name": "Hechizada",
-  "slug": "hechizada",
-  "category": "entretenimiento",
-  "logo": "",
-  "url": "https://jmp2.uk/plu-631fb6be21b7440007b9f606.m3u8",
-  "ua": "",
-  "ref": ""
- },
- {
-  "name": "Heidi",
-  "slug": "heidi",
-  "category": "entretenimiento",
-  "logo": "",
-  "url": "https://jmp2.uk/plu-68779a09c691b3f0964127c6.m3u8",
-  "ua": "",
-  "ref": ""
- },
- {
-  "name": "Hells Kitchen",
-  "slug": "hells-kitchen",
-  "category": "entretenimiento",
-  "logo": "",
-  "url": "https://jmp2.uk/plu-6095ad97351eb0000754c1e6.m3u8",
   "ua": "",
   "ref": ""
  },
@@ -3492,15 +3123,6 @@
   "ref": ""
  },
  {
-  "name": "I Shouldn't Be Alive",
-  "slug": "i-shouldn-t-be-alive",
-  "category": "entretenimiento",
-  "logo": "",
-  "url": "https://jmp2.uk/plu-69fcaaa1853a01a827bcd056.m3u8",
-  "ua": "",
-  "ref": ""
- },
- {
   "name": "iCarly",
   "slug": "icarly",
   "category": "entretenimiento",
@@ -3533,15 +3155,6 @@
   "category": "entretenimiento",
   "logo": "https://i.imgur.com/F8GBYq3.png",
   "url": "https://jmp2.uk/plu-61b9edc4a4ca6100070bb407.m3u8",
-  "ua": "",
-  "ref": ""
- },
- {
-  "name": "Ideas en 5 minutos",
-  "slug": "ideas-en-5-minutos",
-  "category": "entretenimiento",
-  "logo": "",
-  "url": "https://soul-5mincraftspa-rakuten.amagi.tv/playlist.m3u8",
   "ua": "",
   "ref": ""
  },
@@ -3672,24 +3285,6 @@
   "ref": ""
  },
  {
-  "name": "La fiebre del Jade",
-  "slug": "la-fiebre-del-jade",
-  "category": "entretenimiento",
-  "logo": "",
-  "url": "https://jmp2.uk/plu-65254e8d81f9420008342cee.m3u8",
-  "ua": "",
-  "ref": ""
- },
- {
-  "name": "La Selección",
-  "slug": "la-seleccion",
-  "category": "entretenimiento",
-  "logo": "",
-  "url": "https://jmp2.uk/plu-63211ba9cad976000794f988.m3u8",
-  "ua": "",
-  "ref": ""
- },
- {
   "name": "LA Tele HD",
   "slug": "la-tele-hd",
   "category": "entretenimiento",
@@ -3740,15 +3335,6 @@
   "category": "entretenimiento",
   "logo": "https://i.ibb.co/WvksP6FB/Fabian-Vision.png",
   "url": "https://video.latinostv.es/hls/live/tv.m3u8",
-  "ua": "",
-  "ref": ""
- },
- {
-  "name": "Léo Mattéï: Brigada de protección",
-  "slug": "leo-mattei-brigada-de-proteccion",
-  "category": "entretenimiento",
-  "logo": "",
-  "url": "https://jmp2.uk/plu-6964d2179ba4ac18051a18ce.m3u8",
   "ua": "",
   "ref": ""
  },
@@ -3807,15 +3393,6 @@
   "ref": ""
  },
  {
-  "name": "Los 3 Chiflados",
-  "slug": "los-3-chiflados",
-  "category": "entretenimiento",
-  "logo": "",
-  "url": "http://m3u.tvcluboficial.com/free/ReachBot/Kip/619.m3u8",
-  "ua": "",
-  "ref": ""
- },
- {
   "name": "Los archivos del FBI",
   "slug": "los-archivos-del-fbi",
   "category": "entretenimiento",
@@ -3852,82 +3429,10 @@
   "ref": ""
  },
  {
-  "name": "Los caballeros del Zodiaco",
-  "slug": "los-caballeros-del-zodiaco",
-  "category": "entretenimiento",
-  "logo": "",
-  "url": "https://jmp2.uk/plu-680ba8c3a48b3ead0db701cc.m3u8",
-  "ua": "",
-  "ref": ""
- },
- {
-  "name": "Los Chicos del Barrio",
-  "slug": "los-chicos-del-barrio",
-  "category": "entretenimiento",
-  "logo": "",
-  "url": "http://m3u.tvcluboficial.com/free/ReachBot/Kip/622.m3u8",
-  "ua": "",
-  "ref": ""
- },
- {
-  "name": "Los Expedientes Secretos X",
-  "slug": "los-expedientes-secretos-x",
-  "category": "entretenimiento",
-  "logo": "",
-  "url": "http://m3u.tvcluboficial.com/free/ReachBot/Kip/623.m3u8",
-  "ua": "",
-  "ref": ""
- },
- {
-  "name": "Los Gipsy Kings",
-  "slug": "los-gipsy-kings",
-  "category": "entretenimiento",
-  "logo": "",
-  "url": "https://jmp2.uk/plu-68adc3fdd8f7693ae347a63a.m3u8",
-  "ua": "",
-  "ref": ""
- },
- {
-  "name": "Los misterios de Murdoch",
-  "slug": "los-misterios-de-murdoch",
-  "category": "entretenimiento",
-  "logo": "",
-  "url": "https://jmp2.uk/plu-6682bd9b8768aa0008f25be5.m3u8",
-  "ua": "",
-  "ref": ""
- },
- {
-  "name": "Los nuevos detectives",
-  "slug": "los-nuevos-detectives",
-  "category": "entretenimiento",
-  "logo": "",
-  "url": "https://jmp2.uk/plu-5f1acba0d1f6340007db8843.m3u8",
-  "ua": "",
-  "ref": ""
- },
- {
-  "name": "Los Pitufos",
-  "slug": "los-pitufos",
-  "category": "entretenimiento",
-  "logo": "",
-  "url": "https://jmp2.uk/plu-68a3a97fd8f7693ae3f8575f.m3u8",
-  "ua": "",
-  "ref": ""
- },
- {
-  "name": "Los Pitufos",
-  "slug": "los-pitufos",
-  "category": "entretenimiento",
-  "logo": "",
-  "url": "https://jmp2.uk/plu-68d27949793c71d988ca624c.m3u8",
-  "ua": "",
-  "ref": ""
- },
- {
   "name": "Los Simpson",
   "slug": "los-simpson",
   "category": "entretenimiento",
-  "logo": "",
+  "logo": "https://www.pngall.com/wp-content/uploads/8/The-Simpsons-Logo-PNG.png",
   "url": "http://m3u.tvcluboficial.com/free/ReachBot/Kip/635.m3u8",
   "ua": "",
   "ref": ""
@@ -3942,47 +3447,11 @@
   "ref": ""
  },
  {
-  "name": "Lupin",
-  "slug": "lupin",
-  "category": "entretenimiento",
-  "logo": "",
-  "url": "https://jmp2.uk/plu-683457e5f59cc6a13212fce4.m3u8",
-  "ua": "",
-  "ref": ""
- },
- {
   "name": "MacGyver",
   "slug": "macgyver",
   "category": "entretenimiento",
   "logo": "https://images.pluto.tv/channels/63eb9dc84e83e70008abea92/colorLogoPNG.png",
   "url": "https://jmp2.uk/plu-63eb95baa99571000898a078.m3u8",
-  "ua": "",
-  "ref": ""
- },
- {
-  "name": "Madre",
-  "slug": "madre",
-  "category": "entretenimiento",
-  "logo": "",
-  "url": "https://jmp2.uk/plu-69b32974814d27f4aed90fdd.m3u8",
-  "ua": "",
-  "ref": ""
- },
- {
-  "name": "Malcolm",
-  "slug": "malcolm",
-  "category": "entretenimiento",
-  "logo": "",
-  "url": "http://m3u.tvcluboficial.com/free/ReachBot/Kip/640.m3u8",
-  "ua": "",
-  "ref": ""
- },
- {
-  "name": "Malcolm HD",
-  "slug": "malcolm-hd",
-  "category": "entretenimiento",
-  "logo": "",
-  "url": "http://m3u.tvcluboficial.com/free/ReachBot/Kip/641.m3u8",
   "ua": "",
   "ref": ""
  },
@@ -4008,7 +3477,7 @@
   "name": "MasterChef Argentina",
   "slug": "masterchef-argentina",
   "category": "entretenimiento",
-  "logo": "",
+  "logo": "https://i.imgur.com/lOuySbz.png",
   "url": "https://jmp2.uk/plu-69fcaa88e022927e1c94c533.m3u8",
   "ua": "",
   "ref": ""
@@ -4017,7 +3486,7 @@
   "name": "MasterChef Colombia",
   "slug": "masterchef-colombia",
   "category": "entretenimiento",
-  "logo": "",
+  "logo": "https://i.imgur.com/lOuySbz.png",
   "url": "https://jmp2.uk/plu-69fcaa71ea95ffff0987f555.m3u8",
   "ua": "",
   "ref": ""
@@ -4028,15 +3497,6 @@
   "category": "entretenimiento",
   "logo": "https://i.imgur.com/rjmGc9p.png",
   "url": "https://5bf8041cb3fed.streamlock.net/mastvpr/mastvpr/playlist.m3u8",
-  "ua": "",
-  "ref": ""
- },
- {
-  "name": "Mattel Junior",
-  "slug": "mattel-junior",
-  "category": "entretenimiento",
-  "logo": "",
-  "url": "https://jmp2.uk/plu-6888928eb52fb742416673d2.m3u8",
   "ua": "",
   "ref": ""
  },
@@ -4077,56 +3537,11 @@
   "ref": ""
  },
  {
-  "name": "Melrose Place",
-  "slug": "melrose-place",
-  "category": "entretenimiento",
-  "logo": "",
-  "url": "https://jmp2.uk/plu-6245c03922d9d4000760d205.m3u8",
-  "ua": "",
-  "ref": ""
- },
- {
-  "name": "Merlí",
-  "slug": "merli",
-  "category": "entretenimiento",
-  "logo": "",
-  "url": "https://jmp2.uk/plu-683457aebbc703dfd45a89eb.m3u8",
-  "ua": "",
-  "ref": ""
- },
- {
-  "name": "Metal Rocks",
-  "slug": "metal-rocks",
-  "category": "entretenimiento",
-  "logo": "",
-  "url": "https://jmp2.uk/plu-686cd8bb9d079f48dbbdfecb.m3u8",
-  "ua": "",
-  "ref": ""
- },
- {
   "name": "MGA TV (Nicaragua)",
   "slug": "mga-tv-nicaragua",
   "category": "entretenimiento",
   "logo": "https://i.ibb.co/0yDFDrd4/461256439-430833532878398-7751648085964012821-n.jpg",
   "url": "https://183.giatvcdn.com/giatv/giatv-managuatv/managuatv/playlist.m3u8",
-  "ua": "",
-  "ref": ""
- },
- {
-  "name": "Mi Bella Genio",
-  "slug": "mi-bella-genio",
-  "category": "entretenimiento",
-  "logo": "",
-  "url": "https://jmp2.uk/plu-68ffc086a530e036bc8f0305.m3u8",
-  "ua": "",
-  "ref": ""
- },
- {
-  "name": "Mi Coche Clásico",
-  "slug": "mi-coche-clasico",
-  "category": "entretenimiento",
-  "logo": "",
-  "url": "https://jmp2.uk/plu-656e2536fbc15b00084ae29d.m3u8",
   "ua": "",
   "ref": ""
  },
@@ -4221,24 +3636,6 @@
   "ref": ""
  },
  {
-  "name": "Minuto Para Ganar",
-  "slug": "minuto-para-ganar",
-  "category": "entretenimiento",
-  "logo": "",
-  "url": "https://jmp2.uk/plu-5e46e64dc73db400094b5f0b.m3u8",
-  "ua": "",
-  "ref": ""
- },
- {
-  "name": "Misterios Medicos",
-  "slug": "misterios-medicos",
-  "category": "entretenimiento",
-  "logo": "",
-  "url": "https://jmp2.uk/plu-5f230e416b68ff00075b0139.m3u8",
-  "ua": "",
-  "ref": ""
- },
- {
   "name": "Misterios sin Resolver",
   "slug": "misterios-sin-resolver",
   "category": "entretenimiento",
@@ -4253,33 +3650,6 @@
   "category": "entretenimiento",
   "logo": "https://mitvpy.com/wp-content/uploads/2025/07/cropped-C015-LOGO-02.png",
   "url": "https://edge.enhdtv.com/8070/index.m3u8",
-  "ua": "",
-  "ref": ""
- },
- {
-  "name": "MODUS Super Series Darts",
-  "slug": "modus-super-series-darts",
-  "category": "entretenimiento",
-  "logo": "",
-  "url": "https://jmp2.uk/plu-67164414e40c4a00087f450d.m3u8",
-  "ua": "",
-  "ref": ""
- },
- {
-  "name": "Monster High",
-  "slug": "monster-high",
-  "category": "entretenimiento",
-  "logo": "",
-  "url": "https://jmp2.uk/plu-68e8fe3bcba140ddfe903677.m3u8",
-  "ua": "",
-  "ref": ""
- },
- {
-  "name": "Monstruos de Rio",
-  "slug": "monstruos-de-rio",
-  "category": "entretenimiento",
-  "logo": "",
-  "url": "https://jmp2.uk/plu-66a92375cd0d31000847b219.m3u8",
   "ua": "",
   "ref": ""
  },
@@ -4446,15 +3816,6 @@
   "ref": ""
  },
  {
-  "name": "Nosotros Los Guapos",
-  "slug": "nosotros-los-guapos",
-  "category": "entretenimiento",
-  "logo": "",
-  "url": "http://m3u.tvcluboficial.com/free/ReachBot/Kip/739.m3u8",
-  "ua": "",
-  "ref": ""
- },
- {
   "name": "Novelas Turcas",
   "slug": "novelas-turcas",
   "category": "entretenimiento",
@@ -4518,15 +3879,6 @@
   "ref": ""
  },
  {
-  "name": "Obsesión por los Autos",
-  "slug": "obsesion-por-los-autos",
-  "category": "entretenimiento",
-  "logo": "",
-  "url": "https://jmp2.uk/plu-64025592953da40008bf9238.m3u8",
-  "ua": "",
-  "ref": ""
- },
- {
   "name": "ON TV",
   "slug": "on-tv",
   "category": "entretenimiento",
@@ -4541,15 +3893,6 @@
   "category": "entretenimiento",
   "logo": "https://i.imgur.com/XsvbAWR.png",
   "url": "https://jmp2.uk/plu-680ba8992472a7200a183eb5.m3u8",
-  "ua": "",
-  "ref": ""
- },
- {
-  "name": "Paisajes por Stingray",
-  "slug": "paisajes-por-stingray",
-  "category": "entretenimiento",
-  "logo": "",
-  "url": "https://jmp2.uk/plu-5f4fed840a2764000720d966.m3u8",
   "ua": "",
   "ref": ""
  },
@@ -4631,15 +3974,6 @@
   "category": "entretenimiento",
   "logo": "https://gia.tv/streams/logo/212021.jpg?1788401363",
   "url": "https://183.giatvcdn.com/giatv/giatv-pixelchanneltv/pixelchanneltv/playlist.m3u8",
-  "ua": "",
-  "ref": ""
- },
- {
-  "name": "Plato del Dia by elGourmet",
-  "slug": "plato-del-dia-by-elgourmet",
-  "category": "entretenimiento",
-  "logo": "",
-  "url": "https://jmp2.uk/plu-6894febddbd49c964f3b66c8.m3u8",
   "ua": "",
   "ref": ""
  },
@@ -5130,33 +4464,6 @@
   "ref": ""
  },
  {
-  "name": "Poirot & Miss Marple",
-  "slug": "poirot-miss-marple",
-  "category": "entretenimiento",
-  "logo": "",
-  "url": "https://jmp2.uk/plu-6304f530440dc90007f514d3.m3u8",
-  "ua": "",
-  "ref": ""
- },
- {
-  "name": "Popeye",
-  "slug": "popeye",
-  "category": "entretenimiento",
-  "logo": "",
-  "url": "https://jmp2.uk/plu-677d93afe650a700081e5f18.m3u8",
-  "ua": "",
-  "ref": ""
- },
- {
-  "name": "Primeval",
-  "slug": "primeval",
-  "category": "entretenimiento",
-  "logo": "",
-  "url": "https://jmp2.uk/plu-65dded9a0d456100081417ae.m3u8",
-  "ua": "",
-  "ref": ""
- },
- {
   "name": "Punto 2",
   "slug": "punto-2",
   "category": "entretenimiento",
@@ -5247,29 +4554,11 @@
   "ref": ""
  },
  {
-  "name": "Realmadrid TV",
-  "slug": "realmadrid-tv",
-  "category": "entretenimiento",
-  "logo": "",
-  "url": "https://jmp2.uk/plu-65f96cd34e01740008ef1c97.m3u8",
-  "ua": "",
-  "ref": ""
- },
- {
   "name": "Rebelde",
   "slug": "rebelde",
   "category": "entretenimiento",
   "logo": "https://tvpnlogopeu.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/ES3600001Y7_20260505T035729SQUARE.png",
   "url": "https://jmp2.uk/stvp-ES3600001Y7",
-  "ua": "",
-  "ref": ""
- },
- {
-  "name": "Red Bull TV ES",
-  "slug": "red-bull-tv-es",
-  "category": "entretenimiento",
-  "logo": "",
-  "url": "https://jmp2.uk/plu-67813f893886aa863497733d.m3u8",
   "ua": "",
   "ref": ""
  },
@@ -5301,15 +4590,6 @@
   "ref": ""
  },
  {
-  "name": "Revive Gran Hermano",
-  "slug": "revive-gran-hermano",
-  "category": "entretenimiento",
-  "logo": "",
-  "url": "https://jmp2.uk/plu-6320ddef274b1b0007b2ee88.m3u8",
-  "ua": "",
-  "ref": ""
- },
- {
   "name": "Revry",
   "slug": "revry",
   "category": "entretenimiento",
@@ -5333,33 +4613,6 @@
   "category": "entretenimiento",
   "logo": "https://images.squarespace-cdn.com/content/v1/5fdbc1d5682ee122a7a5aa20/ed35e1a4-ec0a-426a-8ad4-0f41bd8a3675/RevryLogo_1920w.png",
   "url": "https://f731ead539e447dfa2866e8f589da1ed.mediatailor.us-west-2.amazonaws.com/v1/master/ba62fe743df0fe93366eba3a257d792884136c7f/LINEAR-142-REVRYLATINX-24i/mt/24i/142/hls/master/playlist.m3u8",
-  "ua": "",
-  "ref": ""
- },
- {
-  "name": "RG TV",
-  "slug": "rg-tv",
-  "category": "entretenimiento",
-  "logo": "https://https://static.mytuner.mobi/media/tvos_radios/150/rg-la-deportiva-690.146cf077.png",
-  "url": "https://mdstrm.com/live-stream-playlist/69b09f1072b1feec10ba7d72.m3u8",
-  "ua": "",
-  "ref": ""
- },
- {
-  "name": "Rookie Blue",
-  "slug": "rookie-blue",
-  "category": "entretenimiento",
-  "logo": "",
-  "url": "https://jmp2.uk/plu-6745f0643a61d40008a61510.m3u8",
-  "ua": "",
-  "ref": ""
- },
- {
-  "name": "Rookie Blue: Policías Novatos",
-  "slug": "rookie-blue-policias-novatos",
-  "category": "entretenimiento",
-  "logo": "",
-  "url": "https://jmp2.uk/plu-64ff270f30ab3300084e259c.m3u8",
   "ua": "",
   "ref": ""
  },
@@ -5535,38 +4788,11 @@
   "ref": ""
  },
  {
-  "name": "Shockwave",
-  "slug": "shockwave",
-  "category": "entretenimiento",
-  "logo": "",
-  "url": "https://jmp2.uk/plu-68b784d03e17b7676a0378f7.m3u8",
-  "ua": "",
-  "ref": ""
- },
- {
-  "name": "Sí quiero ese vestido",
-  "slug": "si-quiero-ese-vestido",
-  "category": "entretenimiento",
-  "logo": "",
-  "url": "https://jmp2.uk/plu-6578836cdfed030008ce5bdb.m3u8",
-  "ua": "",
-  "ref": ""
- },
- {
   "name": "Sin Tetas No Hay Paraíso",
   "slug": "sin-tetas-no-hay-paraiso",
   "category": "entretenimiento",
   "logo": "https://i.imgur.com/fpwU2IQ.png",
   "url": "https://jmp2.uk/plu-604bdf4e6d0abc0007ba77ad.m3u8",
-  "ua": "",
-  "ref": ""
- },
- {
-  "name": "Smallville",
-  "slug": "smallville",
-  "category": "entretenimiento",
-  "logo": "",
-  "url": "http://m3u.tvcluboficial.com/free/ReachBot/Kip/812.m3u8",
   "ua": "",
   "ref": ""
  },
@@ -5592,7 +4818,7 @@
   "name": "Sony One Competencias",
   "slug": "sony-one-competencias",
   "category": "entretenimiento",
-  "logo": "",
+  "logo": "https://logo.m3uassets.com/sonycanalcompetencias.png",
   "url": "https://jmp2.uk/plu-662bf39756fc840008f25cb9.m3u8",
   "ua": "",
   "ref": ""
@@ -5630,15 +4856,6 @@
   "category": "entretenimiento",
   "logo": "https://la.sonyone.com/static/images/logos/sonyonelatam-logo.png",
   "url": "https://d1fhd07bw4d2d6.cloudfront.net/playlist.m3u8",
-  "ua": "",
-  "ref": ""
- },
- {
-  "name": "Sony One Shark Tank México",
-  "slug": "sony-one-shark-tank-mexico",
-  "category": "entretenimiento",
-  "logo": "",
-  "url": "https://jmp2.uk/plu-6647c02422494d000804b13a.m3u8",
   "ua": "",
   "ref": ""
  },
@@ -5729,24 +4946,6 @@
   "category": "entretenimiento",
   "logo": "https://images.pluto.tv/channels/5efbd39f8c4ce900075d7698/colorLogoPNG.png",
   "url": "https://jmp2.uk/plu-5f99ac4fded33000078f29ab.m3u8",
-  "ua": "",
-  "ref": ""
- },
- {
-  "name": "Survivor México",
-  "slug": "survivor-mexico",
-  "category": "entretenimiento",
-  "logo": "",
-  "url": "https://jmp2.uk/plu-69fca9dd14a5dfae8875a3be.m3u8",
-  "ua": "",
-  "ref": ""
- },
- {
-  "name": "TAK TV",
-  "slug": "tak-tv",
-  "category": "entretenimiento",
-  "logo": "",
-  "url": "https://183.giatvcdn.com/ssh101/ssh101/taktvonline/playlist.m3u8",
   "ua": "",
   "ref": ""
  },
@@ -5949,15 +5148,6 @@
   "ref": ""
  },
  {
-  "name": "The Big Bang Theory",
-  "slug": "the-big-bang-theory",
-  "category": "entretenimiento",
-  "logo": "",
-  "url": "http://m3u.tvcluboficial.com/free/ReachBot/Kip/899.m3u8",
-  "ua": "",
-  "ref": ""
- },
- {
   "name": "The New Detectives",
   "slug": "the-new-detectives",
   "category": "entretenimiento",
@@ -5981,15 +5171,6 @@
   "category": "entretenimiento",
   "logo": "https://i.imgur.com/yH7n2dF.png",
   "url": "https://the-pet-collective-international-es.samsung.wurl.tv/playlist.m3u8",
-  "ua": "",
-  "ref": ""
- },
- {
-  "name": "The Pet Collective International",
-  "slug": "the-pet-collective-international",
-  "category": "entretenimiento",
-  "logo": "",
-  "url": "https://the-pet-collective-international-mx.samsung.wurl.tv/playlist.m3u8",
   "ua": "",
   "ref": ""
  },
@@ -6219,15 +5400,6 @@
   "ref": ""
  },
  {
-  "name": "TOP Barça Spain",
-  "slug": "top-barca-spain",
-  "category": "entretenimiento",
-  "logo": "",
-  "url": "https://amg17560-fcb-amg17560c2-rakuten-es-4889.playouts.now.amagi.tv/playlist.m3u8",
-  "ua": "",
-  "ref": ""
- },
- {
   "name": "Top Gear",
   "slug": "top-gear",
   "category": "entretenimiento",
@@ -6314,15 +5486,6 @@
   "category": "entretenimiento",
   "logo": "https://tvgelive.gq/images/logo-dark.png",
   "url": "https://rpn.bozztv.com/ses/tvge/tvge.smil/playlist.m3u8",
-  "ua": "",
-  "ref": ""
- },
- {
-  "name": "Two and a Half Men",
-  "slug": "two-and-a-half-men",
-  "category": "entretenimiento",
-  "logo": "",
-  "url": "http://m3u.tvcluboficial.com/free/ReachBot/Kip/973.m3u8",
   "ua": "",
   "ref": ""
  },
@@ -6429,7 +5592,7 @@
   "name": "Untold Stories of the ER",
   "slug": "untold-stories-of-the-er",
   "category": "entretenimiento",
-  "logo": "",
+  "logo": "https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/CA47000146Q_20260324T032233SQUARE.png",
   "url": "https://jmp2.uk/plu-678533155e0e6a000828cd48.m3u8",
   "ua": "",
   "ref": ""
@@ -6444,29 +5607,11 @@
   "ref": ""
  },
  {
-  "name": "Vevo Pop Spain",
-  "slug": "vevo-pop-spain",
-  "category": "entretenimiento",
-  "logo": "",
-  "url": "https://amg00056-amg00056c10-rakuten-es-3242.playouts.now.amagi.tv/playlist.m3u8",
-  "ua": "",
-  "ref": ""
- },
- {
   "name": "Video KAPC",
   "slug": "video-kapc",
   "category": "entretenimiento",
   "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6a/Investigation_Discovery_2018_logo.svg/320px-Investigation_Discovery_2018_logo.svg.png",
   "url": "https://stmv2.voxtvhd.com.br/videokapc/videokapc/playlist.m3u8",
-  "ua": "",
-  "ref": ""
- },
- {
-  "name": "Vive Kanal D Drama",
-  "slug": "vive-kanal-d-drama",
-  "category": "entretenimiento",
-  "logo": "",
-  "url": "https://jmp2.uk/plu-639751f81a36b400072b8f5a.m3u8",
   "ua": "",
   "ref": ""
  },
@@ -6485,15 +5630,6 @@
   "category": "entretenimiento",
   "logo": "https://i.imgur.com/GTxN2nH.png",
   "url": "https://jukin-weatherspy-2-mx.samsung.wurl.tv/playlist.m3u8",
-  "ua": "",
-  "ref": ""
- },
- {
-  "name": "Winx Club",
-  "slug": "winx-club",
-  "category": "entretenimiento",
-  "logo": "",
-  "url": "https://jmp2.uk/plu-62568a94ed1f380007b0211f.m3u8",
   "ua": "",
   "ref": ""
  },
@@ -6584,15 +5720,6 @@
   "category": "cine",
   "logo": "https://img-evg3.tv360.bitel.com.pe/peru-image/2026/11/06/23/1793981672636/d7b724f5088f_480_270.jpeg",
   "url": "https://live-evg13.tv360.bitel.com.pe/bitel/+movieaccion/playlist.m3u8",
-  "ua": "",
-  "ref": ""
- },
- {
-  "name": "A H Eurochannel",
-  "slug": "a-h-eurochannel",
-  "category": "cine",
-  "logo": "",
-  "url": "http://45.5.118.152:8000/play/a03e/index.m3u8",
   "ua": "",
   "ref": ""
  },
@@ -6741,15 +5868,6 @@
   "ref": ""
  },
  {
-  "name": "CA1",
-  "slug": "ca1",
-  "category": "cine",
-  "logo": "",
-  "url": "http://200.60.124.25:8000/play/a0kp/index.m3u8",
-  "ua": "",
-  "ref": ""
- },
- {
   "name": "Canal Teleclasica (México)",
   "slug": "canal-teleclasica-mexico",
   "category": "cine",
@@ -6777,92 +5895,11 @@
   "ref": ""
  },
  {
-  "name": "Cine 2024",
-  "slug": "cine-2024",
-  "category": "cine",
-  "logo": "",
-  "url": "http://m3u.tvcluboficial.com/free/ReachBot/Kip/1099.m3u8",
-  "ua": "",
-  "ref": ""
- },
- {
-  "name": "Cine 2025",
-  "slug": "cine-2025",
-  "category": "cine",
-  "logo": "",
-  "url": "http://m3u.tvcluboficial.com/free/ReachBot/Kip/1159.m3u8",
-  "ua": "",
-  "ref": ""
- },
- {
-  "name": "Cine 2026",
-  "slug": "cine-2026",
-  "category": "cine",
-  "logo": "",
-  "url": "http://m3u.tvcluboficial.com/free/ReachBot/Kip/1180.m3u8",
-  "ua": "",
-  "ref": ""
- },
- {
-  "name": "Cine Acción",
-  "slug": "cine-accion",
-  "category": "cine",
-  "logo": "",
-  "url": "http://m3u.tvcluboficial.com/free/ReachBot/Kip/157.m3u8",
-  "ua": "",
-  "ref": ""
- },
- {
-  "name": "Cine Acción HD",
-  "slug": "cine-accion-hd",
-  "category": "cine",
-  "logo": "",
-  "url": "http://m3u.tvcluboficial.com/free/ReachBot/Kip/158.m3u8",
-  "ua": "",
-  "ref": ""
- },
- {
-  "name": "Cine Acción Sagas HD",
-  "slug": "cine-accion-sagas-hd",
-  "category": "cine",
-  "logo": "",
-  "url": "http://m3u.tvcluboficial.com/free/ReachBot/Kip/160.m3u8",
-  "ua": "",
-  "ref": ""
- },
- {
   "name": "Cine Comedia",
   "slug": "cine-comedia",
   "category": "cine",
   "logo": "https://images.pluto.tv/channels/5f12101f0b12f00007844c7c/colorLogoPNG_1732662798298.png",
   "url": "http://m3u.tvcluboficial.com/free/ReachBot/Kip/161.m3u8",
-  "ua": "",
-  "ref": ""
- },
- {
-  "name": "Cine Comedia 1 HD",
-  "slug": "cine-comedia-1-hd",
-  "category": "cine",
-  "logo": "",
-  "url": "http://m3u.tvcluboficial.com/free/ReachBot/Kip/162.m3u8",
-  "ua": "",
-  "ref": ""
- },
- {
-  "name": "Cine Comedia 2",
-  "slug": "cine-comedia-2",
-  "category": "cine",
-  "logo": "",
-  "url": "http://m3u.tvcluboficial.com/free/ReachBot/Kip/163.m3u8",
-  "ua": "",
-  "ref": ""
- },
- {
-  "name": "Cine Comedia 2 HD",
-  "slug": "cine-comedia-2-hd",
-  "category": "cine",
-  "logo": "",
-  "url": "http://m3u.tvcluboficial.com/free/ReachBot/Kip/164.m3u8",
   "ua": "",
   "ref": ""
  },
@@ -6939,33 +5976,6 @@
   "ref": ""
  },
  {
-  "name": "Cine Ficción/Fantasía 2",
-  "slug": "cine-ficcion-fantasia-2",
-  "category": "cine",
-  "logo": "",
-  "url": "http://m3u.tvcluboficial.com/free/ReachBot/Kip/166.m3u8",
-  "ua": "",
-  "ref": ""
- },
- {
-  "name": "Cine Ficción/Fantasía 2 HD",
-  "slug": "cine-ficcion-fantasia-2-hd",
-  "category": "cine",
-  "logo": "",
-  "url": "http://m3u.tvcluboficial.com/free/ReachBot/Kip/167.m3u8",
-  "ua": "",
-  "ref": ""
- },
- {
-  "name": "Cine Ficción/Fantasía HD",
-  "slug": "cine-ficcion-fantasia-hd",
-  "category": "cine",
-  "logo": "",
-  "url": "http://m3u.tvcluboficial.com/free/ReachBot/Kip/168.m3u8",
-  "ua": "",
-  "ref": ""
- },
- {
   "name": "Cine Friki",
   "slug": "cine-friki",
   "category": "cine",
@@ -6993,33 +6003,6 @@
   "ref": ""
  },
  {
-  "name": "Cine Infantil",
-  "slug": "cine-infantil",
-  "category": "cine",
-  "logo": "",
-  "url": "http://m3u.tvcluboficial.com/free/ReachBot/Kip/169.m3u8",
-  "ua": "",
-  "ref": ""
- },
- {
-  "name": "Cine Infantil HD",
-  "slug": "cine-infantil-hd",
-  "category": "cine",
-  "logo": "",
-  "url": "http://m3u.tvcluboficial.com/free/ReachBot/Kip/170.m3u8",
-  "ua": "",
-  "ref": ""
- },
- {
-  "name": "Cine Infantil Sagas",
-  "slug": "cine-infantil-sagas",
-  "category": "cine",
-  "logo": "",
-  "url": "http://m3u.tvcluboficial.com/free/ReachBot/Kip/171.m3u8",
-  "ua": "",
-  "ref": ""
- },
- {
   "name": "Cine Latino SD (Opc.1)",
   "slug": "cine-latino-sd-opc-1",
   "category": "cine",
@@ -7043,24 +6026,6 @@
   "category": "cine",
   "logo": "https://i.imgur.com/2V0R0xT.png",
   "url": "http://190.61.101.11:7050/play/a06a/index.m3u8?hls",
-  "ua": "",
-  "ref": ""
- },
- {
-  "name": "Cine Marvel",
-  "slug": "cine-marvel",
-  "category": "cine",
-  "logo": "",
-  "url": "http://m3u.tvcluboficial.com/free/ReachBot/Kip/176.m3u8",
-  "ua": "",
-  "ref": ""
- },
- {
-  "name": "Cine Marvel HD",
-  "slug": "cine-marvel-hd",
-  "category": "cine",
-  "logo": "",
-  "url": "http://m3u.tvcluboficial.com/free/ReachBot/Kip/177.m3u8",
   "ua": "",
   "ref": ""
  },
@@ -7101,24 +6066,6 @@
   "ref": ""
  },
  {
-  "name": "Cine Romance",
-  "slug": "cine-romance",
-  "category": "cine",
-  "logo": "",
-  "url": "http://m3u.tvcluboficial.com/free/ReachBot/Kip/178.m3u8",
-  "ua": "",
-  "ref": ""
- },
- {
-  "name": "Cine Romance HD",
-  "slug": "cine-romance-hd",
-  "category": "cine",
-  "logo": "",
-  "url": "http://m3u.tvcluboficial.com/free/ReachBot/Kip/179.m3u8",
-  "ua": "",
-  "ref": ""
- },
- {
   "name": "Cine Terror BR",
   "slug": "cine-terror-br",
   "category": "cine",
@@ -7142,24 +6089,6 @@
   "category": "cine",
   "logo": "https://tvpnlogopeu.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/ES2300005G7_20260127T040149SQUARE.png",
   "url": "https://jmp2.uk/stvp-ES2300005G7",
-  "ua": "",
-  "ref": ""
- },
- {
-  "name": "Cine Zombis",
-  "slug": "cine-zombis",
-  "category": "cine",
-  "logo": "",
-  "url": "http://m3u.tvcluboficial.com/free/ReachBot/Kip/183.m3u8",
-  "ua": "",
-  "ref": ""
- },
- {
-  "name": "Cine Zombis HD",
-  "slug": "cine-zombis-hd",
-  "category": "cine",
-  "logo": "",
-  "url": "http://m3u.tvcluboficial.com/free/ReachBot/Kip/184.m3u8",
   "ua": "",
   "ref": ""
  },
@@ -7304,15 +6233,6 @@
   "category": "cine",
   "logo": "https://images.ctfassets.net/ack3kcrk3cz6/6UiRtTSHJVoMgRVFLdlND7/f043a423429dfae262daabbf115fa3be/41_ClaroCinema.png",
   "url": "http://181.66.249.246:8000/play/a03n/index.m3u8",
-  "ua": "",
-  "ref": ""
- },
- {
-  "name": "Clover",
-  "slug": "clover",
-  "category": "cine",
-  "logo": "",
-  "url": "http://190.211.172.154:8965/play/a05c/index.m3u8",
   "ua": "",
   "ref": ""
  },
@@ -8919,15 +7839,6 @@
   "ref": ""
  },
  {
-  "name": "The Walking Dead by AMC",
-  "slug": "the-walking-dead-by-amc",
-  "category": "cine",
-  "logo": "",
-  "url": "https://jmp2.uk/plu-678aa0b3680721c77c5035dd.m3u8",
-  "ua": "",
-  "ref": ""
- },
- {
   "name": "TNT",
   "slug": "tnt",
   "category": "cine",
@@ -9243,33 +8154,6 @@
   "ref": ""
  },
  {
-  "name": "Xiomoz",
-  "slug": "xiomoz",
-  "category": "cine",
-  "logo": "",
-  "url": "https://183.giatvcdn.com/ssh101/ssh101/xiomoz/playlist.m3u8",
-  "ua": "",
-  "ref": ""
- },
- {
-  "name": "Zylo Cine Friki",
-  "slug": "zylo-cine-friki",
-  "category": "cine",
-  "logo": "",
-  "url": "https://d2mr4fu91mjx9m.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-rb0tx75ojbc5u/CineFriki_ES.m3u8",
-  "ua": "",
-  "ref": ""
- },
- {
-  "name": "Zylo Cine Friki",
-  "slug": "zylo-cine-friki",
-  "category": "cine",
-  "logo": "",
-  "url": "https://zylo-cinefriki-rakuten.amagi.tv/playlist.m3u8",
-  "ua": "",
-  "ref": ""
- },
- {
   "name": "123TV",
   "slug": "123tv",
   "category": "infantil",
@@ -9284,15 +8168,6 @@
   "category": "infantil",
   "logo": "https://i.imgur.com/fWRs1gX.png",
   "url": "http://m3u.tvcluboficial.com/free/ReachBot/Kip/28.m3u8",
-  "ua": "",
-  "ref": ""
- },
- {
-  "name": "Animaniacs",
-  "slug": "animaniacs",
-  "category": "infantil",
-  "logo": "",
-  "url": "http://m3u.tvcluboficial.com/free/ReachBot/Kip/43.m3u8",
   "ua": "",
   "ref": ""
  },
@@ -9428,15 +8303,6 @@
   "category": "infantil",
   "logo": "https://tvpnlogopeu.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/ES4800002OZ_20250121T012820SQUARE.png",
   "url": "https://jmp2.uk/stvp-ES4800002OZ",
-  "ua": "",
-  "ref": ""
- },
- {
-  "name": "Calabozos y Dragones",
-  "slug": "calabozos-y-dragones",
-  "category": "infantil",
-  "logo": "",
-  "url": "http://m3u.tvcluboficial.com/free/ReachBot/Kip/103.m3u8",
   "ua": "",
   "ref": ""
  },
@@ -9594,15 +8460,6 @@
   "ref": ""
  },
  {
-  "name": "Coraje el Perro Cobarde",
-  "slug": "coraje-el-perro-cobarde",
-  "category": "infantil",
-  "logo": "",
-  "url": "http://m3u.tvcluboficial.com/free/ReachBot/Kip/223.m3u8",
-  "ua": "",
-  "ref": ""
- },
- {
   "name": "Cry Babies (ES)",
   "slug": "cry-babies-es",
   "category": "infantil",
@@ -9617,15 +8474,6 @@
   "category": "infantil",
   "logo": "https://raw.githubusercontent.com/CINECITY2023/cinecity/refs/heads/cinecity.net/logos/infantil/CHcuttherope.png",
   "url": "https://stream.ads.ottera.tv/playlist.m3u8?network_id=34",
-  "ua": "",
-  "ref": ""
- },
- {
-  "name": "Dinosaurios",
-  "slug": "dinosaurios",
-  "category": "infantil",
-  "logo": "",
-  "url": "http://m3u.tvcluboficial.com/free/ReachBot/Kip/244.m3u8",
   "ua": "",
   "ref": ""
  },
@@ -9873,15 +8721,6 @@
   "ref": ""
  },
  {
-  "name": "Doug",
-  "slug": "doug",
-  "category": "infantil",
-  "logo": "",
-  "url": "http://m3u.tvcluboficial.com/free/ReachBot/Kip/298.m3u8",
-  "ua": "",
-  "ref": ""
- },
- {
   "name": "Dreiko TV",
   "slug": "dreiko-tv",
   "category": "infantil",
@@ -9905,69 +8744,6 @@
   "category": "infantil",
   "logo": "https://upload.wikimedia.org/wikipedia/commons/c/c0/DumDum_logo.svg",
   "url": "http://186.219.52.187/zoomoo/index.m3u8",
-  "ua": "",
-  "ref": ""
- },
- {
-  "name": "Edd y Eddy",
-  "slug": "edd-y-eddy",
-  "category": "infantil",
-  "logo": "",
-  "url": "http://m3u.tvcluboficial.com/free/ReachBot/Kip/339.m3u8",
-  "ua": "",
-  "ref": ""
- },
- {
-  "name": "El Coyote y el Correcaminos",
-  "slug": "el-coyote-y-el-correcaminos",
-  "category": "infantil",
-  "logo": "",
-  "url": "http://m3u.tvcluboficial.com/free/ReachBot/Kip/346.m3u8",
-  "ua": "",
-  "ref": ""
- },
- {
-  "name": "El Gallo Claudio",
-  "slug": "el-gallo-claudio",
-  "category": "infantil",
-  "logo": "",
-  "url": "http://m3u.tvcluboficial.com/free/ReachBot/Kip/347.m3u8",
-  "ua": "",
-  "ref": ""
- },
- {
-  "name": "El Pájaro Loco",
-  "slug": "el-pajaro-loco",
-  "category": "infantil",
-  "logo": "",
-  "url": "http://m3u.tvcluboficial.com/free/ReachBot/Kip/355.m3u8",
-  "ua": "",
-  "ref": ""
- },
- {
-  "name": "El Pato Darkwing",
-  "slug": "el-pato-darkwing",
-  "category": "infantil",
-  "logo": "",
-  "url": "http://m3u.tvcluboficial.com/free/ReachBot/Kip/356.m3u8",
-  "ua": "",
-  "ref": ""
- },
- {
-  "name": "El Reino Infantil",
-  "slug": "el-reino-infantil",
-  "category": "infantil",
-  "logo": "",
-  "url": "https://jmp2.uk/plu-5f4d3d06fb60d8000781fce8.m3u8",
-  "ua": "",
-  "ref": ""
- },
- {
-  "name": "El Reino Infantil",
-  "slug": "el-reino-infantil",
-  "category": "infantil",
-  "logo": "",
-  "url": "https://jmp2.uk/plu-6523f672a6c38300088cb807.m3u8",
   "ua": "",
   "ref": ""
  },
@@ -10071,15 +8847,6 @@
   "ref": ""
  },
  {
-  "name": "Hércules",
-  "slug": "hercules",
-  "category": "infantil",
-  "logo": "",
-  "url": "http://m3u.tvcluboficial.com/free/ReachBot/Kip/550.m3u8",
-  "ua": "",
-  "ref": ""
- },
- {
   "name": "Hey Arnold",
   "slug": "hey-arnold",
   "category": "infantil",
@@ -10116,15 +8883,6 @@
   "ref": ""
  },
  {
-  "name": "Johnny Bravo",
-  "slug": "johnny-bravo",
-  "category": "infantil",
-  "logo": "",
-  "url": "http://m3u.tvcluboficial.com/free/ReachBot/Kip/584.m3u8",
-  "ua": "",
-  "ref": ""
- },
- {
   "name": "JoJo Bizarre Adventure",
   "slug": "jojo-bizarre-adventure",
   "category": "infantil",
@@ -10143,47 +8901,11 @@
   "ref": ""
  },
  {
-  "name": "La Casa de los Dibujos",
-  "slug": "la-casa-de-los-dibujos",
-  "category": "infantil",
-  "logo": "",
-  "url": "http://m3u.tvcluboficial.com/free/ReachBot/Kip/590.m3u8",
-  "ua": "",
-  "ref": ""
- },
- {
-  "name": "La Pantera Rosa",
-  "slug": "la-pantera-rosa",
-  "category": "infantil",
-  "logo": "",
-  "url": "http://m3u.tvcluboficial.com/free/ReachBot/Kip/597.m3u8",
-  "ua": "",
-  "ref": ""
- },
- {
   "name": "Las 3 Mellizas (ES)",
   "slug": "las-3-mellizas-es",
   "category": "infantil",
   "logo": "https://tvpnlogopeu.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/ES4400001N3_20260120T031327SQUARE.png",
   "url": "https://jmp2.uk/stvp-ES4400001N3",
-  "ua": "",
-  "ref": ""
- },
- {
-  "name": "Las Aventuras de Tom Sawyer",
-  "slug": "las-aventuras-de-tom-sawyer",
-  "category": "infantil",
-  "logo": "",
-  "url": "http://m3u.tvcluboficial.com/free/ReachBot/Kip/607.m3u8",
-  "ua": "",
-  "ref": ""
- },
- {
-  "name": "Las Chicas Superpoderosas",
-  "slug": "las-chicas-superpoderosas",
-  "category": "infantil",
-  "logo": "",
-  "url": "http://m3u.tvcluboficial.com/free/ReachBot/Kip/608.m3u8",
   "ua": "",
   "ref": ""
  },
@@ -10206,47 +8928,11 @@
   "ref": ""
  },
  {
-  "name": "Looney Tunes",
-  "slug": "looney-tunes",
-  "category": "infantil",
-  "logo": "",
-  "url": "http://m3u.tvcluboficial.com/free/ReachBot/Kip/618.m3u8",
-  "ua": "",
-  "ref": ""
- },
- {
   "name": "Los Padrinos Magicos",
   "slug": "los-padrinos-magicos",
   "category": "infantil",
   "logo": "https://raw.githubusercontent.com/CINECITY2023/cinecity/refs/heads/cinecity.net/logos/infantil/CHlospadrinosmagicos.png",
   "url": "https://jmp2.uk/plu-6322099c822bbc00074857db.m3u8",
-  "ua": "",
-  "ref": ""
- },
- {
-  "name": "Los Picapiedras",
-  "slug": "los-picapiedras",
-  "category": "infantil",
-  "logo": "",
-  "url": "http://m3u.tvcluboficial.com/free/ReachBot/Kip/625.m3u8",
-  "ua": "",
-  "ref": ""
- },
- {
-  "name": "Los Pingüinos de Madagascar",
-  "slug": "los-pinguinos-de-madagascar",
-  "category": "infantil",
-  "logo": "",
-  "url": "http://m3u.tvcluboficial.com/free/ReachBot/Kip/626.m3u8",
-  "ua": "",
-  "ref": ""
- },
- {
-  "name": "Los Pitufos",
-  "slug": "los-pitufos",
-  "category": "infantil",
-  "logo": "",
-  "url": "http://m3u.tvcluboficial.com/free/ReachBot/Kip/627.m3u8",
   "ua": "",
   "ref": ""
  },
@@ -10265,15 +8951,6 @@
   "category": "infantil",
   "logo": "https://gia.tv/streams/pptv/209909.png?1785464841",
   "url": "https://183.giatvcdn.com/giatvplayout7/giatv-209909/playlist.m3u8",
-  "ua": "",
-  "ref": ""
- },
- {
-  "name": "Moni TV HD",
-  "slug": "moni-tv-hd",
-  "category": "infantil",
-  "logo": "",
-  "url": "https://183.giatvcdn.com/ssh101/ssh101/monitvhd/playlist.m3u8",
   "ua": "",
   "ref": ""
  },
@@ -10521,15 +9198,6 @@
   "ref": ""
  },
  {
-  "name": "Patoaventuras",
-  "slug": "patoaventuras",
-  "category": "infantil",
-  "logo": "",
-  "url": "http://m3u.tvcluboficial.com/free/ReachBot/Kip/758.m3u8",
-  "ua": "",
-  "ref": ""
- },
- {
   "name": "Peppa Pig",
   "slug": "peppa-pig",
   "category": "infantil",
@@ -10553,15 +9221,6 @@
   "category": "infantil",
   "logo": "https://img-evg3.tv360.bitel.com.pe/peru-image/2026/01/06/04/1767647409377/6123aa5e7fc7.png",
   "url": "https://live-evg7.tv360.bitel.com.pe/bitel/pequestv/playlist.m3u8",
-  "ua": "",
-  "ref": ""
- },
- {
-  "name": "Pinky y Cerebro",
-  "slug": "pinky-y-cerebro",
-  "category": "infantil",
-  "logo": "",
-  "url": "http://m3u.tvcluboficial.com/free/ReachBot/Kip/771.m3u8",
   "ua": "",
   "ref": ""
  },
@@ -10647,15 +9306,6 @@
   "ref": ""
  },
  {
-  "name": "Pluto TV Kids Spain",
-  "slug": "pluto-tv-kids-spain",
-  "category": "infantil",
-  "logo": "",
-  "url": "https://jmp2.uk/plu-5f1aab1d29b39600073e243f.m3u8",
-  "ua": "",
-  "ref": ""
- },
- {
   "name": "Pocoyó (ES)",
   "slug": "pocoyo-es",
   "category": "infantil",
@@ -10719,24 +9369,6 @@
   "ref": ""
  },
  {
-  "name": "Rugrats Crecidos",
-  "slug": "rugrats-crecidos",
-  "category": "infantil",
-  "logo": "",
-  "url": "http://m3u.tvcluboficial.com/free/ReachBot/Kip/798.m3u8",
-  "ua": "",
-  "ref": ""
- },
- {
-  "name": "Scooby-Doo",
-  "slug": "scooby-doo",
-  "category": "infantil",
-  "logo": "",
-  "url": "http://m3u.tvcluboficial.com/free/ReachBot/Kip/804.m3u8",
-  "ua": "",
-  "ref": ""
- },
- {
   "name": "Semillitas TV",
   "slug": "semillitas-tv",
   "category": "infantil",
@@ -10760,15 +9392,6 @@
   "category": "infantil",
   "logo": "https://dominicanchannels.com/wp-content/uploads/tigueritos-tv.jpg",
   "url": "https://ss2.tvrdomi.com:1936/tigueritostv/tigueritostv/playlist.m3u8",
-  "ua": "",
-  "ref": ""
- },
- {
-  "name": "Tom y Jerry",
-  "slug": "tom-y-jerry",
-  "category": "infantil",
-  "logo": "",
-  "url": "http://m3u.tvcluboficial.com/free/ReachBot/Kip/940.m3u8",
   "ua": "",
   "ref": ""
  },
@@ -10827,15 +9450,6 @@
   "ref": ""
  },
  {
-  "name": "Trollhunters",
-  "slug": "trollhunters",
-  "category": "infantil",
-  "logo": "",
-  "url": "http://m3u.tvcluboficial.com/free/ReachBot/Kip/945.m3u8",
-  "ua": "",
-  "ref": ""
- },
- {
   "name": "Turma da Monica",
   "slug": "turma-da-monica",
   "category": "infantil",
@@ -10850,15 +9464,6 @@
   "category": "infantil",
   "logo": "https://static.wikia.nocookie.net/logopedia/images/2/29/V%C3%ADa_X_2005.jpg/revision/latest?cb=20190809004317&path-prefix=es",
   "url": "http://38.226.49.253:8000/play/a042/index.m3u8",
-  "ua": "",
-  "ref": ""
- },
- {
-  "name": "Yogui",
-  "slug": "yogui",
-  "category": "infantil",
-  "logo": "",
-  "url": "http://m3u.tvcluboficial.com/free/ReachBot/Kip/1051.m3u8",
   "ua": "",
   "ref": ""
  },
@@ -10956,7 +9561,7 @@
   "name": "Beyblade",
   "slug": "beyblade",
   "category": "anime",
-  "logo": "",
+  "logo": "https://www.pngarts.com/files/12/Beyblade-Logo-PNG-Image.png",
   "url": "http://m3u.tvcluboficial.com/free/ReachBot/Kip/85.m3u8",
   "ua": "",
   "ref": ""
@@ -10976,15 +9581,6 @@
   "category": "anime",
   "logo": "https://i.imgur.com/79hrcx8.png",
   "url": "http://181.78.8.199:8000/play/a0ga/index.m3u8",
-  "ua": "",
-  "ref": ""
- },
- {
-  "name": "Caballeros del Zodiaco",
-  "slug": "caballeros-del-zodiaco",
-  "category": "anime",
-  "logo": "",
-  "url": "http://m3u.tvcluboficial.com/free/ReachBot/Kip/100.m3u8",
   "ua": "",
   "ref": ""
  },
@@ -11052,29 +9648,11 @@
   "ref": ""
  },
  {
-  "name": "Dragon Ball",
-  "slug": "dragon-ball",
-  "category": "anime",
-  "logo": "",
-  "url": "http://m3u.tvcluboficial.com/free/ReachBot/Kip/301.m3u8",
-  "ua": "",
-  "ref": ""
- },
- {
   "name": "Dragon Ball / Dragon Ball Z (América Latina)",
   "slug": "dragon-ball-dragon-ball-z-america-latina",
   "category": "anime",
   "logo": "https://cdn.textstudio.com/output/preset/preview/medium/0/6/0/4/406_4265b.png",
   "url": "https://183.giatvcdn.com/giatv/giatv-dball/dball/playlist.m3u8",
-  "ua": "",
-  "ref": ""
- },
- {
-  "name": "Dragon Ball GT",
-  "slug": "dragon-ball-gt",
-  "category": "anime",
-  "logo": "",
-  "url": "http://m3u.tvcluboficial.com/free/ReachBot/Kip/303.m3u8",
   "ua": "",
   "ref": ""
  },
@@ -11091,7 +9669,7 @@
   "name": "Dragon Ball Super",
   "slug": "dragon-ball-super",
   "category": "anime",
-  "logo": "",
+  "logo": "https://i.ibb.co/8Djdmdqn/Dragon-Ball-Super-TV.png",
   "url": "http://m3u.tvcluboficial.com/free/ReachBot/Kip/305.m3u8",
   "ua": "",
   "ref": ""
@@ -11106,38 +9684,11 @@
   "ref": ""
  },
  {
-  "name": "Dragon Ball Z",
-  "slug": "dragon-ball-z",
-  "category": "anime",
-  "logo": "",
-  "url": "http://m3u.tvcluboficial.com/free/ReachBot/Kip/307.m3u8",
-  "ua": "",
-  "ref": ""
- },
- {
   "name": "Dreiko TV",
   "slug": "dreiko-tv",
   "category": "anime",
   "logo": "https://raw.githubusercontent.com/CINECITY2023/cinecity/refs/heads/cinecity.net/logos/animacion/CHdreikotv.png",
   "url": "https://cloudvideo.servers10.com:8081/8020/tracks-v1a1/mono.m3u8",
-  "ua": "",
-  "ref": ""
- },
- {
-  "name": "Duelo Xiaolin",
-  "slug": "duelo-xiaolin",
-  "category": "anime",
-  "logo": "",
-  "url": "http://m3u.tvcluboficial.com/free/ReachBot/Kip/330.m3u8",
-  "ua": "",
-  "ref": ""
- },
- {
-  "name": "El Príncipe del Rap",
-  "slug": "el-principe-del-rap",
-  "category": "anime",
-  "logo": "",
-  "url": "http://m3u.tvcluboficial.com/free/ReachBot/Kip/357.m3u8",
   "ua": "",
   "ref": ""
  },
@@ -11286,15 +9837,6 @@
   "ref": ""
  },
  {
-  "name": "One Punch Man",
-  "slug": "one-punch-man",
-  "category": "anime",
-  "logo": "",
-  "url": "http://m3u.tvcluboficial.com/free/ReachBot/Kip/744.m3u8",
-  "ua": "",
-  "ref": ""
- },
- {
   "name": "Pluto TV Anime",
   "slug": "pluto-tv-anime",
   "category": "anime",
@@ -11340,47 +9882,11 @@
   "ref": ""
  },
  {
-  "name": "Ranma 1/2",
-  "slug": "ranma-1-2",
-  "category": "anime",
-  "logo": "",
-  "url": "http://m3u.tvcluboficial.com/free/ReachBot/Kip/782.m3u8",
-  "ua": "",
-  "ref": ""
- },
- {
-  "name": "Sakura Card Captor",
-  "slug": "sakura-card-captor",
-  "category": "anime",
-  "logo": "",
-  "url": "http://m3u.tvcluboficial.com/free/ReachBot/Kip/800.m3u8",
-  "ua": "",
-  "ref": ""
- },
- {
-  "name": "Samurai X",
-  "slug": "samurai-x",
-  "category": "anime",
-  "logo": "",
-  "url": "http://m3u.tvcluboficial.com/free/ReachBot/Kip/802.m3u8",
-  "ua": "",
-  "ref": ""
- },
- {
   "name": "South Park",
   "slug": "south-park",
   "category": "anime",
   "logo": "https://raw.githubusercontent.com/CINECITY2023/cinecity/refs/heads/cinecity.net/logos/animacion/CHsouthpark.png",
   "url": "https://jmp2.uk/plu-609ae5cd48d3200007b0a98e.m3u8",
-  "ua": "",
-  "ref": ""
- },
- {
-  "name": "Super Campeones",
-  "slug": "super-campeones",
-  "category": "anime",
-  "logo": "",
-  "url": "http://m3u.tvcluboficial.com/free/ReachBot/Kip/850.m3u8",
   "ua": "",
   "ref": ""
  },
@@ -11408,15 +9914,6 @@
   "category": "anime",
   "logo": "https://pbs.twimg.com/profile_images/2047461178071265280/Cls7Do2F.jpg",
   "url": "https://183.giatvcdn.com/giatv/giatv-TALTALTVANIMACION2/TALTALTVANIMACION2/playlist.m3u8",
-  "ua": "",
-  "ref": ""
- },
- {
-  "name": "TV Grupo Medios Mendoza Anime",
-  "slug": "tv-grupo-medios-mendoza-anime",
-  "category": "anime",
-  "logo": "",
-  "url": "https://183.giatvcdn.com/giatvplayout7/giatv-211565/playlist.m3u8",
   "ua": "",
   "ref": ""
  },
@@ -11570,15 +10067,6 @@
   "category": "musica",
   "logo": "https://images.pluto.tv/channels/6868152657543d1f8be4ece3/featuredImage_1751652185795.jpg",
   "url": "https://d1bl6tskrpq9ze.cloudfront.net/hls/master.m3u8?ads.xumo_channelId=99992075",
-  "ua": "",
-  "ref": ""
- },
- {
-  "name": "Conciertos por Stingray",
-  "slug": "conciertos-por-stingray",
-  "category": "musica",
-  "logo": "",
-  "url": "https://jmp2.uk/plu-5f85ca40eda1b10007b967cd.m3u8",
   "ua": "",
   "ref": ""
  },
@@ -11979,15 +10467,6 @@
   "ref": ""
  },
  {
-  "name": "MTV Catfish TV Show",
-  "slug": "mtv-catfish-tv-show",
-  "category": "musica",
-  "logo": "",
-  "url": "https://jmp2.uk/plu-5f1ab3c7778230000735cf41.m3u8",
-  "ua": "",
-  "ref": ""
- },
- {
   "name": "MTV Classic BR",
   "slug": "mtv-classic-br",
   "category": "musica",
@@ -12063,7 +10542,7 @@
   "name": "MTV Pluto TV LatAm",
   "slug": "mtv-pluto-tv-latam",
   "category": "musica",
-  "logo": "",
+  "logo": "https://images.pluto.tv/channels/5f1212fb81e85c00077ae9ef/colorLogoPNG_1759263027326.png",
   "url": "https://jmp2.uk/plu-5fab088b3279760007d4e4fd.m3u8",
   "ua": "",
   "ref": ""
@@ -12101,15 +10580,6 @@
   "category": "musica",
   "logo": "https://images.pluto.tv/channels/66a01e07d2d50d0008100d6a/colorLogoPNG.png",
   "url": "https://jmp2.uk/plu-66a01b52a4ee27000808ea36.m3u8",
-  "ua": "",
-  "ref": ""
- },
- {
-  "name": "MTV Rupaul's Drag Race Untucked",
-  "slug": "mtv-rupaul-s-drag-race-untucked",
-  "category": "musica",
-  "logo": "",
-  "url": "https://jmp2.uk/plu-64510d3ad3fdde00080951f2.m3u8",
   "ua": "",
   "ref": ""
  },
@@ -12375,15 +10845,6 @@
   "ref": ""
  },
  {
-  "name": "Retro Musica TV",
-  "slug": "retro-musica-tv",
-  "category": "musica",
-  "logo": "",
-  "url": "https://vdochile.com:3864/stream/play.m3u8",
-  "ua": "",
-  "ref": ""
- },
- {
   "name": "Retro Plus TV (Español) (Chile)",
   "slug": "retro-plus-tv-espanol-chile",
   "category": "musica",
@@ -12519,15 +10980,6 @@
   "ref": ""
  },
  {
-  "name": "Stingray Concerts",
-  "slug": "stingray-concerts",
-  "category": "musica",
-  "logo": "",
-  "url": "http://190.60.40.165:1010/play/a0ou/index.m3u8",
-  "ua": "",
-  "ref": ""
- },
- {
   "name": "Stingray Today's Latin Pop",
   "slug": "stingray-today-s-latin-pop",
   "category": "musica",
@@ -12582,29 +11034,11 @@
   "ref": ""
  },
  {
-  "name": "That's 80s",
-  "slug": "that-s-80s",
-  "category": "musica",
-  "logo": "",
-  "url": "https://samsunguk-lightning-now80s-samsunguk-n908q.amagi.tv/ts-eu-w1-n2/playlist/samsunguk-lightning-now80s-samsunguk/playlist.m3u8",
-  "ua": "",
-  "ref": ""
- },
- {
   "name": "Tierramia TV",
   "slug": "tierramia-tv",
   "category": "musica",
   "logo": "https://telechancho.github.io/tvlogos/TierramiaTV.jpg",
   "url": "http://stream-gtlc.telecentro.net.ar/hls/tierramiahls/main.m3u8",
-  "ua": "",
-  "ref": ""
- },
- {
-  "name": "TikTok Radio en Español",
-  "slug": "tiktok-radio-en-espanol",
-  "category": "musica",
-  "logo": "",
-  "url": "https://jmp2.uk/plu-63dac1b78795f300086d5ca6.m3u8",
   "ua": "",
   "ref": ""
  },
@@ -13062,7 +11496,7 @@
   "name": "BBC Series",
   "slug": "bbc-series",
   "category": "noticias",
-  "logo": "",
+  "logo": "https://i.imgur.com/HctHhLL.png",
   "url": "https://jmp2.uk/plu-60dafb9a0df1ba000758d37b.m3u8",
   "ua": "",
   "ref": ""
@@ -13278,7 +11712,7 @@
   "name": "CBS News",
   "slug": "cbs-news",
   "category": "noticias",
-  "logo": "",
+  "logo": "https://logo.m3uassets.com/cbsnews.png",
   "url": "https://jmp2.uk/plu-62310d5a5dc9550007c6f580.m3u8",
   "ua": "",
   "ref": ""
@@ -13352,15 +11786,6 @@
   "category": "noticias",
   "logo": "https://download.logo.wine/logo/CNN/CNN-Logo.wine.png",
   "url": "http://181.143.237.211:85/tsfile/live/1083_1.m3u8?key=txiptv&playlive=1&authid=0",
-  "ua": "",
-  "ref": ""
- },
- {
-  "name": "CNN Headlines International",
-  "slug": "cnn-headlines-international",
-  "category": "noticias",
-  "logo": "",
-  "url": "https://jmp2.uk/plu-66c45c0de7f5e80008b82005.m3u8",
   "ua": "",
   "ref": ""
  },
@@ -14346,15 +12771,6 @@
   "ref": ""
  },
  {
-  "name": "Discovery H&H",
-  "slug": "discovery-h-h",
-  "category": "documentales",
-  "logo": "",
-  "url": "http://m3u.tvcluboficial.com/free/ReachBot/Kip/254.m3u8",
-  "ua": "",
-  "ref": ""
- },
- {
   "name": "Discovery Home & Health HD",
   "slug": "discovery-home-health-hd",
   "category": "documentales",
@@ -14396,15 +12812,6 @@
   "category": "documentales",
   "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/35/InvestigationDiscoveryLogo2020.svg/960px-InvestigationDiscoveryLogo2020.svg.png",
   "url": "http://181.78.197.59:8000/play/a08a/index.m3u8",
-  "ua": "",
-  "ref": ""
- },
- {
-  "name": "Discovery SCI",
-  "slug": "discovery-sci",
-  "category": "documentales",
-  "logo": "",
-  "url": "http://m3u.tvcluboficial.com/free/ReachBot/Kip/267.m3u8",
   "ua": "",
   "ref": ""
  },
@@ -14697,15 +13104,6 @@
   "ref": ""
  },
  {
-  "name": "Love ThePlanet",
-  "slug": "love-theplanet",
-  "category": "documentales",
-  "logo": "",
-  "url": "http://190.211.172.154:8965/play/a01x/index.m3u8",
-  "ua": "",
-  "ref": ""
- },
- {
   "name": "Nat Geo",
   "slug": "nat-geo",
   "category": "documentales",
@@ -14823,15 +13221,6 @@
   "ref": ""
  },
  {
-  "name": "Tastemade Viajes",
-  "slug": "tastemade-viajes",
-  "category": "documentales",
-  "logo": "",
-  "url": "https://jmp2.uk/plu-68b88712e777774982269ce9.m3u8",
-  "ua": "",
-  "ref": ""
- },
- {
   "name": "TLC",
   "slug": "tlc",
   "category": "documentales",
@@ -14864,15 +13253,6 @@
   "category": "documentales",
   "logo": "https://i.imgur.com/zsGt5iH.png",
   "url": "https://fa20e8a40a8149a2b7e14b7ed1bd4432.mediatailor.us-east-1.amazonaws.com/v1/master/44f73ba4d03e9607dcd9bebdcb8494d86964f1d8/LG-es_TravelXP-1/playlist.m3u8",
-  "ua": "",
-  "ref": ""
- },
- {
-  "name": "Travelxp Spain",
-  "slug": "travelxp-spain",
-  "category": "documentales",
-  "logo": "",
-  "url": "https://travelxp-travelxp-5-eu.rakuten.wurl.tv/playlist.m3u8",
   "ua": "",
   "ref": ""
  },
@@ -15615,15 +13995,6 @@
   "ref": ""
  },
  {
-  "name": "Plenitude TV",
-  "slug": "plenitude-tv",
-  "category": "religion",
-  "logo": "",
-  "url": "https://strv.painelvox.top/plenitude/plenitude/playlist.m3u8",
-  "ua": "",
-  "ref": ""
- },
- {
   "name": "Poder de Dios TV",
   "slug": "poder-de-dios-tv",
   "category": "religion",
@@ -15683,15 +14054,6 @@
   "category": "religion",
   "logo": "https://i.imgur.com/mttSwgO.png",
   "url": "https://cdn.live.br1.jmvstream.com/w/LVW-8719/LVW8719_AcLVAxWy5J/playlist.m3u8",
-  "ua": "",
-  "ref": ""
- },
- {
-  "name": "Rede Seculo 21",
-  "slug": "rede-seculo-21",
-  "category": "religion",
-  "logo": "",
-  "url": "http://186.219.52.187/seculo21/index.m3u8",
   "ua": "",
   "ref": ""
  },
@@ -15773,24 +14135,6 @@
   "category": "religion",
   "logo": "https://i.ibb.co/bMmJLZ3y/taber-tv.png",
   "url": "https://5fc584f3f19c9.streamlock.net/tabertv/videotabertv/playlist.m3u8",
-  "ua": "",
-  "ref": ""
- },
- {
-  "name": "Taroteame",
-  "slug": "taroteame",
-  "category": "religion",
-  "logo": "",
-  "url": "https://5d2733224ac48.streamlock.net/taroteame/tarot_web/playlist.m3u8",
-  "ua": "",
-  "ref": ""
- },
- {
-  "name": "Tele Vida Network",
-  "slug": "tele-vida-network",
-  "category": "religion",
-  "logo": "",
-  "url": "https://5bf8041cb3fed.streamlock.net/Tevevida/Tevevida/.m3u8",
   "ua": "",
   "ref": ""
  },
@@ -16178,15 +14522,6 @@
   "category": "espana",
   "logo": "https://i.imgur.com/BTJvvBK.png",
   "url": "https://streaming005.gestec-video.com/hls/canal24.m3u8",
-  "ua": "",
-  "ref": ""
- },
- {
-  "name": "A3 Series",
-  "slug": "a3-series",
-  "category": "espana",
-  "logo": "",
-  "url": "http://m3u.tvcluboficial.com/free/ReachBot/Kip/17.m3u8",
   "ua": "",
   "ref": ""
  },
@@ -17294,15 +15629,6 @@
   "category": "espana",
   "logo": "https://raw.githubusercontent.com/luiski90/luiskitv/refs/heads/main/logos/StarTVE.png",
   "url": "https://rtvelivestream-rtveplayplus.rtve.es/rtvesec/int/star_main_576.m3u8",
-  "ua": "",
-  "ref": ""
- },
- {
-  "name": "StarTVE",
-  "slug": "startve",
-  "category": "espana",
-  "logo": "",
-  "url": "http://m3u.tvcluboficial.com/free/ReachBot/Kip/838.m3u8",
   "ua": "",
   "ref": ""
  },
@@ -19317,7 +17643,7 @@
   "name": "Todo Noticias (TN)",
   "slug": "todo-noticias-tn",
   "category": "argentina",
-  "logo": "",
+  "logo": "https://logo.m3uassets.com/todonoticias.png",
   "url": "http://m3u.tvcluboficial.com/free/ReachBot/Kip/1164.m3u8",
   "ua": "",
   "ref": ""
@@ -19512,15 +17838,6 @@
   "ref": ""
  },
  {
-  "name": "Red Chuquisaqueña",
-  "slug": "red-chuquisaquena",
-  "category": "bolivia",
-  "logo": "",
-  "url": "https://183.giatvcdn.com/ssh101/ssh101/bolivianews/playlist.m3u8",
-  "ua": "",
-  "ref": ""
- },
- {
   "name": "Red Uno HD LPZ",
   "slug": "red-uno-hd-lpz",
   "category": "bolivia",
@@ -19557,8 +17874,8 @@
   "ref": ""
  },
  {
-  "name": "TV [Opc.3]",
-  "slug": "tv-opc-3",
+  "name": "Bolivia TV [Opc.3]",
+  "slug": "bolivia-tv-opc-3",
   "category": "bolivia",
   "logo": "https://upload.wikimedia.org/wikipedia/commons/8/8a/BTV_logo_2026.png",
   "url": "http://190.181.61.93:8000/play/a001/index.m3u8",
@@ -19575,8 +17892,8 @@
   "ref": ""
  },
  {
-  "name": "TV SD [Opc.2]",
-  "slug": "tv-sd-opc-2",
+  "name": "Bolivia TV SD [Opc.2]",
+  "slug": "bolivia-tv-sd-opc-2",
   "category": "bolivia",
   "logo": "https://upload.wikimedia.org/wikipedia/commons/8/8a/BTV_logo_2026.png",
   "url": "http://200.59.191.177:8000/play/a0m4/index.m3u8?hls",
@@ -19980,8 +18297,8 @@
   "ref": ""
  },
  {
-  "name": "TV",
-  "slug": "tv",
+  "name": "TV Brasil",
+  "slug": "tv-brasil",
   "category": "brasil",
   "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/TvBrasil2023.png/320px-TvBrasil2023.png",
   "url": "https://tvbrasil-stream.ebc.com.br/index.m3u8",
@@ -22383,15 +20700,6 @@
   "ref": ""
  },
  {
-  "name": "AVI Panama",
-  "slug": "avi-panama",
-  "category": "costarica",
-  "logo": "",
-  "url": "http://181.78.121.15:8000/play/a00f/index.m3u8",
-  "ua": "",
-  "ref": ""
- },
- {
   "name": "Best Clásicos TV",
   "slug": "best-clasicos-tv",
   "category": "costarica",
@@ -22608,8 +20916,8 @@
   "ref": ""
  },
  {
-  "name": "Channel HD (Internacional)",
-  "slug": "channel-hd-internacional",
+  "name": "Costa Rica Channel HD (Internacional)",
+  "slug": "costa-rica-channel-hd-internacional",
   "category": "costarica",
   "logo": "https://i.imgur.com/N4pFVVF.png",
   "url": "https://video0.rogohosting.com:19360/8006/8006.m3u8",
@@ -22770,29 +21078,11 @@
   "ref": ""
  },
  {
-  "name": "OYE TV Panama",
-  "slug": "oye-tv-panama",
-  "category": "costarica",
-  "logo": "",
-  "url": "http://181.78.121.15:8000/play/a00l/index.m3u8",
-  "ua": "",
-  "ref": ""
- },
- {
   "name": "Planeta Creación",
   "slug": "planeta-creacion",
   "category": "costarica",
   "logo": "https://raw.githubusercontent.com/luiski90/luiskitv/refs/heads/main/logos/PlanetaCreacion.png",
   "url": "https://livecdnusa.enlace.plus/planetacreacion/master.m3u8",
-  "ua": "",
-  "ref": ""
- },
- {
-  "name": "Planeta Salvaje Panama",
-  "slug": "planeta-salvaje-panama",
-  "category": "costarica",
-  "logo": "",
-  "url": "http://181.78.121.15:8000/play/a00g/index.m3u8",
   "ua": "",
   "ref": ""
  },
@@ -23180,15 +21470,6 @@
   "category": "costarica",
   "logo": "https://raw.githubusercontent.com/luiski90/luiskitv/refs/heads/main/logos/VoiceOverRadioTV.png",
   "url": "https://tvservices.fullhd-streaming.com:3941/multi_web/play.m3u8",
-  "ua": "",
-  "ref": ""
- },
- {
-  "name": "ZTV Kids",
-  "slug": "ztv-kids",
-  "category": "costarica",
-  "logo": "",
-  "url": "http://181.78.121.15:8000/play/a00a/index.m3u8",
   "ua": "",
   "ref": ""
  },
@@ -24327,8 +22608,8 @@
   "ref": ""
  },
  {
-  "name": "TV HD (Nacional)",
-  "slug": "tv-hd-nacional",
+  "name": "Ecuador TV HD (Nacional)",
+  "slug": "ecuador-tv-hd-nacional",
   "category": "ecuador",
   "logo": "https://i.imgur.com/hj6EYwe.png",
   "url": "https://video-eu1.streamerr.co/hls/s64029a8fdf/live.m3u8",
@@ -25920,8 +24201,8 @@
   "ref": ""
  },
  {
-  "name": "TV HD",
-  "slug": "tv-hd",
+  "name": "Paraguay TV HD",
+  "slug": "paraguay-tv-hd",
   "category": "paraguay",
   "logo": "https://i.imgur.com/fkK7i8g.png",
   "url": "https://stream.paraguaytv.gov.py/memfs/bbe36fed-9b49-4d1d-adaa-4bd6d1b2e386.m3u8",
@@ -25929,8 +24210,8 @@
   "ref": ""
  },
  {
-  "name": "TV SD [Opc.2]",
-  "slug": "tv-sd-opc-2",
+  "name": "Paraguay TV SD [Opc.2]",
+  "slug": "paraguay-tv-sd-opc-2",
   "category": "paraguay",
   "logo": "https://i.imgur.com/fkK7i8g.png",
   "url": "http://45.170.130.224:8000/play/a02r/index.m3u8",
@@ -26352,15 +24633,6 @@
   "ref": ""
  },
  {
-  "name": "Lo Nuestro TV",
-  "slug": "lo-nuestro-tv",
-  "category": "peru",
-  "logo": "",
-  "url": "https://vivatv.juanjuiserver.com:3733/live/lonuestrotvlive.m3u8",
-  "ua": "",
-  "ref": ""
- },
- {
   "name": "Mega TV HD (Arequipa)",
   "slug": "mega-tv-hd-arequipa",
   "category": "peru",
@@ -26577,8 +24849,8 @@
   "ref": ""
  },
  {
-  "name": "TV",
-  "slug": "tv",
+  "name": "TV Perú",
+  "slug": "tv-peru",
   "category": "peru",
   "logo": "https://www.tvperu.gob.pe/sites/all/themes/stability/images/logo.png",
   "url": "http://190.93.224.42/TV-PERU/index.m3u8",
@@ -26951,15 +25223,6 @@
   "category": "venezuela",
   "logo": "https://raw.githubusercontent.com/luiski90/luiskitv/refs/heads/main/logos/Televen.png",
   "url": "http://38.134.250.110:8000/play/a02i/index.m3u8",
-  "ua": "",
-  "ref": ""
- },
- {
-  "name": "Televisora de Oriente TVO",
-  "slug": "televisora-de-oriente-tvo",
-  "category": "venezuela",
-  "logo": "",
-  "url": "https://cloud.fastchannel.es/manifiest/hls/prog9/tvo.m3u8",
   "ua": "",
   "ref": ""
  },

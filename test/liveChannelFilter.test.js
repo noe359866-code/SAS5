@@ -5,6 +5,8 @@ const assert = require('node:assert/strict');
 
 const {
   isBlockedChannelUrl,
+  sanitizeChannelLogo,
+  hasValidChannelLogo,
   isExpiredEvent,
   isEmptyEventSlot,
   staticBadChannelReason,
@@ -77,5 +79,52 @@ describe('liveChannelFilter: descarte de canales malos', () => {
     assert.equal(isValidHlsManifest('#EXTM3U\n#EXT-X-VERSION:6\n#EXT-X-MAP:URI="init.mp4"\n#EXT-X-ENDLIST\n'), false);
     assert.equal(isValidHlsManifest('#EXTM3U\n#EXT-X-ENDLIST\n'), false);
     assert.equal(isValidHlsManifest(''), false);
+  });
+
+  test('rechaza nombres anónimos, genéricos, vacíos o URLs y conserva marcas cortas reales', () => {
+    for (const bad of [
+      'tvclub 12345', 'TVCLUB 7', 'stream 4', 'channel 12', 'server 2', 'feed 3',
+      'sin nombre', 'No Name', 'Unnamed', 'Unknown', 'untitled', 'N/A', 'null', 'undefined',
+      'TV', 'TV HD', 'TV [Opc.3]', 'FM', 'HD', 'SDT', 'RADIO', 'LIVE', 'CANAL',
+    ]) {
+      assert.equal(badChannelReason({ name: bad, url: 'https://cdn.example/live.m3u8' }), 'nombre-generico', bad);
+    }
+    for (const urlName of ['https://cdn.example/a.m3u8', 'www.ejemplo.com', 'canal.m3u8', '192.168.1.10', '', '   ', '1234']) {
+      assert.equal(badChannelReason({ name: urlName, url: 'https://cdn.example/live.m3u8' }), 'nombre-invalido', urlName);
+    }
+    for (const ok of [
+      'TV Club Cine', 'FX', 'TN', 'DW', 'ID', 'H2', 'CW', 'A24', '24h', 'L1',
+      'Canal 2', 'Canal 5', 'Canal 10', 'TV 3', 'Extra HD', 'TV Perú', 'Bolivia TV HD', 'Açai TV',
+    ]) {
+      assert.equal(badChannelReason({ name: ok, url: 'https://cdn.example/live.m3u8' }), null, ok);
+    }
+  });
+
+  test('sanitizeChannelLogo y requireLogo validan imágenes HTTPS reales', () => {
+    assert.equal(sanitizeChannelLogo('https://img.example/a.png'), 'https://img.example/a.png');
+    assert.equal(sanitizeChannelLogo('hhttps://img.example/mi logo.png'), 'https://img.example/mi%20logo.png');
+    assert.equal(sanitizeChannelLogo('http://img.example/a.png'), '');
+    assert.equal(sanitizeChannelLogo('http://img.example/a.png', { httpsOnly: false }), 'http://img.example/a.png');
+    assert.equal(sanitizeChannelLogo('data:image/png;base64,AAAA'), '');
+    assert.equal(sanitizeChannelLogo('CAR: A&E'), '');
+    assert.equal(sanitizeChannelLogo('https://example.com/'), '');
+    assert.equal(sanitizeChannelLogo('https://localhost/logo.png'), '');
+    assert.equal(sanitizeChannelLogo('https://127.0.0.1/logo.png'), '');
+    assert.equal(sanitizeChannelLogo(`https://img.example/${'a'.repeat(1100)}.png`), '');
+    assert.equal(hasValidChannelLogo('https://img.example/ok.webp'), true);
+    assert.equal(hasValidChannelLogo(''), false);
+
+    assert.equal(
+      staticBadChannelReason({ name: 'Canal 10', url: 'https://cdn.example/10.m3u8', logo: '', requireLogo: true }),
+      'sin-imagen',
+    );
+    assert.equal(
+      staticBadChannelReason({ name: 'Canal 10', url: 'https://cdn.example/10.m3u8', logo: 'http://img.example/10.png', requireLogo: true }),
+      'sin-imagen',
+    );
+    assert.equal(
+      staticBadChannelReason({ name: 'Canal 10', url: 'https://cdn.example/10.m3u8', logo: 'https://img.example/10.png', requireLogo: true }),
+      null,
+    );
   });
 });

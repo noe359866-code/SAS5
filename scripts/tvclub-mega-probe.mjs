@@ -40,8 +40,19 @@ const OUT_JSON = 'lib/data/liveChannelsTvclubSeed.json';
 const OUT_MD = '.probe/tvclub-mega.md';
 
 const { cleanChannelName: cleanName } = require('../lib/liveChannelNames');
+const { ANONYMOUS_PANEL_RE, badChannelReason } = require('../lib/liveChannelFilter');
 const { thematicCategoryOf, countryLabelOf } = require('../lib/liveTopics');
 const { CHANNEL_LOGOS } = require('../lib/sportsChannels');
+const { enrichSeedWithLogos } = require('./live-logos.cjs');
+const probe = require('../lib/channelProbe');
+const health = require('../lib/channelHealth');
+const seedUtil = require('../lib/channelSeed');
+
+/** IDs imposibles: si el panel los devuelve vivos, está en modo wildcard/placa. */
+const WILDCARD_CANARY_IDS = [999991, 999997, 888883];
+const MAX_SENTINEL_HIT_RATIO = 0.25;
+const QUARANTINE_PATH = '.probe/channels-quarantine.json';
+const LEDGER_PATH = '.probe/channels-health.json';
 
 const slugOf = (name) => String(name || '')
   .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
@@ -201,8 +212,8 @@ function buildLogoIndex() {
   const exact = new Map();
   const loose = new Map();
   const add = (name, logo) => {
-    const cleanLogo = String(logo || '').trim();
-    if (!/^https?:\/\//i.test(cleanLogo)) return;
+    const cleanLogo = seedUtil.sanitizeLogo(logo, { httpsOnly: true });
+    if (!cleanLogo) return;
     const s = slugOf(name);
     if (s && !exact.has(s)) exact.set(s, cleanLogo);
     const k = normKey(name);
@@ -227,7 +238,8 @@ function buildLogoIndex() {
 }
 
 function findLogo(logoIndex, name, rawName, knownLogo) {
-  if (/^https?:\/\//i.test(String(knownLogo || ''))) return knownLogo;
+  const cleanKnown = seedUtil.sanitizeLogo(knownLogo, { httpsOnly: true });
+  if (cleanKnown) return cleanKnown;
   for (const candidate of [name, rawName]) {
     if (!candidate) continue;
     const s = slugOf(candidate);
@@ -238,18 +250,37 @@ function findLogo(logoIndex, name, rawName, knownLogo) {
   return '';
 }
 
-async function fetchRaw(url, { headers = {}, range = false, redirect = 'follow', timeoutMs = TIMEOUT } = {}) {
+async function fetchRaw(url, {
+  headers = {}, range = false, redirect = 'follow', timeoutMs = TIMEOUT, maxBytes = 32768,
+} = {}) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
   const t0 = Date.now();
   try {
     const h = { ...headers };
-    if (range) h.Range = 'bytes=0-2047';
+    if (range) h.Range = `bytes=0-${Math.max(255, Math.min(maxBytes, 2048) - 1)}`;
     const res = await fetch(url, { headers: h, redirect, signal: controller.signal });
-    const buf = Buffer.from(await res.arrayBuffer());
+    const limit = range ? Math.min(maxBytes, 2048) : maxBytes;
+    const chunks = [];
+    let total = 0;
+    if (res.body && typeof res.body.getReader === 'function') {
+      const reader = res.body.getReader();
+      try {
+        while (total < limit) {
+          const { done, value } = await reader.read();
+          if (done || !value) break;
+          chunks.push(Buffer.from(value));
+          total += value.byteLength;
+        }
+      } finally {
+        await reader.cancel().catch(() => {});
+      }
+    } else {
+      chunks.push(Buffer.from(await res.arrayBuffer()).subarray(0, limit));
+    }
     return {
       status: res.status,
-      buf,
+      buf: Buffer.concat(chunks).subarray(0, limit),
       ms: Date.now() - t0,
       contentType: res.headers.get('content-type') || '',
       cors: res.headers.get('access-control-allow-origin') || '',
@@ -351,23 +382,23 @@ async function probeId(id) {
     segRes = await fetchRaw(segUrl, { headers: { 'User-Agent': GENERIC_UA }, range: true });
   }
 
-  const ok = (segRes.status === 200 || segRes.status === 206) && segRes.buf.length >= 100;
-  if (!ok) {
+  const fmt = (segRes.status === 200 || segRes.status === 206)
+    ? probe.detectSegmentFormat(segRes.buf, { contentType: segRes.contentType })
+    : '';
+  if (!fmt) {
     return {
       state: 'broken',
       id,
       slug,
       edgeHost,
       segStatus: segRes.status,
-      segError: segRes.error || `bytes=${segRes.buf.length}`,
+      segError: segRes.error || `no-video(bytes=${segRes.buf.length})`,
       targetDuration,
       masterMs: master.ms,
     };
   }
 
-  const looksTs = segRes.buf[0] === 0x47;
-  const looksFmp4 = segRes.buf.slice(0, 12).includes('ftyp');
-  const segFormat = looksTs ? 'MPEG-TS' : (looksFmp4 ? 'fMP4' : 'otro');
+  const segFormat = fmt === 'ts' ? 'MPEG-TS' : (fmt === 'fmp4' ? 'fMP4' : fmt.toUpperCase());
 
   return {
     state: 'alive',
@@ -376,6 +407,7 @@ async function probeId(id) {
     edgeHost,
     segStatus: segRes.status,
     segFormat,
+    segHash: probe.segmentFingerprint(segRes.buf),
     targetDuration,
     masterMs: master.ms,
     segMs: segRes.ms,
@@ -430,6 +462,21 @@ async function runPool(ids, workerFn) {
     }
     say('');
 
+    // 1b. Canario anti-wildcard: probar IDs imposibles antes de barrer miles de URLs
+    const canaryRes = await Promise.all(WILDCARD_CANARY_IDS.map(probeId));
+    const canaryAlive = canaryRes.filter((r) => r.state === 'alive');
+    if (canaryAlive.length >= 2) {
+      say('## 2. Alerta: modo wildcard/placa detectado');
+      say('');
+      say(`- ⚠️ **${canaryAlive.length}/${WILDCARD_CANARY_IDS.length} IDs canario imposibles** (${canaryAlive.map((c) => c.id).join(', ')}) respondieron \`alive\` (edge: ${[...new Set(canaryAlive.map((c) => c.edgeHost))].join(', ')}; segHash: ${[...new Set(canaryAlive.map((c) => c.segHash))].join(', ')}).`);
+      say('- El panel está devolviendo un bucle/placa catch-all para cualquier ID (como una cuenta caducada).');
+      say('- Se cancela el barrido masivo y **se conserva intacta** `lib/data/liveChannelsTvclubSeed.json`.');
+      if (process.env.GITHUB_ACTIONS === 'true') {
+        console.log(`::warning::tvcluboficial responde wildcard en IDs imposibles (${canaryAlive.map((c) => c.id).join(',')}); semilla preservada`);
+      }
+      return;
+    }
+
     // 2. Barrido denso 1..DENSE_MAX + centinelas DENSE_MAX..SENTINEL_MAX
     const known = knownChannels();
     const logoIndex = buildLogoIndex();
@@ -444,16 +491,19 @@ async function runPool(ids, workerFn) {
     }
     const sentinelRes = await runPool(sentinelIds, probeId);
     const sentinelHits = sentinelRes.filter((r) => r.state !== 'dead');
+    const sentinelFlood = sentinelIds.length > 0 && (sentinelHits.length / sentinelIds.length) >= MAX_SENTINEL_HIT_RATIO;
 
-    // Si algún centinela > 3500 responde, expandimos ±EXPAND_RADIUS a su alrededor.
+    // Si algún centinela > 3500 responde (y NO es inundación wildcard), expandimos ±EXPAND_RADIUS.
     const extraSet = new Set();
     const scannedSet = new Set([...denseIds, ...sentinelIds]);
-    for (const hit of sentinelHits) {
-      for (let d = -EXPAND_RADIUS; d <= EXPAND_RADIUS; d += 1) {
-        const cand = hit.id + d;
-        if (cand > DENSE_MAX && cand <= SENTINEL_MAX && !scannedSet.has(cand)) {
-          extraSet.add(cand);
-          scannedSet.add(cand);
+    if (!sentinelFlood) {
+      for (const hit of sentinelHits) {
+        for (let d = -EXPAND_RADIUS; d <= EXPAND_RADIUS; d += 1) {
+          const cand = hit.id + d;
+          if (cand > DENSE_MAX && cand <= SENTINEL_MAX && !scannedSet.has(cand)) {
+            extraSet.add(cand);
+            scannedSet.add(cand);
+          }
         }
       }
     }
@@ -534,18 +584,32 @@ async function runPool(ids, workerFn) {
     const duplicates = [];
     let withKnownName = 0;
     let withSlugName = 0;
+    let skippedAnonymous = 0;
     let withLogo = 0;
     const usedKeys = new Map();
 
+    // Comprobar si los segmentos vivos son en realidad la misma placa repetida
+    const aliveVerdictMap = new Map(alive.map((a) => [
+      `${BASE}${PATH_PREFIX}${a.id}.m3u8`,
+      { verdict: 'alive', segHash: a.segHash || '', status: a.segStatus, ms: a.segMs, segFormat: a.segFormat },
+    ]));
+    const slateHosts = health.detectSlateHosts(aliveVerdictMap, { minUrls: 12, minShare: 0.8 });
+
     for (const item of alive) {
       const k = known.get(item.id);
-      const rawName = k ? k.name : (humanizeSlug(item.slug) || `tvclub ${item.id}`);
+      const slugName = humanizeSlug(item.slug);
+      // Nunca emitir entradas anónimas «tvclub <id>» sin nombre real ni slug interno.
+      if (!k && !slugName) { skippedAnonymous += 1; continue; }
+      const rawName = k ? k.name : slugName;
+      if (ANONYMOUS_PANEL_RE.test(rawName.trim())) { skippedAnonymous += 1; continue; }
       const topic = k?.topic || thematicCategoryOf(rawName, '');
       const country = inferCountry(rawName, item.slug, k?.country);
       const name = cleanName(rawName, country || topic);
-      const letters = (name.match(/[a-záéíóúñ]/gi) || []).length;
-      const alnum = (name.match(/[a-záéíóúñ0-9]/gi) || []).length;
-      if (!name || letters < 1 || alnum < 2) continue;
+      const url = `${BASE}${PATH_PREFIX}${item.id}.m3u8`;
+      if (!name || badChannelReason({ name, rawName, category: topic, url, unverified: false })) {
+        skippedAnonymous += 1;
+        continue;
+      }
 
       const key = `${country}|${slugOf(name)}`;
       if (usedKeys.has(key)) {
@@ -565,18 +629,44 @@ async function runPool(ids, workerFn) {
         topic,
         country,
         logo,
-        url: `${BASE}${PATH_PREFIX}${item.id}.m3u8`,
+        url,
       });
-      byCountry.set(country, (byCountry.get(country) || 0) + 1);
-      byTopic.set(topic, (byTopic.get(topic) || 0) + 1);
+    }
+
+    // Intenta completar logos faltantes con iptv-org/database y descarta entradas sin imagen HTTPS.
+    try {
+      await enrichSeedWithLogos(picked, []);
+    } catch { /* sin red a api.github.com: se usa el índice local */ }
+    const beforeLogoFilter = picked.length;
+    const validPicked = picked.filter((entry) => {
+      entry.logo = seedUtil.sanitizeLogo(entry.logo, { httpsOnly: true });
+      return !badChannelReason({
+        name: entry.name, rawName: entry.name, category: entry.topic, url: entry.url, logo: entry.logo, unverified: false, requireLogo: true,
+      });
+    });
+    const skippedNoLogo = beforeLogoFilter - validPicked.length;
+    picked.length = 0;
+    picked.push(...validPicked);
+    withLogo = picked.length;
+    for (const entry of picked) {
+      byCountry.set(entry.country, (byCountry.get(entry.country) || 0) + 1);
+      byTopic.set(entry.topic, (byTopic.get(entry.topic) || 0) + 1);
     }
 
     say('## 5. Catálogo resultante y cobertura');
     say('');
-    say(`- **Canales únicos válidos**: **${picked.length}** (duplicados colapsados: ${duplicates.length})`);
-    say(`- **Origen del nombre**: ${withKnownName} conocidos · ${withSlugName} por slug interno · ${picked.length - withKnownName - withSlugName} genéricos`);
+    say(`- **Canales únicos válidos**: **${picked.length}** (duplicados colapsados: ${duplicates.length} · anónimos/inválidos omitidos: ${skippedAnonymous} · sin imagen HTTPS omitidos: ${skippedNoLogo})`);
+    say(`- **Origen del nombre**: ${withKnownName} conocidos · ${withSlugName} por slug interno`);
     say(`- **Cobertura de logos**: **${withLogo}/${picked.length}** (${picked.length ? Math.round((withLogo / picked.length) * 100) : 0} %)`);
     say(`- **IDs vivos por encima del máximo previo (${prevMaxKnown})**: ${alive.filter((a) => a.id > prevMaxKnown).length}`);
+    if (sentinelFlood) {
+      say(`- ⚠️ **Inundación en centinelas**: ${sentinelHits.length}/${sentinelIds.length} respondieron; expansión bloqueada.`);
+    }
+    if (slateHosts.size) {
+      for (const [h, info] of slateHosts) {
+        say(`- ⚠️ **Placa/bucle detectado en ${h}**: ${info.topCount}/${info.alive} IDs comparten segHash \`${info.segHash}\`.`);
+      }
+    }
     say('');
 
     say('### Por país');
@@ -621,15 +711,45 @@ async function runPool(ids, workerFn) {
       say('');
     }
 
-    // Guarda contra caída total de red (umbral mínimo 80 canales vivos; sí permite descartar caídos)
+    // Guardas contra wildcard, placa repetida, crecimiento anómalo y caída de red
     let current = [];
     try { current = JSON.parse(fs.readFileSync(OUT_JSON, 'utf8')); } catch {}
+    const cleanCurrent = current
+      .map((e) => (e ? { ...e, logo: seedUtil.sanitizeLogo(e.logo, { httpsOnly: true }) } : null))
+      .filter((e) => e && !badChannelReason({
+        name: cleanName(e.name, e.country || e.topic), rawName: e.name, category: e.topic, url: e.url, logo: e.logo, unverified: false, requireLogo: true,
+      }));
     const floor = 80;
-    if (picked.length >= floor) {
-      fs.writeFileSync(OUT_JSON, JSON.stringify(picked, null, 1) + '\n');
-      say(`semilla tvclub escrita: ${current.length} -> ${picked.length}`);
-    } else {
+    if (sentinelFlood || slateHosts.size) {
+      say('semilla tvclub NO escrita: posible respuesta wildcard/placa en el panel');
+    } else if (picked.length < floor) {
       say(`semilla tvclub NO escrita: ${picked.length} < ${floor} (guarda contra caída de red)`);
+    } else {
+      const quarantinedUrls = seedUtil.loadQuarantineUrlSet(QUARANTINE_PATH);
+      const mergeRes = seedUtil.mergeSeedEntries(cleanCurrent, picked, {
+        preserveMissing: true,
+        preferIncoming: true,
+        quarantinedUrls,
+        allowRevive: true,
+      });
+      const guard = health.writeGuard({
+        before: cleanCurrent.length,
+        after: mergeRes.merged.length,
+        discarded: 0,
+        minFloor: floor,
+        maxDiscardPct: 100,
+        maxGrowthFactor: cleanCurrent.length >= 50 ? 4 : Infinity,
+      });
+      if (!guard.ok) {
+        say(`semilla tvclub NO escrita: ${guard.reason}`);
+      } else {
+        fs.writeFileSync(OUT_JSON, `${JSON.stringify(mergeRes.merged, null, 1)}\n`);
+        seedUtil.reviveFromHealth(mergeRes.revivedUrls, { ledgerPath: LEDGER_PATH, quarantinePath: QUARANTINE_PATH });
+        if (process.env.FRESH_VERDICTS_PATH) {
+          seedUtil.saveFreshVerdicts(process.env.FRESH_VERDICTS_PATH, aliveVerdictMap, { source: 'tvclub-mega' });
+        }
+        say(`semilla tvclub escrita (fusión incremental): ${current.length} -> ${mergeRes.merged.length} (+${mergeRes.added} nuevos · ${mergeRes.updated} verificados · ${mergeRes.preserved} preservados)`);
+      }
     }
   } catch (err) {
     say(`ERROR: ${err.message}`);

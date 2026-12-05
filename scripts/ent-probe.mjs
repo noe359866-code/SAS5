@@ -25,8 +25,14 @@ const require = createRequire(import.meta.url);
 const fs = require('node:fs');
 
 const { cleanChannelName } = require('../lib/liveChannelNames');
-const { badChannelReason, isValidHlsManifest } = require('../lib/liveChannelFilter');
+const { badChannelReason } = require('../lib/liveChannelFilter');
 const { thematicCategoryOf } = require('../lib/liveTopics');
+const { enrichSeedWithLogos, enrichSeedFromLocalLogos } = require('./live-logos.cjs');
+const probe = require('../lib/channelProbe');
+const seedUtil = require('../lib/channelSeed');
+
+const QUARANTINE_PATH = '.probe/channels-quarantine.json';
+const LEDGER_PATH = '.probe/channels-health.json';
 
 const GENERIC_UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
 const TIMEOUT_MS = 9_000;
@@ -204,12 +210,12 @@ const DISCOVERY_CANDIDATES = [
 /** Canales directos adicionales de entretenimiento y cine web asociados al bloque ENT. */
 const EXTRA_DIRECT_ENT = [
   { name: 'zén!th', topic: 'entretenimiento', logo: 'https://iptv.toonix.ink/channelLogos/Custom/Webchannel/ZEN1TH.png', url: 'https://live.azenagroup.com/zenith/index.m3u8' },
-  { name: 'MyTime Movie Network', topic: 'cine', logo: '', url: 'https://appletree-mytime-samsungmexico.amagi.tv/playlist720_p.m3u8' },
+  { name: 'MyTime Movie Network', topic: 'cine', logo: 'https://i.imgur.com/aiGQtzI.png', url: 'https://appletree-mytime-samsungmexico.amagi.tv/playlist720_p.m3u8' },
   { name: 'Orbit TV', topic: 'cine', logo: 'https://www.vivalivetv.com/public/files/shows/0/1/2405-640x360-FFFFFF.jpg', url: 'https://edge.essastream.com/orbittv/tracks-v1a1/mono.m3u8' },
   { name: 'Megacine TV', topic: 'cine', logo: '', url: 'https://cnn.hostlagarto.com/megacinetv/playlist.m3u8' },
   { name: 'Onda TV', topic: 'cine', logo: 'https://i.imgur.com/RUIyD9a.png', url: 'https://cnn.hostlagarto.com/ondatv/index.m3u8' },
-  { name: 'Xtrema Acción', topic: 'cine', logo: '', url: 'https://stmv6.voxtvhd.com.br/cineaccion/cineaccion/playlist.m3u8' },
-  { name: 'Xtrema Cartoons', topic: 'infantil', logo: '', url: 'https://stmv6.voxtvhd.com.br/xtremacartoons/xtremacartoons/playlist.m3u8' },
+  { name: 'Xtrema Acción', topic: 'cine', logo: 'https://i.imgur.com/z5NwizH.png', url: 'https://stmv6.voxtvhd.com.br/cineaccion/cineaccion/playlist.m3u8' },
+  { name: 'Xtrema Cartoons', topic: 'infantil', logo: 'https://i.imgur.com/X2d8y4e.png', url: 'https://stmv6.voxtvhd.com.br/xtremacartoons/xtremacartoons/playlist.m3u8' },
   { name: 'El Chavo TV', topic: 'entretenimiento', logo: '', url: 'https://live20.bozztv.com/giatvplayout7/giatv-211465/playlist.m3u8' },
 ];
 
@@ -217,10 +223,7 @@ const slugOf = (name) => String(name || '')
   .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
   .toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60);
 
-const sanitizeLogo = (raw) => {
-  const s = String(raw || '').trim().replace(/^hhttps:\/\//i, 'https://');
-  return /^https?:\/\//i.test(s) ? s : '';
-};
+const sanitizeLogo = (raw) => seedUtil.sanitizeLogo(raw, { httpsOnly: true });
 
 async function fetchHeadBytes(url, { headers = {}, maxBytes = 12288, timeoutMs = TIMEOUT_MS, useRange = true } = {}) {
   const controller = new AbortController();
@@ -267,86 +270,24 @@ async function fetchHeadBytes(url, { headers = {}, maxBytes = 12288, timeoutMs =
   }
 }
 
-function looksLikeVideoSegment(buf, { encrypted = false, contentType = '' } = {}) {
-  if (!buf || buf.length < 64) return false;
-  const headAscii = buf.subarray(0, 96).toString('utf8').trimStart();
-  if (/^(?:<!doctype\s+html|<html|<head|<body|<\?xml|\{"error")/i.test(headAscii)) return false;
-  if (buf[0] === 0x47) return true;
-  for (let i = 0; i + 188 < Math.min(buf.length, 376); i++) {
-    if (buf[i] === 0x47 && buf[i + 188] === 0x47) return true;
-  }
-  const boxWindow = buf.subarray(0, 32).toString('latin1');
-  if (boxWindow.includes('ftyp') || boxWindow.includes('styp') || boxWindow.includes('moof') || boxWindow.includes('sidx')) {
+const freshAliveVerdicts = new Map();
+
+/** Verifica cadena HLS completa reutilizando `lib/channelProbe.js` (con reintento en transitorios). */
+async function verifyWithRetry(url) {
+  const res = await probe.verifyHlsChain(url, {
+    timeoutMs: TIMEOUT_MS,
+    retries: 1,
+    retryBaseMs: 250,
+    confirmDelayMs: 0,
+  });
+  if (res.verdict === 'alive') {
+    freshAliveVerdicts.set(url, res);
     return true;
   }
-  if (headAscii.startsWith('ID3') || (buf[0] === 0xff && (buf[1] & 0xf0) === 0xf0)) return true;
-  if (encrypted && buf.length >= 128 && !/text\/html|application\/json/i.test(contentType)) return true;
   return false;
 }
 
-/** Verifica cadena HLS completa: maestra → variante → primer segmento con bytes reales. */
-async function verifyOnce(url) {
-  const master = await fetchHeadBytes(url, { maxBytes: 16384, useRange: false });
-  if ((master.status !== 200 && master.status !== 206) || !isValidHlsManifest(master.buf.toString('utf8'))) {
-    return { ok: false, status: master.status };
-  }
-  let mediaUrl = master.finalUrl || url;
-  let mediaText = master.buf.toString('utf8');
-  if (/#EXT-X-STREAM-INF/i.test(mediaText)) {
-    const lines = mediaText.split(/\r?\n/).map((l) => l.trim());
-    const infIdx = lines.findIndex((l) => /^#EXT-X-STREAM-INF/i.test(l));
-    let variantRef = '';
-    for (let j = infIdx + 1; j < lines.length; j++) {
-      if (!lines[j] || lines[j].startsWith('#')) continue;
-      variantRef = lines[j];
-      break;
-    }
-    if (!variantRef) return { ok: false, status: 200 };
-    let variantUrl;
-    try { variantUrl = new URL(variantRef, mediaUrl).toString(); } catch { return { ok: false, status: 200 }; }
-    const media = await fetchHeadBytes(variantUrl, { maxBytes: 16384, useRange: false });
-    if ((media.status !== 200 && media.status !== 206) || !isValidHlsManifest(media.buf.toString('utf8'))) {
-      return { ok: false, status: media.status };
-    }
-    mediaUrl = media.finalUrl || variantUrl;
-    mediaText = media.buf.toString('utf8');
-  }
-  const encrypted = /#EXT-X-KEY:[^\n]*METHOD=(?!NONE)/i.test(mediaText);
-  const mediaLines = mediaText.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
-  let segRef = mediaLines.find((l) => !l.startsWith('#')) || '';
-  if (!segRef) {
-    const mapMatch = /#EXT-X-MAP:[^\n]*URI="([^"]+)"/i.exec(mediaText);
-    if (mapMatch) segRef = mapMatch[1];
-  }
-  if (!segRef) return { ok: false, status: 200 };
-  let segUrl;
-  try { segUrl = new URL(segRef, mediaUrl).toString(); } catch { return { ok: false, status: 200 }; }
-  const seg = await fetchHeadBytes(segUrl, { maxBytes: 1024, useRange: true });
-  if ((seg.status === 200 || seg.status === 206) && looksLikeVideoSegment(seg.buf, { encrypted, contentType: seg.contentType })) {
-    return { ok: true };
-  }
-  return { ok: false, status: seg.status };
-}
-
-async function verifyWithRetry(url) {
-  const first = await verifyOnce(url);
-  if (first.ok || first.status === 404 || first.status === 410) return first.ok;
-  await new Promise((r) => setTimeout(r, 250));
-  return (await verifyOnce(url)).ok;
-}
-
-async function mapLimit(items, limit, fn) {
-  const results = new Array(items.length);
-  let next = 0;
-  const workers = Math.max(1, Math.min(limit, items.length || 1));
-  await Promise.all(Array.from({ length: workers }, async () => {
-    while (next < items.length) {
-      const i = next++;
-      results[i] = await fn(items[i], i);
-    }
-  }));
-  return results;
-}
+const mapLimit = probe.mapLimit;
 
 /** Busca una URL viva en un host dado probando `paths` y `ENTRY_FILES`. */
 async function findLiveOnHost(host, paths) {
@@ -359,26 +300,7 @@ async function findLiveOnHost(host, paths) {
   return '';
 }
 
-function parseM3U(text) {
-  const entries = [];
-  const lines = String(text || '').split(/\r?\n/);
-  for (let i = 0; i < lines.length; i++) {
-    const line = lines[i].trim();
-    if (!line.startsWith('#EXTINF')) continue;
-    const name = (line.split(',').pop() || '').trim();
-    const logo = sanitizeLogo((/tvg-logo="([^"]+)"/.exec(line) || [])[1] || '');
-    const group = (/group-title="([^"]+)"/.exec(line) || [])[1] || '';
-    let url = '';
-    for (let j = i + 1; j < Math.min(i + 5, lines.length); j++) {
-      const l = lines[j].trim();
-      if (!l || l.startsWith('#')) continue;
-      url = l;
-      break;
-    }
-    if (name && /^https?:\/\//i.test(url)) entries.push({ name, logo, group, url });
-  }
-  return entries;
-}
+const parseM3U = (text) => seedUtil.parseM3U(text, { httpsLogoOnly: true, stripLeadingDecor: false });
 
 async function discoverExtraFrom40MediaWeb() {
   const extraPaths = new Set();
@@ -509,6 +431,7 @@ async function discoverExtraFrom40MediaWeb() {
       for (const entry of parsed) {
         // Excluir URLs ya cubiertas por la red oficial 40media/Elektamedia
         if (/40mediagroup\.com|elektamedia\.com/i.test(entry.url)) continue;
+        if (seedUtil.isNonStreamPageUrl(entry.url)) continue;
         // Excluir radios puras y señales regionales locales; quedarnos con entretenimiento, cine, anime, retro, música, deportes
         if (/^radio$/i.test(entry.group)) continue;
         if (/^regional$/i.test(entry.group) && !/azenagroup/i.test(entry.url)) continue;
@@ -574,8 +497,50 @@ async function discoverExtraFrom40MediaWeb() {
     let current = [];
     try { current = JSON.parse(fs.readFileSync(OUT_JSON, 'utf8')); } catch {}
     if (rows.length >= 4) {
-      fs.writeFileSync(OUT_JSON, JSON.stringify(rows, null, 1) + '\n');
-      say(`semilla ENT escrita: ${current.length} -> ${rows.length} filas`);
+      // Conservar filas previas que no aparecieron en esta pasada (para que la
+      // poda decida con strikes y cuarentena en vez de perder señales por un microcorte).
+      const hasFallbackOnly = rows.every((r) => r.unverified);
+      if (hasFallbackOnly && current.length >= 4) {
+        say(`semilla ENT preservada (${current.length} filas) al no poder verificar desde CI`);
+      } else {
+        const quarantinedUrls = seedUtil.loadQuarantineUrlSet(QUARANTINE_PATH);
+        // ENT permite duplicados intencionales de fallback (dos nombres sobre el mismo espejo);
+        // deduplicamos por `slug|streamUrlKey` en vez de colapsar espejos con distinto nombre.
+        const presentPairs = new Set(rows.map((r) => `${r.slug}|${seedUtil.streamUrlKey(r.url)}`));
+        const revived = rows.filter((r) => quarantinedUrls.has(r.url) || quarantinedUrls.has(seedUtil.streamUrlKey(r.url))).map((r) => r.url);
+        const preserved = [];
+        for (const prev of current) {
+          if (!prev?.url) continue;
+          const pk = `${prev.slug}|${seedUtil.streamUrlKey(prev.url)}`;
+          if (presentPairs.has(pk)) continue;
+          const cleanPrevLogo = sanitizeLogo(prev.logo);
+          if (badChannelReason({ name: cleanChannelName(prev.name, 'ENT'), rawName: prev.name, category: prev.topic, url: prev.url, logo: cleanPrevLogo, unverified: false })) continue;
+          presentPairs.add(pk);
+          preserved.push({ ...prev, logo: cleanPrevLogo });
+        }
+        let merged = [...rows, ...preserved];
+        const extraSeeds = ['liveChannelsSeed.json', 'liveChannelsUnverifiedSeed.json', 'liveChannelsMegaSeed.json']
+          .map((f) => { try { return JSON.parse(fs.readFileSync(`lib/data/${f}`, 'utf8')); } catch { return []; } });
+        try {
+          await enrichSeedWithLogos(merged, current, null, { extraSeeds });
+        } catch {
+          enrichSeedFromLocalLogos(merged, [current, ...extraSeeds]);
+        }
+        const beforeLogo = merged.length;
+        merged = merged.filter((r) => {
+          r.logo = sanitizeLogo(r.logo);
+          return !badChannelReason({
+            name: r.name, rawName: r.name, category: r.topic, url: r.url, logo: r.logo, unverified: false, requireLogo: true,
+          });
+        });
+        const droppedNoLogo = beforeLogo - merged.length;
+        fs.writeFileSync(OUT_JSON, `${JSON.stringify(merged, null, 1)}\n`);
+        seedUtil.reviveFromHealth(revived, { ledgerPath: LEDGER_PATH, quarantinePath: QUARANTINE_PATH });
+        if (process.env.FRESH_VERDICTS_PATH && freshAliveVerdicts.size) {
+          seedUtil.saveFreshVerdicts(process.env.FRESH_VERDICTS_PATH, freshAliveVerdicts, { source: 'ent-probe' });
+        }
+        say(`semilla ENT escrita (fusión incremental): ${current.length} -> ${merged.length} (${rows.length} verificadas · ${preserved.length} preservadas · ${droppedNoLogo} sin imagen HTTPS omitidas)`);
+      }
     } else {
       say(`semilla ENT NO escrita: ${rows.length} < 4 (guarda)`);
     }

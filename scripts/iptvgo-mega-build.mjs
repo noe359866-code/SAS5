@@ -21,6 +21,9 @@
 import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
 const fs = require('node:fs');
+const seedUtil = require('../lib/channelSeed');
+
+const QUARANTINE_PATH = '.probe/channels-quarantine.json';
 
 const GENERIC_UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
 const TIMEOUT = 60_000;
@@ -122,6 +125,7 @@ const PANEL_TOPIC = [
 const { cleanChannelName: cleanName } = require('../lib/liveChannelNames');
 const { badChannelReason } = require('../lib/liveChannelFilter');
 const { thematicCategoryOf } = require('../lib/liveTopics');
+const { enrichSeedWithLogos, enrichSeedFromLocalLogos } = require('./live-logos.cjs');
 
 const BANNER = /[☆▁▂▄▅▆▇█▀]|={3,}|\|{3,}|-{4,}/;
 const isDecoration = (raw) => BANNER.test(String(raw || ''));
@@ -203,29 +207,57 @@ async function api(action = '') {
         slug: slugOf(name),
         topic,
         country,
-        logo: ch.stream_icon || '',
+        logo: seedUtil.sanitizeLogo(ch.stream_icon || '', { httpsOnly: true }),
         url,
+        unverified: true,
       });
-      byGroup.set(country, (byGroup.get(country) || 0) + 1);
     }
 
-    say(`filtrado: ${skippedAdult} adulto · ${skippedRegion} otras regiones · ${skippedJunk} decoración/basura`);
+    let current = [];
+    try { current = JSON.parse(fs.readFileSync(OUT_JSON, 'utf8')); } catch {}
+    const extraSeeds = ['liveChannelsSeed.json', 'liveChannelsEntSeed.json', 'liveChannelsUnverifiedSeed.json']
+      .map((f) => { try { return JSON.parse(fs.readFileSync(`lib/data/${f}`, 'utf8')); } catch { return []; } });
+    try {
+      await enrichSeedWithLogos(picked, current, null, { extraSeeds });
+    } catch {
+      enrichSeedFromLocalLogos(picked, [current, ...extraSeeds]);
+    }
+    const beforeLogo = picked.length;
+    const validPicked = picked.filter((entry) => {
+      entry.logo = seedUtil.sanitizeLogo(entry.logo, { httpsOnly: true });
+      return !badChannelReason({
+        name: entry.name, rawName: entry.name, category: entry.topic, url: entry.url, logo: entry.logo, unverified: true, requireLogo: true,
+      });
+    });
+    const skippedNoLogo = beforeLogo - validPicked.length;
+    for (const entry of validPicked) byGroup.set(entry.country, (byGroup.get(entry.country) || 0) + 1);
+
+    say(`filtrado: ${skippedAdult} adulto · ${skippedRegion} otras regiones · ${skippedJunk} decoración/basura · ${skippedNoLogo} sin imagen HTTPS`);
     say('');
     say('## Canales por grupo');
     say('');
     for (const [group, n] of [...byGroup].sort((a, b) => b[1] - a[1])) say(`- ${group}: ${n}`);
     say('');
-    say(`total: ${picked.length} canales`);
+    say(`total: ${validPicked.length} canales`);
 
-    // Guarda contra caída completa del panel (sí permite descartar miles de canales malos/vencidos)
-    let current = [];
-    try { current = JSON.parse(fs.readFileSync(OUT_JSON, 'utf8')); } catch {}
+    // Guarda contra caída completa del panel; conserva `playlistOk` y omite cuarentena.
+    const quarantinedUrls = seedUtil.loadQuarantineUrlSet(QUARANTINE_PATH);
+    const mergeRes = seedUtil.mergeSeedEntries(current, validPicked, {
+      preserveMissing: false,
+      preservePlaylistOk: true,
+      preferIncoming: true,
+      quarantinedUrls,
+      allowRevive: false,
+    });
+    const finalSeed = mergeRes.merged;
+    const keptOk = finalSeed.filter((e) => e.playlistOk).length;
+    say(`cuarentena omitida: ${mergeRes.skippedQuarantined} · playlistOk preservados: ${keptOk}`);
     const floor = 1000;
-    if (picked.length >= floor) {
-      fs.writeFileSync(OUT_JSON, JSON.stringify(picked, null, 1) + '\n');
-      say(`mega-semilla escrita: ${current.length} -> ${picked.length}`);
+    if (finalSeed.length >= floor) {
+      fs.writeFileSync(OUT_JSON, `${JSON.stringify(finalSeed, null, 1)}\n`);
+      say(`mega-semilla escrita: ${current.length} -> ${finalSeed.length}`);
     } else {
-      say(`mega-semilla NO escrita: ${picked.length} < ${floor} (guarda)`);
+      say(`mega-semilla NO escrita: ${finalSeed.length} < ${floor} (guarda)`);
     }
   } catch (err) {
     say(`ERROR: ${err.message}`);

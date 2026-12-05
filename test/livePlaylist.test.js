@@ -6,7 +6,8 @@ const fs = require('node:fs');
 
 const live = require('../lib/liveChannels');
 const { SPORTS_CHANNELS } = require('../lib/sportsChannels');
-const { buildM3U, playlistChannels, qualityTier, mergeInto } = require('../lib/livePlaylist');
+const { buildM3U, playlistChannels, playlistMeta, qualityTier, mergeInto } = require('../lib/livePlaylist');
+const { hasValidChannelLogo, staticBadChannelReason } = require('../lib/liveChannelFilter');
 
 describe('lista M3U del repo por países (listas/ramdonlatam-tv.m3u)', () => {
   test('buildM3U emite una entrada EXTINF por URL, con EXTVLCOPT si hay UA', () => {
@@ -35,10 +36,16 @@ describe('lista M3U del repo por países (listas/ramdonlatam-tv.m3u)', () => {
       `se perdieron demasiadas señales: ${urlsLista} < 60% de ${urlsSemillas}`);
     assert.ok(channels.length >= Math.floor(urlsSemillas * 0.45),
       `pocos canales: ${channels.length} de ${urlsSemillas} señales brutas`);
-    // Toda entrada trae grupo, nombre y al menos una URL http(s)
+    // Toda entrada trae grupo, nombre válido, logo HTTPS válido y al menos una URL http(s)
     for (const ch of channels) {
       assert.ok(ch.group, JSON.stringify(ch));
       assert.ok(ch.name && ch.slug, JSON.stringify(ch));
+      assert.equal(
+        staticBadChannelReason({ name: ch.name, category: ch.topic, url: ch.urls[0]?.url, logo: ch.logo, unverified: ch.unverified, requireLogo: true }),
+        null,
+        `canal inválido en playlistChannels: ${ch.group} | ${ch.name} | logo=${ch.logo}`,
+      );
+      assert.ok(hasValidChannelLogo(ch.logo, { httpsOnly: true }), `sin logo HTTPS válido: ${ch.group} | ${ch.name} | ${ch.logo}`);
       for (const u of ch.urls) assert.match(u.url, /^https?:\/\//, ch.name);
     }
   });
@@ -87,6 +94,20 @@ describe('lista M3U del repo por países (listas/ramdonlatam-tv.m3u)', () => {
     assert.equal(ch.unverified, false);
     assert.equal(qualityTier(ch), 0);
     assert.equal(ch.urls[1].seg, true);
+  });
+
+  test('mergeInto y playlistMeta sanean logos inválidos (http, base64, texto, espacios)', () => {
+    const merged = new Map();
+    mergeInto(merged, { name: 'Canal Test', url: 'https://a.example/1.m3u8', country: 'Nicaragua', logo: 'CAR: A&E' }, { unverified: false });
+    mergeInto(merged, { name: 'Canal Test', url: 'https://a.example/2.m3u8', country: 'Nicaragua', logo: 'http://inseguro.example/logo.png' }, { unverified: false });
+    mergeInto(merged, { name: 'Canal Test', url: 'https://a.example/3.m3u8', country: 'Nicaragua', logo: 'data:image/png;base64,AAAA' }, { unverified: false });
+    const ch = [...merged.values()][0];
+    assert.equal(ch.logo, '', 'descarta logos no-HTTPS o basura');
+    mergeInto(merged, { name: 'Canal Test', url: 'https://a.example/4.m3u8', country: 'Nicaragua', logo: 'https://img.example/mi logo.png' }, { unverified: false });
+    assert.equal(ch.logo, 'https://img.example/mi%20logo.png', 'acepta y codifica espacio en logo HTTPS');
+    const badMeta = playlistMeta({ id: 'rlch:m3u:ni:x', name: 'X', group: 'Nicaragua', logo: 'CAR: A&E' });
+    assert.equal(badMeta.logo, undefined);
+    assert.match(badMeta.poster, /\/assets\/logo\.png$/);
   });
 
   test('la lista del repo está al día con las semillas', () => {

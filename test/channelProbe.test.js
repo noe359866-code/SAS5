@@ -392,3 +392,123 @@ describe('channelProbe: freno por host', () => {
     assert.equal(gate.isOpen('b.example'), false);
   });
 });
+
+describe('channelProbe: mejoras de fiabilidad (variantes, ventana, Retry-After, challenge, segHash, redactUrl)', () => {
+  test('si el segmento de la variante 1 falla (404), rescata el canal probando la variante 2', async () => {
+    const mockFetch = async (url) => {
+      if (url.endsWith('/master.m3u8')) {
+        return new Response(MASTER(['v1.m3u8', 'v2.m3u8']), { status: 200 });
+      }
+      if (url.endsWith('/v1.m3u8')) return new Response(MEDIA('v1-dead.ts'), { status: 200 });
+      if (url.endsWith('/v1-dead.ts')) return new Response('gone', { status: 404 });
+      if (url.endsWith('/v2.m3u8')) return new Response(MEDIA('v2-ok.ts'), { status: 200 });
+      if (url.endsWith('/v2-ok.ts')) return new Response(TS_SEGMENT, { status: 206 });
+      return new Response('', { status: 404 });
+    };
+    const r = await probe.verifyHlsChain('https://cdn.example/master.m3u8', {
+      fetchImpl: mockFetch, sleepImpl: async () => {}, confirmDelayMs: 0, retries: 0,
+    });
+    assert.equal(r.verdict, 'alive');
+    assert.equal(r.segFormat, 'ts');
+    assert.match(r.segHash, /^[0-9a-f]{16}$/);
+    assert.equal(r.variants, 2);
+  });
+
+  test('en directo con ventana deslizante, si el primer segmento da 404 prueba el último', async () => {
+    const mockFetch = async (url) => {
+      if (url.endsWith('/live.m3u8')) {
+        return new Response('#EXTM3U\n#EXTINF:6,\nold.ts\n#EXTINF:6,\nmid.ts\n#EXTINF:6,\nfresh.ts\n', { status: 200 });
+      }
+      if (url.endsWith('/old.ts')) return new Response('', { status: 404 });
+      if (url.endsWith('/fresh.ts')) return new Response(TS_SEGMENT, { status: 206 });
+      return new Response('', { status: 404 });
+    };
+    const r = await probe.verifyHlsChain('https://cdn.example/live.m3u8', {
+      fetchImpl: mockFetch, sleepImpl: async () => {}, confirmDelayMs: 0, retries: 0,
+    });
+    assert.equal(r.verdict, 'alive');
+    assert.equal(r.segUrl, 'https://cdn.example/fresh.ts');
+  });
+
+  test('cf-mitigated: challenge en variante o segmento devuelve unknown (nunca dead)', async () => {
+    const cfVariant = async (url) => {
+      if (url.endsWith('/m.m3u8')) return new Response(MASTER(['v.m3u8']), { status: 200 });
+      return new Response('blocked', { status: 200, headers: { 'cf-mitigated': 'challenge' } });
+    };
+    const rv = await probe.verifyHlsChain('https://cdn.example/m.m3u8', {
+      fetchImpl: cfVariant, sleepImpl: async () => {}, confirmDelayMs: 0, retries: 0,
+    });
+    assert.equal(rv.verdict, 'unknown');
+    assert.equal(rv.reason, 'variante-bloqueo-html');
+
+    const cfSeg = async (url) => {
+      if (url.endsWith('/m.m3u8')) return new Response(MEDIA('s.ts'), { status: 200 });
+      return new Response('<html>Just a moment... Cloudflare</html>', {
+        status: 200, headers: { 'content-type': 'text/html' },
+      });
+    };
+    const rs = await probe.verifyHlsChain('https://cdn.example/m.m3u8', {
+      fetchImpl: cfSeg, sleepImpl: async () => {}, confirmDelayMs: 0, retries: 0,
+    });
+    assert.equal(rs.verdict, 'unknown');
+    assert.equal(rs.reason, 'segmento-bloqueo-html');
+  });
+
+  test('parseRetryAfterMs y reintento respetando Retry-After (acotado)', async () => {
+    assert.equal(probe.parseRetryAfterMs('2'), 2000);
+    assert.equal(probe.parseRetryAfterMs('999'), probe.MAX_RETRY_AFTER_MS);
+    const future = new Date(Date.now() + 1500).toUTCString();
+    const ms = probe.parseRetryAfterMs(future, Date.now());
+    assert.ok(ms >= 0 && ms <= 3000);
+
+    const slept = [];
+    let calls = 0;
+    const mockFetch = async () => {
+      calls += 1;
+      if (calls === 1) return new Response('slow', { status: 429, headers: { 'retry-after': '1' } });
+      return new Response(MEDIA('ok.ts'), { status: 200 });
+    };
+    const r = await probe.verifyPlaylist('https://cdn.example/p.m3u8', {
+      fetchImpl: mockFetch,
+      sleepImpl: async (d) => { slept.push(d); },
+      retries: 1,
+      confirmDelayMs: 0,
+    });
+    assert.equal(r.verdict, 'alive');
+    assert.deepEqual(slept, [1000]);
+  });
+
+  test('verifyPlaylist soporta confirm: true incluso con confirmDelayMs: 0', async () => {
+    let calls = 0;
+    const mockFetch = async () => {
+      calls += 1;
+      return calls === 1 ? new Response('', { status: 404 }) : new Response(MEDIA('ok.ts'), { status: 200 });
+    };
+    const r = await probe.verifyPlaylist('https://cdn.example/p.m3u8', {
+      fetchImpl: mockFetch, sleepImpl: async () => {}, retries: 0, confirm: true, confirmDelayMs: 0,
+    });
+    assert.equal(calls, 2);
+    assert.equal(r.verdict, 'unknown');
+    assert.match(r.reason, /confirmacion-discrepante/);
+  });
+
+  test('redactUrl conserva el puerto y enmascara credenciales /live/ y /free/', () => {
+    assert.equal(
+      probe.redactUrl('http://user:pass@181.78.211.244:8005/free/ReachBot/Kip/5.m3u8?token=secret'),
+      '181.78.211.244:8005/free/<cred>/5.m3u8?…',
+    );
+    assert.equal(
+      probe.redactUrl('http://iptvgo.cc/live/Alice/Secret/99.m3u8'),
+      'iptvgo.cc/live/<cred>/99.m3u8',
+    );
+  });
+
+  test('looksLikeDirectMpegTs exige zancada 188 estricta y rechaza HTML/HLS', () => {
+    const ts = Buffer.alloc(188 * 3 + 16, 0x22);
+    ts[0] = 0x47; ts[188] = 0x47; ts[376] = 0x47;
+    assert.equal(probe.looksLikeDirectMpegTs(ts, 'application/octet-stream'), true);
+    assert.equal(probe.looksLikeDirectMpegTs(Buffer.from('<html>' + 'x'.repeat(500)), 'text/html'), false);
+    assert.equal(probe.looksLikeDirectMpegTs(Buffer.alloc(400, 0x47), 'text/plain'), false);
+  });
+});
+

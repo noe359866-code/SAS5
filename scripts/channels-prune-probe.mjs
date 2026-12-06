@@ -49,6 +49,7 @@
 import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
 const fs = require('node:fs');
+const { writeFileAtomicSync, writeJsonAtomicSync } = require('../lib/atomicFile');
 
 const { cleanChannelName } = require('../lib/liveChannelNames');
 const { badChannelReason } = require('../lib/liveChannelFilter');
@@ -184,16 +185,27 @@ function parseArgs(argv) {
 }
 
 function readJsonSafe(filePath) {
+  let text;
   try {
-    const parsed = JSON.parse(fs.readFileSync(filePath, 'utf8'));
-    return Array.isArray(parsed) ? parsed : [];
-  } catch {
-    return [];
+    text = fs.readFileSync(filePath, 'utf8');
+  } catch (err) {
+    if (err.code === 'ENOENT') return [];
+    throw new Error(`No se pudo leer la semilla ${filePath}: ${err.message}`);
   }
+  let parsed;
+  try {
+    parsed = JSON.parse(text);
+  } catch (err) {
+    throw new Error(`Semilla JSON inválida en ${filePath}: ${err.message}`);
+  }
+  if (!Array.isArray(parsed)) {
+    throw new Error(`Semilla inválida en ${filePath}: se esperaba un arreglo JSON.`);
+  }
+  return parsed;
 }
 
 function writeJson(filePath, value) {
-  fs.writeFileSync(filePath, `${JSON.stringify(value, null, 1)}\n`);
+  writeJsonAtomicSync(filePath, value);
 }
 
 const VERDICT_RANK = { alive: 3, dead: 2, unknown: 1 };
@@ -588,10 +600,13 @@ async function processDirectSeeds(ctx) {
       if (ref) next.ref = ref;
       return next;
     });
+    const totalRemoved = Math.max(0, seed.items.length - enriched.length);
     const guard = health.writeGuard({
       before: seed.items.length,
       after: enriched.length,
-      discarded: stats.dead,
+      // La guarda cubre también las bajas estáticas (nombre, URL o logo), no
+      // solo las señales que acumularon strikes de muerte.
+      discarded: totalRemoved,
       minFloor: seed.minFloor,
       maxDiscardPct: opts.maxDiscardPct,
     });
@@ -871,10 +886,12 @@ async function processIptvgoSeeds(ctx) {
     });
     stats.static = prepared.staticCount;
     const marked = kept.map(mark);
+    const totalRemoved = Math.max(0, before.length - marked.length);
     const guard = health.writeGuard({
       before: before.length,
       after: marked.length,
-      discarded: stats.dead,
+      // Incluye elementos filtrados por metadatos/logo y canales muertos.
+      discarded: totalRemoved,
       minFloor,
       maxDiscardPct: opts.maxDiscardPct,
     });
@@ -1193,16 +1210,28 @@ por comas), CHANNELS_PRUNE_SPORTS_FALLBACKS=0 (no añadir las URL de respaldo).`
   const t0 = Date.now();
   const now = t0;
   // El libro mayor y la cuarentena viven en `.probe/`: se crea antes de nada
-  // para que un checkout limpio no falle al guardar el estado.
+  // para que un checkout limpio no falle al guardar el estado. Si un archivo
+  // existe pero está corrupto, se detiene en lugar de olvidar strikes o
+  // restauraciones anteriores de forma silenciosa.
   fs.mkdirSync('.probe', { recursive: true });
+  let ledger;
+  let quarantine;
+  try {
+    ledger = health.loadLedger(LEDGER_PATH, now, { strict: true });
+    quarantine = health.loadQuarantine(QUARANTINE_PATH, now, { strict: true });
+  } catch (err) {
+    console.error(`ERROR: ${err.message}`);
+    process.exitCode = 1;
+    return;
+  }
   const ctx = {
     opts,
     t0,
     now,
     deadline: t0 + opts.budgetMs,
     policy: { ...health.DEFAULT_POLICY, strikesHard: opts.strikesHard, strikesSoft: opts.strikesSoft },
-    ledger: health.loadLedger(LEDGER_PATH, now),
-    quarantine: health.loadQuarantine(QUARANTINE_PATH, now),
+    ledger,
+    quarantine,
     gate: new probe.HostGate({ maxPerHost: opts.perHost, circuitMinProbes: 12 }),
   };
 
@@ -1231,8 +1260,8 @@ por comas), CHANNELS_PRUNE_SPORTS_FALLBACKS=0 (no añadir las URL de respaldo).`
 
   const report = buildReport(ctx, results);
   fs.mkdirSync('.probe', { recursive: true });
-  fs.writeFileSync(OUT_MD, report.markdown);
-  fs.writeFileSync(OUT_JSON, `${JSON.stringify(report.json, null, 1)}\n`);
+  writeFileAtomicSync(OUT_MD, report.markdown);
+  writeJsonAtomicSync(OUT_JSON, report.json);
   process.stdout.write(report.markdown);
 
   if (report.warnings.length && process.env.GITHUB_ACTIONS === 'true') {

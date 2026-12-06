@@ -224,12 +224,14 @@ describe('channelHealth: libro mayor y cuarentena en disco', () => {
     assert.equal(ledger.urls[URL_A].strikes, 1);
   });
 
-  test('un libro mayor corrupto no rompe nada: se empieza de cero (sin descartes)', () => {
+  test('un libro mayor corrupto en modo compatible se inicia de cero, pero el verificador puede fallar en modo estricto', () => {
     const dir = tmp();
     const file = path.join(dir, 'health.json');
     fs.writeFileSync(file, '{esto no es json');
     assert.deepEqual(health.loadLedger(file).urls, {});
     assert.deepEqual(health.loadLedger(path.join(dir, 'no-existe.json')).urls, {});
+    assert.throws(() => health.loadLedger(file, Date.now(), { strict: true }), /No se pudo leer el libro mayor/);
+    assert.deepEqual(health.loadLedger(path.join(dir, 'no-existe.json'), Date.now(), { strict: true }).urls, {});
   });
 
   test('la cuarentena deduplica por semilla+URL y se puede vaciar', () => {

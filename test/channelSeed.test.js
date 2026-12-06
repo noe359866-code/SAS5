@@ -9,6 +9,24 @@ const path = require('node:path');
 const seedUtil = require('../lib/channelSeed');
 const { COUNTRY_BY_CATEGORY, buildIndexes, pickLogo } = require('../scripts/live-logos.cjs');
 
+describe('channelSeed: lectura segura de semillas', () => {
+  test('lee arreglos JSON, permite rutas ausentes y rechaza archivos corruptos o con otro formato', () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'rl-seed-read-'));
+    try {
+      const file = path.join(dir, 'seed.json');
+      assert.deepEqual(seedUtil.readJsonArrayFile(file), []);
+      fs.writeFileSync(file, '[{"name":"Canal"}]');
+      assert.deepEqual(seedUtil.readJsonArrayFile(file), [{ name: 'Canal' }]);
+      fs.writeFileSync(file, '{roto');
+      assert.throws(() => seedUtil.readJsonArrayFile(file), /JSON inválido/);
+      fs.writeFileSync(file, '{"items":[]}');
+      assert.throws(() => seedUtil.readJsonArrayFile(file), /se esperaba un arreglo/);
+    } finally {
+      fs.rmSync(dir, { recursive: true, force: true });
+    }
+  });
+});
+
 describe('channelSeed: parseM3U', () => {
   test('conserva comas dentro del nombre y de atributos entrecomillados', () => {
     const m3u = [

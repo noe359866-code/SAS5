@@ -20,7 +20,9 @@
 import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
 const fs = require('node:fs');
+const { writeFileAtomicSync, writeJsonAtomicSync } = require('../lib/atomicFile');
 const seedUtil = require('../lib/channelSeed');
+const health = require('../lib/channelHealth');
 
 const QUARANTINE_PATH = '.probe/channels-quarantine.json';
 const SEED_PATH = 'lib/data/liveChannelsUnverifiedSeed.json';
@@ -71,6 +73,30 @@ const slugOf = (name) => String(name || '')
   .normalize('NFD').replace(/[̀-ͯ]/g, '')
   .toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60);
 
+function readExistingSeed() {
+  let text;
+  try { text = fs.readFileSync(SEED_PATH, 'utf8'); } catch (err) {
+    if (err.code === 'ENOENT') return [];
+    throw err;
+  }
+  let parsed;
+  try { parsed = JSON.parse(text); } catch (err) {
+    throw new Error(`Semilla existente inválida en ${SEED_PATH}: ${err.message}`);
+  }
+  if (!Array.isArray(parsed)) throw new Error(`Semilla inválida en ${SEED_PATH}: se esperaba un arreglo JSON.`);
+  return parsed;
+}
+
+function regenerationMaxDropPct() {
+  const raw = process.env.CHANNELS_REGEN_MAX_DISCARD_PCT;
+  if (raw === undefined || raw === '') return 50;
+  const value = Number(raw);
+  if (!Number.isFinite(value) || value < 0 || value > 100) {
+    throw new Error('CHANNELS_REGEN_MAX_DISCARD_PCT debe estar entre 0 y 100.');
+  }
+  return value;
+}
+
 // Limpieza compartida con el addon (lib/liveChannelNames.js): letras
 // pequeñas del panel, prefijos de sección/país/operador, MAYÚSCULAS fijas.
 const { cleanChannelName: cleanName } = require('../lib/liveChannelNames');
@@ -120,7 +146,7 @@ async function api(action = '') {
     dump.push(`| ${name} | ${countByCat.get(id) || 0} | ${CATEGORY_INCLUDE.test(name) ? 'SÍ' : 'no'} |`);
   }
   fs.mkdirSync('.probe', { recursive: true });
-  fs.writeFileSync('.probe/iptvgo-categories.md', dump.join('\n') + '\n');
+  writeFileAtomicSync('.probe/iptvgo-categories.md', `${dump.join('\n')}\n`);
 
   // Filtro + mapeo + limpieza
   const picked = [];
@@ -163,10 +189,9 @@ async function api(action = '') {
     });
   }
 
-  let prev = [];
-  try { prev = JSON.parse(fs.readFileSync(SEED_PATH, 'utf8')); } catch {}
+  const prev = readExistingSeed();
   const extraSeeds = ['liveChannelsSeed.json', 'liveChannelsEntSeed.json', 'liveChannelsMegaSeed.json']
-    .map((f) => { try { return JSON.parse(fs.readFileSync(`lib/data/${f}`, 'utf8')); } catch { return []; } });
+    .map((f) => seedUtil.readJsonArrayFile(`lib/data/${f}`));
   try {
     await enrichSeedWithLogos(picked, prev, null, { extraSeeds });
   } catch {
@@ -210,20 +235,36 @@ async function api(action = '') {
   const finalSeed = mergeRes.merged;
   const keptOk = finalSeed.filter((e) => e.playlistOk).length;
   say(`cuarentena omitida: ${mergeRes.skippedQuarantined} · playlistOk preservados: ${keptOk}`);
-  fs.writeFileSync('.probe/iptvgo-channels.json', `${JSON.stringify(finalSeed, null, 1)}\n`);
+  writeJsonAtomicSync('.probe/iptvgo-channels.json', finalSeed);
   console.log(`\n.probe/iptvgo-channels.json (${finalSeed.length} canales sin verificar)`);
-  if (finalSeed.length >= 200) {
-    fs.writeFileSync(SEED_PATH, `${JSON.stringify(finalSeed, null, 1)}\n`);
+  const guard = health.writeGuard({
+    before: prev.length,
+    after: finalSeed.length,
+    discarded: Math.max(0, prev.length - finalSeed.length),
+    minFloor: 200,
+    maxDiscardPct: regenerationMaxDropPct(),
+    maxGrowthFactor: prev.length >= 100 ? 4 : Infinity,
+  });
+  if (guard.ok) {
+    writeJsonAtomicSync(SEED_PATH, finalSeed);
     console.log(`${SEED_PATH} actualizada (${prev.length} → ${finalSeed.length} canales · ${keptOk} playlistOk preservados · ${mergeRes.skippedQuarantined} en cuarentena omitidos)`);
+  } else {
+    say(`semilla iptvgo NO escrita: ${guard.reason} (conservada la semilla previa)`);
   }
  } catch (err) {
   say(`\nERROR: ${err && err.message}`);
-  // Nunca romper el workflow: sin semilla nueva, se conserva la anterior
+  // Ante un error de fuente, se conserva la semilla previa y se publica una
+  // copia diagnóstica intacta para que el resto del workflow pueda continuar.
   fs.mkdirSync('.probe', { recursive: true });
-  try { fs.copyFileSync('lib/data/liveChannelsUnverifiedSeed.json', '.probe/iptvgo-channels.json'); } catch { fs.writeFileSync('.probe/iptvgo-channels.json', '[]\n'); }
+  try {
+    writeFileAtomicSync('.probe/iptvgo-channels.json', fs.readFileSync(SEED_PATH));
+  } catch {
+    writeFileAtomicSync('.probe/iptvgo-channels.json', '[]\n');
+  }
+  process.exitCode = 1;
  } finally {
   fs.mkdirSync('.probe', { recursive: true });
-  fs.writeFileSync('.probe/iptvgo-seed.md', out.join('\n') + '\n');
+  writeFileAtomicSync('.probe/iptvgo-seed.md', `${out.join('\n')}\n`);
   console.log('\n.probe/iptvgo-seed.md');
  }
 })();

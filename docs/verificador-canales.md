@@ -88,13 +88,35 @@ Descartar es irreversible, así que exige acumular evidencia:
    aplica ningún strike.
 5. **Guardas por semilla.** Si el descarte supera el 20 % de la semilla, o la
    semilla quedaría por debajo de su piso, **no se escribe** y el informe lo
-   dice.
+   dice. El porcentaje incluye tanto las muertes como las bajas de filtros
+   estáticos (nombre, URL, placeholder o logo); una limpieza de metadatos no
+   puede saltarse la guarda.
 6. **Deportes: nada vivo, nada escrito.** Si ninguna candidata de deportes
    respondió, la semilla se queda como estaba en vez de quedar toda marcada
    «sin verificar».
 
 Sin libro mayor no hay descartes: los strikes no llegan a acumularse. Es un
-fallo seguro por diseño.
+fallo seguro por diseño. Si el archivo existe pero su JSON está corrupto o no
+es un arreglo/objeto del tipo esperado, el verificador se detiene y conserva
+las semillas: ya no interpreta una lectura fallida como una semilla vacía. Las
+semillas, el libro mayor, la cuarentena y los informes se reemplazan mediante
+escritura atómica.
+
+La regeneración de la M3U valida la estructura antes de publicar y evita
+reescribirla si solo cambió la fecha. También bloquea una caída superior al
+50 % o un crecimiento superior a 4× frente a la lista previa; los umbrales se
+pueden ajustar con `--max-drop-pct`, `--max-growth-factor` o, para un cambio
+intencional, `--allow-large-change`. `node scripts/m3u-export.mjs --check`
+comprueba que el archivo versionado esté sincronizado con las semillas. Para
+importar una lista externa se usa la Action independiente **«Importar lista
+M3U de canales»**: así una importación no queda acoplada a la tanda completa de
+sondas. La Action exige al menos un canal nuevo aprobado, publica un informe
+de conteos, valida la M3U regenerada y solo publica después de las pruebas
+específicas de importación y playlist. Los constructores de `iptvgo.cc` usan
+además una guarda de reducción de semillas
+(40 % para mega y 50 % para la semilla regional, configurable con
+`CHANNELS_REGEN_MAX_DISCARD_PCT`); si se dispara, dejan intacta la versión
+previa y el informe explica el motivo.
 
 ## Qué se conserva siempre
 
@@ -136,7 +158,7 @@ tanto `--flag=valor` como `--flag valor`.
 - **Alta manual o por lotes M3U**:
   ```sh
   npm run channels:add -- --name="Canal 10" --url="https://host/live.m3u8" --logo="https://img/c10.png" --category=nicaragua --export
-  npm run channels:add -- --m3u=mi-lista.m3u --default-category=nicaragua --enrich-logos --export
+  npm run channels:add -- --m3u=mi-lista.m3u --default-category=nicaragua --enrich-logos --require-add --export
   npm run channels:add -- --m3u=https://ejemplo.com/lista.m3u --dry-run
   ```
   Exige nombre válido (no vacío, no genérico como `TV`/`FM`/`Sin nombre`/`tvclub N`
@@ -150,8 +172,8 @@ tanto `--flag=valor` como `--flag valor`.
   (`twitch.tv`, `dailymotion.com`, `youtube.com`…), promociona rutas
   `/play/<id>` a `/play/<id>/index.m3u8`, verifica con `lib/channelProbe.js`,
   bloquea hosts wildcard y limpia cuarentena/strikes cuando una URL revive.
-  También puede dispararse desde GitHub Actions con `extra_m3u_url` en
-  `workflow_dispatch`.
+  Para importarla desde GitHub Actions, usa la Action independiente
+  **«Importar lista M3U de canales»**; primero puedes probarla con `dry_run`.
 - **Fusión incremental**: los constructores (`live-lists-probe`, `ent-probe`,
   `tvclub-mega-probe`) fusionan de forma aditiva sin borrar canales previos
   ante fallos puntuales; `iptvgo-seed-build` e `iptvgo-mega-build` conservan

@@ -23,6 +23,7 @@
 import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
 const fs = require('node:fs');
+const { writeFileAtomicSync, writeJsonAtomicSync } = require('../lib/atomicFile');
 
 const GENERIC_UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
 const ANDROID_UA = 'Mozilla/5.0 (Linux; Android 13; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/112.0.0.0 Mobile Safari/537.36';
@@ -712,8 +713,7 @@ async function runPool(ids, workerFn) {
     }
 
     // Guardas contra wildcard, placa repetida, crecimiento anómalo y caída de red
-    let current = [];
-    try { current = JSON.parse(fs.readFileSync(OUT_JSON, 'utf8')); } catch {}
+    const current = seedUtil.readJsonArrayFile(OUT_JSON);
     const cleanCurrent = current
       .map((e) => (e ? { ...e, logo: seedUtil.sanitizeLogo(e.logo, { httpsOnly: true }) } : null))
       .filter((e) => e && !badChannelReason({
@@ -743,7 +743,7 @@ async function runPool(ids, workerFn) {
       if (!guard.ok) {
         say(`semilla tvclub NO escrita: ${guard.reason}`);
       } else {
-        fs.writeFileSync(OUT_JSON, `${JSON.stringify(mergeRes.merged, null, 1)}\n`);
+        writeJsonAtomicSync(OUT_JSON, mergeRes.merged);
         seedUtil.reviveFromHealth(mergeRes.revivedUrls, { ledgerPath: LEDGER_PATH, quarantinePath: QUARANTINE_PATH });
         if (process.env.FRESH_VERDICTS_PATH) {
           seedUtil.saveFreshVerdicts(process.env.FRESH_VERDICTS_PATH, aliveVerdictMap, { source: 'tvclub-mega' });
@@ -756,6 +756,6 @@ async function runPool(ids, workerFn) {
     process.exitCode = 1;
   } finally {
     fs.mkdirSync('.probe', { recursive: true });
-    fs.writeFileSync(OUT_MD, out.join('\n') + '\n');
+    writeFileAtomicSync(OUT_MD, `${out.join('\n')}\n`);
   }
 })();

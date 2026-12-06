@@ -168,6 +168,17 @@ describe('channels-add.mjs CLI', () => {
     ])).stdout);
     assert.equal(dup.added, 0);
     assert.equal(dup.duplicates, 1);
+
+    await assert.rejects(runCli(ADD_SCRIPT, [
+      '--name=Canal 10', `--url=${url}`, `--seed=${seedPath}`, '--confirm-ms=0', '--require-add', '--json',
+    ]), (err) => {
+      assert.equal(err.code, 1);
+      assert.match(err.stderr, /no se añadió ningún canal nuevo aceptado/i);
+      const summary = JSON.parse(err.stdout);
+      assert.equal(summary.added, 0);
+      assert.equal(summary.duplicates, 1);
+      return true;
+    });
   });
 
   test('importa lista M3U remota y local con comas, pipe headers, /play/<id> -> index.m3u8 y --allow-mpegts', async () => {

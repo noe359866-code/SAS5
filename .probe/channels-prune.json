@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-04T06:47:29.179Z",
+ "generatedAt": "2026-12-06T00:57:01.081Z",
  "dryRun": false,
  "policy": {
   "strikesHard": 2,
@@ -20,10 +20,10 @@
  },
  "sports": {
   "listsOk": 8,
-  "candidates": 37,
+  "candidates": 32,
   "previous": 20,
-  "next": 20,
-  "alive": 15,
+  "next": 21,
+  "alive": 16,
   "written": true,
   "guard": {
    "ok": true,
@@ -39,7 +39,7 @@
    },
    {
     "name": "ESPN",
-    "url": "bantel-cdn1.iptvperu.tv/btnscrtn/espn-mux/chunks.m3u8",
+    "url": "bantel-cdn1.iptvperu.tv:1936/btnscrtn/espn-mux/chunks.m3u8",
     "source": "iptv-org",
     "reason": "maestra-http-403"
    },
@@ -50,22 +50,10 @@
     "reason": "maestra-http-403"
    },
    {
-    "name": "ESPN",
-    "url": "181.78.211.244/play/a08q/index.m3u8",
-    "source": "fallback",
-    "reason": "maestra-rechazado"
-   },
-   {
     "name": "ESPN 2",
-    "url": "bantel-cdn1.iptvperu.tv/btnscrtn/espn2-mux/playlist.m3u8",
+    "url": "bantel-cdn1.iptvperu.tv:1936/btnscrtn/espn2-mux/playlist.m3u8",
     "source": "iptv-org",
     "reason": "maestra-http-403"
-   },
-   {
-    "name": "ESPN 2",
-    "url": "38.211.118.56/play/a0fa/index.m3u8",
-    "source": "fallback",
-    "reason": "maestra-timeout"
    },
    {
     "name": "ESPN 3",
@@ -75,21 +63,15 @@
    },
    {
     "name": "ESPN 3",
-    "url": "bantel-cdn1.iptvperu.tv/btnscrtn/espn3-mux/playlist.m3u8",
+    "url": "bantel-cdn1.iptvperu.tv:1936/btnscrtn/espn3-mux/playlist.m3u8",
     "source": "iptv-org",
     "reason": "maestra-http-403"
    },
    {
     "name": "ESPN Deportes",
-    "url": "168.228.44.241/play/a0dz/index.m3u8",
+    "url": "168.228.44.241:9998/play/a0dz/index.m3u8",
     "source": "iptv-org",
     "reason": "maestra-timeout"
-   },
-   {
-    "name": "Fox Sports 1",
-    "url": "85.237.89.160/usa-s/FOX-SPORTS-1/index.m3u8",
-    "source": "fallback",
-    "reason": "maestra-rechazado"
    },
    {
     "name": "Fox Sports 2",
@@ -98,46 +80,28 @@
     "reason": "maestra-timeout"
    },
    {
-    "name": "Fox Deportes",
-    "url": "live-manifest.production-public.tubi.io/live/d906efca-1302-4e29-b0d9-9a1d7a305d69/playlist.m3u",
-    "source": "fallback",
-    "reason": "maestra-http-404"
-   },
-   {
     "name": "DSports (DGO)",
-    "url": "38.187.7.252/play/a03d/index.m3u8",
+    "url": "38.187.7.252:8000/play/a03d/index.m3u8",
     "source": "iptv-org",
     "reason": "maestra-rechazado"
    },
    {
     "name": "TNT Sports",
-    "url": "181.78.79.131/play/a0mo",
+    "url": "181.78.79.131:8000/play/a0mo",
     "source": "iptv-org",
     "reason": "maestra-timeout"
    },
    {
     "name": "TNT Sports",
-    "url": "205.235.6.29/play/a0xa/index.m3u8",
+    "url": "205.235.6.29:8000/play/a0xa/index.m3u8",
     "source": "iptv-org",
     "reason": "maestra-http-404"
-   },
-   {
-    "name": "Win Sports",
-    "url": "138.121.15.230/WIN-SPORT/index.m3u8",
-    "source": "fallback",
-    "reason": "maestra-rechazado"
-   },
-   {
-    "name": "Claro Sports",
-    "url": "45.171.64.30/play/a00w/index.m3u8",
-    "source": "fallback",
-    "reason": "maestra-timeout"
    }
   ],
   "carried": [
    {
     "name": "ESPN Premium",
-    "url": "45.134.141.161/ARG/ESPN_Premium_Argentina_HD/tracks-v1a1/mono.m3u8",
+    "url": "45.134.141.161:2200/ARG/ESPN_Premium_Argentina_HD/tracks-v1a1/mono.m3u8",
     "reason": "maestra-http-403"
    },
    {
@@ -147,7 +111,7 @@
    },
    {
     "name": "DSports 2 (DGO)",
-    "url": "45.134.141.161/ARG/DTV_SP2/tracks-v1a1/mono.m3u8",
+    "url": "45.134.141.161:2200/ARG/DTV_SP2/tracks-v1a1/mono.m3u8",
     "reason": "maestra-http-403"
    },
    {
@@ -157,54 +121,58 @@
    },
    {
     "name": "DAZN",
-    "url": "45.134.141.161/ARG/Formula_1_HD/index.m3u8",
+    "url": "45.134.141.161:2200/ARG/Formula_1_HD/index.m3u8",
     "reason": "maestra-http-403"
    }
   ]
  },
  "direct": {
   "suspect": null,
-  "downHosts": [],
-  "probedUrls": 28031,
+  "downHosts": [
+   "sistemastr.tropicalmoonmedia.com"
+  ],
+  "slateHosts": [],
+  "freshReused": 2962,
+  "probedUrls": 3326,
   "seeds": [
    {
     "path": "lib/data/liveChannelsSeed.json",
-    "before": 3164,
-    "after": 3164,
+    "before": 3146,
+    "after": 3146,
     "written": true,
     "guard": {
      "ok": true,
      "reason": ""
     },
     "stats": {
-     "total": 3164,
-     "kept": 3164,
+     "total": 3146,
+     "kept": 3146,
      "static": 0,
      "dead": 0,
-     "pending": 2,
-     "alive": 3148,
-     "unknown": 14,
+     "pending": 52,
+     "alive": 3083,
+     "unknown": 11,
      "unprobed": 0,
-     "hostDown": 0
+     "hostDown": 15
     },
     "discarded": []
    },
    {
     "path": "lib/data/liveChannelsTvclubSeed.json",
-    "before": 24999,
-    "after": 24999,
+    "before": 213,
+    "after": 213,
     "written": true,
     "guard": {
      "ok": true,
      "reason": ""
     },
     "stats": {
-     "total": 24999,
-     "kept": 24999,
+     "total": 213,
+     "kept": 213,
      "static": 0,
      "dead": 0,
      "pending": 0,
-     "alive": 24999,
+     "alive": 213,
      "unknown": 0,
      "unprobed": 0,
      "hostDown": 0
@@ -213,20 +181,20 @@
    },
    {
     "path": "lib/data/liveChannelsEntSeed.json",
-    "before": 69,
-    "after": 69,
+    "before": 72,
+    "after": 72,
     "written": true,
     "guard": {
      "ok": true,
      "reason": ""
     },
     "stats": {
-     "total": 69,
-     "kept": 69,
+     "total": 72,
+     "kept": 72,
      "static": 0,
      "dead": 0,
      "pending": 0,
-     "alive": 69,
+     "alive": 72,
      "unknown": 0,
      "unprobed": 0,
      "hostDown": 0
@@ -236,40 +204,48 @@
   ]
  },
  "iptvgo": {
-  "totalUniqueUrls": 10735,
+  "totalUniqueUrls": 10118,
   "httpStats": {
-   "total": 10735,
-   "probed": 1138,
-   "alive": 647,
+   "total": 10118,
+   "probed": 1272,
+   "alive": 795,
    "dead": 0,
-   "unknown": 491,
-   "unprobed": 9597,
+   "unknown": 477,
+   "unprobed": 8846,
    "canaries": 3,
    "maxWorkers": 24,
    "stops": [
-    "presupuesto-tiempo (1137 sondeadas)"
-   ]
+    "presupuesto-tiempo (1249 sondeadas)"
+   ],
+   "rotation": {
+    "pendingCount": 0,
+    "pinnedCount": 14,
+    "poolSize": 10104,
+    "startCursor": 0,
+    "nextCursor": 1258,
+    "probedPool": 1258
+   }
   },
   "suspect": null,
   "downHosts": [],
   "seeds": [
    {
     "path": "lib/data/liveChannelsUnverifiedSeed.json",
-    "before": 657,
-    "after": 657,
+    "before": 622,
+    "after": 621,
     "written": true,
     "guard": {
      "ok": true,
      "reason": ""
     },
     "stats": {
-     "total": 657,
-     "kept": 657,
-     "static": 0,
+     "total": 621,
+     "kept": 621,
+     "static": 1,
      "dead": 0,
      "pending": 0,
-     "alive": 397,
-     "unknown": 260,
+     "alive": 404,
+     "unknown": 217,
      "unprobed": 0,
      "hostDown": 0
     },
@@ -277,22 +253,22 @@
    },
    {
     "path": "lib/data/liveChannelsMegaSeed.json",
-    "before": 10732,
-    "after": 10732,
+    "before": 10104,
+    "after": 10103,
     "written": true,
     "guard": {
      "ok": true,
      "reason": ""
     },
     "stats": {
-     "total": 10732,
-     "kept": 10732,
-     "static": 0,
+     "total": 10103,
+     "kept": 10103,
+     "static": 1,
      "dead": 0,
      "pending": 0,
-     "alive": 645,
-     "unknown": 490,
-     "unprobed": 9597,
+     "alive": 790,
+     "unknown": 467,
+     "unprobed": 8846,
      "hostDown": 0
     },
     "discarded": []
@@ -304,9 +280,9 @@
   "path": ".probe/channels-quarantine.json"
  },
  "ledger": {
-  "urls": 5,
+  "urls": 37,
   "path": ".probe/channels-health.json"
  },
  "warnings": [],
- "durationMs": 943804
+ "durationMs": 527883
 }

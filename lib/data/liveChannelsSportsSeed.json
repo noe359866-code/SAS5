@@ -150,6 +150,16 @@
   "unverified": false
  },
  {
+  "name": "DSports (DGO)",
+  "slug": "dsports",
+  "topic": "deportes",
+  "country": "",
+  "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/ca/DirecTV_Sports_Latin_America_%282018%29.png/960px-DirecTV_Sports_Latin_America_%282018%29.png",
+  "url": "http://186.33.57.100:8000/play/a2o3/index.m3u8",
+  "ref": "",
+  "unverified": false
+ },
+ {
   "name": "ESPN Premium",
   "slug": "espn-premium",
   "topic": "deportes",

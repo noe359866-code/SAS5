@@ -203,7 +203,7 @@
   "topic": "entretenimiento",
   "country": "ENT",
   "logo": "https://arc.cms.elektamedia.com/media/uploads/channel/51b63550-8da5-41c0-a22b-7cf6324e8aeb/channel-icon/2026/03/08/1773000093297-kyp1tw-tlmaslogo.png",
-  "url": "https://cdn.40mediagroup.com/live/c7eds/TLMasSV/SA_LIVE_hls_enc/master.m3u8",
+  "url": "https://cdn.40mediagroup.com/live/c7eds/TLMasSV/SA_LIVE_hls_enc/tracks-v1a1/mono.m3u8",
   "unverified": false
  },
  {
@@ -212,7 +212,7 @@
   "topic": "entretenimiento",
   "country": "ENT",
   "logo": "https://arc.cms.elektamedia.com/media/uploads/channel/51b63550-8da5-41c0-a22b-7cf6324e8aeb/channel-icon/2026/03/08/1773000093297-kyp1tw-tlmaslogo.png",
-  "url": "https://cdn.global.elektamedia.com/live/c7eds/TLMasSV/SA_LIVE_hls_enc/master.m3u8",
+  "url": "https://cdn.global.elektamedia.com/live/c7eds/TLMasSV/SA_LIVE_hls_enc/tracks-v1a1/mono.m3u8",
   "unverified": false
  },
  {
@@ -221,7 +221,7 @@
   "topic": "entretenimiento",
   "country": "ENT",
   "logo": "https://arc.cms.elektamedia.com/media/uploads/channel/51b63550-8da5-41c0-a22b-7cf6324e8aeb/channel-icon/2026/03/08/1773000093297-kyp1tw-tlmaslogo.png",
-  "url": "https://stream.elektamedia.com/live/c7eds/TLMasSV/SA_LIVE_hls_enc/master.m3u8",
+  "url": "https://stream.elektamedia.com/live/c7eds/TLMasSV/SA_LIVE_hls_enc/tracks-v1a1/mono.m3u8",
   "unverified": false
  },
  {
@@ -558,6 +558,15 @@
   "unverified": false
  },
  {
+  "name": "Magic Kids",
+  "slug": "magic-kids",
+  "topic": "infantil",
+  "country": "ENT",
+  "logo": "https://magickids.site/favicon.ico",
+  "url": "https://kiiroilabs.ddns.net/magickids/stream/stream.m3u8",
+  "unverified": false
+ },
+ {
   "name": "ClickTV",
   "slug": "clicktv",
   "topic": "entretenimiento",
@@ -609,6 +618,33 @@
   "country": "ENT",
   "logo": "https://neotv.energeek.cl/assets/img/channels/next-hd-2.png",
   "url": "https://live.enhdtv.com:19360/nexthd/nexthd.m3u8",
+  "unverified": false
+ },
+ {
+  "name": "TL+",
+  "slug": "tl",
+  "topic": "entretenimiento",
+  "country": "ENT",
+  "logo": "https://arc.cms.elektamedia.com/media/uploads/channel/51b63550-8da5-41c0-a22b-7cf6324e8aeb/channel-icon/2026/03/08/1773000093297-kyp1tw-tlmaslogo.png",
+  "url": "https://cdn.40mediagroup.com/live/c7eds/TLMasSV/SA_LIVE_hls_enc/master.m3u8",
+  "unverified": false
+ },
+ {
+  "name": "TL+",
+  "slug": "tl",
+  "topic": "entretenimiento",
+  "country": "ENT",
+  "logo": "https://arc.cms.elektamedia.com/media/uploads/channel/51b63550-8da5-41c0-a22b-7cf6324e8aeb/channel-icon/2026/03/08/1773000093297-kyp1tw-tlmaslogo.png",
+  "url": "https://cdn.global.elektamedia.com/live/c7eds/TLMasSV/SA_LIVE_hls_enc/master.m3u8",
+  "unverified": false
+ },
+ {
+  "name": "TL+",
+  "slug": "tl",
+  "topic": "entretenimiento",
+  "country": "ENT",
+  "logo": "https://arc.cms.elektamedia.com/media/uploads/channel/51b63550-8da5-41c0-a22b-7cf6324e8aeb/channel-icon/2026/03/08/1773000093297-kyp1tw-tlmaslogo.png",
+  "url": "https://stream.elektamedia.com/live/c7eds/TLMasSV/SA_LIVE_hls_enc/master.m3u8",
   "unverified": false
  }
 ]

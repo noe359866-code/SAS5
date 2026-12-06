@@ -1,56 +1,380 @@
 {
  "version": 1,
- "updatedAt": "2026-12-04T06:47:29.179Z",
+ "updatedAt": "2026-12-06T00:57:01.081Z",
  "urls": {
-  "https://vd01.streaminghd.net.ar:3113/hybrid/play.m3u8": {
+  "https://183.giatvcdn.com/giatv/giatv-quilpueo196208/quilpueo196208/playlist.m3u8": {
    "strikes": 1,
    "last": "dead",
    "kind": "hard",
    "reason": "maestra-http-404",
    "status": 404,
-   "lastFailAt": "2026-12-02T22:47:20.729Z",
-   "lastSeenAt": "2026-12-02T22:47:20.729Z",
-   "firstFailAt": "2026-12-02T22:47:20.729Z"
+   "lastFailAt": "2026-12-06T00:57:01.081Z",
+   "lastSeenAt": "2026-12-06T00:57:01.081Z",
+   "firstFailAt": "2026-12-06T00:57:01.081Z"
   },
-  "https://videostream.shockmedia.com.ar:19360/quanticatv/quanticatv.m3u8": {
+  "https://s2.tvdatta.com:3825/live/redtvelive.m3u8": {
    "strikes": 1,
    "last": "dead",
    "kind": "hard",
-   "reason": "segmento-http-404",
+   "reason": "maestra-http-404",
    "status": 404,
-   "lastFailAt": "2026-12-03T21:32:02.987Z",
-   "lastSeenAt": "2026-12-03T21:32:02.987Z",
-   "firstFailAt": "2026-12-03T21:32:02.987Z"
+   "lastFailAt": "2026-12-06T00:57:01.081Z",
+   "lastSeenAt": "2026-12-06T00:57:01.081Z",
+   "firstFailAt": "2026-12-06T00:57:01.081Z"
   },
-  "https://play.cdn.enetres.net/9E9557EFCEBB43A89CEC8FBD3C500247022/028/playlist.m3u8": {
+  "https://183.giatvcdn.com/giatv/giatv-MYJETIXRETRO/MYJETIXRETRO/playlist.m3u8": {
+   "strikes": 1,
+   "last": "dead",
+   "kind": "hard",
+   "reason": "maestra-http-404",
+   "status": 404,
+   "lastFailAt": "2026-12-06T00:57:01.081Z",
+   "lastSeenAt": "2026-12-06T00:57:01.081Z",
+   "firstFailAt": "2026-12-06T00:57:01.081Z"
+  },
+  "https://streamtv.intervenhosting.net:3718/live/kandelamedioslive.m3u8": {
+   "strikes": 1,
+   "last": "dead",
+   "kind": "hard",
+   "reason": "maestra-http-404",
+   "status": 404,
+   "lastFailAt": "2026-12-06T00:57:01.081Z",
+   "lastSeenAt": "2026-12-06T00:57:01.081Z",
+   "firstFailAt": "2026-12-06T00:57:01.081Z"
+  },
+  "https://redirector.dps.live/hls/turno/playlist.m3u8": {
+   "strikes": 1,
+   "last": "dead",
+   "kind": "hard",
+   "reason": "maestra-http-404",
+   "status": 404,
+   "lastFailAt": "2026-12-06T00:57:01.081Z",
+   "lastSeenAt": "2026-12-06T00:57:01.081Z",
+   "firstFailAt": "2026-12-06T00:57:01.081Z"
+  },
+  "https://5ca3e84a76d30.streamlock.net/gpacifico2/mochis.smil/.m3u8": {
+   "strikes": 1,
+   "last": "dead",
+   "kind": "hard",
+   "reason": "variante-http-404",
+   "status": 404,
+   "lastFailAt": "2026-12-06T00:57:01.081Z",
+   "lastSeenAt": "2026-12-06T00:57:01.081Z",
+   "firstFailAt": "2026-12-06T00:57:01.081Z"
+  },
+  "https://cloud37.ecuatel.com/iglesia2020/Stream1/playlist.m3u8": {
    "strikes": 1,
    "last": "dead",
    "kind": "soft",
-   "reason": "maestra-http-401",
-   "status": 401,
-   "lastFailAt": "2026-12-03T21:32:02.987Z",
-   "lastSeenAt": "2026-12-03T21:32:02.987Z",
-   "firstFailAt": "2026-12-03T21:32:02.987Z"
+   "reason": "maestra-rechazado",
+   "status": 0,
+   "lastFailAt": "2026-12-06T00:57:01.081Z",
+   "lastSeenAt": "2026-12-06T00:57:01.081Z",
+   "firstFailAt": "2026-12-06T00:57:01.081Z"
   },
-  "https://tv.streamcasthd.com:3031/live/neoxtvlive.m3u8": {
+  "https://v2.tustreaming.cl/tnetv/index.m3u8": {
    "strikes": 1,
    "last": "dead",
    "kind": "hard",
    "reason": "maestra-http-404",
    "status": 404,
-   "lastFailAt": "2026-12-04T06:47:29.179Z",
-   "lastSeenAt": "2026-12-04T06:47:29.179Z",
-   "firstFailAt": "2026-12-04T06:47:29.179Z"
+   "lastFailAt": "2026-12-06T00:57:01.081Z",
+   "lastSeenAt": "2026-12-06T00:57:01.081Z",
+   "firstFailAt": "2026-12-06T00:57:01.081Z"
   },
-  "https://redirector.rudo.video/hls-video/c54ac2799874375c81c1672abb700870537c5223/ecuavisa/ecuavisa.smil/playlist_dvr.m3u8?did=b2163355050067fdfde47773e": {
+  "https://crtvg-universo-castelao-schlive.flumotion.cloud/playlist.m3u8": {
    "strikes": 1,
    "last": "dead",
    "kind": "hard",
-   "reason": "segmento-http-404",
+   "reason": "variante-http-404",
    "status": 404,
-   "lastFailAt": "2026-12-04T06:47:29.179Z",
-   "lastSeenAt": "2026-12-04T06:47:29.179Z",
-   "firstFailAt": "2026-12-04T06:47:29.179Z"
+   "lastFailAt": "2026-12-06T00:57:01.081Z",
+   "lastSeenAt": "2026-12-06T00:57:01.081Z",
+   "firstFailAt": "2026-12-06T00:57:01.081Z"
+  },
+  "https://5940924978228.streamlock.net/j_Directo2/j_Directo2/playlist.m3u8": {
+   "strikes": 1,
+   "last": "dead",
+   "kind": "hard",
+   "reason": "maestra-http-404",
+   "status": 404,
+   "lastFailAt": "2026-12-06T00:57:01.081Z",
+   "lastSeenAt": "2026-12-06T00:57:01.081Z",
+   "firstFailAt": "2026-12-06T00:57:01.081Z"
+  },
+  "https://5ca3e84a76d30.streamlock.net:443/gpacifico2/smil:mochis.smil/playlist.m3u8": {
+   "strikes": 1,
+   "last": "dead",
+   "kind": "hard",
+   "reason": "variante-http-404",
+   "status": 404,
+   "lastFailAt": "2026-12-06T00:57:01.081Z",
+   "lastSeenAt": "2026-12-06T00:57:01.081Z",
+   "firstFailAt": "2026-12-06T00:57:01.081Z"
+  },
+  "https://cdn.jmvstream.com/w/LVW-9375/LVW9375_6i0wPBCHYc/playlist.m3u8": {
+   "strikes": 1,
+   "last": "dead",
+   "kind": "hard",
+   "reason": "variante-http-404",
+   "status": 404,
+   "lastFailAt": "2026-12-06T00:57:01.081Z",
+   "lastSeenAt": "2026-12-06T00:57:01.081Z",
+   "firstFailAt": "2026-12-06T00:57:01.081Z"
+  },
+  "https://envivo.arica.tv/hls/Live2025AricaTV.m3u8": {
+   "strikes": 1,
+   "last": "dead",
+   "kind": "hard",
+   "reason": "maestra-http-404",
+   "status": 404,
+   "lastFailAt": "2026-12-06T00:57:01.081Z",
+   "lastSeenAt": "2026-12-06T00:57:01.081Z",
+   "firstFailAt": "2026-12-06T00:57:01.081Z"
+  },
+  "https://tv.arkeo.cl:1936/ondaradiotv/ondaradiotv/playlist.m3u8": {
+   "strikes": 1,
+   "last": "dead",
+   "kind": "hard",
+   "reason": "maestra-http-404",
+   "status": 404,
+   "lastFailAt": "2026-12-06T00:57:01.081Z",
+   "lastSeenAt": "2026-12-06T00:57:01.081Z",
+   "firstFailAt": "2026-12-06T00:57:01.081Z"
+  },
+  "https://tls-cl.cdnz.cl/umag2/live/playlist.m3u8": {
+   "strikes": 1,
+   "last": "dead",
+   "kind": "hard",
+   "reason": "maestra-http-404",
+   "status": 404,
+   "lastFailAt": "2026-12-06T00:57:01.081Z",
+   "lastSeenAt": "2026-12-06T00:57:01.081Z",
+   "firstFailAt": "2026-12-06T00:57:01.081Z"
+  },
+  "https://co.ejeserver.com/live/atvcol.m3u8": {
+   "strikes": 1,
+   "last": "dead",
+   "kind": "soft",
+   "reason": "maestra-tls",
+   "status": 0,
+   "lastFailAt": "2026-12-06T00:57:01.081Z",
+   "lastSeenAt": "2026-12-06T00:57:01.081Z",
+   "firstFailAt": "2026-12-06T00:57:01.081Z"
+  },
+  "https://live.arnoproducciones.com/hls/norte.m3u8": {
+   "strikes": 1,
+   "last": "dead",
+   "kind": "hard",
+   "reason": "maestra-http-404",
+   "status": 404,
+   "lastFailAt": "2026-12-06T00:57:01.081Z",
+   "lastSeenAt": "2026-12-06T00:57:01.081Z",
+   "firstFailAt": "2026-12-06T00:57:01.081Z"
+  },
+  "https://59ef525c24caa.streamlock.net/telebrunca/telebrunca/playlist.m3u8": {
+   "strikes": 1,
+   "last": "dead",
+   "kind": "hard",
+   "reason": "maestra-http-404",
+   "status": 404,
+   "lastFailAt": "2026-12-06T00:57:01.081Z",
+   "lastSeenAt": "2026-12-06T00:57:01.081Z",
+   "firstFailAt": "2026-12-06T00:57:01.081Z"
+  },
+  "http://server3.prostudionetwork.com:1943/megavision/MV/playlist.m3u8": {
+   "strikes": 1,
+   "last": "dead",
+   "kind": "soft",
+   "reason": "maestra-rechazado",
+   "status": 0,
+   "lastFailAt": "2026-12-06T00:57:01.081Z",
+   "lastSeenAt": "2026-12-06T00:57:01.081Z",
+   "firstFailAt": "2026-12-06T00:57:01.081Z"
+  },
+  "http://server3.prostudionetwork.com:1945/teleunion/TU/playlist.m3u8": {
+   "strikes": 1,
+   "last": "dead",
+   "kind": "soft",
+   "reason": "maestra-rechazado",
+   "status": 0,
+   "lastFailAt": "2026-12-06T00:57:01.081Z",
+   "lastSeenAt": "2026-12-06T00:57:01.081Z",
+   "firstFailAt": "2026-12-06T00:57:01.081Z"
+  },
+  "https://video2.makrodigital.com/americaestereoguayaquil/americaestereoguayaquil/chunks.m3u8": {
+   "strikes": 1,
+   "last": "dead",
+   "kind": "hard",
+   "reason": "maestra-http-404",
+   "status": 404,
+   "lastFailAt": "2026-12-06T00:57:01.081Z",
+   "lastSeenAt": "2026-12-06T00:57:01.081Z",
+   "firstFailAt": "2026-12-06T00:57:01.081Z"
+  },
+  "https://cloud37.ecuatel.com/ciracutv/live/playlist.m3u8": {
+   "strikes": 1,
+   "last": "dead",
+   "kind": "soft",
+   "reason": "maestra-rechazado",
+   "status": 0,
+   "lastFailAt": "2026-12-06T00:57:01.081Z",
+   "lastSeenAt": "2026-12-06T00:57:01.081Z",
+   "firstFailAt": "2026-12-06T00:57:01.081Z"
+  },
+  "https://cloud37.ecuatel.com/ciracutv/live/manifest.m3u8": {
+   "strikes": 1,
+   "last": "dead",
+   "kind": "soft",
+   "reason": "maestra-rechazado",
+   "status": 0,
+   "lastFailAt": "2026-12-06T00:57:01.081Z",
+   "lastSeenAt": "2026-12-06T00:57:01.081Z",
+   "firstFailAt": "2026-12-06T00:57:01.081Z"
+  },
+  "http://205.235.6.29:8000/play/a0yz/index.m3u8?hls": {
+   "strikes": 1,
+   "last": "dead",
+   "kind": "hard",
+   "reason": "maestra-http-404",
+   "status": 404,
+   "lastFailAt": "2026-12-06T00:57:01.081Z",
+   "lastSeenAt": "2026-12-06T00:57:01.081Z",
+   "firstFailAt": "2026-12-06T00:57:01.081Z"
+  },
+  "http://205.235.6.29:8000/play/a0z1/index.m3u8?hls": {
+   "strikes": 1,
+   "last": "dead",
+   "kind": "hard",
+   "reason": "maestra-http-404",
+   "status": 404,
+   "lastFailAt": "2026-12-06T00:57:01.081Z",
+   "lastSeenAt": "2026-12-06T00:57:01.081Z",
+   "firstFailAt": "2026-12-06T00:57:01.081Z"
+  },
+  "http://205.235.6.29:8000/play/a0z2/index.m3u8?hls": {
+   "strikes": 1,
+   "last": "dead",
+   "kind": "hard",
+   "reason": "maestra-http-404",
+   "status": 404,
+   "lastFailAt": "2026-12-06T00:57:01.081Z",
+   "lastSeenAt": "2026-12-06T00:57:01.081Z",
+   "firstFailAt": "2026-12-06T00:57:01.081Z"
+  },
+  "https://cloud37.ecuatel.com/vostv/live/manifest.m3u8": {
+   "strikes": 1,
+   "last": "dead",
+   "kind": "soft",
+   "reason": "maestra-rechazado",
+   "status": 0,
+   "lastFailAt": "2026-12-06T00:57:01.081Z",
+   "lastSeenAt": "2026-12-06T00:57:01.081Z",
+   "firstFailAt": "2026-12-06T00:57:01.081Z"
+  },
+  "https://ch1-c27.duin.dev/hls/0/stream.m3u8": {
+   "strikes": 1,
+   "last": "dead",
+   "kind": "soft",
+   "reason": "maestra-dns",
+   "status": 0,
+   "lastFailAt": "2026-12-06T00:57:01.081Z",
+   "lastSeenAt": "2026-12-06T00:57:01.081Z",
+   "firstFailAt": "2026-12-06T00:57:01.081Z"
+  },
+  "https://tvstream.alojawebgt.net:3358/live/comoantestvlive.m3u8": {
+   "strikes": 1,
+   "last": "dead",
+   "kind": "soft",
+   "reason": "maestra-rechazado",
+   "status": 0,
+   "lastFailAt": "2026-12-06T00:57:01.081Z",
+   "lastSeenAt": "2026-12-06T00:57:01.081Z",
+   "firstFailAt": "2026-12-06T00:57:01.081Z"
+  },
+  "https://guastream.com:3249/stream/play.m3u8": {
+   "strikes": 1,
+   "last": "dead",
+   "kind": "soft",
+   "reason": "maestra-rechazado",
+   "status": 0,
+   "lastFailAt": "2026-12-06T00:57:01.081Z",
+   "lastSeenAt": "2026-12-06T00:57:01.081Z",
+   "firstFailAt": "2026-12-06T00:57:01.081Z"
+  },
+  "https://tigocloud.desdeparaguay.net/agrtv/agrtv/playlist.m3u8": {
+   "strikes": 1,
+   "last": "dead",
+   "kind": "hard",
+   "reason": "maestra-http-404",
+   "status": 404,
+   "lastFailAt": "2026-12-06T00:57:01.081Z",
+   "lastSeenAt": "2026-12-06T00:57:01.081Z",
+   "firstFailAt": "2026-12-06T00:57:01.081Z"
+  },
+  "https://live.obslivestream.com/reddigital/index.m3u8": {
+   "strikes": 1,
+   "last": "dead",
+   "kind": "hard",
+   "reason": "maestra-http-404",
+   "status": 404,
+   "lastFailAt": "2026-12-06T00:57:01.081Z",
+   "lastSeenAt": "2026-12-06T00:57:01.081Z",
+   "firstFailAt": "2026-12-06T00:57:01.081Z"
+  },
+  "https://5790d294af2dc.streamlock.net/streamtv/streamtv/playlist.m3u8": {
+   "strikes": 1,
+   "last": "dead",
+   "kind": "hard",
+   "reason": "maestra-http-404",
+   "status": 404,
+   "lastFailAt": "2026-12-06T00:57:01.081Z",
+   "lastSeenAt": "2026-12-06T00:57:01.081Z",
+   "firstFailAt": "2026-12-06T00:57:01.081Z"
+  },
+  "https://vcp2.myplaytv.com/anzoateguitv/anzoateguitv/playlist.m3u8": {
+   "strikes": 1,
+   "last": "dead",
+   "kind": "hard",
+   "reason": "maestra-http-404",
+   "status": 404,
+   "lastFailAt": "2026-12-06T00:57:01.081Z",
+   "lastSeenAt": "2026-12-06T00:57:01.081Z",
+   "firstFailAt": "2026-12-06T00:57:01.081Z"
+  },
+  "https://streaming.canal-i.com/canal-i/live/primary/1080.m3u8": {
+   "strikes": 1,
+   "last": "dead",
+   "kind": "hard",
+   "reason": "maestra-http-404",
+   "status": 404,
+   "lastFailAt": "2026-12-06T00:57:01.081Z",
+   "lastSeenAt": "2026-12-06T00:57:01.081Z",
+   "firstFailAt": "2026-12-06T00:57:01.081Z"
+  },
+  "https://streaming.canal-i.com/canal-i/live/master.m3u8": {
+   "strikes": 1,
+   "last": "dead",
+   "kind": "hard",
+   "reason": "variante-http-404",
+   "status": 404,
+   "lastFailAt": "2026-12-06T00:57:01.081Z",
+   "lastSeenAt": "2026-12-06T00:57:01.081Z",
+   "firstFailAt": "2026-12-06T00:57:01.081Z"
+  },
+  "https://vcp12.myplaytv.com/trt/trt/playlist.m3u8": {
+   "strikes": 1,
+   "last": "dead",
+   "kind": "hard",
+   "reason": "maestra-http-404",
+   "status": 404,
+   "lastFailAt": "2026-12-06T00:57:01.081Z",
+   "lastSeenAt": "2026-12-06T00:57:01.081Z",
+   "firstFailAt": "2026-12-06T00:57:01.081Z"
   }
+ },
+ "cursors": {
+  "direct": 0,
+  "iptvgo": 1258
  }
 }

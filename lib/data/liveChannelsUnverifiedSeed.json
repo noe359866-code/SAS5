@@ -12,24 +12,144 @@
   "playlistOk": true
  },
  {
-  "name": "Honduras FM",
-  "slug": "honduras-fm",
-  "category": "musica",
-  "country": "Honduras",
-  "logo": "https://logo.m3uassets.com/fm.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/688697.m3u8",
-  "ua": "",
-  "ref": "",
-  "unverified": true,
-  "playlistOk": true
- },
- {
   "name": "@prende",
   "slug": "prende",
   "category": "entretenimiento",
   "country": "México",
   "logo": "https://logo.m3uassets.com/aprendetv.png",
   "url": "http://iptvgo.cc/live/Will1/Will1/837275.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
+ },
+ {
+  "name": "#10 Cornell vs St. Lawrence @ Dec 5 8:00 PM :Disney+ SE 26",
+  "slug": "10-cornell-vs-st-lawrence-dec-5-8-00-pm-disney-se-26",
+  "category": "entretenimiento",
+  "country": "",
+  "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/64/Disney%2B_2024.svg/2560px-Disney%2B_2024.svg.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/801979.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
+ },
+ {
+  "name": "#2 Baylor vs #1 Vanderbilt (Quarterfinal) @ Dec 5 11:00 PM :Disney+ SE 42",
+  "slug": "2-baylor-vs-1-vanderbilt-quarterfinal-dec-5-11-00-pm-disney-",
+  "category": "entretenimiento",
+  "country": "",
+  "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/64/Disney%2B_2024.svg/2560px-Disney%2B_2024.svg.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/801963.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
+ },
+ {
+  "name": "#2 Harding vs #1 CSU-Pueblo (Quarterfinal) @ Dec 5 9:00 PM :Disney+ SE 32",
+  "slug": "2-harding-vs-1-csu-pueblo-quarterfinal-dec-5-9-00-pm-disney-",
+  "category": "entretenimiento",
+  "country": "",
+  "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/64/Disney%2B_2024.svg/2560px-Disney%2B_2024.svg.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/801973.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
+ },
+ {
+  "name": "#2 Kutztown (PA) vs #1 Slippery Rock (Quarterfinal) @ Dec 5 7:00 PM :Disney+ SE 19",
+  "slug": "2-kutztown-pa-vs-1-slippery-rock-quarterfinal-dec-5-7-00-pm-",
+  "category": "entretenimiento",
+  "country": "",
+  "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/64/Disney%2B_2024.svg/2560px-Disney%2B_2024.svg.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/801986.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
+ },
+ {
+  "name": "#3 Michigan Tech vs #1 Ferris State (Quarterfinal) @ Dec 5 7:00 PM :Disney+ SE 17",
+  "slug": "3-michigan-tech-vs-1-ferris-state-quarterfinal-dec-5-7-00-pm",
+  "category": "entretenimiento",
+  "country": "",
+  "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/64/Disney%2B_2024.svg/2560px-Disney%2B_2024.svg.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/801988.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
+ },
+ {
+  "name": "#3 Texas vs #1 Georgia (Championship) @ Dec 5 10:10 PM :Disney+ SE 40",
+  "slug": "3-texas-vs-1-georgia-championship-dec-5-10-10-pm-disney-se-4",
+  "category": "entretenimiento",
+  "country": "",
+  "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/64/Disney%2B_2024.svg/2560px-Disney%2B_2024.svg.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/801965.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
+ },
+ {
+  "name": "#4 Purdue vs #2 Wake Forest (Quarterfinal) @ Dec 6 12:30 AM :Disney+ SE 49",
+  "slug": "4-purdue-vs-2-wake-forest-quarterfinal-dec-6-12-30-am-disney",
+  "category": "entretenimiento",
+  "country": "",
+  "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/64/Disney%2B_2024.svg/2560px-Disney%2B_2024.svg.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/801956.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": true
+ },
+ {
+  "name": "#5 Marshall vs #3 Kansas City (Quarterfinal) @ Dec 6 12:00 AM :Disney+ SE 45",
+  "slug": "5-marshall-vs-3-kansas-city-quarterfinal-dec-6-12-00-am-disn",
+  "category": "entretenimiento",
+  "country": "",
+  "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/64/Disney%2B_2024.svg/2560px-Disney%2B_2024.svg.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/801960.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": true
+ },
+ {
+  "name": "#5 Minnesota vs #4 Kansas (Second Round) @ Dec 6 1:00 AM :Disney+ SE 50",
+  "slug": "5-minnesota-vs-4-kansas-second-round-dec-6-1-00-am-disney-se",
+  "category": "entretenimiento",
+  "country": "",
+  "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/64/Disney%2B_2024.svg/2560px-Disney%2B_2024.svg.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/801955.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": true
+ },
+ {
+  "name": "#5 Stanford vs #3 Duke (Quarterfinal) @ Dec 5 8:00 PM :Disney+ SE 27",
+  "slug": "5-stanford-vs-3-duke-quarterfinal-dec-5-8-00-pm-disney-se-27",
+  "category": "entretenimiento",
+  "country": "",
+  "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/64/Disney%2B_2024.svg/2560px-Disney%2B_2024.svg.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/801978.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
+ },
+ {
+  "name": "#7 Wake Forest vs #6 Miami (Championship) @ Dec 5 6:00 PM :Disney+ SE 07",
+  "slug": "7-wake-forest-vs-6-miami-championship-dec-5-6-00-pm-disney-s",
+  "category": "entretenimiento",
+  "country": "",
+  "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/64/Disney%2B_2024.svg/2560px-Disney%2B_2024.svg.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/801998.m3u8",
   "ua": "",
   "ref": "",
   "unverified": true,
@@ -144,12 +264,24 @@
   "playlistOk": true
  },
  {
-  "name": "25m Champs Day 4 AM @ Dec 3 21:00 PM :Peacock Event 02",
-  "slug": "25m-champs-day-4-am-dec-3-21-00-pm-peacock-event-02",
+  "name": "25m Champs Day 5 PM @ Dec 5 06:00 AM :Peacock Event 02",
+  "slug": "25m-champs-day-5-pm-dec-5-06-00-am-peacock-event-02",
   "category": "entretenimiento",
   "country": "EE. UU.",
   "logo": "https://logo.m3uassets.com/nbcpeacock.png",
   "url": "http://iptvgo.cc/live/Will1/Will1/698669.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
+ },
+ {
+  "name": "25m Champs Day 6 AM @ Dec 5 21:00 PM :Peacock Event 20",
+  "slug": "25m-champs-day-6-am-dec-5-21-00-pm-peacock-event-20",
+  "category": "entretenimiento",
+  "country": "EE. UU.",
+  "logo": "https://logo.m3uassets.com/nbcpeacock.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/698651.m3u8",
   "ua": "",
   "ref": "",
   "unverified": true,
@@ -165,7 +297,7 @@
   "ua": "",
   "ref": "",
   "unverified": true,
-  "playlistOk": false
+  "playlistOk": true
  },
  {
   "name": "3ABN Caribbean",
@@ -444,16 +576,16 @@
   "playlistOk": true
  },
  {
-  "name": "ABC11 Eyewitness News @ 10AM @ Dec 4 9:58 AM :Disney+ USA 134",
-  "slug": "abc11-eyewitness-news-10am-dec-4-9-58-am-disney-usa-134",
+  "name": "ABC7 Eyewitness News l 8am @ Dec 5 11:00 AM :Disney+ USA 17",
+  "slug": "abc7-eyewitness-news-l-8am-dec-5-11-00-am-disney-usa-17",
   "category": "entretenimiento",
   "country": "EE. UU.",
   "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Disney%2B_logo.svg/960px-Disney%2B_logo.svg.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/849601.m3u8",
+  "url": "http://iptvgo.cc/live/Will1/Will1/849718.m3u8",
   "ua": "",
   "ref": "",
   "unverified": true,
-  "playlistOk": true
+  "playlistOk": false
  },
  {
   "name": "ABS TV (TG)",
@@ -561,7 +693,7 @@
   "ua": "",
   "ref": "",
   "unverified": true,
-  "playlistOk": false
+  "playlistOk": true
  },
  {
   "name": "ADN40 UHD",
@@ -718,6 +850,18 @@
   "ref": "",
   "unverified": true,
   "playlistOk": true
+ },
+ {
+  "name": "Alabama A&M vs Prairie View A&M (Championship) @ Dec 5 8:00 PM :Disney+ SE 25",
+  "slug": "alabama-a-m-vs-prairie-view-a-m-championship-dec-5-8-00-pm-d",
+  "category": "entretenimiento",
+  "country": "",
+  "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/64/Disney%2B_2024.svg/2560px-Disney%2B_2024.svg.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/801980.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
  },
  {
   "name": "Albuquerque-Santa Fe · Univision 14 KLUZ",
@@ -1065,7 +1209,7 @@
   "ua": "",
   "ref": "",
   "unverified": true,
-  "playlistOk": false
+  "playlistOk": true
  },
  {
   "name": "AMC Series HD",
@@ -1077,7 +1221,7 @@
   "ua": "",
   "ref": "",
   "unverified": true,
-  "playlistOk": false
+  "playlistOk": true
  },
  {
   "name": "AMC: ANIME x HIDIVE FHD ▪PLEx▪",
@@ -1176,6 +1320,18 @@
   "playlistOk": true
  },
  {
+  "name": "American Football: American Football: ACC Championship Postgame Press Conference @ Dec 5 3:45 PM :Disney+ USA 153",
+  "slug": "american-football-american-football-acc-championship-postgam",
+  "category": "entretenimiento",
+  "country": "EE. UU.",
+  "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Disney%2B_logo.svg/960px-Disney%2B_logo.svg.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/849582.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
+ },
+ {
   "name": "American Pickers",
   "slug": "american-pickers",
   "category": "entretenimiento",
@@ -1222,18 +1378,6 @@
   "ref": "",
   "unverified": true,
   "playlistOk": true
- },
- {
-  "name": "Anderson University (SC) vs Lynn University (Quarterfinals) @ Dec 3 11:30 PM :Disney+ SE 09",
-  "slug": "anderson-university-sc-vs-lynn-university-quarterfinals-dec-",
-  "category": "entretenimiento",
-  "country": "",
-  "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/64/Disney%2B_2024.svg/2560px-Disney%2B_2024.svg.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/801996.m3u8",
-  "ua": "",
-  "ref": "",
-  "unverified": true,
-  "playlistOk": false
  },
  {
   "name": "Andes Televisión (Sicusani) HD",
@@ -1341,7 +1485,7 @@
   "ua": "",
   "ref": "",
   "unverified": true,
-  "playlistOk": false
+  "playlistOk": true
  },
  {
   "name": "Antena 6 HD",
@@ -1656,6 +1800,18 @@
   "playlistOk": true
  },
  {
+  "name": "Arizona State vs Oklahoma @ Dec 5 6:00 PM :Disney+ SE 10",
+  "slug": "arizona-state-vs-oklahoma-dec-5-6-00-pm-disney-se-10",
+  "category": "entretenimiento",
+  "country": "",
+  "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/64/Disney%2B_2024.svg/2560px-Disney%2B_2024.svg.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/801995.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
+ },
+ {
   "name": "ARTS",
   "slug": "arts",
   "category": "entretenimiento",
@@ -1690,6 +1846,18 @@
   "ref": "",
   "unverified": true,
   "playlistOk": true
+ },
+ {
+  "name": "Aston Villa v Crystal Palace @ Dec 5 09:50 AM :Peacock Event 07",
+  "slug": "aston-villa-v-crystal-palace-dec-5-09-50-am-peacock-event-07",
+  "category": "entretenimiento",
+  "country": "EE. UU.",
+  "logo": "https://logo.m3uassets.com/nbcpeacock.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/698664.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": false
  },
  {
   "name": "AT Home With Family Handyman HD",
@@ -1786,126 +1954,6 @@
   "ref": "",
   "unverified": true,
   "playlistOk": true
- },
- {
-  "name": "Atesur TV HD",
-  "slug": "atesur-tv-hd",
-  "category": "entretenimiento",
-  "country": "Bolivia",
-  "logo": "https://logo.m3uassets.com/atesur.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/688214.m3u8",
-  "ua": "",
-  "ref": "",
-  "unverified": true,
-  "playlistOk": true
- },
- {
-  "name": "Atlanta · Telemundo WKTB-CD",
-  "slug": "atlanta-telemundo-wktb-cd",
-  "category": "entretenimiento",
-  "country": "EE. UU.",
-  "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/40/Telemundo_47_%282018%29.svg/960px-Telemundo_47_%282018%29.svg.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/3362.m3u8",
-  "ua": "",
-  "ref": "",
-  "unverified": true,
-  "playlistOk": true
- },
- {
-  "name": "Atlanta · UniMás 34.2 WUVG-DT",
-  "slug": "atlanta-unimas-34-2-wuvg-dt",
-  "category": "entretenimiento",
-  "country": "EE. UU.",
-  "logo": "https://www.vhv.rs/dpng/d/438-4383272_unimas-logo-png-transparent-png.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/832061.m3u8",
-  "ua": "",
-  "ref": "",
-  "unverified": true,
-  "playlistOk": true
- },
- {
-  "name": "Atlanta · Univision 34 WUVG",
-  "slug": "atlanta-univision-34-wuvg",
-  "category": "entretenimiento",
-  "country": "EE. UU.",
-  "logo": "https://bostonglobe-prod.cdn.arcpublishing.com/resizer/Bd5dGQpgq11xtNELGWUhAiM0r7Y=/960x0/arc-anglerfish-arc2-prod-bostonglobe.s3.amazonaws.com/public/VW4KDLVCKII6JFOT2S7WAIOUGA.jpg",
-  "url": "http://iptvgo.cc/live/Will1/Will1/3387.m3u8",
-  "ua": "",
-  "ref": "",
-  "unverified": true,
-  "playlistOk": false
- },
- {
-  "name": "Atlanta · Univision WUVG",
-  "slug": "atlanta-univision-wuvg",
-  "category": "entretenimiento",
-  "country": "EE. UU.",
-  "logo": "https://bostonglobe-prod.cdn.arcpublishing.com/resizer/Bd5dGQpgq11xtNELGWUhAiM0r7Y=/960x0/arc-anglerfish-arc2-prod-bostonglobe.s3.amazonaws.com/public/VW4KDLVCKII6JFOT2S7WAIOUGA.jpg",
-  "url": "http://iptvgo.cc/live/Will1/Will1/3381.m3u8",
-  "ua": "",
-  "ref": "",
-  "unverified": true,
-  "playlistOk": true
- },
- {
-  "name": "Atlanto TV HD",
-  "slug": "atlanto-tv-hd",
-  "category": "entretenimiento",
-  "country": "Rep. Dominicana",
-  "logo": "https://3.bp.blogspot.com/-MFNeNfL77oA/Xb8nAt1b40I/AAAAAAAAovI/72VARwomICoZDbI-w20YE51Xma9ei-7SQCK4BGAYYCw/s1600/Telenovisa43.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/688634.m3u8",
-  "ua": "",
-  "ref": "",
-  "unverified": true,
-  "playlistOk": true
- },
- {
-  "name": "Atmosphere 1 HD",
-  "slug": "atmosphere-1-hd",
-  "category": "entretenimiento",
-  "country": "",
-  "logo": "https://iili.io/KyPjtR4.th.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/867943.m3u8",
-  "ua": "",
-  "ref": "",
-  "unverified": true,
-  "playlistOk": true
- },
- {
-  "name": "Atmosphere 2 HD",
-  "slug": "atmosphere-2-hd",
-  "category": "entretenimiento",
-  "country": "",
-  "logo": "https://iili.io/KyPjtR4.th.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/867942.m3u8",
-  "ua": "",
-  "ref": "",
-  "unverified": true,
-  "playlistOk": true
- },
- {
-  "name": "ATV",
-  "slug": "atv",
-  "category": "entretenimiento",
-  "country": "Perú",
-  "logo": "https://logo.m3uassets.com/atv.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/688421.m3u8",
-  "ua": "",
-  "ref": "",
-  "unverified": true,
-  "playlistOk": true
- },
- {
-  "name": "ATV (ANGUILLA TV)",
-  "slug": "atv-anguilla-tv",
-  "category": "entretenimiento",
-  "country": "Puerto Rico",
-  "logo": "https://logo.m3uassets.com/atv.png",
-  "url": "http://iptvgo.cc/live/Will1/Will1/303693.m3u8",
-  "ua": "",
-  "ref": "",
-  "unverified": true,
-  "playlistOk": false
  },
  {
   "name": "Aurora Movies",
@@ -2061,7 +2109,7 @@
   "ua": "",
   "ref": "",
   "unverified": true,
-  "playlistOk": false
+  "playlistOk": true
  },
  {
   "name": "Beats Radio HD",
@@ -2145,7 +2193,7 @@
   "ua": "",
   "ref": "",
   "unverified": true,
-  "playlistOk": false
+  "playlistOk": true
  },
  {
   "name": "Bitme UHD",
@@ -2193,7 +2241,7 @@
   "ua": "",
   "ref": "",
   "unverified": true,
-  "playlistOk": false
+  "playlistOk": true
  },
  {
   "name": "Cable Onda Sports",
@@ -2373,7 +2421,7 @@
   "ua": "",
   "ref": "",
   "unverified": true,
-  "playlistOk": false
+  "playlistOk": true
  },
  {
   "name": "Cartoon Netwoork",
@@ -2445,7 +2493,7 @@
   "ua": "",
   "ref": "",
   "unverified": true,
-  "playlistOk": false
+  "playlistOk": true
  },
  {
   "name": "CDN 2 Sports (Deportes)",
@@ -2577,7 +2625,7 @@
   "ua": "",
   "ref": "",
   "unverified": true,
-  "playlistOk": false
+  "playlistOk": true
  },
  {
   "name": "Cineche",
@@ -2601,7 +2649,7 @@
   "ua": "",
   "ref": "",
   "unverified": true,
-  "playlistOk": false
+  "playlistOk": true
  },
  {
   "name": "Cinemax Latino",
@@ -2697,7 +2745,7 @@
   "ua": "",
   "ref": "",
   "unverified": true,
-  "playlistOk": false
+  "playlistOk": true
  },
  {
   "name": "Cntv Infantil (HD)",
@@ -2745,7 +2793,7 @@
   "ua": "",
   "ref": "",
   "unverified": true,
-  "playlistOk": false
+  "playlistOk": true
  },
  {
   "name": "Cultura 24",
@@ -3081,7 +3129,7 @@
   "ua": "",
   "ref": "",
   "unverified": true,
-  "playlistOk": false
+  "playlistOk": true
  },
  {
   "name": "Discovery Español",
@@ -3669,7 +3717,7 @@
   "ua": "",
   "ref": "",
   "unverified": true,
-  "playlistOk": false
+  "playlistOk": true
  },
  {
   "name": "ESPN 3 HD",
@@ -3789,7 +3837,7 @@
   "ua": "",
   "ref": "",
   "unverified": true,
-  "playlistOk": false
+  "playlistOk": true
  },
  {
   "name": "Espn 6 Fox 3 HD",
@@ -3813,7 +3861,7 @@
   "ua": "",
   "ref": "",
   "unverified": true,
-  "playlistOk": false
+  "playlistOk": true
  },
  {
   "name": "ESPN 7 HD",
@@ -3825,7 +3873,7 @@
   "ua": "",
   "ref": "",
   "unverified": true,
-  "playlistOk": false
+  "playlistOk": true
  },
  {
   "name": "ESPN C",
@@ -3921,7 +3969,7 @@
   "ua": "",
   "ref": "",
   "unverified": true,
-  "playlistOk": false
+  "playlistOk": true
  },
  {
   "name": "ESPN HD Chile",
@@ -3945,7 +3993,7 @@
   "ua": "",
   "ref": "",
   "unverified": true,
-  "playlistOk": false
+  "playlistOk": true
  },
  {
   "name": "ESPN Plus",
@@ -3957,7 +4005,7 @@
   "ua": "",
   "ref": "",
   "unverified": true,
-  "playlistOk": false
+  "playlistOk": true
  },
  {
   "name": "ESPN Premium FHD",
@@ -4041,7 +4089,7 @@
   "ua": "",
   "ref": "",
   "unverified": true,
-  "playlistOk": false
+  "playlistOk": true
  },
  {
   "name": "ESPN U UHD",
@@ -4053,7 +4101,7 @@
   "ua": "",
   "ref": "",
   "unverified": true,
-  "playlistOk": false
+  "playlistOk": true
  },
  {
   "name": "ESPN UHD",
@@ -4077,7 +4125,7 @@
   "ua": "",
   "ref": "",
   "unverified": true,
-  "playlistOk": false
+  "playlistOk": true
  },
  {
   "name": "ESPN2",
@@ -4089,7 +4137,7 @@
   "ua": "",
   "ref": "",
   "unverified": true,
-  "playlistOk": false
+  "playlistOk": true
  },
  {
   "name": "Espnu",
@@ -4233,7 +4281,7 @@
   "ua": "",
   "ref": "",
   "unverified": true,
-  "playlistOk": false
+  "playlistOk": true
  },
  {
   "name": "Excélsior TV",
@@ -4293,7 +4341,7 @@
   "ua": "",
   "ref": "",
   "unverified": true,
-  "playlistOk": false
+  "playlistOk": true
  },
  {
   "name": "Flow Sports 1",
@@ -4353,7 +4401,7 @@
   "ua": "",
   "ref": "",
   "unverified": true,
-  "playlistOk": false
+  "playlistOk": true
  },
  {
   "name": "Food Network FHD",
@@ -4509,7 +4557,7 @@
   "ua": "",
   "ref": "",
   "unverified": true,
-  "playlistOk": false
+  "playlistOk": true
  },
  {
   "name": "FOX Sports 2 UHD",
@@ -4569,7 +4617,7 @@
   "ua": "",
   "ref": "",
   "unverified": true,
-  "playlistOk": false
+  "playlistOk": true
  },
  {
   "name": "Fox Sports 3 UHD",
@@ -4641,7 +4689,7 @@
   "ua": "",
   "ref": "",
   "unverified": true,
-  "playlistOk": false
+  "playlistOk": true
  },
  {
   "name": "FOX Sports SD",
@@ -4689,7 +4737,7 @@
   "ua": "",
   "ref": "",
   "unverified": true,
-  "playlistOk": false
+  "playlistOk": true
  },
  {
   "name": "Gol TV HD",
@@ -4908,6 +4956,18 @@
   "playlistOk": true
  },
  {
+  "name": "GolTV PPV (EVENTOS Liga HD)",
+  "slug": "goltv-ppv-eventos-liga-hd",
+  "category": "deportes",
+  "country": "Ecuador",
+  "logo": "https://logo.m3uassets.com/goltv.png",
+  "url": "http://iptvgo.cc/live/Will1/Will1/683417.m3u8",
+  "ua": "",
+  "ref": "",
+  "unverified": true,
+  "playlistOk": true
+ },
+ {
   "name": "Hallmark Channel 1 HD",
   "slug": "hallmark-channel-1-hd",
   "category": "cine",
@@ -5097,7 +5157,7 @@
   "ua": "",
   "ref": "",
   "unverified": true,
-  "playlistOk": false
+  "playlistOk": true
  },
  {
   "name": "HBO 2",
@@ -5205,7 +5265,7 @@
   "ua": "",
   "ref": "",
   "unverified": true,
-  "playlistOk": false
+  "playlistOk": true
  },
  {
   "name": "HBO FHD",
@@ -5265,7 +5325,7 @@
   "ua": "",
   "ref": "",
   "unverified": true,
-  "playlistOk": false
+  "playlistOk": true
  },
  {
   "name": "HBO Mosaico HD",
@@ -5277,7 +5337,7 @@
   "ua": "",
   "ref": "",
   "unverified": true,
-  "playlistOk": false
+  "playlistOk": true
  },
  {
   "name": "HBO Mundi",
@@ -5301,7 +5361,7 @@
   "ua": "",
   "ref": "",
   "unverified": true,
-  "playlistOk": false
+  "playlistOk": true
  },
  {
   "name": "HBO Mundi HD",
@@ -5349,7 +5409,7 @@
   "ua": "",
   "ref": "",
   "unverified": true,
-  "playlistOk": false
+  "playlistOk": true
  },
  {
   "name": "HBO POP",
@@ -5421,7 +5481,7 @@
   "ua": "",
   "ref": "",
   "unverified": true,
-  "playlistOk": false
+  "playlistOk": true
  },
  {
   "name": "HBO West",
@@ -5997,7 +6057,7 @@
   "ua": "",
   "ref": "",
   "unverified": true,
-  "playlistOk": false
+  "playlistOk": true
  },
  {
   "name": "Latin Sala de Emergencias Historias Inéditas",
@@ -6153,7 +6213,7 @@
   "ua": "",
   "ref": "",
   "unverified": true,
-  "playlistOk": false
+  "playlistOk": true
  },
  {
   "name": "Lifetime Movies",
@@ -6297,7 +6357,7 @@
   "ua": "",
   "ref": "",
   "unverified": true,
-  "playlistOk": false
+  "playlistOk": true
  },
  {
   "name": "MTV HIT",
@@ -6429,7 +6489,7 @@
   "ua": "",
   "ref": "",
   "unverified": true,
-  "playlistOk": false
+  "playlistOk": true
  },
  {
   "name": "Netflix Premiere 1",
@@ -6597,7 +6657,7 @@
   "ua": "",
   "ref": "",
   "unverified": true,
-  "playlistOk": false
+  "playlistOk": true
  },
  {
   "name": "NICK",
@@ -6873,7 +6933,7 @@
   "ua": "",
   "ref": "",
   "unverified": true,
-  "playlistOk": false
+  "playlistOk": true
  },
  {
   "name": "SKY News",
@@ -6897,7 +6957,7 @@
   "ua": "",
   "ref": "",
   "unverified": true,
-  "playlistOk": false
+  "playlistOk": true
  },
  {
   "name": "Sony Movies",
@@ -6921,7 +6981,7 @@
   "ua": "",
   "ref": "",
   "unverified": true,
-  "playlistOk": false
+  "playlistOk": true
  },
  {
   "name": "Space",
@@ -6945,7 +7005,7 @@
   "ua": "",
   "ref": "",
   "unverified": true,
-  "playlistOk": false
+  "playlistOk": true
  },
  {
   "name": "Star Channel",
@@ -6969,7 +7029,7 @@
   "ua": "",
   "ref": "",
   "unverified": true,
-  "playlistOk": false
+  "playlistOk": true
  },
  {
   "name": "Star Cinema FHD",
@@ -7029,7 +7089,7 @@
   "ua": "",
   "ref": "",
   "unverified": true,
-  "playlistOk": false
+  "playlistOk": true
  },
  {
   "name": "Telemundo Noticias HD",
@@ -7185,7 +7245,7 @@
   "ua": "",
   "ref": "",
   "unverified": true,
-  "playlistOk": false
+  "playlistOk": true
  },
  {
   "name": "Todo Noticias HD",
@@ -7257,7 +7317,7 @@
   "ua": "",
   "ref": "",
   "unverified": true,
-  "playlistOk": false
+  "playlistOk": true
  },
  {
   "name": "Ultra Cine HD",
@@ -7365,7 +7425,7 @@
   "ua": "",
   "ref": "",
   "unverified": true,
-  "playlistOk": false
+  "playlistOk": true
  },
  {
   "name": "Zee Cinema",

@@ -23,6 +23,7 @@
 import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
 const fs = require('node:fs');
+const { writeFileAtomicSync, writeJsonAtomicSync } = require('../lib/atomicFile');
 
 const { cleanChannelName } = require('../lib/liveChannelNames');
 const { badChannelReason } = require('../lib/liveChannelFilter');
@@ -494,8 +495,7 @@ async function discoverExtraFrom40MediaWeb() {
       }
     }
 
-    let current = [];
-    try { current = JSON.parse(fs.readFileSync(OUT_JSON, 'utf8')); } catch {}
+    const current = seedUtil.readJsonArrayFile(OUT_JSON);
     if (rows.length >= 4) {
       // Conservar filas previas que no aparecieron en esta pasada (para que la
       // poda decida con strikes y cuarentena en vez de perder señales por un microcorte).
@@ -520,7 +520,7 @@ async function discoverExtraFrom40MediaWeb() {
         }
         let merged = [...rows, ...preserved];
         const extraSeeds = ['liveChannelsSeed.json', 'liveChannelsUnverifiedSeed.json', 'liveChannelsMegaSeed.json']
-          .map((f) => { try { return JSON.parse(fs.readFileSync(`lib/data/${f}`, 'utf8')); } catch { return []; } });
+          .map((f) => seedUtil.readJsonArrayFile(`lib/data/${f}`));
         try {
           await enrichSeedWithLogos(merged, current, null, { extraSeeds });
         } catch {
@@ -534,7 +534,7 @@ async function discoverExtraFrom40MediaWeb() {
           });
         });
         const droppedNoLogo = beforeLogo - merged.length;
-        fs.writeFileSync(OUT_JSON, `${JSON.stringify(merged, null, 1)}\n`);
+        writeJsonAtomicSync(OUT_JSON, merged);
         seedUtil.reviveFromHealth(revived, { ledgerPath: LEDGER_PATH, quarantinePath: QUARANTINE_PATH });
         if (process.env.FRESH_VERDICTS_PATH && freshAliveVerdicts.size) {
           seedUtil.saveFreshVerdicts(process.env.FRESH_VERDICTS_PATH, freshAliveVerdicts, { source: 'ent-probe' });
@@ -549,6 +549,6 @@ async function discoverExtraFrom40MediaWeb() {
     process.exitCode = 1;
   } finally {
     fs.mkdirSync('.probe', { recursive: true });
-    fs.writeFileSync(OUT_MD, out.join('\n') + '\n');
+    writeFileAtomicSync(OUT_MD, `${out.join('\n')}\n`);
   }
 })();

@@ -18,16 +18,6 @@ on:
         required: false
         type: boolean
         default: false
-      extra_m3u_url:
-        description: 'URL http(s) de una lista M3U adicional para verificar e importar en liveChannelsSeed.json (opcional)'
-        required: false
-        type: string
-        default: ''
-      extra_m3u_category:
-        description: 'Categoría de respaldo para extra_m3u_url (p. ej. nicaragua, cine, deportes)'
-        required: false
-        type: string
-        default: ''
   schedule:
     - cron: '17 6 * * 1,4'
   push:
@@ -37,16 +27,21 @@ on:
       - 'scripts/channels-prune-probe.mjs'
       - 'scripts/channels-quarantine.mjs'
       - 'scripts/channels-add.mjs'
+      - 'scripts/m3u-export.mjs'
       - 'scripts/live-lists-probe.mjs'
       - 'scripts/live-logos.cjs'
       - 'scripts/tvclub-mega-probe.mjs'
       - 'scripts/ent-probe.mjs'
       - 'scripts/iptvgo-seed-build.mjs'
       - 'scripts/iptvgo-mega-build.mjs'
+      - 'package.json'
       - 'lib/liveChannelFilter.js'
+      - 'lib/livePlaylist.js'
       - 'lib/channelProbe.js'
       - 'lib/channelHealth.js'
       - 'lib/channelSeed.js'
+      - 'lib/channelRegenerator.js'
+      - 'lib/atomicFile.js'
 
 concurrency:
   group: channels-prune-${{ github.ref }}
@@ -94,24 +89,6 @@ jobs:
         env:
           FRESH_VERDICTS_PATH: .probe/fresh-verdicts.json
         run: node scripts/ent-probe.mjs
-
-      - name: Importar lista M3U adicional (opcional, manual)
-        if: ${{ github.event_name == 'workflow_dispatch' && inputs.extra_m3u_url != '' }}
-        continue-on-error: true
-        env:
-          EXTRA_M3U_URL: ${{ inputs.extra_m3u_url }}
-          EXTRA_M3U_CATEGORY: ${{ inputs.extra_m3u_category }}
-          EXTRA_DRY_RUN: ${{ inputs.dry_run && '1' || '0' }}
-          FRESH_VERDICTS_PATH: .probe/fresh-verdicts.json
-        run: |
-          if ! printf '%s' "$EXTRA_M3U_URL" | grep -Eq '^https?://'; then
-            echo "::warning::extra_m3u_url ignorada: debe empezar por http:// o https://"
-            exit 0
-          fi
-          set -- --m3u="$EXTRA_M3U_URL" --seed=direct --verify=chain --enrich-logos
-          [ -n "$EXTRA_M3U_CATEGORY" ] && set -- "$@" --default-category="$EXTRA_M3U_CATEGORY"
-          [ "$EXTRA_DRY_RUN" = "1" ] && set -- "$@" --dry-run
-          node scripts/channels-add.mjs "$@"
 
       - name: Actualizar catálogo del panel iptvgo.cc
         if: ${{ github.event_name != 'push' && inputs.dry_run != true }}

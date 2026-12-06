@@ -21,7 +21,9 @@
 import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
 const fs = require('node:fs');
+const { writeFileAtomicSync, writeJsonAtomicSync } = require('../lib/atomicFile');
 const seedUtil = require('../lib/channelSeed');
+const health = require('../lib/channelHealth');
 
 const QUARANTINE_PATH = '.probe/channels-quarantine.json';
 
@@ -134,6 +136,30 @@ const slugOf = (name) => String(name || '')
   .normalize('NFD').replace(/[̀-ͯ]/g, '')
   .toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60);
 
+function readExistingSeed() {
+  let text;
+  try { text = fs.readFileSync(OUT_JSON, 'utf8'); } catch (err) {
+    if (err.code === 'ENOENT') return [];
+    throw err;
+  }
+  let parsed;
+  try { parsed = JSON.parse(text); } catch (err) {
+    throw new Error(`Semilla existente inválida en ${OUT_JSON}: ${err.message}`);
+  }
+  if (!Array.isArray(parsed)) throw new Error(`Semilla inválida en ${OUT_JSON}: se esperaba un arreglo JSON.`);
+  return parsed;
+}
+
+function regenerationMaxDropPct() {
+  const raw = process.env.CHANNELS_REGEN_MAX_DISCARD_PCT;
+  if (raw === undefined || raw === '') return 40;
+  const value = Number(raw);
+  if (!Number.isFinite(value) || value < 0 || value > 100) {
+    throw new Error('CHANNELS_REGEN_MAX_DISCARD_PCT debe estar entre 0 y 100.');
+  }
+  return value;
+}
+
 async function api(action = '') {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), TIMEOUT);
@@ -213,10 +239,9 @@ async function api(action = '') {
       });
     }
 
-    let current = [];
-    try { current = JSON.parse(fs.readFileSync(OUT_JSON, 'utf8')); } catch {}
+    const current = readExistingSeed();
     const extraSeeds = ['liveChannelsSeed.json', 'liveChannelsEntSeed.json', 'liveChannelsUnverifiedSeed.json']
-      .map((f) => { try { return JSON.parse(fs.readFileSync(`lib/data/${f}`, 'utf8')); } catch { return []; } });
+      .map((f) => seedUtil.readJsonArrayFile(`lib/data/${f}`));
     try {
       await enrichSeedWithLogos(picked, current, null, { extraSeeds });
     } catch {
@@ -253,17 +278,25 @@ async function api(action = '') {
     const keptOk = finalSeed.filter((e) => e.playlistOk).length;
     say(`cuarentena omitida: ${mergeRes.skippedQuarantined} · playlistOk preservados: ${keptOk}`);
     const floor = 1000;
-    if (finalSeed.length >= floor) {
-      fs.writeFileSync(OUT_JSON, `${JSON.stringify(finalSeed, null, 1)}\n`);
+    const guard = health.writeGuard({
+      before: current.length,
+      after: finalSeed.length,
+      discarded: Math.max(0, current.length - finalSeed.length),
+      minFloor: floor,
+      maxDiscardPct: regenerationMaxDropPct(),
+      maxGrowthFactor: current.length >= 500 ? 4 : Infinity,
+    });
+    if (guard.ok) {
+      writeJsonAtomicSync(OUT_JSON, finalSeed);
       say(`mega-semilla escrita: ${current.length} -> ${finalSeed.length}`);
     } else {
-      say(`mega-semilla NO escrita: ${finalSeed.length} < ${floor} (guarda)`);
+      say(`mega-semilla NO escrita: ${guard.reason} (conservada la semilla previa)`);
     }
   } catch (err) {
     say(`ERROR: ${err.message}`);
     process.exitCode = 1;
   } finally {
     fs.mkdirSync('.probe', { recursive: true });
-    fs.writeFileSync(OUT_MD, out.join('\n') + '\n');
+    writeFileAtomicSync(OUT_MD, `${out.join('\n')}\n`);
   }
 })();

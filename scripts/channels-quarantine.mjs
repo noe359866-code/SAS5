@@ -22,6 +22,7 @@
 import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
 const fs = require('node:fs');
+const { writeJsonAtomicSync } = require('../lib/atomicFile');
 
 const { cleanChannelName } = require('../lib/liveChannelNames');
 const { badChannelReason } = require('../lib/liveChannelFilter');
@@ -48,12 +49,21 @@ function findCommand(argv) {
 }
 
 function readJsonSafe(filePath) {
+  let text;
   try {
-    const parsed = JSON.parse(fs.readFileSync(filePath, 'utf8'));
-    return Array.isArray(parsed) ? parsed : [];
-  } catch {
-    return [];
+    text = fs.readFileSync(filePath, 'utf8');
+  } catch (err) {
+    if (err.code === 'ENOENT') return [];
+    throw new Error(`No se pudo leer la semilla ${filePath}: ${err.message}`);
   }
+  let parsed;
+  try {
+    parsed = JSON.parse(text);
+  } catch (err) {
+    throw new Error(`Semilla JSON inválida en ${filePath}: ${err.message}`);
+  }
+  if (!Array.isArray(parsed)) throw new Error(`Semilla inválida en ${filePath}: se esperaba un arreglo JSON.`);
+  return parsed;
 }
 
 /** Las semillas de iptvgo.cc se filtran con las reglas de «sin verificar». */
@@ -138,7 +148,7 @@ function restore(quarantine, ledger, { seed, url, reason, all, dryRun, quarantin
       console.log(`  + ${seedPath}: ${item.name || '(sin nombre)'} · ${redactUrl(item.url)}`);
     }
     if (additions.length && !dryRun) {
-      fs.writeFileSync(seedPath, `${JSON.stringify([...current, ...additions], null, 1)}\n`);
+      writeJsonAtomicSync(seedPath, [...current, ...additions]);
     }
   }
 
@@ -180,8 +190,8 @@ const command = findCommand(argv);
 const dryRun = hasFlag(argv, 'dry-run');
 const quarantinePath = readCliArg(argv, 'quarantine', DEFAULT_QUARANTINE_PATH);
 const ledgerPath = readCliArg(argv, 'ledger', DEFAULT_LEDGER_PATH);
-const quarantine = health.loadQuarantine(quarantinePath);
-const ledger = health.loadLedger(ledgerPath);
+const quarantine = health.loadQuarantine(quarantinePath, Date.now(), { strict: true });
+const ledger = health.loadLedger(ledgerPath, Date.now(), { strict: true });
 
 switch (command) {
   case 'list':

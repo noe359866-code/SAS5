@@ -257,6 +257,52 @@ describe('channels-prune-probe: flujo completo', () => {
     assert.equal(row.stats.hostDown, 50, 'las 50 señales del host caído se conservan sin strikes');
     assert.ok(report(dir).direct.downHosts.length >= 1);
   });
+
+  test('la guarda de descarte incluye entradas que fallan filtros estáticos', async () => {
+    const dir = workspace();
+    const seed = Array.from({ length: 75 }, (_, i) => direct(i, 'ok'));
+    for (let i = 0; i < 25; i++) {
+      seed.push({
+        name: `Canal URL inválida ${i}`, slug: `canal-invalido-${i}`, category: 'cine', logo: '',
+        url: `ftp://invalid.example/${i}.m3u8`,
+      });
+    }
+    writeSeed(dir, 'liveChannelsSeed.json', seed);
+    await run(SCRIPT, ['--only=direct', '--concurrency=8', '--confirm-ms=0'], dir);
+
+    assert.equal(readSeed(dir, 'liveChannelsSeed.json').length, 100, 'no se escribe la poda estática del 25 %');
+    const row = report(dir).direct.seeds.find((s) => s.path.endsWith('liveChannelsSeed.json'));
+    assert.equal(row.stats.static, 25);
+    assert.equal(row.written, false);
+    assert.match(row.guard.reason, /descarte excesivo: 25/);
+  });
+
+  test('el verificador se detiene ante JSON de semilla corrupto y no lo trata como una lista vacía', async () => {
+    const dir = workspace();
+    const file = path.join(dir, 'lib', 'data', 'liveChannelsSeed.json');
+    const corrupt = '[{ canal roto';
+    fs.writeFileSync(file, corrupt);
+
+    await assert.rejects(prune(dir), /Semilla JSON inválida/);
+    assert.equal(fs.readFileSync(file, 'utf8'), corrupt);
+  });
+
+  test('un filtro estático masivo en iptvgo también bloquea la escritura', async () => {
+    const dir = workspace();
+    const seed = [];
+    for (let i = 0; i < 60; i++) seed.push(panel(i, 'playlist'));
+    for (let i = 0; i < 20; i++) {
+      seed.push({ ...panel(i, 'playlist'), name: `No events ${i}`, slug: `no-events-${i}` });
+    }
+    writeSeed(dir, 'liveChannelsUnverifiedSeed.json', seed);
+    await run(SCRIPT, ['--only=iptvgo', '--skip-iptvgo-http'], dir);
+
+    assert.equal(readSeed(dir, 'liveChannelsUnverifiedSeed.json').length, 80);
+    const row = report(dir).iptvgo.seeds.find((s) => s.path.endsWith('liveChannelsUnverifiedSeed.json'));
+    assert.equal(row.stats.static, 20);
+    assert.equal(row.written, false);
+    assert.match(row.guard.reason, /descarte excesivo: 25/);
+  });
 });
 
 describe('channels-prune-probe: deportes curados', () => {

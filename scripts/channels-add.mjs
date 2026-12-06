@@ -29,6 +29,7 @@
  *   --allow-no-logo           Permite añadir canales sin imagen/logo HTTPS (por defecto se exigen)
  *   --skip-cross-seed         Omite URLs ya presentes en otra semilla distinta
  *   --enrich-logos            Intenta rellenar logos faltantes desde iptv-org/database
+ *   --require-add             Falla si no se añade ningún canal nuevo aceptado
  *   --concurrency=N           Concurrencia de sonda (defecto: 16)
  *   --max-per-host=N          Máximo simultáneo por host (defecto: 6)
  *   --timeout-ms=N            Timeout por petición HTTP (defecto: 9000)
@@ -50,6 +51,7 @@ import path from 'node:path';
 
 const require = createRequire(import.meta.url);
 const fs = require('node:fs');
+const { writeJsonAtomicSync } = require('../lib/atomicFile');
 
 const { cleanChannelName } = require('../lib/liveChannelNames');
 const { badChannelReason } = require('../lib/liveChannelFilter');
@@ -106,18 +108,14 @@ Opciones principales:
   --allow-no-logo                  permite añadir canales sin logo HTTPS válido
   --skip-cross-seed                omite URLs ya presentes en otra semilla
   --enrich-logos                   rellena logos desde iptv-org/database
+  --require-add                    falla si no se añade ningún canal nuevo aceptado
   --export                         regenera listas/ramdonlatam-tv.m3u
   --dry-run                        no escribe cambios
   --json                           imprime resumen estructurado en JSON`);
 }
 
 function readJsonArray(filePath) {
-  try {
-    const raw = JSON.parse(fs.readFileSync(filePath, 'utf8'));
-    return Array.isArray(raw) ? raw : [];
-  } catch {
-    return [];
-  }
+  return seedUtil.readJsonArrayFile(filePath);
 }
 
 function resolveTarget(seedArg) {
@@ -266,6 +264,7 @@ async function main() {
   const allowNoLogo = hasFlag(argv, 'allow-no-logo');
   const skipCrossSeed = hasFlag(argv, 'skip-cross-seed');
   const enrichLogos = hasFlag(argv, 'enrich-logos');
+  const requireAdd = hasFlag(argv, 'require-add');
   const doExport = hasFlag(argv, 'export');
   const dryRun = hasFlag(argv, 'dry-run');
   const jsonOut = hasFlag(argv, 'json');
@@ -492,8 +491,7 @@ async function main() {
 
   let revivedHealth = { clearedQuarantine: 0, clearedLedger: 0 };
   if (!dryRun && mergeRes.added > 0) {
-    fs.mkdirSync(path.dirname(path.resolve(target.path)), { recursive: true });
-    fs.writeFileSync(target.path, `${JSON.stringify(mergeRes.merged, null, 1)}\n`);
+    writeJsonAtomicSync(target.path, mergeRes.merged);
     if (verifyMode === 'chain') {
       const aliveUrls = finalAccepted.filter((a) => !a.unverified).map((a) => a.url);
       revivedHealth = seedUtil.reviveFromHealth(aliveUrls, { ledgerPath, quarantinePath });
@@ -529,8 +527,17 @@ async function main() {
     addedItems: finalAccepted.slice(0, 50).map((e) => ({ name: e.name, url: probe.redactUrl(e.url), category: e.category || e.topic, logo: e.logo })),
   };
 
+  const noNewChannels = requireAdd && summary.added === 0;
+  if (noNewChannels) {
+    console.error('ERROR: --require-add está activo, pero no se añadió ningún canal nuevo aceptado '
+      + `(entrada: ${summary.input}; duplicados: ${summary.duplicates}; filtro estático: ${summary.rejectedStatic}; `
+      + `sin logo HTTPS: ${summary.rejectedNoLogo}; muertos: ${summary.rejectedDead}; `
+      + `sin veredicto: ${summary.rejectedUnknown}; cuarentena: ${summary.skippedQuarantined}).`);
+  }
+
   if (jsonOut) {
     console.log(JSON.stringify(summary, null, 2));
+    if (noNewChannels) process.exitCode = 1;
     return;
   }
 
@@ -561,6 +568,7 @@ async function main() {
   if (!dryRun && mergeRes.added > 0 && !doExport) {
     console.log('Recuerda regenerar la lista M3U si procede: npm run m3u:export');
   }
+  if (noNewChannels) process.exitCode = 1;
 }
 
 main().catch((err) => {

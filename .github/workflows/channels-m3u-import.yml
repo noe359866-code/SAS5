@@ -1,0 +1,147 @@
+name: Importar lista M3U de canales
+
+on:
+  workflow_dispatch:
+    inputs:
+      m3u_url:
+        description: URL HTTP(S) de la lista M3U/M3U8
+        required: true
+        type: string
+      default_category:
+        description: Categoría cuando la lista no trae group-title (p. ej. nicaragua, cine, deportes)
+        required: false
+        default: ''
+        type: string
+      allow_unknown:
+        description: Permitir señales sin veredicto; quedarán marcadas como sin verificar
+        required: false
+        default: false
+        type: boolean
+      dry_run:
+        description: Verificar y mostrar el resultado sin cambiar semillas ni publicar
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+
+concurrency:
+  group: channels-m3u-import-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  import-m3u:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+
+      - name: Validar URL e iniciar informe
+        env:
+          M3U_URL: ${{ inputs.m3u_url }}
+        run: |
+          set -euo pipefail
+          node <<'NODE'
+          const raw = process.env.M3U_URL || '';
+          let url;
+          try { url = new URL(raw); } catch {
+            console.error('La URL de la M3U no es válida.');
+            process.exit(1);
+          }
+          if (!['http:', 'https:'].includes(url.protocol) || !url.hostname) {
+            console.error('La M3U debe usar una URL HTTP(S) pública.');
+            process.exit(1);
+          }
+          NODE
+          mkdir -p .probe
+
+      - name: Importar y verificar canales de la M3U
+        env:
+          M3U_URL: ${{ inputs.m3u_url }}
+          DEFAULT_CATEGORY: ${{ inputs.default_category }}
+          ALLOW_UNKNOWN: ${{ inputs.allow_unknown && '1' || '0' }}
+          DRY_RUN: ${{ inputs.dry_run && '1' || '0' }}
+        run: |
+          set -euo pipefail
+          args=("--m3u=$M3U_URL" --seed=direct --verify=chain --enrich-logos --skip-cross-seed --json)
+          if [[ -n "$DEFAULT_CATEGORY" ]]; then args+=("--default-category=$DEFAULT_CATEGORY"); fi
+          if [[ "$ALLOW_UNKNOWN" == "1" ]]; then args+=(--allow-unknown); fi
+          if [[ "$DRY_RUN" == "1" ]]; then
+            args+=(--dry-run)
+          else
+            args+=(--require-add)
+          fi
+
+          if node scripts/channels-add.mjs "${args[@]}" > .probe/m3u-import.json; then
+            cat .probe/m3u-import.json
+          else
+            if [[ -s .probe/m3u-import.json ]]; then cat .probe/m3u-import.json; fi
+            echo '::error::No se añadieron canales nuevos aceptados; revisa el resumen de la importación.'
+            exit 1
+          fi
+
+          node <<'NODE' >> "$GITHUB_STEP_SUMMARY"
+          const result = require('./.probe/m3u-import.json');
+          const lines = [
+            '## Resultado de la importación M3U',
+            '',
+            `- Modo: ${result.dryRun ? 'simulación, no se guardó nada' : 'importación verificada'}`,
+            `- Canales nuevos: **${result.added}** de ${result.input} entradas`,
+            `- Señales verificadas: ${result.probed}`,
+            `- Duplicados: ${result.duplicates}`,
+            `- Rechazados: ${result.rejectedStatic} por filtros, ${result.rejectedNoLogo} sin logo HTTPS, ${result.rejectedDead} muertos y ${result.rejectedUnknown} sin veredicto`,
+          ];
+          for (const item of result.addedItems || []) {
+            lines.push(`- ${item.name} (${item.category || 'sin categoría'})`);
+          }
+          process.stdout.write(`${lines.join('\n')}\n`);
+          NODE
+
+      - name: Regenerar y validar la lista publicada
+        if: ${{ inputs.dry_run != true }}
+        run: |
+          npm run m3u:export
+          npm run m3u:check
+          node --test test/channelsAdd.test.js test/livePlaylist.test.js test/m3uExport.test.js
+
+      - name: Publicar semilla y M3U en la rama seleccionada
+        if: ${{ inputs.dry_run != true }}
+        env:
+          BRANCH: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          git config user.name "sonda"
+          git config user.email "sonda@users.noreply.github.com"
+          git add -- lib/data/liveChannelsSeed.json listas/ramdonlatam-tv.m3u
+          for f in .probe/channels-health.json .probe/channels-quarantine.json; do
+            if [[ -f "$f" ]]; then git add -f "$f"; fi
+          done
+          if git diff --cached --quiet; then
+            echo '::notice::No hay cambios que publicar.'
+            exit 0
+          fi
+          git commit -m "chore(canales): importar M3U verificada $(date -u +%FT%TZ)"
+          git fetch origin "$BRANCH"
+          if ! git rebase "origin/$BRANCH"; then
+            git rebase --abort || true
+            echo '::error::La rama cambió durante la importación y hay conflictos; vuelve a ejecutar el workflow.'
+            exit 1
+          fi
+          git push origin "HEAD:refs/heads/$BRANCH"
+
+      - name: Guardar el informe de importación
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: channels-m3u-import-report
+          path: .probe/m3u-import.json
+          if-no-files-found: ignore
+          retention-days: 14

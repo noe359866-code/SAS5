@@ -19,6 +19,7 @@
 import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
 const fs = require('node:fs');
+const { writeFileAtomicSync, writeJsonAtomicSync } = require('../lib/atomicFile');
 const { enrichSeedWithLogos, enrichSeedFromLocalLogos } = require('./live-logos.cjs');
 const { cleanChannelName } = require('../lib/liveChannelNames');
 const { badChannelReason } = require('../lib/liveChannelFilter');
@@ -330,8 +331,7 @@ async function verify(entry, gate) {
       return true;
     });
 
-    let prev = [];
-    try { prev = JSON.parse(fs.readFileSync(SEED_PATH, 'utf8')); } catch {}
+    const prev = seedUtil.readJsonArrayFile(SEED_PATH);
 
     // Fusión incremental: nunca sobrescribir destructivamente canales previos
     // que hayan fallado una vez o cuya lista fuente diera 503; los retira
@@ -360,13 +360,13 @@ async function verify(entry, gate) {
 
     try {
       const extraSeeds = ['liveChannelsSportsSeed.json', 'liveChannelsEntSeed.json', 'liveChannelsUnverifiedSeed.json', 'liveChannelsMegaSeed.json']
-        .map((f) => { try { return JSON.parse(fs.readFileSync(`lib/data/${f}`, 'utf8')); } catch { return []; } });
+        .map((f) => seedUtil.readJsonArrayFile(`lib/data/${f}`));
       const withLogo = await enrichSeedWithLogos(finalSeed, prev, null, { extraSeeds });
       say('');
       say(`logos iptv-org/locales: ${withLogo}/${finalSeed.length} canales con logo HTTPS`);
     } catch (err) {
       const extraSeeds = ['liveChannelsSportsSeed.json', 'liveChannelsEntSeed.json', 'liveChannelsUnverifiedSeed.json', 'liveChannelsMegaSeed.json']
-        .map((f) => { try { return JSON.parse(fs.readFileSync(`lib/data/${f}`, 'utf8')); } catch { return []; } });
+        .map((f) => seedUtil.readJsonArrayFile(`lib/data/${f}`));
       const withLogo = enrichSeedFromLocalLogos(finalSeed, [prev, ...extraSeeds]);
       say('');
       say(`logos iptv-org: no disponibles (${err && err.message}); respaldo local: ${withLogo}/${finalSeed.length}`);
@@ -399,10 +399,23 @@ async function verify(entry, gate) {
     finalSeed.sort((a, b) => orderIdx(a.category) - orderIdx(b.category)
       || String(a.name).localeCompare(String(b.name), 'es'));
 
-    fs.writeFileSync('.probe/live-channels.json', `${JSON.stringify(finalSeed, null, 1)}\n`);
+    writeJsonAtomicSync('.probe/live-channels.json', finalSeed);
     console.log(`\n.probe/live-channels.json (${finalSeed.length} canales con nombre e imagen HTTPS · ${seed.length} sondeados en esta pasada)`);
-    if (seed.length >= 80) {
-      fs.writeFileSync(SEED_PATH, `${JSON.stringify(finalSeed, null, 1)}\n`);
+    const totalRemoved = Math.max(0, prev.length - finalSeed.length);
+    const writeGuard = health.writeGuard({
+      before: prev.length,
+      after: finalSeed.length,
+      discarded: totalRemoved,
+      minFloor: 80,
+      maxDiscardPct: Number(process.env.CHANNELS_REGEN_MAX_DISCARD_PCT) || 20,
+      maxGrowthFactor: prev.length >= 50 ? 4 : Infinity,
+    });
+    if (seed.length < 80) {
+      say(`semilla pública NO escrita: solo ${seed.length} señales vivas en esta pasada (< 80)`);
+    } else if (!writeGuard.ok) {
+      say(`semilla pública NO escrita: ${writeGuard.reason}`);
+    } else {
+      writeJsonAtomicSync(SEED_PATH, finalSeed);
       seedUtil.reviveFromHealth(mergeRes.revivedUrls, { ledgerPath: LEDGER_PATH, quarantinePath: QUARANTINE_PATH });
       if (process.env.FRESH_VERDICTS_PATH && freshToSave.size) {
         seedUtil.saveFreshVerdicts(process.env.FRESH_VERDICTS_PATH, freshToSave, { source: 'live-lists' });
@@ -412,9 +425,10 @@ async function verify(entry, gate) {
     }
   } catch (err) {
     say(`\nERROR de sonda: ${err && err.message}`);
+    process.exitCode = 1;
   } finally {
     fs.mkdirSync('.probe', { recursive: true });
-    fs.writeFileSync('.probe/live-lists.md', out.join('\n') + '\n');
+    writeFileAtomicSync('.probe/live-lists.md', `${out.join('\n')}\n`);
     console.log('\n.probe/live-lists.md');
   }
 })();

@@ -48,7 +48,7 @@ Esto oculta los orígenes en la respuesta del addon, pero no puede impedir por c
 - **Lista M3U completa:** [`listas/ramdonlatam-tv.m3u`](listas/ramdonlatam-tv.m3u)
 - **M3U pública:** `https://raw.githubusercontent.com/noe359866-code/SAS5/main/listas/ramdonlatam-tv.m3u`
 
-La M3U combina semillas de canales, agrupa los canales por país o tema y conserva señales alternativas como entradas separadas. Los catálogos del Worker usan directamente esa misma fuente. Se regenera con `npm run m3u:export`; las semillas están en `lib/data/liveChannels*.json`.
+La M3U combina semillas de canales, agrupa los canales por país o tema y conserva señales alternativas como entradas separadas. Los catálogos del Worker usan directamente esa misma fuente. Se regenera con `npm run m3u:export`; las semillas están en `lib/data/liveChannels*.json`. El exportador valida que haya un `EXTINF` y una URL HTTP(S) por señal, escribe atómicamente y bloquea reducciones mayores al 50 % o crecimientos mayores a 4× frente a la lista previa. Para cambios intencionales grandes, usa `--allow-large-change`; `--check` revisa si está al día y `--dry-run` muestra el resultado sin escribir.
 
 ## Desarrollo local
 
@@ -78,6 +78,7 @@ Configura el secret `M3U_PROXY_SECRET` en el Worker antes de habilitar la reprod
 
 ```sh
 npm test
+npm run m3u:check
 npm run m3u:export
 ```
 
@@ -89,10 +90,13 @@ Las listas se alimentan de fuentes M3U públicas y de semillas mantenidas en `li
 
 La Action «Actualizar canales y descartar caídos» (lunes y jueves) regenera las semillas, verifica cada señal y descarta solo lo que tiene evidencia de muerte acumulada: dos sondas de acuerdo en la misma ejecución, strikes en dos ejecuciones, host sano y guardas por semilla. Lo transitorio (timeout, 403, 429, 5xx) se conserva, y lo descartado queda en una cuarentena que se puede restaurar.
 
+Para incorporar una lista M3U nueva, usa la Action **«Importar lista M3U de canales»** (workflow_dispatch), no la auditoría completa. Primero puedes marcar `dry_run`; luego la Action prueba la cadena HLS, exige logos HTTPS, regenera y comprueba la M3U, ejecuta pruebas enfocadas y publica solo si todo pasa. Si no encuentra canales nuevos aceptados, el informe incluye los conteos de duplicados, filtros, logos y señales muertas/sin veredicto, y no publica cambios.
+
 ```sh
 npm run channels:audit       # audita sin escribir nada
 npm run channels:prune       # audita y escribe
 npm run channels:quarantine  # lista lo descartado
+npm run channels:add -- --m3u=https://ejemplo.com/lista.m3u --require-add --export
 ```
 
 Detalles en [`docs/verificador-canales.md`](docs/verificador-canales.md).
